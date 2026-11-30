@@ -80,6 +80,7 @@ export function Wordmark({ className = '' }: { className?: string }) {
 
 export const NAV = [
   { label: 'What We Do', href: '#what-we-do' },
+  { label: 'Your Business Needs', href: '/your-business-needs' },
   { label: 'Our Services', href: '#services' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },

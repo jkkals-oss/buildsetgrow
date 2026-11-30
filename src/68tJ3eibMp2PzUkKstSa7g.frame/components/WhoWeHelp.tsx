@@ -18,8 +18,7 @@ export function AudienceProfiles() {
           </h3>
         </div>
         <p className="max-w-lg text-[15px] leading-relaxed text-graphite-2 lg:col-span-5 lg:col-start-8">
-          Growth looks different across industries. The common challenge is making existing systems,
-          data, and everyday work operate together as the business becomes more complex.
+          Growth looks different across industries. We work with established businesses that need clearer priorities, stronger operations, and systems that can support their next stage.
         </p>
       </Reveal>
 
@@ -45,7 +44,7 @@ export function AudienceProfiles() {
       <Reveal className="mt-10 border-t border-graphite/15 pt-8">
         <p className="font-display text-[24px] font-light leading-tight text-graphite sm:text-[30px]">
           Different businesses. Different systems.
-          <span className="block italic text-clay sm:inline"> One approach: build around what you already have.</span>
+          <span className="block italic text-clay sm:inline"> One approach: build around your business.</span>
         </p>
       </Reveal>
     </div>

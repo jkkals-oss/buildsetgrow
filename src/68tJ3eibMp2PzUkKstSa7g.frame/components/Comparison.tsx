@@ -75,8 +75,8 @@ export function Comparison() {
 }
 
 const ROWS: { label: string; cells: (boolean | string)[] }[] = [
-  { label: 'Business, process, and systems diagnosis', cells: [true, true, true] },
-  { label: 'Solution architecture and custom software', cells: [true, true, true] },
+  { label: 'Business objectives, process, and systems diagnosis', cells: [true, true, true] },
+  { label: 'Solution and workflow design, custom software', cells: [true, true, true] },
   { label: 'Integrations and workflow automation', cells: [true, true, true] },
   { label: 'Testing, documentation, and handover', cells: [true, true, true] },
   { label: 'Internal deployment and production launch', cells: [false, true, true] },

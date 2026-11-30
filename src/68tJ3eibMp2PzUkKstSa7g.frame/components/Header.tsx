@@ -9,7 +9,8 @@ export function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const active = useActiveSection()
-  const isInnerPage = typeof window !== 'undefined' && (window.location.pathname.startsWith('/how-we-work') || window.location.pathname.startsWith('/privacy'))
+  const isInnerPage = typeof window !== 'undefined' && (window.location.pathname.startsWith('/how-we-work') || window.location.pathname.startsWith('/privacy') || window.location.pathname.startsWith('/your-business-needs'))
+  const isNeedsPage = typeof window !== 'undefined' && window.location.pathname.replace(/\/$/, '') === '/your-business-needs'
   const isProcessPage = typeof window !== 'undefined' && window.location.pathname.startsWith('/how-we-work')
   const homeHref = (href: string) => isInnerPage && href.startsWith('#') ? `/${href}` : href
 
@@ -38,15 +39,15 @@ export function Header() {
           <Wordmark />
         </a>
 
-        <nav aria-label="Primary" className="hidden lg:block">
+        <nav aria-label="Primary" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {NAV.map((item) => {
-              const isActive = item.href.startsWith('#') && active === item.href.slice(1)
+              const isActive = item.href === '/your-business-needs' ? isNeedsPage : item.href.startsWith('#') && active === item.href.slice(1)
               return (
                 <li key={item.href}>
                   <a
                     href={homeHref(item.href)}
-                    aria-current={isActive ? 'true' : undefined}
+                    aria-current={isActive ? (item.href.startsWith('/') ? 'page' : 'location') : undefined}
                     className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-[13.5px] transition-colors duration-150 ease-out hover:text-terracotta ${
                       isActive ? 'text-ivory' : 'text-stone'
                     }`}
@@ -70,7 +71,7 @@ export function Header() {
           <a
             href="/how-we-work"
             aria-current={isProcessPage ? 'page' : undefined}
-            className={`hidden items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-2.5 text-[13px] font-medium transition-colors duration-150 hover:border-ember hover:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember lg:inline-flex ${
+            className={`hidden items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-2.5 text-[13px] font-medium transition-colors duration-150 hover:border-ember hover:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember xl:inline-flex ${
               isProcessPage ? 'border-ember text-ivory' : 'border-ivory/25 text-ivory'
             }`}
           >
@@ -85,7 +86,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="grid h-11 w-11 place-items-center rounded-full border border-ivory/15 text-ivory transition-colors duration-150 hover:border-ember lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-ivory/15 text-ivory transition-colors duration-150 hover:border-ember xl:hidden"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -101,7 +102,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: EASE_OUT }}
-            className="border-t border-ivory/10 bg-ink/95 backdrop-blur-md lg:hidden"
+            className="border-t border-ivory/10 bg-ink/95 backdrop-blur-md xl:hidden"
           >
             <ul className="mx-auto flex max-w-[1240px] flex-col px-5 py-4 sm:px-8">
               {NAV.map((item) => (
@@ -110,7 +111,7 @@ export function Header() {
                     href={homeHref(item.href)}
                     onClick={() => setOpen(false)}
                     className={`flex items-center justify-between border-b border-ivory/[0.07] py-4 font-display text-2xl font-light transition-colors duration-150 hover:text-terracotta ${
-                      (item.href === '/how-we-work' ? isProcessPage : item.href.startsWith('#') && active === item.href.slice(1)) ? 'text-ember' : 'text-ivory'
+                      (item.href === '/your-business-needs' ? isNeedsPage : item.href.startsWith('#') && active === item.href.slice(1)) ? 'text-ember' : 'text-ivory'
                     }`}
                   >
                     {item.label}

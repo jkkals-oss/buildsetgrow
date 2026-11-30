@@ -10,7 +10,7 @@ export function WhatWeDo() {
       <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 lg:py-32">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-6">
-            <Eyebrow>Software built around your business</Eyebrow>
+            <Eyebrow>Solutions built around your business</Eyebrow>
             <Headline className="mt-6 text-[38px] sm:text-[50px] lg:text-[58px]">
               <span id="wwd-title">
                 We connect the dots.
@@ -20,14 +20,12 @@ export function WhatWeDo() {
             </Headline>
             <div className="mt-8 max-w-xl space-y-4 text-[15.5px] leading-relaxed text-stone">
               <p>
-                We start by understanding your business, including how information moves, how work gets done, and where your existing
-                technology falls short. Then we design and build software tailored to those operational needs.
+                We look at your business as a whole, identifying what needs to change across strategy, processes, and technology.
               </p>
               <p>
-                Sometimes that means connecting applications you already use. Sometimes it means automating an entire
-                process. And sometimes it means building a new workspace that brings everything together.
+                Sometimes the answer is a clearer direction or a better way of working. Sometimes it means connecting applications or building a new system.
               </p>
-              <p className="text-ivory">We build what's needed, not unnecessary technology.</p>
+              <p className="text-ivory">We focus on what your business needs, not technology for its own sake.</p>
             </div>
           </Reveal>
 
@@ -52,8 +50,7 @@ export function WhatWeDo() {
 }
 
 const CAPABILITIES = [
-  { term: 'Connect', body: 'Integrate existing applications, business systems, and data sources.' },
-  { term: 'Organize', body: 'Turn fragmented information and unstructured documents into accessible, useful business data.' },
-  { term: 'Automate', body: 'Reduce repetitive tasks, manual handoffs, and disconnected workflows.' },
-  { term: 'Empower', body: 'Give employees and leadership the tools, visibility, and capabilities needed to operate more effectively.' },
+  { term: 'Strategy', body: 'Establish clear direction, identify growth opportunities, and define measurable business objectives.' },
+  { term: 'Processes', body: 'Improve how work gets done, reduce inefficiencies, and create repeatable ways of operating.' },
+  { term: 'Technology', body: 'Connect existing systems, automate workflows, and build custom software where your business needs it.' },
 ]

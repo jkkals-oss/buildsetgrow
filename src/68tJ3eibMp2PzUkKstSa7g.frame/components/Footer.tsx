@@ -9,7 +9,7 @@ const LEGAL = [
 ]
 
 export function Footer() {
-  const isInnerPage = typeof window !== 'undefined' && (window.location.pathname.startsWith('/how-we-work') || window.location.pathname.startsWith('/privacy'))
+  const isInnerPage = typeof window !== 'undefined' && (window.location.pathname.startsWith('/how-we-work') || window.location.pathname.startsWith('/privacy') || window.location.pathname.startsWith('/your-business-needs'))
   const homeHref = (href: string) => isInnerPage && href.startsWith('#') ? `/${href}` : href
   return (
     <footer className="relative overflow-hidden border-t border-ivory/10 bg-ink">
@@ -21,7 +21,7 @@ export function Footer() {
               <Wordmark className="text-[28px]" />
             </a>
             <p className="mt-4 max-w-xs font-display text-[19px] italic leading-snug text-stone">
-              Custom software for growing businesses.
+              Strategy, processes, and technology for growing businesses.
             </p>
           </div>
 

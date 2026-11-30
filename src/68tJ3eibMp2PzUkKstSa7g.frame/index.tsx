@@ -24,12 +24,12 @@ export default function Home(props: Props) {
   useEffect(() => setService(initialService as ServiceInterest), [initialService])
 
   useEffect(() => {
-    document.title = 'BuildSetGrow | Custom Software for Growing Businesses'
+    document.title = 'BuildSetGrow | Business Solutions for Growing Companies'
     setMeta(
       'description',
-      'BuildSetGrow helps growing businesses connect existing technology, organize data, automate workflows, and build bespoke software without an in-house product or engineering team.'
+      'BuildSetGrow helps growing businesses align strategy, improve processes, and build technology around their needs.'
     )
-    setMeta('og:title', 'BuildSetGrow | Custom Software for Growing Businesses', 'property')
+    setMeta('og:title', 'BuildSetGrow | Business Solutions for Growing Companies', 'property')
     setMeta('og:url', 'https://buildsetgrow.com', 'property')
   }, [])
 

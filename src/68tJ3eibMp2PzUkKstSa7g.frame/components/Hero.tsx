@@ -21,7 +21,7 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto grid max-w-[1240px] items-center gap-14 px-5 pb-36 pt-16 sm:px-8 sm:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-44 lg:pt-24">
         <div className="min-w-0 lg:col-span-7">
-          <Eyebrow>Custom software for growing businesses</Eyebrow>
+          <Eyebrow>Business solutions for growing companies</Eyebrow>
           <Headline as="h1" className="mt-7 text-[44px] sm:text-[60px] lg:text-[68px]">
             <span id="hero-title">
               Slow down.
@@ -30,22 +30,21 @@ export function Hero() {
             </span>
           </Headline>
           <p className="mt-8 max-w-xl font-display text-[22px] leading-snug text-ivory sm:text-2xl">
-            Your business already has the tools. <span className="text-ember">We make them work together.</span>
+            Your next stage of growth needs <span className="text-ember">the right foundation.</span>
           </p>
           <p className="mt-5 max-w-xl text-[15.5px] leading-relaxed text-stone">
-            We start by understanding how your business actually works. Then we connect the technology you already use,
-            simplify fragmented workflows, and build what's missing. No internal product or engineering team required.
+            We help businesses align their strategies, improve their processes, and build the technology they need to grow. We start with how your business works today and what you want it to become tomorrow.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href="#contact">
               Let's Talk About Your Business <ArrowRight size={16} aria-hidden />
             </Button>
-            <Button href="#services" variant="ghost">
-              Explore Our Services
+            <Button href="/your-business-needs" variant="ghost">
+              Explore Your Business Needs
             </Button>
           </div>
           <ul className="mt-12 flex flex-col gap-3 border-t border-ivory/10 pt-6 text-[13.5px] text-stone md:flex-row md:gap-0 md:divide-x md:divide-ivory/10">
-            {['Built around your business.', 'Designed for your existing systems.', 'Yours to own.'].map((t, i) => (
+            {['Built around your business.', 'Designed around your needs.', 'Yours to own.'].map((t, i) => (
               <li key={t} className={`flex items-center gap-2.5 whitespace-nowrap ${i === 0 ? 'md:pr-5' : 'md:px-5'}`}>
                 <span aria-hidden className="h-1 w-1 rounded-full bg-ember md:hidden" />
                 {t}

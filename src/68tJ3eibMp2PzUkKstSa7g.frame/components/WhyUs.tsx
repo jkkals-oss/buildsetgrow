@@ -15,11 +15,11 @@ export function WhyUs() {
       <LeafCluster preset="whyEdge" />
       <div className="relative mx-auto max-w-[1240px] px-5 py-28 sm:px-8 lg:py-40">
         <Reveal className="max-w-5xl">
-          <Eyebrow>A different approach to business technology</Eyebrow>
+          <Eyebrow>A different approach to business growth</Eyebrow>
           <Headline className="mt-8 text-[40px] sm:text-[58px] lg:text-[72px]">
             <span id="why-title">
-              You don't need another software subscription.{' '}
-              <span className="italic text-ember">You need your technology to work for you.</span>
+              You need more than another software subscription.{' '}
+              <span className="italic text-ember">You need your business to work better.</span>
             </span>
           </Headline>
         </Reveal>
@@ -34,8 +34,7 @@ export function WhyUs() {
             </p>
             <p className="font-display text-[24px] leading-snug text-ivory">BuildSetGrow offers another approach.</p>
             <p className="text-[15.5px] leading-relaxed text-stone">
-              We combine experienced product leadership, operational problem-solving, and modern AI-assisted development to
-              deliver software tailored to your business.
+              We combine business and product strategy, operational problem-solving, and hands-on technology development to turn growth priorities into practical solutions.
             </p>
           </Reveal>
 
@@ -60,7 +59,7 @@ export function WhyUs() {
 }
 
 const POINTS = [
-  { k: 'Business first', v: 'We diagnose the operational problem before designing the technical solution.' },
+  { k: 'Business first', v: 'We define the business objective and identify what needs to change before deciding whether technology is part of the answer.' },
   {
     k: 'Built around what you own',
     v: 'We work with existing applications and data wherever practical rather than requiring unnecessary system replacements.',

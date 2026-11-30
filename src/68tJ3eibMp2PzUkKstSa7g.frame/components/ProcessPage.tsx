@@ -92,9 +92,9 @@ const PHASES = [
 
 const SERVICES = [
   {
-    name: 'Build', intro: 'Design, develop, and hand over.',
+    name: 'Build', intro: 'Design, build, and hand over.',
     detail: 'For businesses ready to deploy, operate, and maintain their solution with their own team or provider.',
-    terms: 'Engagement scoped to a defined project. Includes diagnosis, architecture, development, testing, documentation, and handover.',
+    terms: 'Engagement scoped to a defined project. Includes business and process diagnosis, solution design, development, testing, documentation, and handover.',
   },
   {
     name: 'Set', intro: 'Build, launch, and maintain.',
@@ -111,7 +111,7 @@ const SERVICES = [
 export function ProcessPage() {
   useEffect(() => {
     document.title = 'How We Work | BuildSetGrow'
-    const desc = 'See how BuildSetGrow connects business operations, marketing, brand experiences, and events with practical workflows, software, and implementation.'
+    const desc = 'See how BuildSetGrow aligns business strategy, processes, and technology through six practical phases from diagnosis to measurable improvement.'
     let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
     if (!meta) {
       meta = document.createElement('meta')
@@ -133,10 +133,10 @@ export function ProcessPage() {
               <a href="/" className="mb-10 inline-flex items-center gap-2 text-[13px] text-stone transition-colors hover:text-ember"><ArrowRight size={15} className="rotate-180"/> Back to home</a>
               <Eyebrow>How we work</Eyebrow>
               <Headline as="h1" className="mt-7 max-w-[990px] text-[46px] sm:text-[68px] lg:text-[84px]">
-                Better technology begins with <em className="font-light text-ember">understanding your business.</em>
+                Better business outcomes begin with <em className="font-light text-ember">understanding your business.</em>
               </Headline>
               <div className="mt-9 grid gap-8 lg:grid-cols-12">
-                <p className="max-w-2xl text-[17px] leading-[1.8] text-stone lg:col-span-7">Businesses grow across many fronts: operations, customer relationships, marketing, brand, and events. We look at how those activities work together, identify what is getting in the way, and design practical solutions using the processes and technology that best fit the business.</p>
+                <p className="max-w-2xl text-[17px] leading-[1.8] text-stone lg:col-span-7">Businesses grow across many fronts: operations, customer relationships, marketing, brand, and events. We look at how those activities work together, identify what is getting in the way, and design practical solutions using the strategies, processes, and technology that best fit the business.</p>
                 <div className="flex items-start gap-3 border-l border-ember/45 pl-5 lg:col-span-4 lg:col-start-9">
                   <span className="font-display text-[48px] leading-none text-ember">06</span>
                   <p className="pt-1 text-sm leading-relaxed text-stone">Clear phases. Concrete deliverables. One connected path from business diagnosis to implementation and measurable improvement.</p>
@@ -235,7 +235,7 @@ export function ProcessPage() {
               <div className="lg:col-span-8">
                 <Eyebrow>Let's talk about your business</Eyebrow>
                 <Headline className="mt-6 text-[42px] sm:text-[63px]"><span id="process-close">Tell us what's becoming harder to manage.</span></Headline>
-                <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-stone">We'll look at the systems you already use, where the work gets stuck, and what an effective solution could look like. No unnecessary software. No technology for its own sake.</p>
+                <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-stone">We'll look at your business objectives, the way work gets done, and what an effective solution could look like. No unnecessary software. No technology for its own sake.</p>
               </div>
               <div className="lg:col-span-4 lg:text-right"><Button href="/#contact" className="!px-8">Discuss Your Business <ArrowRight size={17}/></Button></div>
             </div>
