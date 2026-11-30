@@ -1,0 +1,32 @@
+export const BUSINESS_NEEDS = [
+  {
+    id: 'decision', name: 'Decision Intelligence', question: 'What should I do next?',
+    title: 'Make better business decisions.',
+    summary: 'Identify opportunities, evaluate risks, and establish clear priorities.',
+    challenges: ["I want to grow but don't know where to focus.", 'I have data but struggle to make sense of it.', "I don't have clear or measurable business goals.", 'I need to understand which opportunities are worth pursuing.'],
+    strategy: 'Establish business objectives, growth priorities, and measurable targets.',
+    processes: 'Create consistent methods for evaluating opportunities, risks, and performance.',
+    technology: 'Connect relevant data and build tools that evaluate options against your objectives and explain their findings.',
+    outcome: 'Clearer priorities, measurable goals, and more informed investment decisions.',
+  },
+  {
+    id: 'recommendation', name: 'Recommendation Intelligence', question: "What's the best option for me?",
+    title: "Make the most of what's available to you.",
+    summary: 'Find the right fit for customer needs, resources, and business constraints.',
+    challenges: ['I want to make better use of my existing resources.', 'Finding the right options takes too much time.', "I want to better serve my customers' individual needs.", "I'm not sure whether we're making the best purchasing decisions."],
+    strategy: 'Identify opportunities to improve resource utilization, profitability, and customer value.',
+    processes: 'Establish consistent criteria for selecting products, services, and resources.',
+    technology: 'Build recommendation tools that compare options against your requirements, preferences, budget, and constraints.',
+    outcome: 'Less time comparing options, more relevant recommendations, and better use of available resources.',
+  },
+  {
+    id: 'operational', name: 'Operational Intelligence', question: 'How can my business operate and grow more effectively?',
+    title: 'Build a business that can grow.',
+    summary: 'Improve visibility, simplify operations, and increase capacity.',
+    challenges: ['My business depends too heavily on a few key people.', "Our systems and teams don't work well together.", 'I want to increase capacity without significantly increasing costs.', "Our current operations aren't ready for further expansion.", "We're constantly reacting to problems instead of anticipating them."],
+    strategy: 'Define an operating model that supports your long-term growth objectives.',
+    processes: 'Standardize workflows, clarify responsibilities, and remove unnecessary work.',
+    technology: 'Connect existing systems and, where useful, build software for automation, forecasting, and operational visibility.',
+    outcome: 'More consistent operations, clearer ownership, and greater capacity to expand.',
+  },
+] as const

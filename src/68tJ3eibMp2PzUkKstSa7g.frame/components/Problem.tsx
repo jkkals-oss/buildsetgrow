@@ -1,5 +1,5 @@
 import React from 'react'
-import { Unplug, FolderOpen, Repeat2, Network } from 'lucide-react'
+import { Unplug, Compass, Repeat2, ChartNoAxesCombined } from 'lucide-react'
 
 import { Eyebrow, Headline } from './ui'
 import { Reveal } from './motion'
@@ -13,22 +13,20 @@ export function Problem() {
       <div className="relative mx-auto max-w-[1240px] px-5 py-24 sm:px-8 lg:py-32">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-5">
-            <Eyebrow tone="light">When growth outpaces your systems</Eyebrow>
+            <Eyebrow tone="light">When growth outpaces your business foundation</Eyebrow>
             <Headline tone="light" className="mt-6 text-[38px] sm:text-[48px] lg:text-[54px]">
               <span id="problem-title">
-                Your business has evolved. <span className="italic text-clay">Your technology hasn't kept up.</span>
+                Your business has evolved. <span className="italic text-clay">Has the way you work kept up?</span>
               </span>
             </Headline>
           </Reveal>
           <Reveal delay={0.05} className="space-y-5 text-[16px] leading-relaxed text-graphite-2 lg:col-span-6 lg:col-start-7 lg:pt-14">
-            <p>As businesses grow, the systems that once worked independently become harder to manage together.</p>
+            <p>As businesses grow, what once worked well can become a barrier to the next stage.</p>
             <p>
-              Customer information lives in one place. Orders and invoices live somewhere else. Employees spend time moving
-              information between tools, reconstructing reports, and coordinating processes that should already be
-              connected.
+              Priorities become harder to establish, resources are stretched, and teams rely on processes or systems that were designed for a smaller business.
             </p>
             <p className="font-display text-[22px] leading-snug text-graphite">
-              The result isn't always a technology problem. It's an operational problem that technology can solve.
+              Growth depends on knowing what to change, how to work differently, and which tools will help.
             </p>
           </Reveal>
         </div>
@@ -50,24 +48,8 @@ export function Problem() {
 }
 
 const PROBLEMS = [
-  {
-    title: 'Disconnected systems',
-    body: "Your teams rely on different applications that don't work together. Information gets entered repeatedly, updates are missed, and work slows down between departments.",
-    Icon: Unplug,
-  },
-  {
-    title: 'Scattered information',
-    body: 'You have the data, but getting a reliable picture of your business requires pulling information from spreadsheets, emails, and multiple systems.',
-    Icon: FolderOpen,
-  },
-  {
-    title: 'Manual workflows',
-    body: 'Your employees spend hours transferring information, chasing approvals, reconciling records, and completing repetitive work instead of serving customers.',
-    Icon: Repeat2,
-  },
-  {
-    title: 'Growing complexity',
-    body: "Every new customer, location, or employee adds more coordination and administrative work. Your business is growing, but your operating capacity isn't keeping pace.",
-    Icon: Network,
-  },
+  { title: 'Unclear direction', body: 'You want to grow but lack clear priorities, measurable goals, or a way to evaluate opportunities.', Icon: Compass },
+  { title: 'Underutilized resources', body: "You have people, information, and assets but aren't getting the full value from them.", Icon: ChartNoAxesCombined },
+  { title: 'Inefficient processes', body: 'Manual work, inconsistent procedures, and unclear responsibilities slow your business down.', Icon: Repeat2 },
+  { title: 'Disconnected technology', body: "Your systems don't work together or lack the capabilities your business now needs.", Icon: Unplug },
 ]

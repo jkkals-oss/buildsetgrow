@@ -34,8 +34,7 @@ export function Founder() {
 
             <div className="mt-10 space-y-5 text-[15.5px] leading-relaxed text-graphite-2">
               <p className="font-display text-[21px] leading-snug text-graphite">
-                BuildSetGrow was founded on a simple idea: growing businesses should be able to access sophisticated product
-                and technology capabilities without building an entire internal department.
+                BuildSetGrow was founded on a simple idea: growing businesses should be able to access experienced strategic, operational, and technology expertise without building an entire internal department.
               </p>
               <p>
                 Jasleen brings more than 14 years of experience leading product development, technology-enabled growth, and
@@ -46,8 +45,7 @@ export function Founder() {
                 technology capabilities, and building product organizations responsible for measurable commercial outcomes.
               </p>
               <p>
-                Today, she combines that experience with hands-on product design and AI-assisted development to help growing
-                businesses solve operational problems with software built around their needs.
+                Today, she combines that experience with hands-on product design and AI-assisted development to help growing businesses align strategy, improve processes, and build technology around their needs.
               </p>
             </div>
           </Reveal>

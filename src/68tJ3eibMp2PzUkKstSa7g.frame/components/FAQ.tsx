@@ -86,13 +86,14 @@ export function FAQ() {
 }
 
 const FAQS = [
+  { q: 'What if our challenge is not a technology problem?', a: 'We start with your business objectives and how work gets done. We may recommend changes to strategy or processes before any software is developed. The scope and deliverables of an engagement are agreed together.' },
   {
     q: 'Do we need to replace our existing software?',
     a: 'Usually, no. Our approach starts with the systems you already use. We identify where integrations, improved workflows, or custom applications can make those investments work better together.',
   },
   {
     q: "What if we don't know exactly what we need?",
-    a: "That's where we start. We work with you to understand your operations, identify bottlenecks, and determine which software capabilities would make the biggest difference.",
+    a: "That's where we start. We work with you to understand your operations, identify bottlenecks, and determine which changes to strategy, processes, or technology would make the biggest difference.",
   },
   {
     q: 'Who owns the software?',

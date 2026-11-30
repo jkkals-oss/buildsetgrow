@@ -22,8 +22,7 @@ export function Services({ onChoose }: { onChoose: (s: ServiceInterest) => void 
           </div>
           <div className="space-y-3 text-[15.5px] leading-relaxed text-graphite-2 lg:col-span-4 lg:col-start-9">
             <p>
-              Some businesses need a custom solution they can manage independently. Others need help launching,
-              maintaining, and evolving their systems.
+              Some businesses need a solution they can manage independently. Others need help implementing new ways of working, maintaining their systems, and improving performance over time.
             </p>
             <p className="text-graphite">Choose the level of partnership that fits your business.</p>
           </div>
@@ -52,8 +51,7 @@ function BuildCard({ onChoose }: { onChoose: (s: ServiceInterest) => void }) {
     >
       <CardHead id="svc-build" name="Build" lines={['We build it.', 'You take it from there.']} tone="light" />
       <p className="text-[15px] leading-relaxed text-graphite-2">
-        We diagnose your operational challenges, design the right solution, and develop custom software that works
-        around your business needs.
+        We establish your objectives, diagnose operational challenges, design the right solution, and build the agreed processes and technology around your business needs.
       </p>
       <div>
         <ListLabel tone="light">Includes</ListLabel>
@@ -79,8 +77,7 @@ function SetCard({ onChoose }: { onChoose: (s: ServiceInterest) => void }) {
     >
       <CardHead id="svc-set" name="Set" lines={['We build it.', 'We launch it.', 'We maintain it.']} tone="light" accent />
       <p className="text-[15px] leading-relaxed text-graphite-2">
-        Everything in Build, plus hands-on implementation and ongoing engineering maintenance so your team can confidently
-        put its new software to work.
+        Everything in Build, plus hands-on implementation and ongoing engineering maintenance so your team can confidently put the new way of working into practice.
       </p>
       <div>
         <ListLabel tone="light">Everything in Build, plus</ListLabel>
@@ -122,7 +119,7 @@ function GrowCard({ onChoose }: { onChoose: (s: ServiceInterest) => void }) {
         <CardHead id="svc-grow" name="Grow" lines={['We build it.', 'We embed it.', 'We evolve it.']} tone="dark" accent />
       </div>
       <p className="relative text-[15px] leading-relaxed text-stone">
-        An ongoing product and technology partnership that helps your software evolve alongside your business.
+        An ongoing partnership that helps your business improve its processes, adoption, and systems as it grows.
       </p>
       <div className="relative">
         <ListLabel tone="dark">Everything in Build and Set, plus</ListLabel>
@@ -255,9 +252,9 @@ function CardCta({ label, onClick, tone, accent }: { label: string; onClick: () 
 }
 
 const BUILD_ITEMS = [
-  'Business and process diagnosis',
+  'Business objectives and process diagnosis',
   'Existing systems assessment',
-  'Solution architecture',
+  'Solution and workflow design',
   'Custom software design and development',
   'Integrations and workflow automation',
   'Testing and technical documentation',
@@ -289,7 +286,7 @@ const GROW_SERVICES = [
 ]
 
 const QUARTERLY = [
-  'Review business needs and system performance.',
+  'Review business objectives, workflows, and system performance.',
   'Recommend product improvements.',
   'Agree on quarterly features and delivery priorities.',
   'Develop and deploy the agreed capabilities.',
