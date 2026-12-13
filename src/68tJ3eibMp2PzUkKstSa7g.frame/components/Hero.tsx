@@ -43,6 +43,9 @@ export function Hero() {
               Explore Your Business Needs
             </Button>
           </div>
+          <a href="/assessment/" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-terracotta underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember">
+            Take the free Business Growth Assessment <ArrowRight size={15} aria-hidden />
+          </a>
           <ul className="mt-12 flex flex-col gap-3 border-t border-ivory/10 pt-6 text-[13.5px] text-stone md:flex-row md:gap-0 md:divide-x md:divide-ivory/10">
             {['Built around your business.', 'Designed around your needs.', 'Yours to own.'].map((t, i) => (
               <li key={t} className={`flex items-center gap-2.5 whitespace-nowrap ${i === 0 ? 'md:pr-5' : 'md:px-5'}`}>
