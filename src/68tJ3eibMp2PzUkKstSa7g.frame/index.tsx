@@ -53,33 +53,33 @@ export default function Home(props: Props) {
         <Header />
         <main id="main">
           <Hero />
-          <Problem />
           <section id="growth-assessment" aria-labelledby="growth-assessment-title" className="border-y border-ivory/10 bg-ink-2">
-            <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:items-center lg:py-20">
-              <div className="lg:col-span-7">
+            <div className="mx-auto grid min-w-0 max-w-[1240px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-12" style={{ paddingBlock: 'clamp(64px, 7vw, 112px)' }}>
+              <div className="min-w-0 lg:col-span-7">
                 <Eyebrow>Free business growth assessment</Eyebrow>
-                <Headline className="mt-5 text-[38px] sm:text-[48px]">
-                  <span id="growth-assessment-title">Your business is growing. <em className="text-terracotta">Are your systems keeping up?</em></span>
+                <Headline className="mt-6 break-words text-[36px] sm:text-[44px] lg:text-[48px]">
+                  <span id="growth-assessment-title">Your business is growing. <em className="block text-terracotta">Are your systems keeping up?</em></span>
                 </Headline>
                 <p className="mt-5 max-w-xl text-[15.5px] leading-relaxed text-stone">
                   Find out where administrative work consumes time, how much still depends on you, and which operational improvements to prioritize as you grow.
                 </p>
-                <div className="mt-7 flex flex-wrap items-center gap-4">
+                <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <Button href="/assessment/" className="!whitespace-normal text-center">Take the Free Assessment <ArrowRight size={16} aria-hidden /></Button>
                   <span className="text-[13px] text-stone">No email required · Prototype</span>
                 </div>
               </div>
-              <div className="rounded-2xl border border-ivory/12 bg-ink p-7 lg:col-span-5">
+              <div className="min-w-0 rounded-2xl border border-ivory/12 bg-ink p-6 sm:p-8 lg:col-span-5">
                 <p className="text-xs font-semibold uppercase tracking-wider text-terracotta">What you'll discover</p>
                 <ul className="mt-4 divide-y divide-ivory/10 text-[15px] leading-relaxed text-ivory">
                   {['The estimated cost of repetitive administrative work', 'Where owner dependency and disconnected systems create friction', 'Three priorities for your next stage of growth'].map((item, i) => (
-                    <li key={item} className="flex gap-4 py-4"><span aria-hidden className="text-terracotta">0{i + 1}</span><span>{item}</span></li>
+                    <li key={item} className="flex gap-4 py-4"><span aria-hidden className="shrink-0 text-terracotta">0{i + 1}</span><span className="min-w-0 break-words">{item}</span></li>
                   ))}
                 </ul>
                 <p className="mt-2 text-xs leading-relaxed text-stone">Illustrative results based on your answers, not a verified business diagnosis.</p>
               </div>
             </div>
           </section>
+          <Problem />
           <WhatWeDo />
           <PrototypeShowcase />
           <Services onChoose={chooseService} />
