@@ -206,8 +206,9 @@ function useLocalLinks(): number {
       // the browser to open.
       if (url.protocol !== 'http:' && url.protocol !== 'https:') return
       if (url.origin !== here.origin) return
-      // The assessment is a standalone static page, not a Magic Patterns screen.
-      if (url.pathname === '/assessment' || url.pathname.startsWith('/assessment/')) return
+      // Assessment entry and exit use real document navigation, including browser Back.
+      const isAssessment = (path: string) => path === '/assessment' || path.startsWith('/assessment/')
+      if (isAssessment(url.pathname) || isAssessment(here.pathname)) return
       if (url.hash && url.pathname === here.pathname && url.search === here.search) return
       event.preventDefault()
       window.history.pushState(null, '', url.pathname + url.search + url.hash)
