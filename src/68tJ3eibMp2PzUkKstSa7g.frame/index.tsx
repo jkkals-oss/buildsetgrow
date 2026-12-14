@@ -63,7 +63,7 @@ export default function Home(props: Props) {
                 <p className="mt-5 max-w-xl text-[15.5px] leading-relaxed text-stone">
                   Find out where administrative work consumes time, how much still depends on you, and which operational improvements to prioritize as you grow.
                 </p>
-                <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <div className="mt-8 flex flex-wrap items-center" style={{ columnGap: 24, rowGap: 12 }}>
                   <Button href="/assessment/" className="!whitespace-normal text-center">Take the Free Assessment <ArrowRight size={16} aria-hidden /></Button>
                   <span className="text-[13px] text-stone">No email required · Prototype</span>
                 </div>
