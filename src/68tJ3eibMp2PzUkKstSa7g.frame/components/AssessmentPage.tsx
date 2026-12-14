@@ -1,0 +1,125 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { ArrowRight } from 'lucide-react'
+import { Wordmark } from './ui'
+import './assessment.css'
+
+const industries = ['Construction & trades','Manufacturing','Wine & agriculture','Distribution & wholesale','Professional services','Retail & hospitality','Other']
+const sizes = ['1–9','10–25','26–50','51–100','101+']
+const questions = [
+  {key:'owner', label:'Could your business run for two weeks without your involvement?', options:['Yes, with minimal disruption','Mostly, with a few check-ins','Only with frequent involvement','No, work would regularly stall']},
+  {key:'decisions', label:'How consistently can employees handle routine decisions without escalation?', options:['Almost always','Usually','Sometimes','Rarely']},
+  {key:'systems', label:'How often does information have to be copied or reconciled between systems?', options:['Rarely or never','A few times a month','Several times a week','Every day']},
+  {key:'visibility', label:'How easy is it to see the current state of work, customers and obligations?', options:['One reliable view','Usually easy to find','Requires checking several sources','Often unclear until someone investigates']},
+  {key:'growth', label:'Could your current processes handle significant growth?', options:['Yes, comfortably','With minor changes','Only with substantial effort','No, current processes are already strained']},
+  {key:'process', label:'How much of your process is documented and repeatable?', options:['Most processes are documented','Key processes are documented','Only a few are documented','Most knowledge lives in people’s heads']}
+]
+const domains = [
+  {title:'Owner dependency',keys:['owner','decisions'],rec:'Reduce the number of decisions that require you.',detail:'Define routine decision rights, escalation rules and a shared operating checklist.'},
+  {title:'System friction',keys:['systems','visibility'],rec:'Create one reliable operational view.',detail:'Map the systems your team uses and remove repeated data entry at the most frequent handoff.'},
+  {title:'Growth readiness',keys:['growth','process'],rec:'Make your most repeated workflow scalable.',detail:'Document how work moves from request to completion, then address the bottleneck that will grow with demand.'}
+]
+const steps = [
+  {name:'Your business',title:'Tell us about your business.',intro:'Approximate answers are fine.'},
+  {name:'Administrative work',title:'Where does the time go?',intro:'Think about repeat administrative tasks that could potentially be simplified: re-entering information, chasing updates or reconciling spreadsheets.'},
+  {name:'Owner dependency',title:'How much depends on you?',intro:'Think about what happens when you’re away from the business.'},
+  {name:'Systems and visibility',title:'How connected are your systems?',intro:'Consider the tools, spreadsheets and processes your team uses every day.'},
+  {name:'Growth readiness',title:'What happens as you grow?',intro:'Imagine taking on significantly more customers or work over the next year.'}
+]
+const empty: Record<string,string> = {industry:'',size:'',people:'',hours:'',rate:'',weeks:'48',owner:'',decisions:'',systems:'',visibility:'',growth:'',process:''}
+const sample: Record<string,string> = {industry:'Construction & trades',size:'10–25',people:'8',hours:'5',rate:'35',weeks:'48',owner:'3',decisions:'2',systems:'3',visibility:'2',growth:'2',process:'3'}
+const laborFields = [
+  {key:'people',label:'People doing this work',min:0,max:10000,step:1},
+  {key:'hours',label:'Hours per person each week',min:0,max:168,step:0.5},
+  {key:'rate',label:'Estimated hourly labor cost ($)',min:0,max:1000,step:1},
+  {key:'weeks',label:'Working weeks per year',min:1,max:52,step:1}
+]
+const money = (n:number) => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n)
+const number = (n:number) => new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(n)
+
+export function AssessmentPage() {
+  const [step,setStep] = useState(0)
+  const [answers,setAnswers] = useState({...empty})
+  const [error,setError] = useState('')
+  const heading = useRef<HTMLHeadingElement>(null)
+  const first = useRef(true)
+  useEffect(() => {
+    const previous = document.title
+    document.title = 'Business Growth Assessment | BuildSetGrow'
+    const robots = document.createElement('meta')
+    robots.name = 'robots'
+    robots.content = 'noindex,nofollow'
+    document.head.append(robots)
+    return () => { document.title = previous; robots.remove() }
+  }, [])
+  useEffect(() => {
+    if (first.current) { first.current = false; return }
+    heading.current?.focus({preventScroll:true})
+    heading.current?.scrollIntoView({block:'nearest'})
+  }, [step])
+  const change = (key:string,value:string) => {setAnswers(a=>({...a,[key]:value}));setError('')}
+  const go = (next:number) => {setError('');setStep(next)}
+  const valid = (i:number) => {
+    if (i===0) return industries.includes(answers.industry) && sizes.includes(answers.size)
+    if (i===1) return laborFields.every(f=>{const n=Number(answers[f.key]);return answers[f.key].trim()!=='' && Number.isFinite(n) && n>=f.min && n<=f.max && Number.isInteger((n-f.min)/f.step)})
+    return questions.slice((i-2)*2,(i-1)*2).every(q=>['0','1','2','3'].includes(answers[q.key]))
+  }
+  const submit = (e:React.FormEvent) => {
+    e.preventDefault()
+    if (!valid(step)) {setError('Complete the fields on this step before continuing.');return}
+    if (step===4) {
+      const invalid = [0,1,2,3,4].find(i=>!valid(i))
+      if (invalid!==undefined) {setStep(invalid);setError('Please review your answers.');return}
+    }
+    go(step+1)
+  }
+  const annual = Number(answers.people)*Number(answers.hours)*Number(answers.weeks)
+  const cost = annual*Number(answers.rate)
+  const scores = domains.map((d,i)=>({...d,i,score:Math.round(d.keys.reduce((sum,k)=>sum+Number(answers[k]),0)/6*100)})).sort((a,b)=>b.score-a.score||a.i-b.i)
+  return (
+    <div className="bsg-assessment">
+      <header className="ba-header"><a href="/" aria-label="BuildSetGrow home"><Wordmark /></a><a href="/">Back to website</a></header>
+      <main className="ba-main">
+        <section className="ba-hero">
+          <p className="ba-kicker">Free business growth assessment · Prototype</p>
+          <h1>Your business is growing.<br/><em>Are your systems keeping up?</em></h1>
+          <p className="ba-intro">Find where everyday operations are costing time, where growth depends too heavily on you, and what to improve first. Five short steps. No email required.</p>
+          <span className="ba-tag">Illustrative results · Not a live diagnostic</span>
+        </section>
+        <div className="ba-layout">
+          <section className="ba-panel" aria-label="Business growth assessment">
+            {step<5 ? <form onSubmit={submit} noValidate>
+              <div className="ba-progressrow"><span className="ba-kicker">Step {step+1} of 5</span><span>{steps[step].name}</span></div>
+              <div className="ba-track" role="progressbar" aria-label="Assessment progress" aria-valuemin={0} aria-valuemax={5} aria-valuenow={step+1}><span style={{width:(step+1)*20+'%'}}/></div>
+              <h2 ref={heading} tabIndex={-1}>{steps[step].title}</h2>
+              <p className="ba-intro">{steps[step].intro}</p>
+              {step===0 && <>
+                <div className="ba-fields">
+                  <label>Industry<select value={answers.industry} onChange={e=>change('industry',e.target.value)} required><option value="">Choose an industry</option>{industries.map(v=><option key={v}>{v}</option>)}</select></label>
+                  <label>Team size<select value={answers.size} onChange={e=>change('size',e.target.value)} required><option value="">Choose team size</option>{sizes.map(v=><option key={v}>{v}</option>)}</select></label>
+                </div>
+                <button className="ba-link" type="button" onClick={()=>{setAnswers({...sample});go(1)}}>Try with fictional sample data</button>
+              </>}
+              {step===1 && <div className="ba-fields">{laborFields.map(f=><label key={f.key}>{f.label}<input type="number" min={f.min} max={f.max} step={f.step} value={answers[f.key]} required onChange={e=>change(f.key,e.target.value)}/>{f.key==='rate'&&<small>Include benefits and overhead if known.</small>}</label>)}</div>}
+              {step>=2 && questions.slice((step-2)*2,(step-1)*2).map(q=><fieldset key={q.key}><legend>{q.label}</legend><div className="ba-choices">{q.options.map((v,i)=><label key={v} className={'ba-choice'+(answers[q.key]===String(i)?' ba-selected':'')}><input type="radio" name={q.key} value={i} checked={answers[q.key]===String(i)} onChange={e=>change(q.key,e.target.value)}/><span>{v}</span></label>)}</div></fieldset>)}
+              {error&&<p role="alert" className="ba-error">{error}</p>}
+              <div className="ba-actions">{step>0&&<button className="ba-btn ba-secondary" type="button" onClick={()=>go(step-1)}>Back</button>}<button className="ba-btn" type="submit">{step===4?'See my results':'Continue'} <ArrowRight size={16}/></button></div>
+            </form> : <section aria-label="Illustrative results">
+              <p className="ba-kicker">Your assessment · Illustrative</p><h2 ref={heading} tabIndex={-1}>Where to focus first.</h2>
+              <p className="ba-intro">{scores[0].score===0?'Your answers indicate low reported pressure across the three operational areas.':'For this '+answers.industry.toLowerCase()+' business, '+scores[0].title.toLowerCase()+' is the highest-scoring pressure area in the prototype.'}</p>
+              <div className="ba-fields ba-metrics"><div className="ba-metric"><span>Annual time currently spent</span><strong>{number(annual)} hrs</strong><small>Based on your estimates of repeated administrative work.</small></div><div className="ba-metric"><span>Annual labor-cost equivalent</span><strong>{money(cost)}</strong><small>Value of that time, not a forecast of cash savings.</small></div></div>
+              <div className="ba-metric"><span>Illustrative opportunity · 25% time reduction</span><strong>{money(cost*.25)}</strong><small>{number(annual*.25)} hours per year potentially made available in this hypothetical scenario. The 25% assumption is not a measured efficiency gain.</small></div>
+              <h3>Operational pressure</h3><small>Higher scores indicate more reported friction. These are unvalidated prototype scores, not industry benchmarks.</small>
+              <div className="ba-bars">{scores.map(d=><div key={d.title}><div className="ba-progressrow"><span>{d.title}</span><span>{d.score}/100</span></div><div className="ba-track" aria-hidden="true"><span style={{width:d.score+'%'}}/></div></div>)}</div>
+              <h3>Your three priorities</h3>{scores.map(d=><article className="ba-rec" key={d.title}><h4>{d.score===0?'Maintain '+d.title.toLowerCase()+' practices.':d.rec}</h4><p>{d.score===0?'Review this area periodically as the business changes.':d.detail}</p></article>)}
+              <p className="ba-note">Calculation: {answers.people} people × {answers.hours} hours/week × {answers.weeks} weeks × {money(Number(answers.rate))}/hour. Each pressure score combines two answers (0–3 each), scaled to 100.</p>
+              <p className="ba-note">This prototype uses transparent rules. It does not assess your actual systems or guarantee outcomes. Responses remain in this page's memory and are cleared on reload. Nothing is submitted or saved.</p>
+              <div className="ba-actions"><button className="ba-btn ba-secondary" onClick={()=>go(0)}>Edit answers</button><button className="ba-btn ba-secondary" onClick={()=>{setAnswers({...empty});go(0)}}>Start over</button><a className="ba-btn" href="/#contact">Talk about your business <ArrowRight size={16}/></a></div>
+            </section>}
+          </section>
+          <aside className="ba-panel ba-sidebar"><p className="ba-kicker">What you'll get</p><h3>A clearer picture of where to invest your time.</h3><p>01 · An estimate of administrative time and its labor-cost equivalent.</p><p>02 · A view of owner dependency, system friction and growth readiness.</p><p>03 · Three practical priorities for improving operations.</p><p className="ba-note">Prototype only. Use fictional or approximate data; do not enter confidential business information.</p></aside>
+        </div>
+      </main>
+      <footer className="ba-header"><span>BuildSetGrow · Built for independent businesses.</span><a href="/privacy">Privacy</a></footer>
+    </div>
+  )
+}
