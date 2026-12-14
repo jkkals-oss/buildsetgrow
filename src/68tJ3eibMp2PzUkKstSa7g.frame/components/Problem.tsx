@@ -1,5 +1,4 @@
 import React from 'react'
-import { Unplug, Compass, Repeat2, ChartNoAxesCombined } from 'lucide-react'
 
 import { Eyebrow, Headline } from './ui'
 import { Reveal } from './motion'
@@ -10,46 +9,22 @@ export function Problem() {
   return (
     <section aria-labelledby="problem-title" className="relative bg-ivory text-graphite">
       <LeafCluster preset="problemEdge" />
-      <div className="relative mx-auto max-w-[1240px] px-5 py-24 sm:px-8 lg:py-32">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <Reveal className="lg:col-span-5">
-            <Eyebrow tone="light">When growth outpaces your business foundation</Eyebrow>
+      <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8" style={{ paddingBlock: 'clamp(64px, 7vw, 112px)' }}>
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <Reveal className="min-w-0 lg:col-span-6">
+            <Eyebrow tone="light">Built for businesses in motion</Eyebrow>
             <Headline tone="light" className="mt-6 text-[38px] sm:text-[48px] lg:text-[54px]">
               <span id="problem-title">
                 Your business has evolved. <span className="italic text-clay">Has the way you work kept up?</span>
               </span>
             </Headline>
           </Reveal>
-          <Reveal delay={0.05} className="space-y-5 text-[16px] leading-relaxed text-graphite-2 lg:col-span-6 lg:col-start-7 lg:pt-14">
-            <p>As businesses grow, what once worked well can become a barrier to the next stage.</p>
-            <p>
-              Priorities become harder to establish, resources are stretched, and teams rely on processes or systems that were designed for a smaller business.
-            </p>
-            <p className="font-display text-[22px] leading-snug text-graphite">
-              Growth depends on knowing what to change, how to work differently, and which tools will help.
-            </p>
+          <Reveal delay={0.05} className="min-w-0 text-[16px] leading-relaxed text-graphite-2 lg:col-span-5 lg:col-start-8">
+            <p>As established businesses grow, priorities become harder to set, resources are stretched, and everyday work becomes more complicated. We help you identify what needs to change and build the processes and systems to support your next stage of growth.</p>
           </Reveal>
         </div>
-
-        <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
-          {PROBLEMS.map((p, i) => (
-            <Reveal as="li" key={p.title} delay={i * 0.04} className="flex h-full flex-col rounded-2xl border border-graphite/10 bg-paper/60 p-6">
-              <p.Icon size={20} strokeWidth={1.5} className="text-clay" aria-hidden />
-              <h3 className="mt-8 text-[15px] font-semibold text-graphite">{p.title}</h3>
-              <p className="mt-2.5 text-[14.5px] leading-relaxed text-graphite-2">{p.body}</p>
-            </Reveal>
-          ))}
-        </ul>
-
         <AudienceProfiles />
       </div>
     </section>
   )
 }
-
-const PROBLEMS = [
-  { title: 'Unclear direction', body: 'You want to grow but lack clear priorities, measurable goals, or a way to evaluate opportunities.', Icon: Compass },
-  { title: 'Underutilized resources', body: "You have people, information, and assets but aren't getting the full value from them.", Icon: ChartNoAxesCombined },
-  { title: 'Inefficient processes', body: 'Manual work, inconsistent procedures, and unclear responsibilities slow your business down.', Icon: Repeat2 },
-  { title: 'Disconnected technology', body: "Your systems don't work together or lack the capabilities your business now needs.", Icon: Unplug },
-]
