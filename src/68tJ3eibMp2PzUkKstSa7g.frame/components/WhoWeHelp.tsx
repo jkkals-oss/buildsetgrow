@@ -41,12 +41,6 @@ export function AudienceProfiles() {
         ))}
       </ul>
 
-      <Reveal className="mt-10 border-t border-graphite/15 pt-8">
-        <p className="font-display text-[24px] font-light leading-tight text-graphite sm:text-[30px]">
-          Different businesses. Different systems.
-          <span className="block italic text-clay sm:inline"> One approach: build around your business.</span>
-        </p>
-      </Reveal>
     </div>
   )
 }
