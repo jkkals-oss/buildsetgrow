@@ -1,6 +1,5 @@
 import React from 'react'
 
-import { Eyebrow } from './ui'
 import { Reveal } from './motion'
 
 /**
@@ -9,30 +8,19 @@ import { Reveal } from './motion'
  */
 export function AudienceProfiles() {
   return (
-    <div className="mt-16 border-t border-graphite/15 pt-12 lg:mt-20 lg:pt-16">
-      <Reveal className="grid gap-5 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-6">
-          <Eyebrow tone="light">Who we help</Eyebrow>
-          <h3 className="mt-5 font-display text-[30px] font-light leading-tight text-graphite sm:text-[38px]">
-            Built for businesses in motion.
-          </h3>
-        </div>
-        <p className="max-w-lg text-[15px] leading-relaxed text-graphite-2 lg:col-span-5 lg:col-start-8">
-          Growth looks different across industries. We work with established businesses that need clearer priorities, stronger operations, and systems that can support their next stage.
-        </p>
-      </Reveal>
-
-      <ul className="mt-9 grid gap-4 sm:grid-cols-2">
+    <div className="mt-10 lg:mt-14">
+      <ul className="grid gap-5 sm:grid-cols-2">
         {AUDIENCES.map((a, i) => (
           <Reveal
             as="li"
             key={a.title}
             delay={(i % 2) * 0.05}
-            className="flex h-full items-center justify-between gap-4 rounded-2xl border border-graphite/10 bg-paper/60 p-5 sm:p-6"
+            className="flex h-full items-start justify-between gap-4 rounded-2xl border border-graphite/10 bg-paper/60 p-6 sm:p-8"
           >
             <div className="min-w-0">
-              <h4 className="font-display text-[23px] leading-tight text-graphite">{a.title}</h4>
-              <p className="mt-2 text-[14px] leading-relaxed text-graphite-2">{a.body}</p>
+              <h3 className="font-display text-[26px] leading-tight text-graphite">{a.title}</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-graphite-2">{a.pain}</p>
+              <p className="mt-4 border-t border-graphite/10 pt-4 text-[14.5px] leading-relaxed text-clay">{a.outcome}</p>
             </div>
             <div className="hidden h-[78px] w-[96px] shrink-0 md:block">
               <a.Diagram />
@@ -136,22 +124,26 @@ function MultiLocation() {
 const AUDIENCES = [
   {
     title: 'Multi-business operators',
-    body: 'Manage multiple companies, brands, or business units through more connected data, reporting, and operational processes.',
+    pain: 'Fragmented reporting, competing priorities and underutilized resources.',
+    outcome: 'Create shared visibility across companies, brands and business units.',
     Diagram: MultiBusiness,
   },
   {
     title: 'Distributors & wholesalers',
-    body: 'Connect purchasing, inventory, supplier information, orders, customer records, and fulfillment processes.',
+    pain: 'Disconnected purchasing, inventory, orders and fulfillment.',
+    outcome: 'Connect operations and reduce manual reconciliation.',
     Diagram: Distribution,
   },
   {
     title: 'Service-based businesses',
-    body: 'Simplify scheduling, customer management, project coordination, invoicing, and employee workflows.',
+    pain: 'Time lost coordinating jobs, customers, employees and invoicing.',
+    outcome: 'Simplify everyday workflows and reduce administrative overhead.',
     Diagram: Services,
   },
   {
     title: 'Growing multi-location businesses',
-    body: 'Create shared visibility and repeatable processes across locations without replacing every existing system.',
+    pain: 'Inconsistent processes and limited visibility across locations.',
+    outcome: 'Build repeatable operations without replacing every existing system.',
     Diagram: MultiLocation,
   },
 ]
