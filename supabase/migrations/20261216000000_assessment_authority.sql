@@ -54,7 +54,7 @@ grant select,update on public.assessment_ai_config to service_role;
 -- Serialize short claim, finalization and cleanup transactions on the singleton.
 -- No external calls while holding this lock. Claim data is creator-only.
 create function public.assessment_v012(p jsonb) returns jsonb
-language plpgsql security definer set search_path=pg_catalog,public set timezone='UTC' as $$
+language plpgsql security definer set search_path=pg_catalog,pg_temp set timezone='UTC' as $$
 declare
  c public.assessment_ai_config;
  r public.assessment_responses;
@@ -96,6 +96,31 @@ begin
  else raise exception 'invalid operation';
  end if;
 
+ if op='finish' then
+   failure:=p->>'failure';
+   if failure is not null and failure not in ('INVALID_OUTPUT','PROVIDER_ERROR','PROVIDER_TIMEOUT','PERSISTENCE_ERROR')
+     then raise exception 'invalid failure'; end if;
+   if failure is null and jsonb_typeof(p->'output') is distinct from 'object' then
+     raise exception 'missing output';
+   end if;
+   t:=clock_timestamp();
+   update public.assessment_responses set generation_status=case when failure is null then 'complete' else 'failed' end,
+     failure_code=failure,completed_at=t,updated_at=t,recommendations=case when failure is null then p->'output' end
+   where id=r.id and generation_status='generating' and attempt_id=r.attempt_id
+     and snapshot_digest=r.snapshot_digest and deadline_at>t;
+   if found then
+     known:=p->'usage' is not null;
+     update public.assessment_ai_usage set request_status=coalesce(failure,'complete'),finished_at=t,
+       dispatch_status=case when p->>'received'='true' then 'received' else 'unknown' end,
+       provider_request_id=p->>'providerId',returned_model=p->>'returnedModel',
+       validation_outcome=case when failure is null then 'passed_mechanical'
+         when failure='INVALID_OUTPUT' then 'rejected' else 'not_run' end,
+       usage_known=known,input_tokens=(p#>>'{usage,input}')::integer,
+       output_tokens=(p#>>'{usage,output}')::integer,reasoning_tokens=(p#>>'{usage,reasoning}')::integer
+     where attempt_id=r.attempt_id and assessment_id=r.id and request_status='claimed';
+     if not found then raise exception 'missing reservation'; end if;
+   end if;
+ end if;
  -- Reconcile even abandoned attempts. Never assume a timed-out call was free.
  with expired as (
    update public.assessment_responses set generation_status='failed',failure_code='GENERATION_EXPIRED',
@@ -129,27 +154,6 @@ begin
        input_tokens,output_tokens,actual_cost_usd,usage_known,cost_known,request_status,dispatch_status,validation_outcome)
      values(r.id,r.attempt_id,c.model,r.prompt_version,t,null,null,null,false,false,'claimed','unknown','not_run');
    end if;
- elsif op='finish' then
-   failure:=p->>'failure';
-   if failure is not null and failure not in ('INVALID_OUTPUT','PROVIDER_ERROR','PROVIDER_TIMEOUT','PERSISTENCE_ERROR')
-     then raise exception 'invalid failure'; end if;
-   t:=clock_timestamp();
-   update public.assessment_responses set generation_status=case when failure is null then 'complete' else 'failed' end,
-     failure_code=failure,completed_at=t,updated_at=t,recommendations=case when failure is null then p->'output' end
-   where id=r.id and generation_status='generating' and attempt_id=r.attempt_id
-     and snapshot_digest=r.snapshot_digest and deadline_at>t;
-   if found then
-     known:=p->'usage' is not null;
-     update public.assessment_ai_usage set request_status=coalesce(failure,'complete'),finished_at=t,
-       dispatch_status=case when p->>'received'='true' then 'received' else 'unknown' end,
-       provider_request_id=p->>'providerId',returned_model=p->>'returnedModel',
-       validation_outcome=case when failure is null then 'passed_mechanical'
-         when failure='INVALID_OUTPUT' then 'rejected' else 'not_run' end,
-       usage_known=known,input_tokens=(p#>>'{usage,input}')::integer,
-       output_tokens=(p#>>'{usage,output}')::integer,reasoning_tokens=(p#>>'{usage,reasoning}')::integer
-     where attempt_id=r.attempt_id and assessment_id=r.id and request_status='claimed';
-     if not found then raise exception 'missing reservation'; end if;
-   end if;
  end if;
  select * into strict r from public.assessment_responses where id=r.id;
  return jsonb_build_object('id',r.id,'snapshot',r.snapshot_digest,'results',r.results,
@@ -157,7 +161,7 @@ begin
 end $$;
 
 create function public.assessment_cleanup_v012(target uuid) returns integer
-language plpgsql security definer set search_path=pg_catalog,public set timezone='UTC' as $$
+language plpgsql security definer set search_path=pg_catalog,pg_temp set timezone='UTC' as $$
 declare n integer; t timestamptz;
 begin
  perform 1 from public.assessment_ai_config where id=1 for update;
