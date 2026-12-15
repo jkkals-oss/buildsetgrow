@@ -6,7 +6,7 @@ import './assessment.css'
 import {industries,sizes,questions,growthQuestions,priorities,steps,empty,sample,laborFields,money,number,calculate} from '../../../shared/assessment/v1/deterministic.mjs'
 import {createCoordinator, pressureSummary, reviewCopy, localNotice} from './assessmentLifecycle.mjs'
 import {IntelligenceResults, ConsultationSummary} from './AssessmentIntelligence'
-export function AssessmentPage({transport}: {transport?: (request: any)=>Promise<any>} = {}) {
+export function AssessmentPage({transport}: {transport?: (request: any, signal?:AbortSignal)=>Promise<any>} = {}) {
   const [step,setStep] = useState(0)
   const [answers,setAnswers] = useState({...empty})
   const [error,setError] = useState('')
@@ -17,9 +17,10 @@ export function AssessmentPage({transport}: {transport?: (request: any)=>Promise
   if (!controller.current) controller.current = createCoordinator({transport, notify:setView})
   const submitted = useRef(false)
   const [snapshot,setSnapshot] = useState<any>(null)
-  const resetRequest = () => {controller.current.reset();submitted.current=false;setSnapshot(null)}
+  const previous=useRef<any>(null)
+  const resetRequest = () => {controller.current.reset();submitted.current=false;setSnapshot(null);previous.current=null}
   const startOver = () => {resetRequest();setAnswers({...empty});setIsSample(false);setHighConfirmed(false);go(0)}
-  useEffect(()=>{const c=controller.current;const reset=()=>{c.reset();submitted.current=false;setSnapshot(null);setAnswers({...empty});setIsSample(false);setHighConfirmed(false);setStep(0)};const restore=(event:PageTransitionEvent)=>{if(event.persisted)reset()};window.addEventListener('pageshow',restore);return ()=>{window.removeEventListener('pageshow',restore);c.reset(false)}},[])
+  useEffect(()=>{const c=controller.current;const reset=()=>{c.reset();submitted.current=false;setSnapshot(null);previous.current=null;setAnswers({...empty});setIsSample(false);setHighConfirmed(false);setStep(0)};const restore=(event:PageTransitionEvent)=>{if(event.persisted)reset()};window.addEventListener('pageshow',restore);return ()=>{window.removeEventListener('pageshow',restore);c.reset(false)}},[])
   const formRef=useRef<HTMLFormElement>(null)
   useEffect(()=>{if(error) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"], :invalid')?.focus()},[error])
 
@@ -66,8 +67,11 @@ export function AssessmentPage({transport}: {transport?: (request: any)=>Promise
       if(submitted.current)return
       submitted.current=true
       const frozen=Object.freeze({...answers})
+      const local=isSample||localOnly||!transport
+      const confirmed=Number(frozen.hours)>40&&highConfirmed
+      const fingerprint=JSON.stringify({answers:frozen,confirmed,local})
       setSnapshot(frozen)
-      controller.current.submit(frozen,Number(frozen.hours)>40&&highConfirmed,isSample||localOnly,calculate(frozen))
+      if(previous.current!==fingerprint){controller.current.reset();previous.current=fingerprint;controller.current.submit(frozen,confirmed,local,calculate(frozen))}
     }
     go(step+1)
   }
@@ -117,7 +121,7 @@ export function AssessmentPage({transport}: {transport?: (request: any)=>Promise
             </form> : <section aria-label="Assessment results">
               <p className="ba-kicker">Your assessment{isSample?' · Sample data':''}</p><h2 ref={heading} tabIndex={-1}>Where to focus first.</h2>
               <p className="ba-note">Your stated priority: {current.priority}</p>
-              <p role="status" aria-live="polite" className="ba-note">{isSample?'Fictional sample · not submitted':view.persistence==='stored'?'Assessment saved':view.persistence==='pending'?'Saving assessment…':view.persistence==='unknown'?'Assessment storage could not be confirmed':'Assessment not submitted or stored by this experience.'}</p>
+              <p role="status" aria-live="polite" className="ba-note">{isSample?'Fictional sample · not submitted':view.persistence==='stored'?(transport?'Fixture reports assessment saved (no real storage)':'Assessment saved'):view.persistence==='pending'?'Saving assessment…':view.persistence==='unknown'?'Assessment storage could not be confirmed':'Assessment not submitted or stored by this experience.'}</p>
               <h3>01 · Financial findings</h3>
               <div className="ba-fields ba-metrics"><div className="ba-metric"><span>Annual repetitive operational hours</span><strong>{number(annual)} hrs</strong></div><div className="ba-metric"><span>Annual labor-cost equivalent</span><strong>{money(cost)}</strong><small>Value of reported time, not cash savings.</small></div></div>
               <div className="ba-metric"><span>Hypothetical 25% time reduction</span><strong>{money(results.hypotheticalScenario.annualLaborValueUsd)}</strong><small>{number(results.hypotheticalScenario.annualHoursAvailable)} potentially available hours annually. Not a measured gain or guaranteed outcome.</small></div>
@@ -138,7 +142,7 @@ export function AssessmentPage({transport}: {transport?: (request: any)=>Promise
                   <article className="ba-metric"><h4>Set</h4><p>Build, launch and embed the solution into your everyday operations.</p></article>
                   <article className="ba-metric"><h4>Grow</h4><p>Continuously evolve your technology and products as your business grows.</p></article>
                 </div>
-                <ConsultationSummary key={JSON.stringify(current)} answers={current} results={results}/>
+                <ConsultationSummary answers={current} results={results}/>
                 <div className="ba-actions ba-consult"><a className="ba-btn" href="/#contact">Explore your opportunities with BuildSetGrow <ArrowRight size={16}/></a></div>
                 <small>No commitment. Start with a conversation about your business.</small>
               </section>
