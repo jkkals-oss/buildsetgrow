@@ -1,0 +1,44 @@
+[
+  {
+    "id": "QUAL-EXP-01",
+    "status": "High; release-blocking; Management accepted",
+    "observation": "Initial digest format accepted without independent expected snapshot binding.",
+    "next": "Reproduce original regression against successor; additionally test initial and recovery correlation using complete canonical snapshots."
+  },
+  {
+    "id": "QUAL-EXP-02",
+    "status": "Observation",
+    "observation": "Optional context fields lack equivalent explicit error associations.",
+    "next": "Browser and accessibility checks outstanding."
+  },
+  {
+    "id": "QUAL-EXP-03",
+    "status": "Observation",
+    "observation": "Temporary UI-side evidence registry projection.",
+    "next": "Bind corrected authoritative shared dependency."
+  },
+  {
+    "id": "QUAL-EXP-04",
+    "status": "Observation",
+    "observation": "Injected transports labeled controlled fixtures.",
+    "next": "Production transport distinction outstanding."
+  },
+  {
+    "id": "QUAL-EXP-05",
+    "status": "Positive source observation",
+    "observation": "Consultation summary excludes optional free text, Other description and generated recommendations by default.",
+    "next": "Browser clipboard, navigation and network isolation outstanding."
+  },
+  {
+    "id": "QUAL-EXP-06",
+    "status": "Positive source observation",
+    "observation": "Generated recommendations rendered through React text expressions.",
+    "next": "Actual browser injection checks outstanding."
+  },
+  {
+    "id": "QUAL-EXP-07",
+    "status": "Preliminary isolated pass",
+    "observation": "Recovery changes intent and retains capability.",
+    "next": "Backend read-only recovery authority outstanding."
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "name": "valid zero",
+      "pass": true,
+      "observed": "complete"
+    },
+    {
+      "name": "wrong initial digest rejected",
+      "pass": false,
+      "observed": "complete"
+    },
+    {
+      "name": "mismatch results",
+      "pass": true,
+      "observed": "rejected"
+    },
+    {
+      "name": "duplicate",
+      "pass": true,
+      "observed": 1
+    },
+    {
+      "name": "stale after reset",
+      "pass": true,
+      "observed": {
+        "persistence": "not_stored",
+        "intelligence": "not_requested"
+      }
+    },
+    {
+      "name": "sample local",
+      "pass": true,
+      "observed": 1
+    },
+    {
+      "name": "recovery intent",
+      "pass": true,
+      "observed": "recover"
+    },
+    {
+      "name": "subsequent digest mismatch",
+      "pass": true,
+      "observed": "rejected"
+    }
+  ],
+  "passed": 7,
+  "total": 8,
+  "integratedControlsClosed": 0,
+  "liveCalls": 0,
+  "candidateCommit": "8395b7db24493301bb51290fb09df1a7e5403c16",
+  "environment": "Isolated V8, stripped module wrappers, controlled partial deterministic results, substitute AbortController and timers; no actual React rendering, browser, network or corrected deterministic module. Source metadata checked; raw blob hashes not independently computed in isolated execution.",
+  "historicalReproduction": true
+}

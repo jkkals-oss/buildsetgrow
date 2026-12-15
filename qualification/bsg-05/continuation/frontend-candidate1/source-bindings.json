@@ -1,0 +1,22 @@
+{
+  "lifecycle": [
+    "8395b7db24493301bb51290fb09df1a7e5403c16",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentLifecycle.mjs",
+    "db41fd8f2d54beba77e99a7f8c0e0fde292b2ddd"
+  ],
+  "validator": [
+    "3bca66cfd34c2e20361b345d5905c93865ee5b23",
+    "shared/intelligence/v0.1.2/validate.mjs",
+    "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95"
+  ],
+  "schema": [
+    "3bca66cfd34c2e20361b345d5905c93865ee5b23",
+    "shared/intelligence/v0.1.2/output.schema.json",
+    "79f6aeb40584c48d551a2d4af01c18be6e5cada8"
+  ],
+  "questionnaire": [
+    "c8abc97b93233f8b39460d1fbc2a02f7b18ae478",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentPage.tsx",
+    "450840288305a7c031a3872dd4d3fbb6e046dec9"
+  ]
+}
