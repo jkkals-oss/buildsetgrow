@@ -1,0 +1,51 @@
+{
+  "commit": "f4c63956ad93fceda3a6968691871d2d591a4dbf",
+  "dependencySyntax": "SyntaxError: Unexpected token ':'",
+  "environment": "isolated JS isolate; import/export stripped; shared validator exact function bodies; controlled local results and stub dictionary/AbortController; no browser or network",
+  "tests": [
+    {
+      "name": "three-way grammar",
+      "pass": true
+    },
+    {
+      "name": "zero pressure",
+      "pass": true
+    },
+    {
+      "name": "zero solution success",
+      "pass": true
+    },
+    {
+      "name": "mismatch rejection",
+      "pass": true
+    },
+    {
+      "name": "mock rejection",
+      "pass": true
+    },
+    {
+      "name": "disabled fallback",
+      "pass": true
+    },
+    {
+      "name": "invalid output",
+      "pass": true
+    },
+    {
+      "name": "recovery unavailable",
+      "pass": true
+    },
+    {
+      "name": "sample no transport",
+      "pass": true
+    },
+    {
+      "name": "sync duplicate guard",
+      "pass": true
+    },
+    {
+      "name": "stale result suppressed",
+      "pass": true
+    }
+  ]
+}
