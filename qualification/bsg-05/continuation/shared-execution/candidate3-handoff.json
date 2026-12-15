@@ -1,0 +1,18 @@
+{
+  "candidate": "49ae5a3b89922ce3286b4a1a74cb677d1165d099",
+  "previous": "a3e7b60c3764701a762b72cf7426261006d49dfa",
+  "status": "prepared-not-executed",
+  "developerAssertions": 10,
+  "independentNativeAssertions": null,
+  "runId": null,
+  "observations": [
+    "Optional context fields now use aria-invalid and field-specific describedby; focus prioritizes explicit invalid controls.",
+    "Actual browser verification pending.",
+    "No additional run allowance."
+  ],
+  "limitations": [
+    "Connected browser fixture injection not yet implemented.",
+    "Manual accessibility and complete experience scope outstanding.",
+    "Dispatch tool and artifact storage verification unavailable."
+  ]
+}

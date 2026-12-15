@@ -1,14 +1,17 @@
 {
   "frontend": {
-    "commit": "a3e7b60c3764701a762b72cf7426261006d49dfa",
+    "commit": "49ae5a3b89922ce3286b4a1a74cb677d1165d099",
     "files": {
-      "src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentPage.tsx": "1752f593f88f7dd9f93edbefd1b8e14be17e72af",
-      "src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentLifecycle.mjs": "b0d1ab4b7d1f2aa39d0694663e220ec77f8c2b72",
+      "src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentPage.tsx": "f540adeebbfdde0afdc6769907dc1a0c66da930f",
+      "src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentLifecycle.mjs": "d0a20cd01c74bd2ca3004fd256f11d32e3e7ff28",
       "shared/assessment/v1/deterministic.mjs": "2e4297305d2c4c8e8a19f437f365833761062761",
       "shared/assessment/v1/contracts.mjs": "ac0b0f608602d345289c28c7d46553aa913986c9",
       "shared/assessment/v1/intelligence.mjs": "07b77b58a42ae5d4afa9942a6f15202fc13a88a9",
       "shared/intelligence/v0.1.2/output.schema.json": "79f6aeb40584c48d551a2d4af01c18be6e5cada8",
-      "shared/intelligence/v0.1.2/validate.mjs": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95"
+      "shared/intelligence/v0.1.2/validate.mjs": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95",
+      "docs/bsg-04/qual-exp-evidence.json": "0868cf8b7e1e010dcee472a9d38bd2859a5757b9",
+      "docs/bsg-04/qual-exp-regression.mjs": "7f055cf6a3bc7717f5f71d91672322ae084d5bcc",
+      "package-lock.json": "7b2f9dc74bb66df48524132c508329df16f446bc"
     }
   },
   "shared": {
