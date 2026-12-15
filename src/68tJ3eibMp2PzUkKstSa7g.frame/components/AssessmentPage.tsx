@@ -4,6 +4,7 @@ import { Wordmark } from './ui'
 import './assessment.css'
 
 import {industries,sizes,questions,growthQuestions,priorities,steps,empty,sample,laborFields,money,number,calculate} from '../../../shared/assessment/v1/deterministic.mjs'
+import {normalizeAnswers,canonicalJSON} from '../../../shared/assessment/v1/contracts.mjs'
 import {createCoordinator, pressureSummary, reviewCopy, localNotice} from './assessmentLifecycle.mjs'
 import {IntelligenceResults, ConsultationSummary} from './AssessmentIntelligence'
 export function AssessmentPage({transport}: {transport?: (request: any, signal?:AbortSignal)=>Promise<any>} = {}) {
@@ -67,12 +68,13 @@ export function AssessmentPage({transport}: {transport?: (request: any, signal?:
     if(step===steps.length-1){
       if(submitted.current)return
       submitted.current=true
-      const frozen=Object.freeze({...answers})
+      let frozen:Record<string,string>
+      try{frozen=Object.freeze(normalizeAnswers(answers))}catch(err:any){submitted.current=false;const field=err?.field;const index=['industry','industryOther','size','priority','businessDescription','businessChallenge'].includes(field)?0:['people','hours','weeks','basis','rate','salary'].includes(field)?1:5;setStep(index);setError('Please review '+(field||'your answers')+' before continuing.');return}
       const local=isSample||localOnly||!transport
       const confirmed=Number(frozen.hours)>40&&highConfirmed
-      const fingerprint=JSON.stringify({answers:frozen,confirmed,local})
+      const fingerprint=canonicalJSON({answers:frozen,confirmed,local})
       setSnapshot(frozen)
-      if(previous.current!==fingerprint){controller.current.reset();previous.current=fingerprint;controller.current.submit(frozen,confirmed,local,calculate(frozen))}
+      if(previous.current!==fingerprint){controller.current.reset();previous.current=fingerprint;controller.current.submit(frozen,confirmed,local)}
     }
     go(step+1)
   }
