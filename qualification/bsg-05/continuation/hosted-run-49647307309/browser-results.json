@@ -1,0 +1,12 @@
+[
+  {
+    "name": "desktop",
+    "journey": false,
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n8 !== 0\n"
+  },
+  {
+    "name": "mobile",
+    "journey": false,
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n8 !== 0\n"
+  }
+]

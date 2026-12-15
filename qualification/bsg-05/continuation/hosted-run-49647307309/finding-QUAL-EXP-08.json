@@ -1,0 +1,25 @@
+{
+  "id": "QUAL-EXP-08",
+  "status": "open",
+  "observed": "8 intercepted non-local requests in each viewport; final assertion external.length===0 failed",
+  "sourceDependencies": [
+    {
+      "path": "src/3G6TKXp14Q9oTfWkFDmKAK.prototype/index.css",
+      "blob": "07f9c2570a9ed63fd15375bcbdd81090ea310ca3",
+      "origin": "https://fonts.googleapis.com"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Founder.tsx",
+      "blob": "0524d3c7aa89d7959854071d8771853859112c66",
+      "origin": "https://cdn.magicpatterns.com"
+    }
+  ],
+  "limitation": "Historical array not logged; exact eight events cannot be attributed; no transmission established.",
+  "recommendations": [
+    "Instrument per-request route, sanitized origin/path, method, resource type, phase, block disposition; never log query values or bodies.",
+    "Separate static external resource policy from assessment and consultation data transmission assertions; preserve zero external egress by default.",
+    "Review self-hosting external assets subject to owner approval and licensing; do not weaken network restriction to pass.",
+    "Assert every journey behavior independently; preserve evidence on failures; add both context field errors and manual desktop contrast inspection.",
+    "Use explicitly injected mocked transport for connected-state browser tests; no live services."
+  ]
+}

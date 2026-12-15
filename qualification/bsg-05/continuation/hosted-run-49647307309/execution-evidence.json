@@ -1,0 +1,244 @@
+{
+  "runId": 49647307309,
+  "jobId": 152910181255,
+  "workflowCommit": "17ffadbfc156045f94de40a8e795ac948b14f5e7",
+  "workflowBlob": "536b10ff905830d84e72ca79d665f4f4a7d6dcb9",
+  "browserHarnessBlob": "c2d8cf200c39774075146235f3841970af7a2fde",
+  "bindings": {
+    "frontend": {
+      "commit": "49ae5a3b89922ce3286b4a1a74cb677d1165d099",
+      "files": {
+        "src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentPage.tsx": "f540adeebbfdde0afdc6769907dc1a0c66da930f",
+        "src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentLifecycle.mjs": "d0a20cd01c74bd2ca3004fd256f11d32e3e7ff28",
+        "shared/assessment/v1/deterministic.mjs": "2e4297305d2c4c8e8a19f437f365833761062761",
+        "shared/assessment/v1/contracts.mjs": "ac0b0f608602d345289c28c7d46553aa913986c9",
+        "shared/assessment/v1/intelligence.mjs": "07b77b58a42ae5d4afa9942a6f15202fc13a88a9",
+        "shared/intelligence/v0.1.2/output.schema.json": "79f6aeb40584c48d551a2d4af01c18be6e5cada8",
+        "shared/intelligence/v0.1.2/validate.mjs": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95",
+        "docs/bsg-04/qual-exp-evidence.json": "0868cf8b7e1e010dcee472a9d38bd2859a5757b9",
+        "docs/bsg-04/qual-exp-regression.mjs": "7f055cf6a3bc7717f5f71d91672322ae084d5bcc",
+        "package-lock.json": "7b2f9dc74bb66df48524132c508329df16f446bc"
+      }
+    },
+    "shared": {
+      "commit": "5a6e556346a3af5d0ec619bb584d03cb5e380cc8",
+      "files": {
+        "shared/assessment/v1/deterministic.mjs": "2e4297305d2c4c8e8a19f437f365833761062761",
+        "shared/assessment/v1/contracts.mjs": "ac0b0f608602d345289c28c7d46553aa913986c9",
+        "shared/assessment/v1/intelligence.mjs": "07b77b58a42ae5d4afa9942a6f15202fc13a88a9",
+        "shared/assessment/v1/contracts.test.mjs": "36cacdae28d54ca8407cbcaaf4b0ca5c8d0afc06"
+      }
+    },
+    "intelligence": {
+      "commit": "3bca66cfd34c2e20361b345d5905c93865ee5b23",
+      "files": {
+        "shared/intelligence/v0.1.2/tests.mjs": "309273a211da2c40a3cff0baed7b60db95c7aaee",
+        "shared/intelligence/v0.1.2/output.schema.json": "79f6aeb40584c48d551a2d4af01c18be6e5cada8",
+        "shared/intelligence/v0.1.2/validate.mjs": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95"
+      }
+    }
+  },
+  "node": "22.23.5",
+  "jobConclusion": "failure",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Prepare exact detached checkouts",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Shared native Node regressions",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Intelligence native regressions",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Independent source-only references",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Corrected frontend correlation",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Install pinned frontend dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Frontend developer regression",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Build pinned frontend",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Browser and accessibility",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 12
+    },
+    {
+      "name": "Emit synthetic browser evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 25
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 26
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 27
+    }
+  ],
+  "suites": [
+    {
+      "name": "shared contracts",
+      "passed": 9,
+      "total": 9
+    },
+    {
+      "name": "intelligence developer",
+      "passed": 51,
+      "total": 51
+    },
+    {
+      "name": "arithmetic reference",
+      "passed": 25,
+      "total": 25
+    },
+    {
+      "name": "pressure reference",
+      "passed": 4096,
+      "total": 4096
+    },
+    {
+      "name": "historical reference",
+      "passed": 2,
+      "total": 2
+    },
+    {
+      "name": "additional validator",
+      "passed": 39,
+      "total": 39
+    },
+    {
+      "name": "campaign payload",
+      "passed": 38,
+      "total": 38
+    },
+    {
+      "name": "original campaign design",
+      "passed": 2,
+      "total": 4
+    },
+    {
+      "name": "scoring tools",
+      "passed": 32,
+      "total": 32
+    },
+    {
+      "name": "frontend independent corrective",
+      "passed": 13,
+      "total": 13
+    },
+    {
+      "name": "frontend developer",
+      "passed": 10,
+      "total": 10
+    }
+  ],
+  "browser": [
+    {
+      "name": "desktop",
+      "journey": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n8 !== 0\n"
+    },
+    {
+      "name": "mobile",
+      "journey": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n8 !== 0\n"
+    }
+  ],
+  "accessibility": [
+    {
+      "viewport": "1440x900",
+      "url": "http://127.0.0.1:4173/assessment/",
+      "passes": 25,
+      "inapplicable": 36,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "p:nth-child(5)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+              "html": "<p>03 · Product, customer experience and revenue opportunities, plus practical priorities for improving operations.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": "390x844",
+      "url": "http://127.0.0.1:4173/assessment/",
+      "passes": 25,
+      "inapplicable": 36,
+      "violations": [],
+      "incomplete": []
+    }
+  ],
+  "screenshots": "Generated by harness before final assertion; not retained under logs-only authorization",
+  "excludedBackend": "4058154c418057026ac8a49a53ccbc9fc723b987",
+  "rawLogNote": "GitHub job logs remain authoritative; extracted structured reports retained, not entire logs."
+}
