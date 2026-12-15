@@ -1,0 +1,1229 @@
+{
+  "commit": "b81269d1db2b478e485da52dda8bd3120a71d5f8",
+  "tree": "be47f0714e74b10ec50ec0a11e04511376eaced1",
+  "entries": [
+    {
+      "path": ".bolt",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ce1b37f952667194e0c6a28ddc47e0a04a91b724"
+    },
+    {
+      "path": ".bolt/memory.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52764d06f7538b65b5ce85cbf230290c6b72286c"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7955322889c8425b2e140560eb627db32a5b75a"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "796eb45656f9c1ee1396fa0e14b37976ce5fd40b"
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e920fe789d9f4cc59935a0899e87c38c5597c315"
+    },
+    {
+      "path": "docs/bsg-04",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "994dc44e0798941522dbc179ef36aa76c22f5873"
+    },
+    {
+      "path": "docs/bsg-04/execution-evidence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df106c81d372a049461c29c14fa5e65c41f2d1b0"
+    },
+    {
+      "path": "docs/bsg-04/qual-exp-evidence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0868cf8b7e1e010dcee472a9d38bd2859a5757b9"
+    },
+    {
+      "path": "docs/bsg-04/qual-exp-regression.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f055cf6a3bc7717f5f71d91672322ae084d5bcc"
+    },
+    {
+      "path": "docs/bsg-06",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "866ba75882cb92c00ef88bd72dcce139d4041b65"
+    },
+    {
+      "path": "docs/bsg-06/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81afdca5955d9be9d8ab9138ce9e6edd30eb8bad"
+    },
+    {
+      "path": "docs/bsg-06/after",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4990948d2e1fd8701570c39c2a4b5d4ef787da5e"
+    },
+    {
+      "path": "docs/bsg-06/after/desktop-connected-recovered.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "daa07d1ceabae680337a0428e0b92e532903d83c"
+    },
+    {
+      "path": "docs/bsg-06/after/desktop-connected.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a92c4d471afead92bb0abd2eeef5f3691ea09abd"
+    },
+    {
+      "path": "docs/bsg-06/after/desktop-default-assessment.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "092791303dd1f109dc28621976d1cfbcccca756e"
+    },
+    {
+      "path": "docs/bsg-06/after/desktop-default-results.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f61db93c4b14b2221050a33a6a24814212d9f5c"
+    },
+    {
+      "path": "docs/bsg-06/after/desktop-default.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9a898384250253876070b954866c68c888af581"
+    },
+    {
+      "path": "docs/bsg-06/after/desktop-sidebar.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f134b0f1d56c6632e1379752567409a8f098baa7"
+    },
+    {
+      "path": "docs/bsg-06/after/mobile-connected-recovered.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f60ca0ae7935a2ede8963502b652d4e2c81118e7"
+    },
+    {
+      "path": "docs/bsg-06/after/mobile-connected.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e8de864e59be0fe3d6c4ce8cd61b17af35d7bf3"
+    },
+    {
+      "path": "docs/bsg-06/after/mobile-default-assessment.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f96e87b988c129cd320b6fc5bb15b04088ddb10"
+    },
+    {
+      "path": "docs/bsg-06/after/mobile-default-results.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "363c00493df4cdbcc49fb94b1e3b15ed787864cb"
+    },
+    {
+      "path": "docs/bsg-06/after/mobile-default.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ec2cac489f1599b6ca5e3adb4f22d27a506b537"
+    },
+    {
+      "path": "docs/bsg-06/before",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f2bc5a06b6bc0cbdf039d3f42862f9a8606c261f"
+    },
+    {
+      "path": "docs/bsg-06/before/desktop-before-assessment.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d80020c014780b9bc71af1fbd1d0c6c1959075bc"
+    },
+    {
+      "path": "docs/bsg-06/before/desktop-before-results.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc1d95b116434153a4e3eee9d1ec3a72184e1088"
+    },
+    {
+      "path": "docs/bsg-06/before/desktop-before.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "edcb91a330d368452206756147e7fdf0e13bfd84"
+    },
+    {
+      "path": "docs/bsg-06/before/desktop-sidebar.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27e097f7c93f01e8ef75c360b06ae5320301d88e"
+    },
+    {
+      "path": "docs/bsg-06/before/mobile-before-assessment.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4cf6c32ce9c153849959b9a5fcf8e2a5f01ffbf"
+    },
+    {
+      "path": "docs/bsg-06/before/mobile-before-results.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90ad89ecf2e71bdd06fae12611db98402eb4db89"
+    },
+    {
+      "path": "docs/bsg-06/before/mobile-before.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21295a770c9190c927d20a5af7002040a244e1ca"
+    },
+    {
+      "path": "docs/bsg-06/browser.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06c9182834979fba6ebab8061699468fc93736f4"
+    },
+    {
+      "path": "docs/bsg-06/compare.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99f58e7887c433f0ff5f4a0009685a18aa7f5656"
+    },
+    {
+      "path": "docs/bsg-06/connected.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1ff74253851764d26b808524674db95e41332be"
+    },
+    {
+      "path": "docs/bsg-06/form.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4861a8c65b02a69aed4a0edd48a2f372446f86e9"
+    },
+    {
+      "path": "docs/bsg-06/harness.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ed76fd03ac8ab68a581dea10d969333671a21ad"
+    },
+    {
+      "path": "docs/bsg-06/reference",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f0893389fbfb2b5b004d525f195dd644829c9132"
+    },
+    {
+      "path": "docs/bsg-06/reference/arithmetic.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11954bf8120b6595fbf4d24883b2b3cd1c309d04"
+    },
+    {
+      "path": "docs/bsg-06/reference/baseline.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "324c8d0c5d5a6e5b93d0487c7ff618411f14828d"
+    },
+    {
+      "path": "docs/bsg-06/reference/pressure.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0f2214eec48bef53db9cd3c976e5cf891d0d005"
+    },
+    {
+      "path": "docs/bsg-06/reference/synthetic.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8f1a8f8817a9eb59beca92c7448b883f992a7ad"
+    },
+    {
+      "path": "docs/bsg-06/reference/vectors.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83b540279809b897ff95e2755a1457a63297afc2"
+    },
+    {
+      "path": "docs/contracts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d369e4a71edf4fd2f993e15dfc861569a5db4315"
+    },
+    {
+      "path": "docs/contracts/BSG-INTEGRATION-v0.1.0.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7300e049fe15a71c71cff39a4d943e856432cbf1"
+    },
+    {
+      "path": "docs/contracts/BSG-INTEGRATION-v0.1.1.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdf77da504482fe8a1cfb31c7f70b0b9cfc87693"
+    },
+    {
+      "path": "docs/contracts/BSG-INTEGRATION-v0.1.2.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6276ba54102413576bb9a658eb5532140ad25342"
+    },
+    {
+      "path": "docs/iq-07",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c7b2f3da42b0ed738732be260fd30df4f618631c"
+    },
+    {
+      "path": "docs/iq-07/01-inspect.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "363955e866fa048978d1b255299ee549da0e8170"
+    },
+    {
+      "path": "docs/iq-07/02-history.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75052d13309f6409a5b237af1f792d45ddc8549a"
+    },
+    {
+      "path": "docs/iq-07/03-check.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82a121916c257405e1704aa48d081dd0696878fd"
+    },
+    {
+      "path": "docs/iq-07/04-monitor.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbb60c09955256ed153c2115eef16216a47154f0"
+    },
+    {
+      "path": "docs/iq-07/05-disable.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2790bef82397e679fb6a23b8d73509d5af42af25"
+    },
+    {
+      "path": "docs/iq-07/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0bb2d19fbe5a4df56c7ef65385bf9923c63809d"
+    },
+    {
+      "path": "docs/iq-07/SHA256SUMS",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e24eda74dc34b6fa69f225e798cf3c1b754c8291"
+    },
+    {
+      "path": "docs/iq-07/gates.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b077a2e87cfa457731fe65a73271058cca87bb2"
+    },
+    {
+      "path": "docs/iq-07/rehearse.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6ed34c1ed25fa701c97850dc2d777501c970619"
+    },
+    {
+      "path": "docs/iq-07/smoke.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ed9a0f469f2aefacb524adfc28865bc46086f13"
+    },
+    {
+      "path": "docs/iq-07/verify.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aff913095ae260a7ef32f7a5306930c8c7f69b04"
+    },
+    {
+      "path": "docs/rc2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "390d433e2711ce1e0d1409e46aabe9f0f734d4c3"
+    },
+    {
+      "path": "docs/rc2/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e67447d6bd3fd90a6e98d7ccdc73a13391a9ffe4"
+    },
+    {
+      "path": "docs/rc2/SHA256SUMS",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d59fa5bc27b161b1514769f7aba0aa08436e455"
+    },
+    {
+      "path": "docs/rc2/browser.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82f789930463fb164fa7d044cff3eef84cdadc84"
+    },
+    {
+      "path": "docs/rc2/build.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ed68ab9c8ea33978791efbaafd1cb810950ee16"
+    },
+    {
+      "path": "docs/rc2/inventory.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0338ef0788ed0381cfb8206770d16fe90f590273"
+    },
+    {
+      "path": "docs/rc2/native.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e04e23b834e5bbfd0033e8bd2450f761f2f69058"
+    },
+    {
+      "path": "docs/rc2/scan.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50ebe36677834f8cf08ffe69c98606aec7c5b439"
+    },
+    {
+      "path": "index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5d5dad6f7727744e559b629d631438120a40160"
+    },
+    {
+      "path": "netlify.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cab1ffeb751363d319defabdad10c0be18cfbe5"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b2f9dc74bb66df48524132c508329df16f446bc"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f166bd271d7210bc03f71fe6271c3a010f2875fc"
+    },
+    {
+      "path": "public",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c3eec42d2f18b7137d19b2e2cb863a8c2da41fda"
+    },
+    {
+      "path": "public/_redirects",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e13f38701fde9023eeb340a5f32ff9ad2a5b63c"
+    },
+    {
+      "path": "public/favicon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a1bb33facc85471332198969edb8171f033c4d9"
+    },
+    {
+      "path": "public/fonts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a409a471d1ad8ccb6d58c1e5f79c962184100d02"
+    },
+    {
+      "path": "public/fonts/inter-LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40589daa9de8bc96606292ea0be712ff0f0626eb"
+    },
+    {
+      "path": "public/fonts/inter-latin-ext-wght-normal.woff2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71eb703af7d8701cb490775a3d23bd5790b22863"
+    },
+    {
+      "path": "public/fonts/inter-latin-wght-normal.woff2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "808ce167a5ad86f09a4989773cdab7a40d3bb590"
+    },
+    {
+      "path": "public/fonts/newsreader-LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03ad13c32004b5c7c097e404810b0fdf7410d283"
+    },
+    {
+      "path": "public/fonts/newsreader-latin-ext-standard-italic.woff2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "101eadc8d943d59e7e5b0f089578070cdd956616"
+    },
+    {
+      "path": "public/fonts/newsreader-latin-ext-standard-normal.woff2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a40ea8c10356edaf4d93e56638080cddee1dae73"
+    },
+    {
+      "path": "public/fonts/newsreader-latin-standard-italic.woff2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8b3029d8a6d66ed8903db0a12ef93109c3d6472"
+    },
+    {
+      "path": "public/fonts/newsreader-latin-standard-normal.woff2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6e5b0ec6ec3903d31ad2864b08108845dec4182"
+    },
+    {
+      "path": "public/jas.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da244245a37dc5afb579ff968bef4148a9284cc4"
+    },
+    {
+      "path": "shared",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1d39ece25135b115e11722d28b84395828745fac"
+    },
+    {
+      "path": "shared/assessment",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "23eca92ea3d06fe98021580fe228dc2cfd8283ca"
+    },
+    {
+      "path": "shared/assessment/v1",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3e2f7c68f6af0780ff30842d7b7ac706d780d28b"
+    },
+    {
+      "path": "shared/assessment/v1/contracts.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac0b0f608602d345289c28c7d46553aa913986c9"
+    },
+    {
+      "path": "shared/assessment/v1/contracts.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b28c7391cec1e6f6415f15e37e14fd1dc34d54c"
+    },
+    {
+      "path": "shared/assessment/v1/deterministic.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e4297305d2c4c8e8a19f437f365833761062761"
+    },
+    {
+      "path": "shared/assessment/v1/intelligence.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b77b58a42ae5d4afa9942a6f15202fc13a88a9"
+    },
+    {
+      "path": "shared/intelligence",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8d00ba5c782ed99defacf6b638169473932e2173"
+    },
+    {
+      "path": "shared/intelligence/v0.1.2",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2280ff9eaa3b50316040e2af0153c233da6bb18e"
+    },
+    {
+      "path": "shared/intelligence/v0.1.2/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "299a09e8da9e42f09df1934a91200fc6d9cc0436"
+    },
+    {
+      "path": "shared/intelligence/v0.1.2/campaign.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7dc0058a8f5249b56ad96cb9374bea6b8612bab6"
+    },
+    {
+      "path": "shared/intelligence/v0.1.2/mechanical-results.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c87e6541dea87edc1a877abd6c91fa5a20501bc0"
+    },
+    {
+      "path": "shared/intelligence/v0.1.2/output.schema.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79f6aeb40584c48d551a2d4af01c18be6e5cada8"
+    },
+    {
+      "path": "shared/intelligence/v0.1.2/prompt.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29752c21d96a513c3d3a13ac2babae79b8aac219"
+    },
+    {
+      "path": "shared/intelligence/v0.1.2/tests.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "309273a211da2c40a3cff0baed7b60db95c7aaee"
+    },
+    {
+      "path": "shared/intelligence/v0.1.2/validate.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "435ed4f724b32f925342d7f505902010492b1941"
+    },
+    {
+      "path": "src/3G6TKXp14Q9oTfWkFDmKAK.prototype",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7c2bf94dfb44c792a32860a3a64919f0d0ec05fa"
+    },
+    {
+      "path": "src/3G6TKXp14Q9oTfWkFDmKAK.prototype/__mp-prototype-entry.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6355c8db2b249b93063d79317d48e5ecd2cbceba"
+    },
+    {
+      "path": "src/3G6TKXp14Q9oTfWkFDmKAK.prototype/index.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c20a00ee0c46eaba21a1a0e1483b508b2fcb567f"
+    },
+    {
+      "path": "src/3G6TKXp14Q9oTfWkFDmKAK.prototype/index.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf959de585cd6facc9151323876145056f0977e3"
+    },
+    {
+      "path": "src/3G6TKXp14Q9oTfWkFDmKAK.prototype/metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6952d3f2a320991870cdfb69fd81c35c7fe28ac6"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e4b1b95bc39af0200937b4fd26852a9052a5dea5"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fc7c350a304f608223b7ec55d25b5d7da44457c2"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentIntelligence.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6fcee5e54775879259c04fb299f1f55c35c7cc9"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentPage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cef5332d07c0860e02cc240cce1f22faea61fb5"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/BeforeAfter.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93958ecac23450877626d63c6d5b8c54377e9363"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/BusinessNeedsPage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9402678e8b474f8406565c7edcf271cf590e5708"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Comparison.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e98fbcfb1587134cd7f6a0495a5c1cfce8ba3c4"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Contact.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8184130bae8c120a757bb6deb08a0b5c5a2bc87a"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/FAQ.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d61addd9672edb85ece396a305f784c33ed8dd9a"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Footer.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e68e64308cbf7772441dd9334c4f6533f6f3896"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Founder.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19862198e1c327796a34f186d189d44de6a8e573"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Header.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4137d69408c1c6925e12b41d1d2a0f3bbabf01e3"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Hero.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09b1da8b7733c411bf53db0d8e29c14328b6371e"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/HowItWorks.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04031414ab71333c1dc80ba92a45fb870db076ec"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/PrivacyPage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21fb25631a9061ed007e9a4d831ff42cb5340310"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Problem.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c5daeb3834fdfcf107765a283fe9bd2926ab059"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/ProcessPage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d98aad0f7d6b0106d012dc631254e2b313d16a5"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/PrototypeShowcase.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae256ee31d94c3f39a0f871d46e4591a52350624"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Services.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4292d551ea25eb60256216bd23985cb4cb48e07f"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/SystemsVisual.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1667309c1c74176678d8bf5ed86a787cd4bbef41"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/WhatWeDo.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d66b4db2417d30be299c86770668c086c3a81f7"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/WhoWeHelp.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8eb94a2dc8a1213aa967878a59ba230d521f195f"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/WhyUs.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1265d37b1173220d1d2a0ddf3f9648519900ffcd"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessment.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4e85eb22525e99f1c27b8244d0fe76f1c6b735e"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentLifecycle.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c8fb195cc8113c01f798f061f0cb6171f2d3dd6"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentTransport.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22988e677fd690258a985fb97b534674e9013250"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/businessNeeds.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27946dc4196c15bf6149952829f88535a44dc353"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/content.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94eda4cfb29d2c25b74c4d8fa465e23895703134"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/leaves",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "268ab94d5c57d08ae0d23e4296f9a477f4ecabb5"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/leaves/FallingLeaves.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06542ba76b150c4a6743f4b7ab431b8b3e90d261"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/leaves/Leaf.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "833045e57c85024323279540c3b9fb2f5d5daa1a"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/leaves/LeafCluster.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60236b9f2966a8319e5b7229fdb3a65d61e94a9b"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/motion.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "096eedc03bc7a7ded264e186c20e0f414982ee81"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/submitContact.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5c40353d35f2b495baa3df38ceb77e7dd550771"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/ui.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12ea338dfc202a0b23b5e0c5e0c4805fc809a24e"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/index.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3bf8fedabcc659b86e3f3f469862e525787bad5"
+    },
+    {
+      "path": "supabase",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "eb6953dfcd9b8ca8d6e441a21ba87c7d767836bf"
+    },
+    {
+      "path": "supabase/config.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73bf2c7892340c2afed78499fe4c01ccfeca9f6c"
+    },
+    {
+      "path": "supabase/functions-deploy-state.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1f97fe5c84a0e93a62f4c84a16761be512d8601"
+    },
+    {
+      "path": "supabase/functions",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b6541f8f44b497ba16e093b318241991591295bb"
+    },
+    {
+      "path": "supabase/functions/generate-assessment-recommendations",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "036236880a02d175053f64ae804d5807effae33a"
+    },
+    {
+      "path": "supabase/functions/generate-assessment-recommendations/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f78825332fe908a68dca0672155d4825906bb25"
+    },
+    {
+      "path": "supabase/functions/generate-assessment-recommendations/service.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de6cc630f3b2493c3629a0f21d010930f3160f0b"
+    },
+    {
+      "path": "supabase/migrations",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d0bb8edd04c6958ead8861341552df3b3265eebe"
+    },
+    {
+      "path": "supabase/migrations/20261120081124_create_contact_submissions.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63cbda08920baa0f5554dfd6eb23bf96aa5d89b1"
+    },
+    {
+      "path": "supabase/migrations/20261215192317_create_assessment_infrastructure.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba741858ba32945f376982aa3f89915dc1b95d36"
+    },
+    {
+      "path": "supabase/migrations/20261216000000_assessment_authority.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c192dc48415487f61cce5bb59c000096af8fed7"
+    },
+    {
+      "path": "supabase/tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "72bbfc5acfce767bc14ee3adb04129131277141e"
+    },
+    {
+      "path": "supabase/tests/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf3562888e34d93d8fc43a52ffb9ef0e37f7eeb5"
+    },
+    {
+      "path": "supabase/tests/authority.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4dbb23eac5d311c6d7be7b947fe1b900ea9c769"
+    },
+    {
+      "path": "supabase/tests/elapsed.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ee428ed56a69b0dc4a5755cd634f35f98370541"
+    },
+    {
+      "path": "supabase/tests/integration.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99b3917329be8c6d0980e6e26269ae5f7889096d"
+    },
+    {
+      "path": "supabase/tests/service.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50894223333cdfaf5f0c84c86afe0b3ae95840ca"
+    },
+    {
+      "path": "vite.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "888ede11237ae237e0c97215ecd682e6b7d5b0b2"
+    }
+  ],
+  "ancestors": [
+    "4058154c418057026ac8a49a53ccbc9fc723b987",
+    "49ae5a3b89922ce3286b4a1a74cb677d1165d099",
+    "3bca66cfd34c2e20361b345d5905c93865ee5b23",
+    "a12c22d96b3b982ba8531ee58228ce197c4f6e9a",
+    "3e25ae9479f42fa0f1c8745df856170bf0f483aa",
+    "04e916315413fded861d7229f67dd02cd4feeba1"
+  ],
+  "changed": [
+    {
+      "path": "docs/iq-07/01-inspect.sql",
+      "status": "added",
+      "sha": "363955e866fa048978d1b255299ee549da0e8170"
+    },
+    {
+      "path": "docs/iq-07/02-history.sql",
+      "status": "added",
+      "sha": "75052d13309f6409a5b237af1f792d45ddc8549a"
+    },
+    {
+      "path": "docs/iq-07/03-check.sql",
+      "status": "added",
+      "sha": "82a121916c257405e1704aa48d081dd0696878fd"
+    },
+    {
+      "path": "docs/iq-07/04-monitor.sql",
+      "status": "added",
+      "sha": "fbb60c09955256ed153c2115eef16216a47154f0"
+    },
+    {
+      "path": "docs/iq-07/05-disable.sql",
+      "status": "added",
+      "sha": "2790bef82397e679fb6a23b8d73509d5af42af25"
+    },
+    {
+      "path": "docs/iq-07/README.md",
+      "status": "added",
+      "sha": "f0bb2d19fbe5a4df56c7ef65385bf9923c63809d"
+    },
+    {
+      "path": "docs/iq-07/SHA256SUMS",
+      "status": "added",
+      "sha": "e24eda74dc34b6fa69f225e798cf3c1b754c8291"
+    },
+    {
+      "path": "docs/iq-07/gates.md",
+      "status": "added",
+      "sha": "3b077a2e87cfa457731fe65a73271058cca87bb2"
+    },
+    {
+      "path": "docs/iq-07/rehearse.cjs",
+      "status": "added",
+      "sha": "c6ed34c1ed25fa701c97850dc2d777501c970619"
+    },
+    {
+      "path": "docs/iq-07/smoke.mjs",
+      "status": "added",
+      "sha": "9ed9a0f469f2aefacb524adfc28865bc46086f13"
+    },
+    {
+      "path": "docs/iq-07/verify.sh",
+      "status": "added",
+      "sha": "aff913095ae260a7ef32f7a5306930c8c7f69b04"
+    },
+    {
+      "path": "docs/rc2/README.md",
+      "status": "added",
+      "sha": "e67447d6bd3fd90a6e98d7ccdc73a13391a9ffe4"
+    },
+    {
+      "path": "docs/rc2/SHA256SUMS",
+      "status": "added",
+      "sha": "3d59fa5bc27b161b1514769f7aba0aa08436e455"
+    },
+    {
+      "path": "docs/rc2/browser.mjs",
+      "status": "added",
+      "sha": "82f789930463fb164fa7d044cff3eef84cdadc84"
+    },
+    {
+      "path": "docs/rc2/build.mjs",
+      "status": "added",
+      "sha": "6ed68ab9c8ea33978791efbaafd1cb810950ee16"
+    },
+    {
+      "path": "docs/rc2/inventory.txt",
+      "status": "added",
+      "sha": "0338ef0788ed0381cfb8206770d16fe90f590273"
+    },
+    {
+      "path": "docs/rc2/native.test.mjs",
+      "status": "added",
+      "sha": "e04e23b834e5bbfd0033e8bd2450f761f2f69058"
+    },
+    {
+      "path": "docs/rc2/scan.mjs",
+      "status": "added",
+      "sha": "50ebe36677834f8cf08ffe69c98606aec7c5b439"
+    },
+    {
+      "path": "src/3G6TKXp14Q9oTfWkFDmKAK.prototype/index.tsx",
+      "status": "modified",
+      "sha": "bf959de585cd6facc9151323876145056f0977e3"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentPage.tsx",
+      "status": "modified",
+      "sha": "6cef5332d07c0860e02cc240cce1f22faea61fb5"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Contact.tsx",
+      "status": "modified",
+      "sha": "8184130bae8c120a757bb6deb08a0b5c5a2bc87a"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/PrivacyPage.tsx",
+      "status": "modified",
+      "sha": "21fb25631a9061ed007e9a4d831ff42cb5340310"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentLifecycle.mjs",
+      "status": "modified",
+      "sha": "1c8fb195cc8113c01f798f061f0cb6171f2d3dd6"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentTransport.mjs",
+      "status": "added",
+      "sha": "22988e677fd690258a985fb97b534674e9013250"
+    },
+    {
+      "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/submitContact.ts",
+      "status": "modified",
+      "sha": "c5c40353d35f2b495baa3df38ceb77e7dd550771"
+    },
+    {
+      "path": "supabase/functions/generate-assessment-recommendations/index.ts",
+      "status": "modified",
+      "sha": "7f78825332fe908a68dca0672155d4825906bb25"
+    },
+    {
+      "path": "supabase/functions/generate-assessment-recommendations/service.mjs",
+      "status": "modified",
+      "sha": "de6cc630f3b2493c3629a0f21d010930f3160f0b"
+    }
+  ],
+  "unchanged": [
+    ".bolt",
+    ".bolt/memory.md",
+    ".gitignore",
+    "README.md",
+    "docs/bsg-04",
+    "docs/bsg-04/execution-evidence.json",
+    "docs/bsg-04/qual-exp-evidence.json",
+    "docs/bsg-04/qual-exp-regression.mjs",
+    "docs/bsg-06",
+    "docs/bsg-06/README.md",
+    "docs/bsg-06/after",
+    "docs/bsg-06/after/desktop-connected-recovered.png",
+    "docs/bsg-06/after/desktop-connected.json",
+    "docs/bsg-06/after/desktop-default-assessment.png",
+    "docs/bsg-06/after/desktop-default-results.png",
+    "docs/bsg-06/after/desktop-default.json",
+    "docs/bsg-06/after/desktop-sidebar.png",
+    "docs/bsg-06/after/mobile-connected-recovered.png",
+    "docs/bsg-06/after/mobile-connected.json",
+    "docs/bsg-06/after/mobile-default-assessment.png",
+    "docs/bsg-06/after/mobile-default-results.png",
+    "docs/bsg-06/after/mobile-default.json",
+    "docs/bsg-06/before",
+    "docs/bsg-06/before/desktop-before-assessment.png",
+    "docs/bsg-06/before/desktop-before-results.png",
+    "docs/bsg-06/before/desktop-before.json",
+    "docs/bsg-06/before/desktop-sidebar.png",
+    "docs/bsg-06/before/mobile-before-assessment.png",
+    "docs/bsg-06/before/mobile-before-results.png",
+    "docs/bsg-06/before/mobile-before.json",
+    "docs/bsg-06/browser.mjs",
+    "docs/bsg-06/compare.mjs",
+    "docs/bsg-06/connected.mjs",
+    "docs/bsg-06/form.mjs",
+    "docs/bsg-06/harness.mjs",
+    "docs/bsg-06/reference",
+    "docs/bsg-06/reference/arithmetic.mjs",
+    "docs/bsg-06/reference/baseline.txt",
+    "docs/bsg-06/reference/pressure.mjs",
+    "docs/bsg-06/reference/synthetic.json",
+    "docs/bsg-06/reference/vectors.mjs",
+    "docs/contracts",
+    "docs/contracts/BSG-INTEGRATION-v0.1.0.md",
+    "docs/contracts/BSG-INTEGRATION-v0.1.1.md",
+    "docs/contracts/BSG-INTEGRATION-v0.1.2.md",
+    "index.html",
+    "netlify.toml",
+    "package-lock.json",
+    "package.json",
+    "public",
+    "public/_redirects",
+    "public/favicon.svg",
+    "public/fonts",
+    "public/fonts/inter-LICENSE.txt",
+    "public/fonts/inter-latin-ext-wght-normal.woff2",
+    "public/fonts/inter-latin-wght-normal.woff2",
+    "public/fonts/newsreader-LICENSE.txt",
+    "public/fonts/newsreader-latin-ext-standard-italic.woff2",
+    "public/fonts/newsreader-latin-ext-standard-normal.woff2",
+    "public/fonts/newsreader-latin-standard-italic.woff2",
+    "public/fonts/newsreader-latin-standard-normal.woff2",
+    "public/jas.png",
+    "shared",
+    "shared/assessment",
+    "shared/assessment/v1",
+    "shared/assessment/v1/contracts.mjs",
+    "shared/assessment/v1/contracts.test.mjs",
+    "shared/assessment/v1/deterministic.mjs",
+    "shared/assessment/v1/intelligence.mjs",
+    "shared/intelligence",
+    "shared/intelligence/v0.1.2",
+    "shared/intelligence/v0.1.2/README.md",
+    "shared/intelligence/v0.1.2/campaign.json",
+    "shared/intelligence/v0.1.2/mechanical-results.json",
+    "shared/intelligence/v0.1.2/output.schema.json",
+    "shared/intelligence/v0.1.2/prompt.md",
+    "shared/intelligence/v0.1.2/tests.mjs",
+    "shared/intelligence/v0.1.2/validate.mjs",
+    "src/3G6TKXp14Q9oTfWkFDmKAK.prototype/__mp-prototype-entry.tsx",
+    "src/3G6TKXp14Q9oTfWkFDmKAK.prototype/index.css",
+    "src/3G6TKXp14Q9oTfWkFDmKAK.prototype/metadata.json",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentIntelligence.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/BeforeAfter.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/BusinessNeedsPage.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Comparison.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/FAQ.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Footer.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Founder.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Header.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Hero.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/HowItWorks.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Problem.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/ProcessPage.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/PrototypeShowcase.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Services.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/SystemsVisual.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/WhatWeDo.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/WhoWeHelp.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/WhyUs.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessment.css",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/businessNeeds.ts",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/content.ts",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/leaves",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/leaves/FallingLeaves.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/leaves/Leaf.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/leaves/LeafCluster.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/motion.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/ui.tsx",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/index.tsx",
+    "supabase/config.toml",
+    "supabase/functions-deploy-state.json",
+    "supabase/migrations",
+    "supabase/migrations/20261120081124_create_contact_submissions.sql",
+    "supabase/migrations/20261215192317_create_assessment_infrastructure.sql",
+    "supabase/migrations/20261216000000_assessment_authority.sql",
+    "supabase/tests",
+    "supabase/tests/README.md",
+    "supabase/tests/authority.cjs",
+    "supabase/tests/elapsed.mjs",
+    "supabase/tests/integration.cjs",
+    "supabase/tests/service.test.mjs",
+    "vite.config.ts"
+  ]
+}

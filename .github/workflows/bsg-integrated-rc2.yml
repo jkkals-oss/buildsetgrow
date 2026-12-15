@@ -1,0 +1,165 @@
+name: BSG-06 RC2 independent qualification
+on:
+  push:
+    branches:
+      - qualification/bsg-05-v012
+    paths:
+      - '.github/workflows/bsg-integrated-rc2.yml'
+permissions:
+  contents: read
+concurrency:
+  group: bsg-06-independent-rc2
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: >-
+      github.run_attempt == 1 &&
+      github.event.head_commit.message ==
+      'BSG-05: activate RC2 independent qualification'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Exact candidate and ancestry
+        id: identity
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin b81269d1db2b478e485da52dda8bd3120a71d5f8
+          git worktree add --detach "$RUNNER_TEMP/rc2" b81269d1db2b478e485da52dda8bd3120a71d5f8
+          node qualification/bsg-05/continuation/integrated-rc2/verify.mjs "$RUNNER_TEMP/rc2"
+      - name: Shared contracts
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: node --test shared/assessment/v1/contracts.test.mjs
+      - name: Intelligence mechanics
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: node shared/intelligence/v0.1.2/tests.mjs
+      - name: Frontend lifecycle
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: node docs/bsg-04/qual-exp-regression.mjs
+      - name: Production differential
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: node docs/bsg-06/compare.mjs
+      - name: Independent corrective correlation
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: node qualification/bsg-05/continuation/shared-execution/run-corrective.mjs "$RUNNER_TEMP/rc2"
+      - name: Install Deno
+        id: deno
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/denodeps" --no-audit --no-fund --no-save deno@2.9.9
+          echo "$RUNNER_TEMP/denodeps/node_modules/.bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/denodeps/node_modules/.bin/deno" --version
+      - name: Install database tools
+        id: dbtools
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/dbdeps" --no-audit --no-fund --no-save pg@8.23.1
+          if ! find /usr/lib/postgresql -name initdb -type f 2>/dev/null | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install -y postgresql
+          fi
+          echo "NODE_PATH=$RUNNER_TEMP/dbdeps/node_modules" >> "$GITHUB_ENV"
+      - name: Install browser tools
+        id: browsertools
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/browserdeps" --no-audit --no-fund --no-save playwright-core@1.66.0 axe-core@4.14.1
+          "$RUNNER_TEMP/browserdeps/node_modules/.bin/playwright-core" install --with-deps chromium
+          BROWSER=$(node -e "console.log(require('$RUNNER_TEMP/browserdeps/node_modules/playwright-core').chromium.executablePath())")
+          test -x "$BROWSER"
+          sudo ln -sf "$BROWSER" /usr/bin/chromium
+          /usr/bin/chromium --version
+          echo "NODE_PATH=$RUNNER_TEMP/dbdeps/node_modules:$RUNNER_TEMP/browserdeps/node_modules" >> "$GITHUB_ENV"
+      - name: Deno type check and lint
+        if: ${{ !cancelled() && steps.deno.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: |
+          set -e
+          deno check supabase/functions/generate-assessment-recommendations/index.ts
+          deno lint supabase/functions/generate-assessment-recommendations/{index.ts,service.mjs}
+      - name: Mocked Deno service
+        if: ${{ !cancelled() && steps.deno.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: deno test --allow-read=shared supabase/tests/service.test.mjs
+      - name: Cumulative elapsed deadline
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: node supabase/tests/elapsed.mjs
+      - name: Disposable PostgreSQL
+        id: pg
+        if: ${{ !cancelled() && steps.dbtools.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: |
+          set -euo pipefail
+          PG_BIN=$(find /usr/lib/postgresql -name initdb -type f | sort -V | tail -1 | xargs dirname)
+          echo "PG_BIN=$PG_BIN" >> "$GITHUB_ENV"
+          mkdir -m 700 /tmp/bsgsix
+          "$PG_BIN/initdb" -D "$RUNNER_TEMP/pgdata" -A trust --no-locale
+          "$PG_BIN/pg_ctl" -D "$RUNNER_TEMP/pgdata" -o "-h '' -k /tmp/bsgsix" -l "$RUNNER_TEMP/pg.log" start
+          "$PG_BIN/psql" -h /tmp/bsgsix -d postgres -v ON_ERROR_STOP=1 -c "create role anon nologin; create role authenticated nologin; create role service_role nologin;"
+          "$PG_BIN/psql" -h /tmp/bsgsix -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/20261215192317_create_assessment_infrastructure.sql -f supabase/migrations/20261216000000_assessment_authority.sql
+          "$PG_BIN/psql" -h /tmp/bsgsix -d postgres -c "select version();"
+      - name: Native authority
+        id: authority
+        if: ${{ !cancelled() && steps.pg.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: node supabase/tests/authority.cjs /tmp/bsgsix
+      - name: Native integrated handler
+        id: integration
+        if: ${{ !cancelled() && steps.authority.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: node supabase/tests/integration.cjs /tmp/bsgsix
+      - name: Install application lockfile
+        id: install
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: npm ci --no-audit --no-fund
+      - name: Default production build
+        id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: npm run build
+      - name: RC2 native controls
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: node --test docs/rc2/native.test.mjs
+      - name: RC2 manifest and bundle scan
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: |
+          set -euo pipefail
+          sha256sum -c docs/rc2/SHA256SUMS
+          node docs/rc2/scan.mjs
+      - name: RC2 dedicated browser
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.browsertools.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: |
+          set -euo pipefail
+          OUT=$(node docs/rc2/build.mjs)
+          test -d "$OUT/fixture"
+          test -d "$OUT/disclosure"
+          node docs/rc2/browser.mjs "$OUT"
+      - name: RC2 independent ingress probes
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc2
+        run: node "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/integrated-rc2/ingress.mjs" "$PWD"
+      - name: Stop disposable database
+        if: always()
+        run: |
+          if [ -n "${PG_BIN:-}" ] && [ -d "$RUNNER_TEMP/pgdata" ]; then
+            "$PG_BIN/pg_ctl" -D "$RUNNER_TEMP/pgdata" -m fast stop || true
+          fi

@@ -1,0 +1,1 @@
+RC2 one-run qualification, standard public runner, logs only. RC1 historical sample-summary expectation intentionally excluded; RC2 dedicated browser replaces obsolete journey. Native database and service suites rerun. No production binding. Explicit Formspree request is fulfilled synthetically by candidate harness. Full accessibility remains separate unless exercised.
