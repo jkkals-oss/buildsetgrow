@@ -1,0 +1,211 @@
+{
+  "passed": 51,
+  "total": 51,
+  "results": [
+    {
+      "name": "zero nullable",
+      "pass": true
+    },
+    {
+      "name": "positive hypothesis",
+      "pass": true
+    },
+    {
+      "name": "mechanism capacity_recovery",
+      "pass": true
+    },
+    {
+      "name": "mechanism project_customer_mix",
+      "pass": true
+    },
+    {
+      "name": "mechanism commercial_yield",
+      "pass": true
+    },
+    {
+      "name": "mechanism retention",
+      "pass": true
+    },
+    {
+      "name": "mechanism fulfillment_reliability",
+      "pass": true
+    },
+    {
+      "name": "mechanism recurring_revenue",
+      "pass": true
+    },
+    {
+      "name": "mechanism new_products_services",
+      "pass": true
+    },
+    {
+      "name": "mechanism customer_acquisition_conversion",
+      "pass": true
+    },
+    {
+      "name": "mechanism cost_avoidance",
+      "pass": true
+    },
+    {
+      "name": "mechanism decision_quality_risk_reduction",
+      "pass": true
+    },
+    {
+      "name": "null nonnullable",
+      "pass": true
+    },
+    {
+      "name": "wrong union",
+      "pass": true
+    },
+    {
+      "name": "wrong nullable union",
+      "pass": true
+    },
+    {
+      "name": "empty",
+      "pass": true
+    },
+    {
+      "name": "whitespace",
+      "pass": true
+    },
+    {
+      "name": "title limit",
+      "pass": true
+    },
+    {
+      "name": "capability count",
+      "pass": true
+    },
+    {
+      "name": "unknown only",
+      "pass": true
+    },
+    {
+      "name": "conflict only",
+      "pass": true
+    },
+    {
+      "name": "unknown answer only",
+      "pass": true
+    },
+    {
+      "name": "missing evidence",
+      "pass": true
+    },
+    {
+      "name": "duplicate evidence",
+      "pass": true
+    },
+    {
+      "name": "invented evidence",
+      "pass": true
+    },
+    {
+      "name": "unknown finding",
+      "pass": true
+    },
+    {
+      "name": "self dependency",
+      "pass": true
+    },
+    {
+      "name": "missing dependency",
+      "pass": true
+    },
+    {
+      "name": "wrong order",
+      "pass": true
+    },
+    {
+      "name": "duplicate order",
+      "pass": true
+    },
+    {
+      "name": "bad id",
+      "pass": true
+    },
+    {
+      "name": "long id",
+      "pass": true
+    },
+    {
+      "name": "unauthorized property",
+      "pass": true
+    },
+    {
+      "name": "missing value",
+      "pass": true
+    },
+    {
+      "name": "empty value",
+      "pass": true
+    },
+    {
+      "name": "invalid readiness",
+      "pass": true
+    },
+    {
+      "name": "too many solutions",
+      "pass": true
+    },
+    {
+      "name": "invalid disposition",
+      "pass": true
+    },
+    {
+      "name": "surrogate",
+      "pass": true
+    },
+    {
+      "name": "cycle",
+      "pass": true
+    },
+    {
+      "name": "aggregate strings",
+      "pass": true
+    },
+    {
+      "name": "exact title boundary",
+      "pass": true
+    },
+    {
+      "name": "provider valid",
+      "pass": true
+    },
+    {
+      "name": "malformed",
+      "pass": true
+    },
+    {
+      "name": "duplicate",
+      "pass": true
+    },
+    {
+      "name": "nonfinite",
+      "pass": true
+    },
+    {
+      "name": "depth",
+      "pass": true
+    },
+    {
+      "name": "raw oversize",
+      "pass": true
+    },
+    {
+      "name": "truncated",
+      "pass": true
+    },
+    {
+      "name": "refusal",
+      "pass": true
+    },
+    {
+      "name": "truncated inner",
+      "pass": true
+    }
+  ],
+  "environment": "isolated V8 tool runtime; exact function bodies; Node reproduction not executed"
+}
