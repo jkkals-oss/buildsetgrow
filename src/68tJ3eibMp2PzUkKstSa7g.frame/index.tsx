@@ -58,24 +58,24 @@ export default function Home(props: Props) {
               <div className="min-w-0 lg:col-span-7">
                 <Eyebrow>Free business growth assessment</Eyebrow>
                 <Headline className="mt-6 break-words text-[36px] sm:text-[44px] lg:text-[48px]">
-                  <span id="growth-assessment-title">Your business is growing. <em className="block text-terracotta">Are your systems keeping up?</em></span>
+                  <span id="growth-assessment-title">Build a stronger business. <em className="block text-terracotta">Find your next growth opportunity.</em></span>
                 </Headline>
                 <p className="mt-5 max-w-xl text-[15.5px] leading-relaxed text-stone">
-                  Find out where administrative work consumes time, how much still depends on you, and which operational improvements to prioritize as you grow.
+                  Discover where to reduce operating costs, build capacity and unlock new revenue through better systems, products and customer experiences.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center" style={{ columnGap: 24, rowGap: 12 }}>
                   <Button href="/assessment/" className="!whitespace-normal text-center">Take the Free Assessment <ArrowRight size={16} aria-hidden /></Button>
-                  <span className="text-[13px] text-stone">No email required · Prototype</span>
+                  <span className="text-[13px] text-stone">No email required</span>
                 </div>
               </div>
               <div className="min-w-0 rounded-2xl border border-ivory/12 bg-ink p-6 sm:p-8 lg:col-span-5">
                 <p className="text-xs font-semibold uppercase tracking-wider text-terracotta">What you'll discover</p>
                 <ul className="mt-4 divide-y divide-ivory/10 text-[15px] leading-relaxed text-ivory">
-                  {['The estimated cost of repetitive administrative work', 'Where owner dependency and disconnected systems create friction', 'Three priorities for your next stage of growth'].map((item, i) => (
+                  {['Reduce costs — estimate the time and cost of repetitive operational work', 'Grow revenue — uncover opportunities for new products, services and customer experiences', 'Build capacity — identify systems and processes that could limit your growth'].map((item, i) => (
                     <li key={item} className="flex gap-4 py-4"><span aria-hidden className="shrink-0 text-terracotta">0{i + 1}</span><span className="min-w-0 break-words">{item}</span></li>
                   ))}
                 </ul>
-                <p className="mt-2 text-xs leading-relaxed text-stone">Illustrative results based on your answers, not a verified business diagnosis.</p>
+                <p className="mt-2 text-xs leading-relaxed text-stone">Personalized recommendations based on your answers.</p>
               </div>
             </div>
           </section>
