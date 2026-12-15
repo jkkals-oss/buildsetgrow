@@ -1,0 +1,110 @@
+name: BSG-06 RC2.1 corrective qualification
+on:
+  push:
+    branches:
+      - qualification/bsg-05-v012
+    paths:
+      - '.github/workflows/bsg-rc21.yml'
+permissions:
+  contents: read
+concurrency:
+  group: bsg-06-rc21
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: >-
+      github.run_attempt == 1 &&
+      github.event.head_commit.message ==
+      'BSG-05: activate RC2.1 corrective qualification'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Exact candidate and ancestry
+        id: identity
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin 88f39a010e128cdb946a2bc17469761cfb412b3d
+          git worktree add --detach "$RUNNER_TEMP/rc21" 88f39a010e128cdb946a2bc17469761cfb412b3d
+          node qualification/bsg-05/continuation/integrated-rc2.1/verify.mjs "$RUNNER_TEMP/rc21"
+      - name: Install Deno
+        id: deno
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/denodeps" --no-audit --no-fund --no-save deno@2.9.9
+          echo "$RUNNER_TEMP/denodeps/node_modules/.bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/denodeps/node_modules/.bin/deno" --version
+      - name: Install browser tools
+        id: browsertools
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/browserdeps" --no-audit --no-fund --no-save playwright-core@1.66.0 axe-core@4.14.1
+          "$RUNNER_TEMP/browserdeps/node_modules/.bin/playwright-core" install --with-deps chromium
+          BROWSER=$(node -e "console.log(require('$RUNNER_TEMP/browserdeps/node_modules/playwright-core').chromium.executablePath())")
+          test -x "$BROWSER"
+          sudo ln -sf "$BROWSER" /usr/bin/chromium
+          /usr/bin/chromium --version
+          echo "NODE_PATH=$RUNNER_TEMP/dbdeps/node_modules:$RUNNER_TEMP/browserdeps/node_modules" >> "$GITHUB_ENV"
+      - name: Corrective native Node
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc21
+        run: node --test docs/rc2/native.test.mjs
+      - name: Independent 63 case ingress matrix
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc21
+        run: node "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/integrated-rc2.1/ingress.mjs" "$PWD"
+      - name: Deno affected regressions
+        if: ${{ !cancelled() && steps.deno.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc21
+        run: |
+          set -euo pipefail
+          deno check supabase/functions/generate-assessment-recommendations/index.ts
+          deno lint supabase/functions/generate-assessment-recommendations/{index.ts,service.mjs}
+          deno test --allow-read=shared supabase/tests/service.test.mjs
+      - name: Package builder and extracted verification
+        id: package
+        if: ${{ !cancelled() && steps.deno.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc21
+        run: |
+          set -euo pipefail
+          git diff --check c7a1ba7629afb06b80dad6a186064d911c5f6be3 HEAD
+          python3 --version
+          python3 docs/iq-07/bolt-rc2.1/pack.py
+          python3 docs/iq-07/bolt-rc2.1/pack.py --check
+          cd docs/iq-07/bolt-rc2.1
+          sha256sum -c IQ-07B-RC2.1.zip.sha256
+          stage=$(mktemp -d)
+          python3 -m zipfile -e IQ-07B-RC2.1.zip "$stage"
+          (cd ../../..; sha256sum -c "$stage/RC2.1-SOURCE.sha256")
+          (cd "$stage"; sha256sum -c SHA256SUMS; deno check --no-config --cached-only supabase/functions/generate-assessment-recommendations/index.ts; deno run --no-config --cached-only --allow-read=. docs/iq-07/bolt-rc2.1/entry.mjs)
+          echo "RC21_ARCHIVE_BYTES $(wc -c < IQ-07B-RC2.1.zip)"
+          echo "RC21_ARCHIVE_SHA256 $(sha256sum IQ-07B-RC2.1.zip | cut -d' ' -f1)"
+          base64 -w 0 IQ-07B-RC2.1.zip | fold -w 1000 | sed 's/^/RC21_ZIP_CHUNK /'
+          echo RC21_ZIP_END
+      - name: Install application lockfile
+        id: install
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc21
+        run: npm ci --no-audit --no-fund
+      - name: Production build
+        id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc21
+        run: npm run build
+      - name: Successor accessibility
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.browsertools.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/rc21
+        run: |
+          set -euo pipefail
+          OUT=$(node docs/rc2/build.mjs)
+          cp "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/integrated-rc2.1/accessibility.mjs" docs/rc2/independent-accessibility.mjs
+          node docs/rc2/independent-accessibility.mjs "$OUT"

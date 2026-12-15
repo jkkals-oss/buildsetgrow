@@ -1,0 +1,1 @@
+One public standard runner, logs only. Package bytes emitted as ordered base64 log chunks only after all package checks; publication uses exact bytes, not regenerated archive. Temporary browser harness copy only, no candidate source change. Historical RC2 unchanged.
