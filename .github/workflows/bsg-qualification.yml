@@ -1,0 +1,79 @@
+name: BSG bounded shared qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Prepare exact detached checkouts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/candidates" "$RUNNER_TEMP/evidence"
+          for item in frontend:a3e7b60c3764701a762b72cf7426261006d49dfa shared:5a6e556346a3af5d0ec619bb584d03cb5e380cc8 intelligence:3bca66cfd34c2e20361b345d5905c93865ee5b23; do
+            name="${item%%:*}"; sha="${item#*:}"
+            git fetch --no-tags origin "$sha"
+            git worktree add --detach "$RUNNER_TEMP/candidates/$name" "$sha"
+          done
+          node qualification/bsg-05/continuation/shared-execution/verify.mjs "$RUNNER_TEMP/candidates"
+      - name: Shared native Node regressions
+        run: |
+          set -o pipefail
+          node "$RUNNER_TEMP/candidates/shared/shared/assessment/v1/contracts.test.mjs" | tee "$RUNNER_TEMP/evidence/shared.log"
+      - name: Intelligence native regressions
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          node "$RUNNER_TEMP/candidates/intelligence/shared/intelligence/v0.1.2/tests.mjs" | tee "$RUNNER_TEMP/evidence/intelligence.log"
+      - name: Independent source-only references
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          for sha in a12c22d96b3b982ba8531ee58228ce197c4f6e9a 3a4658359703adb49151cbd672f9720872a0938c 3bca66cfd34c2e20361b345d5905c93865ee5b23 c8abc97b93233f8b39460d1fbc2a02f7b18ae478; do git fetch --no-tags origin "$sha"; done
+          node qualification/bsg-05/continuation/run-source-only.mjs > "$RUNNER_TEMP/evidence/references.json"
+          node qualification/bsg-05/continuation/evaluation/run-scoring.mjs > "$RUNNER_TEMP/evidence/scoring.json"
+      - name: Corrected frontend correlation
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          node qualification/bsg-05/continuation/shared-execution/run-corrective.mjs "$RUNNER_TEMP/candidates/frontend" | tee "$RUNNER_TEMP/evidence/corrective.json"
+      - name: Build pinned frontend
+        if: success() || failure()
+        working-directory: ${{ runner.temp }}/candidates/frontend
+        run: |
+          set -o pipefail
+          npm ci --no-audit --no-fund
+          npm run build | tee "$RUNNER_TEMP/evidence/build.log"
+      - name: Browser and accessibility
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d "$RUNNER_TEMP/candidates/frontend/dist"
+          mkdir -p "$RUNNER_TEMP/browser"
+          cp qualification/bsg-05/continuation/shared-execution/browser.mjs "$RUNNER_TEMP/browser/"
+          cd "$RUNNER_TEMP/browser"
+          npm install --no-audit --no-fund --no-save playwright@1.56.1 axe-core@4.11.0
+          npx playwright install --with-deps chromium
+          cd "$RUNNER_TEMP/candidates/frontend"
+          npm run preview -- --host 127.0.0.1 --port 4173 > "$RUNNER_TEMP/evidence/preview.log" 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/assessment/ >/dev/null && break; sleep 1; done
+          EVIDENCE_DIR="$RUNNER_TEMP/evidence" AXE_PATH="$RUNNER_TEMP/browser/node_modules/axe-core/axe.min.js" node "$RUNNER_TEMP/browser/browser.mjs"
+      - name: Evidence upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsg-qualification-evidence
+          path: ${{ runner.temp }}/evidence
+          retention-days: 1

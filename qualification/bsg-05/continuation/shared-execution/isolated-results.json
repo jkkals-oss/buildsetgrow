@@ -1,0 +1,62 @@
+{
+  "candidateCommit": "a3e7b60c3764701a762b72cf7426261006d49dfa",
+  "sharedCommit": "5a6e556346a3af5d0ec619bb584d03cb5e380cc8",
+  "environment": "Isolated V8 actual module bodies; UTF8 and SHA256 shim with abc known vector; substitute cancellation/timers; no native Node or browser",
+  "passed": 12,
+  "total": 12,
+  "checks": [
+    {
+      "name": "same results distinct context",
+      "pass": true
+    },
+    {
+      "name": "valid initial",
+      "pass": true
+    },
+    {
+      "name": "original wrong initial digest",
+      "pass": true
+    },
+    {
+      "name": "cross-context initial",
+      "pass": true
+    },
+    {
+      "name": "malformed digest",
+      "pass": true
+    },
+    {
+      "name": "missing digest",
+      "pass": true
+    },
+    {
+      "name": "canonical equivalent",
+      "pass": true
+    },
+    {
+      "name": "duplicate during prepare",
+      "pass": true
+    },
+    {
+      "name": "first recovery same capability",
+      "pass": true
+    },
+    {
+      "name": "wrong initial recovery digest",
+      "pass": true
+    },
+    {
+      "name": "changed recovery UUID",
+      "pass": true
+    },
+    {
+      "name": "stale after reset",
+      "pass": true
+    }
+  ],
+  "digests": [
+    "8b44b4e16293e74b6dd2381e5a083b90a5e99aed361300e45ec96de28daa22de",
+    "5d91a61368f2f65263d5bc8b36ed3ea3516e15a7f3ee2331e8ad14aec4aefee6"
+  ],
+  "integratedControlsClosed": 0
+}

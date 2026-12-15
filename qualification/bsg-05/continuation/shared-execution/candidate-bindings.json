@@ -1,0 +1,31 @@
+{
+  "frontend": {
+    "commit": "a3e7b60c3764701a762b72cf7426261006d49dfa",
+    "files": {
+      "src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentPage.tsx": "1752f593f88f7dd9f93edbefd1b8e14be17e72af",
+      "src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentLifecycle.mjs": "b0d1ab4b7d1f2aa39d0694663e220ec77f8c2b72",
+      "shared/assessment/v1/deterministic.mjs": "2e4297305d2c4c8e8a19f437f365833761062761",
+      "shared/assessment/v1/contracts.mjs": "ac0b0f608602d345289c28c7d46553aa913986c9",
+      "shared/assessment/v1/intelligence.mjs": "07b77b58a42ae5d4afa9942a6f15202fc13a88a9",
+      "shared/intelligence/v0.1.2/output.schema.json": "79f6aeb40584c48d551a2d4af01c18be6e5cada8",
+      "shared/intelligence/v0.1.2/validate.mjs": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95"
+    }
+  },
+  "shared": {
+    "commit": "5a6e556346a3af5d0ec619bb584d03cb5e380cc8",
+    "files": {
+      "shared/assessment/v1/deterministic.mjs": "2e4297305d2c4c8e8a19f437f365833761062761",
+      "shared/assessment/v1/contracts.mjs": "ac0b0f608602d345289c28c7d46553aa913986c9",
+      "shared/assessment/v1/intelligence.mjs": "07b77b58a42ae5d4afa9942a6f15202fc13a88a9",
+      "shared/assessment/v1/contracts.test.mjs": "36cacdae28d54ca8407cbcaaf4b0ca5c8d0afc06"
+    }
+  },
+  "intelligence": {
+    "commit": "3bca66cfd34c2e20361b345d5905c93865ee5b23",
+    "files": {
+      "shared/intelligence/v0.1.2/tests.mjs": "309273a211da2c40a3cff0baed7b60db95c7aaee",
+      "shared/intelligence/v0.1.2/output.schema.json": "79f6aeb40584c48d551a2d4af01c18be6e5cada8",
+      "shared/intelligence/v0.1.2/validate.mjs": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95"
+    }
+  }
+}
