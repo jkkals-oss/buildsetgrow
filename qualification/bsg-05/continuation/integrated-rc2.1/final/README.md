@@ -1,0 +1,2 @@
+# RC2.1 final qualification — HOLD
+Exact archive recovered from successful run 49666470491, SHA-256 independently verified. All 16 steps passed; 63 ingress cases and 79 accessibility assertions passed. Six incomplete 1024px metric contrast determinations remain open. Original RC2 ZIP and historical evidence unchanged. No managed execution or release authority. Pause pending Management. Raw job logs authoritative.

@@ -1,0 +1,605 @@
+[
+  {
+    "width": 1280,
+    "label": "required validation",
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "label": "keyboard context navigation",
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "label": "keyboard reverse",
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "label": "businessDescription error/focus/announcement",
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "label": "businessDescription correction",
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "label": "businessChallenge error/focus/announcement",
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "label": "businessChallenge correction",
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "label": "heading focus",
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "label": "sample/default Axe",
+    "pass": true,
+    "detail": {
+      "violations": [],
+      "incomplete": []
+    }
+  },
+  {
+    "width": 1280,
+    "label": "sample/default overflow",
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "label": "sample/default contrast/clipping",
+    "pass": true,
+    "detail": {
+      "fg": "rgb(183, 177, 169)",
+      "bg": "rgb(25, 35, 43)",
+      "ratio": 7.500375685292772,
+      "clipped": false,
+      "overlap": false
+    }
+  },
+  {
+    "width": 1280,
+    "label": "sample summary absent",
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "label": "local/declined Axe",
+    "pass": true,
+    "detail": {
+      "violations": [],
+      "incomplete": []
+    }
+  },
+  {
+    "width": 1280,
+    "label": "local/declined overflow",
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "label": "local/declined contrast/clipping",
+    "pass": true,
+    "detail": {
+      "fg": "rgb(183, 177, 169)",
+      "bg": "rgb(25, 35, 43)",
+      "ratio": 7.500375685292772,
+      "clipped": false,
+      "overlap": false
+    }
+  },
+  {
+    "width": 320,
+    "label": "required validation",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "keyboard context navigation",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "keyboard reverse",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "businessDescription error/focus/announcement",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "businessDescription correction",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "businessChallenge error/focus/announcement",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "businessChallenge correction",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "heading focus",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "sample/default Axe",
+    "pass": true,
+    "detail": {
+      "violations": [],
+      "incomplete": []
+    }
+  },
+  {
+    "width": 320,
+    "label": "sample/default overflow",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "sample/default contrast/clipping",
+    "pass": true,
+    "detail": {
+      "fg": "rgb(183, 177, 169)",
+      "bg": "rgb(25, 35, 43)",
+      "ratio": 7.500375685292772,
+      "clipped": false,
+      "overlap": false
+    }
+  },
+  {
+    "width": 320,
+    "label": "sample summary absent",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "local/declined Axe",
+    "pass": true,
+    "detail": {
+      "violations": [],
+      "incomplete": []
+    }
+  },
+  {
+    "width": 320,
+    "label": "local/declined overflow",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "local/declined contrast/clipping",
+    "pass": true,
+    "detail": {
+      "fg": "rgb(183, 177, 169)",
+      "bg": "rgb(25, 35, 43)",
+      "ratio": 7.500375685292772,
+      "clipped": false,
+      "overlap": false
+    }
+  },
+  {
+    "width": 320,
+    "label": "loading announcement",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "rate limited announcement",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "recovered Axe",
+    "pass": true,
+    "detail": {
+      "violations": [],
+      "incomplete": []
+    }
+  },
+  {
+    "width": 320,
+    "label": "recovered overflow",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "recovered contrast/clipping",
+    "pass": true,
+    "detail": {
+      "fg": "rgb(183, 177, 169)",
+      "bg": "rgb(25, 35, 43)",
+      "ratio": 7.500375685292772,
+      "clipped": false,
+      "overlap": false
+    }
+  },
+  {
+    "width": 320,
+    "label": "invalid fallback announcement",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "invalid rejected/fallback Axe",
+    "pass": true,
+    "detail": {
+      "violations": [],
+      "incomplete": []
+    }
+  },
+  {
+    "width": 320,
+    "label": "invalid rejected/fallback overflow",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "invalid rejected/fallback contrast/clipping",
+    "pass": true,
+    "detail": {
+      "fg": "rgb(183, 177, 169)",
+      "bg": "rgb(25, 35, 43)",
+      "ratio": 7.500375685292772,
+      "clipped": false,
+      "overlap": false
+    }
+  },
+  {
+    "width": 320,
+    "label": "mismatch fallback announcement",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "mismatch rejected/fallback Axe",
+    "pass": true,
+    "detail": {
+      "violations": [],
+      "incomplete": []
+    }
+  },
+  {
+    "width": 320,
+    "label": "mismatch rejected/fallback overflow",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "mismatch rejected/fallback contrast/clipping",
+    "pass": true,
+    "detail": {
+      "fg": "rgb(183, 177, 169)",
+      "bg": "rgb(25, 35, 43)",
+      "ratio": 7.500375685292772,
+      "clipped": false,
+      "overlap": false
+    }
+  },
+  {
+    "width": 320,
+    "label": "redirect fallback announcement",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "redirect rejected/fallback Axe",
+    "pass": true,
+    "detail": {
+      "violations": [],
+      "incomplete": []
+    }
+  },
+  {
+    "width": 320,
+    "label": "redirect rejected/fallback overflow",
+    "pass": true
+  },
+  {
+    "width": 320,
+    "label": "redirect rejected/fallback contrast/clipping",
+    "pass": true,
+    "detail": {
+      "fg": "rgb(183, 177, 169)",
+      "bg": "rgb(25, 35, 43)",
+      "ratio": 7.500375685292772,
+      "clipped": false,
+      "overlap": false
+    }
+  },
+  {
+    "width": 1024,
+    "label": "required validation",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "keyboard context navigation",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "keyboard reverse",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "businessDescription error/focus/announcement",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "businessDescription correction",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "businessChallenge error/focus/announcement",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "businessChallenge correction",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "heading focus",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "sample/default Axe",
+    "pass": true,
+    "detail": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".ba-metric:nth-child(2) > small"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "width": 1024,
+    "label": "sample/default overflow",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "sample/default contrast/clipping",
+    "pass": true,
+    "detail": {
+      "fg": "rgb(183, 177, 169)",
+      "bg": "rgb(25, 35, 43)",
+      "ratio": 7.500375685292772,
+      "clipped": false,
+      "overlap": false
+    }
+  },
+  {
+    "width": 1024,
+    "label": "sample summary absent",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "local/declined Axe",
+    "pass": true,
+    "detail": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".ba-metric:nth-child(2) > small"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "width": 1024,
+    "label": "local/declined overflow",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "local/declined contrast/clipping",
+    "pass": true,
+    "detail": {
+      "fg": "rgb(183, 177, 169)",
+      "bg": "rgb(25, 35, 43)",
+      "ratio": 7.500375685292772,
+      "clipped": false,
+      "overlap": false
+    }
+  },
+  {
+    "width": 1024,
+    "label": "loading announcement",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "rate limited announcement",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "recovered Axe",
+    "pass": true,
+    "detail": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".ba-metric:nth-child(2) > small"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "width": 1024,
+    "label": "recovered overflow",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "recovered contrast/clipping",
+    "pass": true,
+    "detail": {
+      "fg": "rgb(183, 177, 169)",
+      "bg": "rgb(25, 35, 43)",
+      "ratio": 7.500375685292772,
+      "clipped": false,
+      "overlap": false
+    }
+  },
+  {
+    "width": 1024,
+    "label": "invalid fallback announcement",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "invalid rejected/fallback Axe",
+    "pass": true,
+    "detail": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".ba-metric:nth-child(2) > small"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "width": 1024,
+    "label": "invalid rejected/fallback overflow",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "invalid rejected/fallback contrast/clipping",
+    "pass": true,
+    "detail": {
+      "fg": "rgb(183, 177, 169)",
+      "bg": "rgb(25, 35, 43)",
+      "ratio": 7.500375685292772,
+      "clipped": false,
+      "overlap": false
+    }
+  },
+  {
+    "width": 1024,
+    "label": "mismatch fallback announcement",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "mismatch rejected/fallback Axe",
+    "pass": true,
+    "detail": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".ba-metric:nth-child(2) > small"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "width": 1024,
+    "label": "mismatch rejected/fallback overflow",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "mismatch rejected/fallback contrast/clipping",
+    "pass": true,
+    "detail": {
+      "fg": "rgb(183, 177, 169)",
+      "bg": "rgb(25, 35, 43)",
+      "ratio": 7.500375685292772,
+      "clipped": false,
+      "overlap": false
+    }
+  },
+  {
+    "width": 1024,
+    "label": "redirect fallback announcement",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "redirect rejected/fallback Axe",
+    "pass": true,
+    "detail": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".ba-metric:nth-child(2) > small"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "width": 1024,
+    "label": "redirect rejected/fallback overflow",
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "label": "redirect rejected/fallback contrast/clipping",
+    "pass": true,
+    "detail": {
+      "fg": "rgb(183, 177, 169)",
+      "bg": "rgb(25, 35, 43)",
+      "ratio": 7.500375685292772,
+      "clipped": false,
+      "overlap": false
+    }
+  }
+]

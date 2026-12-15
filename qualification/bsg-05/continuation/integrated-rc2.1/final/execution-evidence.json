@@ -1,0 +1,157 @@
+{
+  "candidate": "88f39a010e128cdb946a2bc17469761cfb412b3d",
+  "tree": "138ea569239b88bd88541e9da0b45ddc31671553",
+  "activation": "a10cbfc5214540e649532b440f1e62ad57c5222a",
+  "run": 49666470491,
+  "job": 152978770207,
+  "conclusion": "success",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Exact candidate and ancestry",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Install Deno",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Install browser tools",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Corrective native Node",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Independent 63 case ingress matrix",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Deno affected regressions",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Package builder and extracted verification",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Install application lockfile",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Production build",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Successor accessibility",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 25
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 26
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 27
+    }
+  ],
+  "manifestBlob": "2deccbf499c03dd8052bc0f2bef7a4fe516e01da",
+  "native": {
+    "node": 7,
+    "deno": 16,
+    "independentIngress": 63,
+    "entry": 24,
+    "archiveChecksums": 30,
+    "sourceManifest": 14,
+    "networkAttempts": 0
+  },
+  "archive": {
+    "name": "IQ-07B-RC2.1.zip",
+    "bytes": 49809,
+    "sha256": "c195741f1631242c5403ab3e9b3293993afce215d1ddda69f8c0463d0f901d91",
+    "gitBlob": "e43d7969faac6045af57e058e2a81032fef2c673",
+    "recovery": "67 ordered log chunks, final marker removed, decoded bytes and independent SHA256 verified; binary connector readback unavailable; Git tree metadata verification required",
+    "oldArchiveSha256": "350295e5305f80b328b5b1e6473a779e6587d40c16f16bbdd28b104c9eeca6b8"
+  },
+  "accessibility": {
+    "checks": 79,
+    "scans": 14,
+    "incomplete": 6,
+    "violations": 0,
+    "byWidth": [
+      {
+        "width": 320,
+        "checks": 32,
+        "scans": 6,
+        "incomplete": 0
+      },
+      {
+        "width": 1024,
+        "checks": 32,
+        "scans": 6,
+        "incomplete": 6
+      },
+      {
+        "width": 1280,
+        "checks": 15,
+        "scans": 2,
+        "incomplete": 0
+      }
+    ]
+  },
+  "limitations": [
+    "Six incomplete metric contrast results at 1024, no manual measurement of that target. Sidebar measured separately.",
+    "Full screen-reader and keyboard-only journey not established.",
+    "No live model, managed runtime, deployment or production activation.",
+    "Binary fetch endpoint refuses non-UTF8; publication verified by Git object metadata, not independent post-publication raw download."
+  ],
+  "carryForward": "RC2 4240 enumerated successful checks historically retained; no addition as newly executed RC2.1. Only exact service expression changed; affected Node/Deno rerun, UI unchanged and browser rerun. Native database and frozen calculations/intelligence unchanged; managed gates open."
+}
