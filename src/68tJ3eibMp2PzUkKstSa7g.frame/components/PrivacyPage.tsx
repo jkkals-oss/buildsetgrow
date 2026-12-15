@@ -6,6 +6,7 @@ import { Eyebrow, Headline } from './ui'
 
 const CONTENTS = [
   ['information', 'Information we collect'],
+  ['assessment', 'Business growth assessment'],
   ['use', 'How we use information'],
   ['sharing', 'Information sharing'],
   ['technology', 'Website technology'],
@@ -72,12 +73,18 @@ export function PrivacyPage() {
 
             <article className="lg:col-span-8">
               <p className="pb-10 text-[15px] leading-[1.85] text-graphite-2">
-                This policy applies to <a className="text-clay underline underline-offset-4" href="https://buildsetgrow.com">buildsetgrow.com</a> and our website contact inquiries. The website operates under the name BuildSetGrow. It does not describe personal information that might be processed on a client’s behalf under a future services agreement; those arrangements are governed separately.
+                This policy applies to <a className="text-clay underline underline-offset-4" href="https://buildsetgrow.com">buildsetgrow.com</a> and our website contact inquiries and business growth assessment. The website operates under the name BuildSetGrow. It does not describe personal information that might be processed on a client’s behalf under a future services agreement; those arrangements are governed separately.
               </p>
               <Section id="information" heading="1. Information we collect">
                 <p>When you use our contact form or correspond with us, you may provide your name, work email address, company name, optional company website, optional role, the service you are interested in, and details about your business and technology needs.</p>
                 <p>We also receive information you choose to include in follow-up correspondence. Please avoid submitting passwords, payment card numbers, sensitive personal information, or confidential system credentials through the website form.</p>
                 <p>Our hosting and communications services may process limited technical information, such as IP address, browser details, and request or security logs, as necessary to operate and protect the website. The exact technical data retained depends on the services in use.</p>
+              </Section>
+              <Section id="assessment" heading="Business growth assessment">
+                <p>The local assessment calculates results in your browser without an account. Fictional samples and assessments you choose not to submit stay local. The current local-only experience does not send assessment answers to a database or AI provider.</p>
+                <p>Before a connected assessment service becomes available, its submission notice will explain the information sent. Under the planned connected service, submitted structured answers, optional context and calculated results are stored by BuildSetGrow. Relevant business context, reported answers, annual hours and pressure scores may be processed by OpenAI to produce recommendations. Compensation amounts and labor-cost equivalents are not included in the structured AI input. Free text could nevertheless contain private information; do not enter confidential or identifying details. No email is required, but this does not guarantee anonymity.</p>
+                <p>The approved connected-service retention target is 90 days for assessment and associated usage records and 24 hours for abuse counters. Provider and backup retention may differ. The connected service is not released until retention and deletion operation is verified. Contact us to request deletion; without an account we may need information to locate and verify a record. Clearing the browser or starting over does not delete a submitted record.</p>
+                <p>Consultation is separate. You may manually copy an editable summary into an inquiry; no assessment information is automatically attached. Estimates and recommendations are indicative, not guarantees.</p>
               </Section>
               <Section id="use" heading="2. How we use information">
                 <p>We use information submitted to us to respond to your inquiry, understand your business needs, discuss services you have requested, prepare potential project conversations, and maintain the correspondence needed to follow up.</p>
