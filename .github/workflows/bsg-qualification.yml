@@ -1,10 +1,21 @@
 name: BSG bounded shared qualification
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - qualification/bsg-05-v012
+    paths:
+      - '.github/workflows/bsg-qualification.yml'
 permissions:
   contents: read
+concurrency:
+  group: bsg-05-initial-qualification
+  cancel-in-progress: false
 jobs:
   qualification:
+    if: >-
+      github.run_attempt == 1 &&
+      github.event.head_commit.message ==
+      'BSG-05: activate initial hosted qualification'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -17,6 +28,7 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - name: Prepare exact detached checkouts
+        id: identities
         shell: bash
         run: |
           set -euo pipefail
@@ -32,32 +44,42 @@ jobs:
           set -o pipefail
           node "$RUNNER_TEMP/candidates/shared/shared/assessment/v1/contracts.test.mjs" | tee "$RUNNER_TEMP/evidence/shared.log"
       - name: Intelligence native regressions
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.identities.outcome == 'success' }}
         run: |
           set -o pipefail
           node "$RUNNER_TEMP/candidates/intelligence/shared/intelligence/v0.1.2/tests.mjs" | tee "$RUNNER_TEMP/evidence/intelligence.log"
       - name: Independent source-only references
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.identities.outcome == 'success' }}
         run: |
           set -o pipefail
           for sha in a12c22d96b3b982ba8531ee58228ce197c4f6e9a 3a4658359703adb49151cbd672f9720872a0938c 3bca66cfd34c2e20361b345d5905c93865ee5b23 c8abc97b93233f8b39460d1fbc2a02f7b18ae478; do git fetch --no-tags origin "$sha"; done
-          node qualification/bsg-05/continuation/run-source-only.mjs > "$RUNNER_TEMP/evidence/references.json"
-          node qualification/bsg-05/continuation/evaluation/run-scoring.mjs > "$RUNNER_TEMP/evidence/scoring.json"
+          node qualification/bsg-05/continuation/run-source-only.mjs | tee "$RUNNER_TEMP/evidence/references.json"
+          node qualification/bsg-05/continuation/evaluation/run-scoring.mjs | tee "$RUNNER_TEMP/evidence/scoring.json"
       - name: Corrected frontend correlation
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.identities.outcome == 'success' }}
         run: |
           set -o pipefail
           node qualification/bsg-05/continuation/shared-execution/run-corrective.mjs "$RUNNER_TEMP/candidates/frontend" | tee "$RUNNER_TEMP/evidence/corrective.json"
-      - name: Build pinned frontend
-        if: success() || failure()
+      - name: Install pinned frontend dependencies
+        id: install
+        if: ${{ !cancelled() && steps.identities.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/candidates/frontend
+        run: npm ci --no-audit --no-fund
+      - name: Frontend developer regression
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/candidates/frontend
         run: |
           set -o pipefail
-          npm ci --no-audit --no-fund
           node docs/bsg-04/qual-exp-regression.mjs | tee "$RUNNER_TEMP/evidence/frontend-developer-regression.json"
+      - name: Build pinned frontend
+        id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/candidates/frontend
+        run: |
+          set -o pipefail
           npm run build | tee "$RUNNER_TEMP/evidence/build.log"
       - name: Browser and accessibility
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -71,10 +93,13 @@ jobs:
           npm run preview -- --host 127.0.0.1 --port 4173 > "$RUNNER_TEMP/evidence/preview.log" 2>&1 &
           for i in {1..30}; do curl -fsS http://127.0.0.1:4173/assessment/ >/dev/null && break; sleep 1; done
           EVIDENCE_DIR="$RUNNER_TEMP/evidence" AXE_PATH="$RUNNER_TEMP/browser/node_modules/axe-core/axe.min.js" node "$RUNNER_TEMP/browser/browser.mjs"
-      - name: Evidence upload
+      - name: Emit synthetic browser evidence
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: bsg-qualification-evidence
-          path: ${{ runner.temp }}/evidence
-          retention-days: 1
+        shell: bash
+        run: |
+          for f in "$RUNNER_TEMP/evidence/"*-axe.json "$RUNNER_TEMP/evidence/browser-results.json"; do
+            if [ -f "$f" ]; then
+              echo "Evidence: $(basename "$f")"
+              cat "$f"
+            fi
+          done
