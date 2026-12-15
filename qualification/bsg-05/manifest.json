@@ -1,0 +1,27 @@
+{
+  "version": "0.1.0",
+  "status": "partial",
+  "files": [
+    "contract-binding.json",
+    "registers/qualification-register.json",
+    "registers/negative-subcases.json",
+    "registers/mandatory-failures.json",
+    "registers/requirement-traceability.json",
+    "reference/output.schema.json",
+    "reference/arithmetic-reference.mjs",
+    "reference/pressure-reference.mjs",
+    "fixtures/historical-agriculture.json",
+    "fixtures/historical-automotive.json",
+    "fixtures/intelligence-scenarios.json",
+    "fixtures/campaign.json",
+    "fixtures/synthetic-assessments.json",
+    "evaluation/intelligence-rubric.json",
+    "evaluation/score-generation.mjs",
+    "evaluation/evaluate-campaign.mjs",
+    "evidence/acceptance-gates.json",
+    "runtime/evidence-collection-runbook.md",
+    "run-qualification.mjs",
+    "README.md"
+  ],
+  "contract": "6276ba54102413576bb9a658eb5532140ad25342"
+}

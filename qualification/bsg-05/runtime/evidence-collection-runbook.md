@@ -1,0 +1,2 @@
+# Runtime evidence — not authorized to execute
+RA-01–09: obtain existing Bolt environment identity, effective catalog/RLS/grants, actual concurrency and rate-limit evidence, provider compatibility, observed deadlines, physical deletion and scheduler evidence, actual browser traces, exact deployed identities, provider/backup retention evidence. No secrets or raw user text. No new resources. Obtain separate Management authorization for runtime mutations or model invocation.

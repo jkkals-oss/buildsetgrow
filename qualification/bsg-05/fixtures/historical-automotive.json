@@ -1,0 +1,45 @@
+{
+  "historicalPartial": true,
+  "inputs": {
+    "people": 4,
+    "hours": 80,
+    "weeks": 48,
+    "rate": 40
+  },
+  "expected": {
+    "annualHours": 15360,
+    "annualLaborCostUsd": 614400,
+    "annualHoursAvailable": 3840,
+    "annualLaborValueUsd": 153600,
+    "scores": [
+      100,
+      100,
+      100
+    ]
+  },
+  "syntheticAnswers": {
+    "industry": "Automotive & repair",
+    "industryOther": "",
+    "size": "1–9",
+    "people": "4",
+    "hours": "80",
+    "rate": "40",
+    "salary": "",
+    "basis": "hourly",
+    "weeks": "48",
+    "owner": "3",
+    "decisions": "3",
+    "systems": "3",
+    "visibility": "3",
+    "growth": "3",
+    "process": "3",
+    "priority": "Both",
+    "businessDescription": "",
+    "businessChallenge": "",
+    "product": "3",
+    "customerData": "3",
+    "customerExperience": "3",
+    "revenueChannels": "3",
+    "growthBarrier": "5"
+  }
+}

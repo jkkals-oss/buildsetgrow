@@ -1,0 +1,45 @@
+{
+  "historicalPartial": true,
+  "inputs": {
+    "people": 2,
+    "hours": 40,
+    "weeks": 48,
+    "salary": 100000
+  },
+  "expected": {
+    "annualHours": 3840,
+    "annualLaborCostUsd": "2400000/13",
+    "annualHoursAvailable": 960,
+    "annualLaborValueUsd": "600000/13",
+    "scores": [
+      83,
+      83,
+      67
+    ]
+  },
+  "syntheticAnswers": {
+    "industry": "Agriculture & farming",
+    "industryOther": "",
+    "size": "1–9",
+    "people": "2",
+    "hours": "40",
+    "rate": "",
+    "salary": "100000",
+    "basis": "annual",
+    "weeks": "48",
+    "owner": "3",
+    "decisions": "2",
+    "systems": "3",
+    "visibility": "2",
+    "growth": "2",
+    "process": "2",
+    "priority": "Both",
+    "businessDescription": "",
+    "businessChallenge": "",
+    "product": "3",
+    "customerData": "3",
+    "customerExperience": "3",
+    "revenueChannels": "3",
+    "growthBarrier": "5"
+  }
+}
