@@ -1,0 +1,61 @@
+{
+  "version": "BSG-05-INTEGRATED-SCOPE-v0.1.0",
+  "status": "prepared; paused pending BSG-06 and separate execution authorization",
+  "candidate": null,
+  "priorBackend": "4058154c418057026ac8a49a53ccbc9fc723b987",
+  "frozenContract": {
+    "commit": "a12c22d96b3b982ba8531ee58228ce197c4f6e9a",
+    "blob": "6276ba54102413576bb9a658eb5532140ad25342"
+  },
+  "register": {
+    "count": 112,
+    "negativeSubcases": 28,
+    "formalClosure": 0
+  },
+  "groups": [
+    {
+      "id": "IQ-01",
+      "controls": "F01–F03",
+      "scope": "Bind exact integrated commit, tree, runtime/test blobs, lockfile and predecessor diffs. Native build and dependency integrity; no inherited pass for changed source."
+    },
+    {
+      "id": "IQ-02",
+      "controls": "A03–A10,A14–A18,A24–A28,B09–B16,B20,B22,C12,C17",
+      "scope": "Native shared and Deno mocked service suites; independent closed envelopes, canonical capability/fingerprint, strict parsing and streaming bounds, timeout and cumulative deadline, ambiguous persistence, whole-output rejection and usage certainty. Mock all providers."
+    },
+    {
+      "id": "IQ-03",
+      "controls": "A09–A18,A23–A27,B09–B16,B20,B22,F04,G04,G07",
+      "scope": "Disposable PostgreSQL private Unix socket, no TCP, synthetic roles; original assessment migration then authority migration; exact README reproduction; separate service-role connections for 16+ concurrent submit/recover, single claim and usage row, actual denied anon/authenticated reads/writes/RPC, legacy/expired/mismatched fingerprint, deadline and terminal immutability, late finalization, scoped deletion and retention sweep; never access managed database."
+    },
+    {
+      "id": "IQ-04",
+      "controls": "C01–C17",
+      "scope": "Production deterministic differential against independent rational references, all 4096 pressure combinations, historical synthetic reconstructions, max/zero/rounding/basis and high-hours boundaries; distinguish display rounding."
+    },
+    {
+      "id": "IQ-05",
+      "controls": "A01,A21,B01–B22,E01–E15,G01–G03",
+      "scope": "Desktop 1440x900 and mobile 390x844 plus responsive transitions; real/sample journeys, back/edit/reset, connected synthetic transport, loading/fallback/zero success, stale and duplicate responses, correlation and recovery, long output and unsafe rendering, privacy and consultation no-send/clipboard, both optional context errors, keyboard/focus/status, manual desktop contrast and Axe. Attribute all external attempts with sanitized method/type/phase/path and blocked outcome; retain zero egress."
+    },
+    {
+      "id": "IQ-06",
+      "controls": "A19,A20,A28,D01–D13,B11,B19",
+      "scope": "Mechanical schema and validator reproduction, independent campaign overlay 38 fixtures/60 planned generations, 38 comparisons and rubric gates. No live inference without separate authorization; provider strict compatibility and semantic campaign remain gated."
+    },
+    {
+      "id": "IQ-07",
+      "controls": "F04–F10,G01,G04–G07,A11–A13,A24,A25,A27",
+      "scope": "Managed runtime qualification separately authorized: effective role grants, project and edge identity, gateway limits, configured secrets presence only, AI disabled, operational scheduler and retention, provider/backup claims, monitoring/rollback and smoke. No deployment or live database action in current scope."
+    }
+  ],
+  "executionRestrictions": {
+    "hostedRunsAuthorized": 0,
+    "incrementalExpenditure": 0,
+    "liveModel": false,
+    "liveDatabase": false,
+    "deployment": false,
+    "upstreamModification": false
+  },
+  "acceptance": "Each original control and negative subcase requires exact test evidence or explicit remaining blocker; separate reference, component, integrated and managed evidence. Management retains release authority."
+}

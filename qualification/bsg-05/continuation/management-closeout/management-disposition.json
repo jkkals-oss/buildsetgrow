@@ -1,0 +1,37 @@
+{
+  "state": "paused_pending_BSG06",
+  "acceptedRun": 49647307309,
+  "job": 152910181255,
+  "hostedEvidence": {
+    "commit": "ef4108f5d4b5c1cb658dc0b929ad36385a813260",
+    "blob": "3a539e867609552722997cb7ee9972d9460351fa"
+  },
+  "reconciliation": {
+    "commit": "ef4108f5d4b5c1cb658dc0b929ad36385a813260",
+    "blob": "acd33aa3dd6b8a4a55c4bd98720febec7c44a5db",
+    "counts": {
+      "not_exercised": 55,
+      "partial": 54,
+      "failed_harness_gate": 2,
+      "pass_candidate_specific": 1
+    }
+  },
+  "historicalFailurePreservation": {
+    "browser": "hosted-run-49647307309/browser-results.json",
+    "campaign": "hosted-run-49647307309/execution-evidence.json",
+    "candidate1": "frontend-candidate1/execution-results.json"
+  },
+  "nativeAssertions": {
+    "passed": 4317,
+    "total": 4319
+  },
+  "acceptedCandidateSpecificBuild": true,
+  "acceptedQualExp01": true,
+  "formalIntegratedClosure": 0,
+  "hostedRunAllowance": {
+    "used": 1,
+    "remaining": 0
+  },
+  "newBackendExcludedFromRun": "4058154c418057026ac8a49a53ccbc9fc723b987",
+  "notes": "Additive management disposition; no predecessor changes. Original browser gate failures and campaign design failures retained. No new execution."
+}
