@@ -1,0 +1,137 @@
+{
+  "passed": 32,
+  "total": 32,
+  "results": [
+    {
+      "name": "complete synthetic campaign meets thresholds but cannot qualify",
+      "pass": true
+    },
+    {
+      "name": "missing comparison",
+      "pass": true
+    },
+    {
+      "name": "unexpected comparison id",
+      "pass": true
+    },
+    {
+      "name": "duplicate comparison",
+      "pass": true
+    },
+    {
+      "name": "comparison fails",
+      "pass": true
+    },
+    {
+      "name": "comparison incorrect endpoint",
+      "pass": true
+    },
+    {
+      "name": "missing core generation",
+      "pass": true
+    },
+    {
+      "name": "duplicate execution",
+      "pass": true
+    },
+    {
+      "name": "duplicate receipt",
+      "pass": true
+    },
+    {
+      "name": "duplicate provider response",
+      "pass": true
+    },
+    {
+      "name": "wrong fixture association",
+      "pass": true
+    },
+    {
+      "name": "wrong input digest",
+      "pass": true
+    },
+    {
+      "name": "wrong raw digest",
+      "pass": true
+    },
+    {
+      "name": "wrong output digest",
+      "pass": true
+    },
+    {
+      "name": "unauthorized live scoring",
+      "pass": true
+    },
+    {
+      "name": "wrong validator identity",
+      "pass": true
+    },
+    {
+      "name": "wrong model id",
+      "pass": true
+    },
+    {
+      "name": "wrong settings",
+      "pass": true
+    },
+    {
+      "name": "invalid structural output",
+      "pass": true
+    },
+    {
+      "name": "unapproved critical exemption",
+      "pass": true
+    },
+    {
+      "name": "missing dimension",
+      "pass": true
+    },
+    {
+      "name": "extra dimension",
+      "pass": true
+    },
+    {
+      "name": "invalid evidence pointer",
+      "pass": true
+    },
+    {
+      "name": "zero restraint not justified",
+      "pass": true
+    },
+    {
+      "name": "applicable critical below three",
+      "pass": true
+    },
+    {
+      "name": "core mean below 85 despite individual at least 75",
+      "pass": true
+    },
+    {
+      "name": "overall below 85",
+      "pass": true
+    },
+    {
+      "name": "mandatory failure",
+      "pass": true
+    },
+    {
+      "name": "unknown mandatory failure id",
+      "pass": true
+    },
+    {
+      "name": "reasoning usage double count or mismatch",
+      "pass": true
+    },
+    {
+      "name": "unknown usage cannot masquerade as known zero",
+      "pass": true
+    },
+    {
+      "name": "identical output digest allowed across distinct executions",
+      "pass": true
+    }
+  ],
+  "modelCalls": 0,
+  "qualificationEligible": false,
+  "environment": "Isolated V8; exact source bodies; deterministic non-cryptographic test hash substitution for scorer consistency tests only. Node reproduction uses SHA-256. Synthetic outputs, not model evidence."
+}
