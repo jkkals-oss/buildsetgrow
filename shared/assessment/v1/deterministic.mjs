@@ -224,7 +224,7 @@ const industryProfiles = {
 }
 function recommendSolutions(answers,scores,annual) {
   const profile = industryProfiles[answers.industry] || industryProfiles.Other
-  const pressure = (title:string) => scores.find(s=>s.title===title)?.score || 0
+  const pressure = (title) => scores.find(s=>s.title===title)?.score || 0
   const candidates = []
   const add = (id,title,detail,reason,category,strength) => candidates.push({id,title,detail,reason,category,strength})
   const system=pressure('System friction'), owner=pressure('Owner dependency'), scale=pressure('Growth readiness')
