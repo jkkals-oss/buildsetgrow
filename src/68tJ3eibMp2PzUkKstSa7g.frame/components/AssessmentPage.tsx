@@ -28,7 +28,7 @@ const steps = [
 const empty: Record<string,string> = {industry:'',industryOther:'',size:'',people:'',hours:'',rate:'',salary:'',basis:'annual',weeks:'48',owner:'',decisions:'',systems:'',visibility:'',growth:'',process:''}
 const sample: Record<string,string> = {industry:'Construction & trades',industryOther:'',size:'10–25',people:'8',hours:'5',rate:'35',salary:'',basis:'hourly',weeks:'48',owner:'3',decisions:'2',systems:'3',visibility:'2',growth:'2',process:'3'}
 const laborFields = [
-  {key:'people',label:'# of People',min:0,max:10000,step:1},
+  {key:'people',label:'Number of People',min:0,max:10000,step:1},
   {key:'hours',label:'Administrative hours per person per week',min:0,max:168,step:0.5},
   {key:'weeks',label:'Working weeks per year',min:1,max:52,step:1}
 ]
