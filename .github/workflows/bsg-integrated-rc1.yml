@@ -15,7 +15,7 @@ jobs:
     if: >-
       github.run_attempt == 1 &&
       github.event.head_commit.message ==
-      'BSG-05: activate integrated RC1 qualification'
+      'BSG-05: activate corrected integrated RC1 qualification'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           git fetch --no-tags origin 04e916315413fded861d7229f67dd02cd4feeba1
           git worktree add --detach "$RUNNER_TEMP/rc1" 04e916315413fded861d7229f67dd02cd4feeba1
-          node qualification/bsg-05/continuation/integrated-rc1/verify.mjs "$RUNNER_TEMP/rc1"
+          node qualification/bsg-05/continuation/integrated-rc1/replacement/verify.mjs "$RUNNER_TEMP/rc1"
       - name: Shared contracts
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/rc1
@@ -53,33 +53,46 @@ jobs:
       - name: Independent corrective correlation
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
         run: node qualification/bsg-05/continuation/shared-execution/run-corrective.mjs "$RUNNER_TEMP/rc1"
-      - name: Install native tools
-        id: tools
+      - name: Install Deno
+        id: deno
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/testdeps"
-          npm install --prefix "$RUNNER_TEMP/testdeps" --no-audit --no-fund --no-save deno@2.9.9 pg@8.23.1 playwright-core@1.66.0 axe-core@4.14.1
-          echo "$RUNNER_TEMP/testdeps/node_modules/.bin" >> "$GITHUB_PATH"
-          echo "NODE_PATH=$RUNNER_TEMP/testdeps/node_modules" >> "$GITHUB_ENV"
-          sudo apt-get update -qq
-          sudo apt-get install -y postgresql
-          "$RUNNER_TEMP/testdeps/node_modules/.bin/playwright-core" install --with-deps chromium
-          BROWSER=$(node -e "console.log(require('$RUNNER_TEMP/testdeps/node_modules/playwright-core').chromium.executablePath())")
+          npm install --prefix "$RUNNER_TEMP/denodeps" --no-audit --no-fund --no-save deno@2.9.9
+          echo "$RUNNER_TEMP/denodeps/node_modules/.bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/denodeps/node_modules/.bin/deno" --version
+      - name: Install database tools
+        id: dbtools
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/dbdeps" --no-audit --no-fund --no-save pg@8.23.1
+          if ! find /usr/lib/postgresql -name initdb -type f 2>/dev/null | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install -y postgresql
+          fi
+          echo "NODE_PATH=$RUNNER_TEMP/dbdeps/node_modules" >> "$GITHUB_ENV"
+      - name: Install browser tools
+        id: browsertools
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/browserdeps" --no-audit --no-fund --no-save playwright-core@1.66.0 axe-core@4.14.1
+          "$RUNNER_TEMP/browserdeps/node_modules/.bin/playwright-core" install --with-deps chromium
+          BROWSER=$(node -e "console.log(require('$RUNNER_TEMP/browserdeps/node_modules/playwright-core').chromium.executablePath())")
           test -x "$BROWSER"
           sudo ln -sf "$BROWSER" /usr/bin/chromium
-          deno="$RUNNER_TEMP/testdeps/node_modules/.bin/deno"
-          "$deno" --version
           /usr/bin/chromium --version
+          echo "NODE_PATH=$RUNNER_TEMP/dbdeps/node_modules:$RUNNER_TEMP/browserdeps/node_modules" >> "$GITHUB_ENV"
       - name: Deno type check and lint
-        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.deno.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/rc1
         run: |
           set -e
           deno check supabase/functions/generate-assessment-recommendations/index.ts
           deno lint supabase/functions/generate-assessment-recommendations/{index.ts,service.mjs}
       - name: Mocked Deno service
-        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.deno.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/rc1
         run: deno test --allow-read=shared supabase/tests/service.test.mjs
       - name: Cumulative elapsed deadline
@@ -88,7 +101,7 @@ jobs:
         run: node supabase/tests/elapsed.mjs
       - name: Disposable PostgreSQL
         id: pg
-        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.dbtools.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/rc1
         run: |
           set -euo pipefail
@@ -126,20 +139,22 @@ jobs:
         working-directory: ${{ runner.temp }}/rc1
         run: VITE_ASSESSMENT_TRANSPORT=fixture npm run build -- --outDir "$RUNNER_TEMP/fixture6"
       - name: Default desktop and mobile
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.tools.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.browsertools.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/rc1
         run: |
           set -euo pipefail
           npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > "$RUNNER_TEMP/default-preview.log" 2>&1 &
           for i in {1..30}; do curl -fsS http://127.0.0.1:4173/assessment/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/assessment/ >/dev/null
           EVIDENCE_DIR="$RUNNER_TEMP/browser-default" node docs/bsg-06/browser.mjs
       - name: Connected desktop and mobile
-        if: ${{ !cancelled() && steps.fixture.outcome == 'success' && steps.integration.outcome == 'success' && steps.tools.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.fixture.outcome == 'success' && steps.integration.outcome == 'success' && steps.browsertools.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/rc1
         run: |
           set -euo pipefail
           npm run preview -- --host 127.0.0.1 --port 4174 --strictPort --outDir "$RUNNER_TEMP/fixture6" > "$RUNNER_TEMP/fixture-preview.log" 2>&1 &
           for i in {1..30}; do curl -fsS http://127.0.0.1:4174/assessment/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4174/assessment/ >/dev/null
           EVIDENCE_DIR="$RUNNER_TEMP/browser-connected" node docs/bsg-06/connected.mjs /tmp/bsgsix
       - name: Emit browser evidence
         if: always()

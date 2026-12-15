@@ -1,0 +1,1 @@
+Replacement infrastructure only. Authoritative commit object and recursive tree independently checked; 95 original entries matched, full 113 blob/25 tree inventory now enforced. Separate tooling gates; no application edits. One replacement run, standard runner, logs only. Original activation commit and failed run retained. IQ-06/07 gated.
