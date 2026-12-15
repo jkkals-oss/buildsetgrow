@@ -1,0 +1,82 @@
+name: IQ-06 isolated first assignment
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        required: true
+        type: choice
+        description: Offline verification or separately approved first assignment
+        default: offline
+        options: [offline, 'QF-01#1']
+permissions:
+  contents: read
+concurrency:
+  group: iq06-first-assignment
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'jkkals-oss/buildsetgrow' && github.ref == 'refs/heads/preparation/iq-06-hosted'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 04e916315413fded861d7229f67dd02cd4feeba1
+          fetch-depth: 0
+          path: frozen
+          persist-credentials: false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: a4fe748d2458203e37c07a8d12df962115fc2080
+          path: qualification-source
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - name: Frozen offline verification
+        env:
+          OPERATION: ${{ inputs.operation }}
+        run: |
+          node iq06/offline.mjs frozen qualification-source "$OPERATION"
+          python3 -IB iq06/check.py
+      - name: Require original archive and approved offline preparation
+        if: inputs.operation == 'QF-01#1'
+        env:
+          APPROVED_SHA: ${{ vars.IQ06_APPROVED_SHA }}
+        run: python3 -IB iq06/gate.py
+
+  first:
+    needs: prepare
+    if: >-
+      needs.prepare.result == 'success' && inputs.operation == 'QF-01#1' &&
+      github.run_attempt == '1' && vars.IQ06_APPROVED_SHA == github.sha &&
+      vars.IQ06_ACTIVATION == 'APPROVE-QF-01-ONLY' &&
+      github.ref == 'refs/heads/preparation/iq-06-hosted'
+    runs-on: ubuntu-24.04
+    environment: iq06-protected
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: iq06
+      - name: Authenticated model preflight and QF-01 first generation only
+        env:
+          APPROVED_SHA: ${{ vars.IQ06_APPROVED_SHA }}
+          OPENAI_API_KEY: ${{ secrets.IQ06_OPENAI_API_KEY }}
+        run: python3 -IB iq06/execute.py
+      - name: Retain only encrypted synthetic evidence
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: IQ06-QF01-1-${{ github.run_id }}
+          path: ${{ runner.temp }}/IQ06-QF01-1.cms
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

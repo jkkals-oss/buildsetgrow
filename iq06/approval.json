@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "run_number": null,
+  "archive_sha256": null,
+  "recipient_sha256": null,
+  "request_sha256": null,
+  "model": null,
+  "observed_usd": null,
+  "maximum_call_usd": null,
+  "input_usd_per_million": null,
+  "output_usd_per_million": null
+}
