@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { Wordmark } from './ui'
 import './assessment.css'
 
-const industries = ['Construction & trades','Manufacturing','Wine & agriculture','Distribution & wholesale','Professional services','Retail & hospitality','Other']
+const industries = ["Accounting & financial services","Agriculture & farming","Automotive & repair","Construction & trades","Consumer goods","Distribution & wholesale","Education & training","Energy & utilities","Events & entertainment","Food & beverage","Healthcare & wellness","Hospitality & tourism","Insurance","Legal services","Manufacturing","Marketing & advertising","Media & publishing","Nonprofit organizations","Professional & business services","Real estate & property management","Retail & e-commerce","Technology & software","Transportation & logistics","Wine & spirits","Other"]
 const sizes = ['1–9','10–25','26–50','51–100','101+']
 const questions = [
   {key:'owner', label:'Could your business run for two weeks without your involvement?', options:['Yes, with minimal disruption','Mostly, with a few check-ins','Only with frequent involvement','No, work would regularly stall']},
@@ -25,8 +25,8 @@ const steps = [
   {name:'Systems and visibility',title:'How connected are your systems?',intro:'Consider the tools, spreadsheets and processes your team uses every day.'},
   {name:'Growth readiness',title:'What happens as you grow?',intro:'Imagine taking on significantly more customers or work over the next year.'}
 ]
-const empty: Record<string,string> = {industry:'',size:'',people:'',hours:'',rate:'',weeks:'48',owner:'',decisions:'',systems:'',visibility:'',growth:'',process:''}
-const sample: Record<string,string> = {industry:'Construction & trades',size:'10–25',people:'8',hours:'5',rate:'35',weeks:'48',owner:'3',decisions:'2',systems:'3',visibility:'2',growth:'2',process:'3'}
+const empty: Record<string,string> = {industry:'',industryOther:'',size:'',people:'',hours:'',rate:'',weeks:'48',owner:'',decisions:'',systems:'',visibility:'',growth:'',process:''}
+const sample: Record<string,string> = {industry:'Construction & trades',industryOther:'',size:'10–25',people:'8',hours:'5',rate:'35',weeks:'48',owner:'3',decisions:'2',systems:'3',visibility:'2',growth:'2',process:'3'}
 const laborFields = [
   {key:'people',label:'People doing this work',min:0,max:10000,step:1},
   {key:'hours',label:'Hours per person each week',min:0,max:168,step:0.5},
@@ -56,10 +56,10 @@ export function AssessmentPage() {
     heading.current?.focus({preventScroll:true})
     heading.current?.scrollIntoView({block:'nearest'})
   }, [step])
-  const change = (key:string,value:string) => {setAnswers(a=>({...a,[key]:value}));setError('')}
+  const change = (key:string,value:string) => {setAnswers(a=>({...a,[key]:value,...(key==='industry' && value!=='Other'?{industryOther:''}:{})}));setError('')}
   const go = (next:number) => {setError('');setStep(next)}
   const valid = (i:number) => {
-    if (i===0) return industries.includes(answers.industry) && sizes.includes(answers.size)
+    if (i===0) return industries.includes(answers.industry) && sizes.includes(answers.size) && (answers.industry!=='Other' || (answers.industryOther.trim().length>0 && answers.industryOther.trim().length<=120))
     if (i===1) return laborFields.every(f=>{const n=Number(answers[f.key]);return answers[f.key].trim()!=='' && Number.isFinite(n) && n>=f.min && n<=f.max && Number.isInteger((n-f.min)/f.step)})
     return questions.slice((i-2)*2,(i-1)*2).every(q=>['0','1','2','3'].includes(answers[q.key]))
   }
@@ -96,6 +96,7 @@ export function AssessmentPage() {
                 <div className="ba-fields">
                   <label>Industry<select value={answers.industry} onChange={e=>change('industry',e.target.value)} required><option value="">Choose an industry</option>{industries.map(v=><option key={v}>{v}</option>)}</select></label>
                   <label>Team size<select value={answers.size} onChange={e=>change('size',e.target.value)} required><option value="">Choose team size</option>{sizes.map(v=><option key={v}>{v}</option>)}</select></label>
+                  {answers.industry==='Other' && <label className="ba-industry-other">Specify your industry<input type="text" value={answers.industryOther} onChange={e=>change('industryOther',e.target.value)} maxLength={120} placeholder="Enter your industry" required/></label>}
                 </div>
                 <button className="ba-link" type="button" onClick={()=>{setAnswers({...sample});go(1)}}>Try with fictional sample data</button>
               </>}
@@ -105,7 +106,7 @@ export function AssessmentPage() {
               <div className="ba-actions">{step>0&&<button className="ba-btn ba-secondary" type="button" onClick={()=>go(step-1)}>Back</button>}<button className="ba-btn" type="submit">{step===4?'See my results':'Continue'} <ArrowRight size={16}/></button></div>
             </form> : <section aria-label="Illustrative results">
               <p className="ba-kicker">Your assessment · Illustrative</p><h2 ref={heading} tabIndex={-1}>Where to focus first.</h2>
-              <p className="ba-intro">{scores[0].score===0?'Your answers indicate low reported pressure across the three operational areas.':'For this '+answers.industry.toLowerCase()+' business, '+scores[0].title.toLowerCase()+' is the highest-scoring pressure area in the prototype.'}</p>
+              <p className="ba-intro">{scores[0].score===0?'Your answers indicate low reported pressure across the three operational areas.':'For this '+(answers.industry==='Other'?answers.industryOther.trim():answers.industry).toLowerCase()+' business, '+scores[0].title.toLowerCase()+' is the highest-scoring pressure area in the prototype.'}</p>
               <div className="ba-fields ba-metrics"><div className="ba-metric"><span>Annual time currently spent</span><strong>{number(annual)} hrs</strong><small>Based on your estimates of repeated administrative work.</small></div><div className="ba-metric"><span>Annual labor-cost equivalent</span><strong>{money(cost)}</strong><small>Value of that time, not a forecast of cash savings.</small></div></div>
               <div className="ba-metric"><span>Illustrative opportunity · 25% time reduction</span><strong>{money(cost*.25)}</strong><small>{number(annual*.25)} hours per year potentially made available in this hypothetical scenario. The 25% assumption is not a measured efficiency gain.</small></div>
               <h3>Operational pressure</h3><small>Higher scores indicate more reported friction. These are unvalidated prototype scores, not industry benchmarks.</small>
