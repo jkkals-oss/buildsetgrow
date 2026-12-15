@@ -214,7 +214,7 @@ export function service(
       });
     };
     const execute = async () => {
-      if (ingress !== true) return fail(503, "INGRESS_DISABLED");
+      if (ingress !== true) return fail(503, "SERVICE_UNAVAILABLE");
       const origin = req.headers.get("origin");
       if (origin !== null) {
         if (
