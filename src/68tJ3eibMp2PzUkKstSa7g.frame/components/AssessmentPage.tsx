@@ -89,8 +89,8 @@ const steps = [
   {name:'Scalability',title:'What happens as you grow?',intro:'Imagine taking on significantly more customers or work over the next year.'},
   {name:'Revenue and growth',title:'Where could your business grow next?',intro:'Think about new products, services, revenue channels and customer experiences — even if you have not started building them.'}
 ]
-const empty: Record<string,string> = {industry:'',industryOther:'',size:'',people:'',hours:'',rate:'',salary:'',basis:'annual',weeks:'48',owner:'',decisions:'',systems:'',visibility:'',growth:'',process:'',priority:'',product:'',customerData:'',customerExperience:'',revenueChannels:'',growthBarrier:''}
-const sample: Record<string,string> = {industry:'Construction & trades',industryOther:'',size:'10–25',people:'8',hours:'5',rate:'35',salary:'',basis:'hourly',weeks:'48',owner:'3',decisions:'2',systems:'3',visibility:'2',growth:'2',process:'3',priority:'Both',product:'0',customerData:'2',customerExperience:'1',revenueChannels:'2',growthBarrier:'0'}
+const empty: Record<string,string> = {industry:'',industryOther:'',size:'',people:'',hours:'',rate:'',salary:'',basis:'annual',weeks:'48',owner:'',decisions:'',systems:'',visibility:'',growth:'',process:'',priority:'',businessDescription:'',businessChallenge:'',product:'',customerData:'',customerExperience:'',revenueChannels:'',growthBarrier:''}
+const sample: Record<string,string> = {industry:'Construction & trades',industryOther:'',size:'10–25',people:'8',hours:'5',rate:'35',salary:'',basis:'hourly',weeks:'48',owner:'3',decisions:'2',systems:'3',visibility:'2',growth:'2',process:'3',priority:'Both',businessDescription:'A small construction contractor coordinating field crews and client projects.',businessChallenge:'Reduce manual scheduling and improve client updates.',product:'0',customerData:'2',customerExperience:'1',revenueChannels:'2',growthBarrier:'0'}
 const laborFields = [
   {key:'people',label:'Number of People',min:0,max:10000,step:1},
   {key:'hours',label:'Repetitive operational hours per person per week',min:0,max:168,step:0.5},
@@ -233,10 +233,10 @@ function recommendSolutions(answers:Record<string,string>, scores:{title:string;
   const pressure = (title:string) => scores.find(s=>s.title===title)?.score || 0
   const candidates:Solution[] = []
   const add = (id:string,title:string,detail:string,reason:string,category:Solution['category'],strength:number) => candidates.push({id,title,detail,reason,category,strength})
-  if (pressure('System friction')>0) add('connected','Connected operations platform', 'Connect '+profile.operations+' into a shared operational view, integrating existing tools where practical.', 'System friction · '+pressure('System friction')+'/100', 'operations',pressure('System friction'))
-  if (pressure('Owner dependency')>0) add('workflow','Intelligent workflow and decision support','Build shared task ownership, approval rules and escalation workflows around '+profile.operations+'.','Owner dependency · '+pressure('Owner dependency')+'/100','operations',pressure('Owner dependency'))
-  if (pressure('Growth readiness')>0) add('scale','Scalable workflow platform','Standardize and streamline repeatable processes across '+profile.operations+'.','Growth readiness pressure · '+pressure('Growth readiness')+'/100','operations',pressure('Growth readiness'))
-  if (annual>0) add('automation','Operational automation','Identify repetitive handoffs in '+profile.operations+' and automate appropriate tasks.','Reported repetitive operational work','operations',45)
+  const system=pressure('System friction'), owner=pressure('Owner dependency'), scale=pressure('Growth readiness')
+  const reasons=[system>0?'System friction · '+system+'/100':'',owner>0?'Owner dependency · '+owner+'/100':'',scale>0?'Growth readiness pressure · '+scale+'/100':'',annual>0?'Reported repetitive operational work':''].filter(Boolean)
+  if (reasons.length) add('connected',system>0?'Connected operations platform':owner>0?'Intelligent workflow and decision support':scale>0?'Scalable workflow platform':'Operational automation',
+    (system>0?'Connect '+profile.operations+' into a shared operational view, integrating existing tools where practical. ':'Streamline recurring work across '+profile.operations+'. ')+(owner>0?'Add task ownership, approval rules and escalation workflows to reduce owner dependency. ':'')+(scale>0?'Standardize repeatable workflows to support increased demand. ':'')+(annual>0?'Identify appropriate repetitive handoffs to automate.':''),reasons.join(' · '),'operations',Math.max(system,owner,scale,annual>0?45:0))
   if (['1','2'].includes(answers.customerData)) add('sales','Customer and sales intelligence','Connect '+profile.customers+' to surface relevant commercial opportunities.','Customer data opportunity','growth',answers.customerData==='2'?90:65)
   if (['0','1'].includes(answers.product)) add('product','New digital products and services','Explore '+profile.products+' as possible offerings, shaped around customer needs.','Reported interest in new products or services','growth',answers.product==='0'?95:60)
   if (['0','1'].includes(answers.customerExperience)) add('experience','Customer-facing digital experiences','Explore improvements to '+profile.products+' to reduce customer friction.','Customer experience opportunity','growth',answers.customerExperience==='0'?85:55)
@@ -249,6 +249,8 @@ function recommendSolutions(answers:Record<string,string>, scores:{title:string;
   const picked:Solution[]=[]
   const take=(c:Solution|undefined)=>{if(c&&!picked.some(p=>p.id===c.id||(['product','experience','channels'].includes(p.id)&&['product','experience','channels'].includes(c.id))))picked.push(c)}
   take(first[0]);take(second[0])
+  // Reserve a distinct digital-product concept when commercial interest is expressed.
+  take(commercial.find(c=>['product','experience','channels'].includes(c.id)))
   const remaining=[...first,...second].filter(c=>!picked.some(p=>p.id===c.id))
   if(answers.priority==='Both'||answers.priority==='Not sure yet') remaining.sort((a,b)=>b.strength-a.strength)
   for(const c of remaining){if(picked.length>=3)break;take(c)}
@@ -307,6 +309,15 @@ export function AssessmentPage() {
   const scores = domains.map((d,i)=>({...d,i,score:Math.round(d.keys.reduce((sum,k)=>sum+Number(answers[k]),0)/6*100)})).sort((a,b)=>b.score-a.score||a.i-b.i)
   const growthOpportunities = growthQuestions.filter(q=>q.rec && (q.key==='customerData'?['1','2'].includes(answers[q.key]):['0','1'].includes(answers[q.key])))
   const solutions = recommendSolutions(answers,scores,annual)
+  const highest = scores.filter(d=>d.score===scores[0].score).map(d=>d.title.toLowerCase())
+  const approach = [
+    'Start with one focused capability that fits your existing systems and available development resources; expand from there.',
+    'Prioritize a narrowly scoped solution that reduces manual handoffs and requires minimal ongoing effort from your team.',
+    'Start by clarifying the customer problem and commercial opportunity before committing to a larger product build.',
+    'Start with a focused, budget-conscious solution addressing the highest-value opportunity. Reuse existing systems where practical and expand only as value is demonstrated.',
+    'Choose a focused first release with a clear business outcome, then expand as needed.',
+    'Clarify the main constraint and select a manageable first release before committing to broader implementation.'
+  ][Number(answers.growthBarrier)]
   const barrier = growthQuestions.find(q=>q.key==='growthBarrier')?.options[Number(answers.growthBarrier)]
   return (
     <div className="bsg-assessment">
@@ -331,6 +342,10 @@ export function AssessmentPage() {
                   <label>Team size<select value={answers.size} onChange={e=>change('size',e.target.value)} required><option value="">Choose team size</option>{sizes.map(v=><option key={v}>{v}</option>)}</select></label>
                   {answers.industry==='Other' && <label className="ba-industry-other">Specify your industry<input type="text" value={answers.industryOther} onChange={e=>change('industryOther',e.target.value)} maxLength={120} placeholder="Enter your industry" required/></label>}
                 </div>
+                <div className="ba-fields ba-context">
+                  <label className="ba-industry-other">What does your business do? (Optional)<textarea rows={3} maxLength={500} value={answers.businessDescription} onChange={e=>change('businessDescription',e.target.value)} placeholder="e.g. We grow and distribute specialty grapes to wineries."/><small>Describe your products, services or customers. Do not include confidential or identifying information.</small></label>
+                  <label className="ba-industry-other">What is one challenge or opportunity you would like to address? (Optional)<textarea rows={3} maxLength={500} value={answers.businessChallenge} onChange={e=>change('businessChallenge',e.target.value)} placeholder="e.g. We want to offer buyers an online ordering experience."/></label>
+                </div>
                 <fieldset className="ba-priority"><legend>What is your primary business priority?</legend><div className="ba-choices">{priorities.map(v=><label key={v} className={'ba-choice'+(answers.priority===v?' ba-selected':'')}><input type="radio" name="priority" checked={answers.priority===v} onChange={()=>change('priority',v)}/><span>{v}</span></label>)}</div></fieldset>
                 <button className="ba-link" type="button" onClick={()=>{setAnswers({...sample});setIsSample(true);go(1)}}>Try with fictional sample data</button>
               </>}
@@ -340,7 +355,7 @@ export function AssessmentPage() {
               <div className="ba-actions">{step>0&&<button className="ba-btn ba-secondary" type="button" onClick={()=>go(step-1)}>Back</button>}<button className="ba-btn" type="submit">{step===steps.length-1?'See my results':'Continue'} <ArrowRight size={16}/></button></div>
             </form> : <section aria-label="Assessment results">
               <p className="ba-kicker">Your assessment{isSample?' · Sample data':''}</p><h2 ref={heading} tabIndex={-1}>Where to focus first.</h2>
-              <p className="ba-intro">{scores[0].score===0?'Your answers indicate low reported pressure across the three operational areas.':'For this '+(answers.industry==='Other'?answers.industryOther.trim():answers.industry).toLowerCase()+' business, '+scores[0].title.toLowerCase()+' is the highest-scoring pressure area based on your answers.'}</p>
+              <p className="ba-intro">{scores[0].score===0?'Your answers indicate low reported pressure across the three operational areas.':'For this '+(answers.industry==='Other'?answers.industryOther.trim():answers.industry).toLowerCase()+' business, '+(highest.length>1?highest.join(' and ')+' are tied for the highest pressure score.':highest[0]+' is the highest-scoring pressure area based on your answers.')}</p>
               <p className="ba-note">Your stated priority: {answers.priority}</p>
               <h3>Reduce costs</h3>
               <div className="ba-fields ba-metrics"><div className="ba-metric"><span>Annual repetitive operational hours</span><strong>{number(annual)} hrs</strong><small>Based on your estimates of repetitive operational work.</small></div><div className="ba-metric"><span>Annual cost of repetitive work</span><strong>{money(cost)}</strong><small>Value of that time, not a forecast of cash savings.</small></div></div>
@@ -358,6 +373,8 @@ export function AssessmentPage() {
                 <h3 id="ba-solutions-title">Turn your opportunities into business solutions.</h3>
                 <p className="ba-intro">{solutions.length?'Based on your answers, these are possible solutions we could design and build around your business.':'Your answers did not identify a specific solution to prioritize. We can explore your business goals together if you would like.'}</p>
                 {solutions.map((solution,i)=><article className="ba-solution" key={solution.id}><span className="ba-solution-index" aria-hidden="true">0{i+1}</span><div><h4>{solution.title}</h4><p>{solution.detail}</p><small>Addresses: {solution.reason}</small></div></article>)}
+                {(answers.businessDescription.trim()||answers.businessChallenge.trim())&&<div className="ba-metric ba-context-summary"><h4>Your business context</h4>{answers.businessDescription.trim()&&<p>{answers.businessDescription.trim()}</p>}{answers.businessChallenge.trim()&&<p>Stated challenge: {answers.businessChallenge.trim()}</p>}<small>These details provide context for a conversation. The recommendations above currently use your industry and structured answers.</small></div>}
+                {approach&&<article className="ba-rec"><h4>Recommended implementation approach</h4><p>{approach}</p><small>Based on your reported growth barrier: {barrier}.</small></article>}
                 <p className="ba-note">These are possible starting points, not a prescribed implementation or guaranteed outcome. We build around your existing business and systems.</p>
                 <h3>We build around your business.</h3>
                 <p className="ba-intro">Choose how much support you need, from designing and building a solution to embedding it in your operations and evolving it as you grow.</p>
