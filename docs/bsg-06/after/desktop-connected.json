@@ -1,0 +1,395 @@
+{
+  "name": "desktop",
+  "mode": "connected",
+  "checks": [
+    {
+      "label": "sample isolated",
+      "pass": true
+    },
+    {
+      "label": "decline disclosure",
+      "pass": true
+    },
+    {
+      "label": "declined submission isolated",
+      "pass": true
+    },
+    {
+      "label": "recover disclosure",
+      "pass": true
+    },
+    {
+      "label": "recover submit terminal RPC",
+      "pass": true
+    },
+    {
+      "label": "ambiguous save",
+      "pass": true
+    },
+    {
+      "label": "recover same immutable request",
+      "pass": true
+    },
+    {
+      "label": "recover recover terminal RPC",
+      "pass": true
+    },
+    {
+      "label": "recovered snapshot without re-generation",
+      "pass": true
+    },
+    {
+      "label": "recovered axe",
+      "pass": true,
+      "detail": {
+        "violations": [],
+        "incomplete": [
+          {
+            "rule": "color-contrast",
+            "selectors": [
+              [
+                "p:nth-child(5)"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "no context or model prose in summary",
+      "pass": true
+    },
+    {
+      "label": "mismatch disclosure",
+      "pass": true
+    },
+    {
+      "label": "mismatch submit terminal RPC",
+      "pass": true
+    },
+    {
+      "label": "mismatch deterministic fallback",
+      "pass": true
+    },
+    {
+      "label": "invalid disclosure",
+      "pass": true
+    },
+    {
+      "label": "invalid submit terminal RPC",
+      "pass": true
+    },
+    {
+      "label": "invalid deterministic fallback",
+      "pass": true
+    },
+    {
+      "label": "exact transmission sequence",
+      "pass": true
+    },
+    {
+      "label": "zero external requests",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "label": "zero unapproved transmissions",
+      "pass": true
+    },
+    {
+      "label": "zero blocked requests",
+      "pass": true
+    }
+  ],
+  "requests": [
+    {
+      "phase": "connected sample",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "document",
+      "component": "site",
+      "category": "navigation",
+      "outcome": "local"
+    },
+    {
+      "phase": "connected sample",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "script",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "connected sample",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "connected sample",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "font",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "connected sample",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "font",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "connected sample",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "font",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "connected sample",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "other",
+      "component": "favicon",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "recover",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "document",
+      "component": "site",
+      "category": "navigation",
+      "outcome": "local"
+    },
+    {
+      "phase": "recover",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "script",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "recover",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "recover",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "other",
+      "component": "favicon",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "recover",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "font",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "recover",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "font",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "recover",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "font",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "recover",
+      "origin": "http://127.0.0.1:4174",
+      "method": "POST",
+      "type": "fetch",
+      "component": "assessmentLifecycle",
+      "category": "assessment fixture",
+      "outcome": "intercepted fixture"
+    },
+    {
+      "phase": "recover",
+      "origin": "http://127.0.0.1:4174",
+      "method": "POST",
+      "type": "fetch",
+      "component": "assessmentLifecycle",
+      "category": "assessment fixture",
+      "outcome": "intercepted fixture"
+    },
+    {
+      "phase": "mismatch",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "document",
+      "component": "site",
+      "category": "navigation",
+      "outcome": "local"
+    },
+    {
+      "phase": "mismatch",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "script",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "mismatch",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "mismatch",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "font",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "mismatch",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "font",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "mismatch",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "font",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "mismatch",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "other",
+      "component": "favicon",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "mismatch",
+      "origin": "http://127.0.0.1:4174",
+      "method": "POST",
+      "type": "fetch",
+      "component": "assessmentLifecycle",
+      "category": "assessment fixture",
+      "outcome": "intercepted fixture"
+    },
+    {
+      "phase": "invalid",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "document",
+      "component": "site",
+      "category": "navigation",
+      "outcome": "local"
+    },
+    {
+      "phase": "invalid",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "script",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "invalid",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "invalid",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "font",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "invalid",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "font",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "invalid",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "font",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "invalid",
+      "origin": "http://127.0.0.1:4174",
+      "method": "GET",
+      "type": "other",
+      "component": "favicon",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "invalid",
+      "origin": "http://127.0.0.1:4174",
+      "method": "POST",
+      "type": "fetch",
+      "component": "assessmentLifecycle",
+      "category": "assessment fixture",
+      "outcome": "intercepted fixture"
+    }
+  ],
+  "violations": []
+}

@@ -1,0 +1,442 @@
+{
+  "name": "mobile",
+  "mode": "before",
+  "checks": [
+    {
+      "label": "home CTA",
+      "pass": true
+    },
+    {
+      "label": "privacy",
+      "pass": true
+    },
+    {
+      "label": "Tab to challenge",
+      "pass": true
+    },
+    {
+      "label": "reverse Tab",
+      "pass": true
+    },
+    {
+      "label": "businessDescription invalid",
+      "pass": true
+    },
+    {
+      "label": "businessDescription linked error",
+      "pass": true
+    },
+    {
+      "label": "businessDescription focus",
+      "pass": true
+    },
+    {
+      "label": "businessDescription announcement",
+      "pass": true
+    },
+    {
+      "label": "businessDescription corrected",
+      "pass": true
+    },
+    {
+      "label": "businessChallenge invalid",
+      "pass": true
+    },
+    {
+      "label": "businessChallenge linked error",
+      "pass": true
+    },
+    {
+      "label": "businessChallenge focus",
+      "pass": true
+    },
+    {
+      "label": "businessChallenge announcement",
+      "pass": true
+    },
+    {
+      "label": "businessChallenge corrected",
+      "pass": true
+    },
+    {
+      "label": "valid boundary, heading focus",
+      "pass": true
+    },
+    {
+      "label": "fictional label",
+      "pass": true
+    },
+    {
+      "label": "fallback",
+      "pass": true
+    },
+    {
+      "label": "sample results axe",
+      "pass": true,
+      "detail": {
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "label": "optional structured summary",
+      "pass": true
+    },
+    {
+      "label": "free text excluded",
+      "pass": true
+    },
+    {
+      "label": "contact navigation without handoff",
+      "pass": true
+    },
+    {
+      "label": "reset after navigation",
+      "pass": true
+    },
+    {
+      "label": "zero external requests",
+      "pass": false,
+      "detail": 8
+    },
+    {
+      "label": "zero unapproved transmissions",
+      "pass": true
+    },
+    {
+      "label": "zero blocked requests",
+      "pass": false
+    },
+    {
+      "label": "axe initiator trace",
+      "pass": true
+    }
+  ],
+  "requests": [
+    {
+      "phase": "home",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "document",
+      "component": "site",
+      "category": "navigation",
+      "outcome": "local"
+    },
+    {
+      "phase": "home",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "script",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "home",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "home",
+      "origin": "https://fonts.googleapis.com",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "prototype/index.css",
+      "category": "static resource",
+      "outcome": "blocked"
+    },
+    {
+      "phase": "home",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "other",
+      "component": "favicon",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "home",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "document",
+      "component": "site",
+      "category": "navigation",
+      "outcome": "local"
+    },
+    {
+      "phase": "home",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "script",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "home",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "home",
+      "origin": "https://fonts.googleapis.com",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "prototype/index.css",
+      "category": "static resource",
+      "outcome": "blocked"
+    },
+    {
+      "phase": "home",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "other",
+      "component": "favicon",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "privacy",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "document",
+      "component": "site",
+      "category": "navigation",
+      "outcome": "local"
+    },
+    {
+      "phase": "privacy",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "script",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "privacy",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "privacy",
+      "origin": "https://fonts.googleapis.com",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "prototype/index.css",
+      "category": "static resource",
+      "outcome": "blocked"
+    },
+    {
+      "phase": "privacy",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "other",
+      "component": "favicon",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "optional context",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "document",
+      "component": "site",
+      "category": "navigation",
+      "outcome": "local"
+    },
+    {
+      "phase": "optional context",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "script",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "optional context",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "optional context",
+      "origin": "https://fonts.googleapis.com",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "prototype/index.css",
+      "category": "static resource",
+      "outcome": "blocked"
+    },
+    {
+      "phase": "optional context",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "other",
+      "component": "favicon",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "sample",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "document",
+      "component": "site",
+      "category": "navigation",
+      "outcome": "local"
+    },
+    {
+      "phase": "sample",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "script",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "sample",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "sample",
+      "origin": "https://fonts.googleapis.com",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "prototype/index.css",
+      "category": "static resource",
+      "outcome": "blocked"
+    },
+    {
+      "phase": "sample",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "other",
+      "component": "favicon",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "axe",
+      "origin": "https://fonts.googleapis.com",
+      "method": "GET",
+      "type": "xhr",
+      "component": "axe CSS inspection of prototype/index.css",
+      "category": "static resource",
+      "outcome": "blocked"
+    },
+    {
+      "phase": "consultation",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "document",
+      "component": "site",
+      "category": "navigation",
+      "outcome": "local"
+    },
+    {
+      "phase": "consultation",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "script",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "consultation",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "consultation",
+      "origin": "https://fonts.googleapis.com",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "prototype/index.css",
+      "category": "static resource",
+      "outcome": "blocked"
+    },
+    {
+      "phase": "consultation",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "other",
+      "component": "favicon",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "return",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "document",
+      "component": "site",
+      "category": "navigation",
+      "outcome": "local"
+    },
+    {
+      "phase": "return",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "script",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "return",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "site",
+      "category": "static resource",
+      "outcome": "local"
+    },
+    {
+      "phase": "return",
+      "origin": "https://fonts.googleapis.com",
+      "method": "GET",
+      "type": "stylesheet",
+      "component": "prototype/index.css",
+      "category": "static resource",
+      "outcome": "blocked"
+    },
+    {
+      "phase": "return",
+      "origin": "http://127.0.0.1:4175",
+      "method": "GET",
+      "type": "other",
+      "component": "favicon",
+      "category": "static resource",
+      "outcome": "local"
+    }
+  ],
+  "violations": []
+}
