@@ -1,0 +1,29 @@
+IQ-07B local execution record
+Source 04e916315413fded861d7229f67dd02cd4feeba1
+Debian x86_64, PostgreSQL 17.12-1.pgdg13+1, pg_cron 1.6.8-2.pgdg13+1, SQL extension 1.6.
+PGDG archive SHA256
+659c0e1215850be6b2f02862acadbd0f0acb738ef26d16915d07a6de536bb020  postgres.deb
+43018235671992c9f3693b73c66c8b07ebc0fdc9d0ce158153198f759280a845  cron.deb
+Disposable Unix socket only. No managed execution. No actual provider.
+Original IQ-07 rehearsal passed rollback, commit, synthetic history, disabled smoke,
+configuration guard, monitoring, emergency disablement, scoped deletion and purge.
+14 source files verified. Offline Deno type check, prompt and routing passed.
+Native authority includes 16 concurrent service_role submissions, one claim,
+and 28 denied anon/authenticated operations. Integration uses direct SQL with mocks.
+Only disposable fixtures turn on a local config flag. Final config checked disabled.
+Contact row, ACL, RLS and policy compared before and after.
+Additional four retention role access attempts denied (SQLSTATE 42501).
+Real scheduled worker removed one expired parent and its usage child, and one
+expired counter. One recent record per table survived. No extension in managed DB.
+Final local.sh output (temporary socket line omitted)
+waiting for server to start.... done
+server started
+PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+rollback passed with contact data and ACL preserved
+commit passed with contact data and ACL preserved
+authority suite passed
+integrated handler and service-role RPC passed
+scheduled worker passed { parents: '1', children: '1', events: '1', survivor: 'recent' }
+unschedule, role removal, disabled state and contact preservation passed
+waiting for server to shut down.... done
+server stopped
