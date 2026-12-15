@@ -1,0 +1,35 @@
+{
+  "id": "QUAL-BE-06",
+  "classification": "unapproved public response-contract deviation; local release-critical",
+  "candidate": "b81269d1db2b478e485da52dda8bd3120a71d5f8",
+  "run": 49663905543,
+  "job": 152969648029,
+  "contractBlob": "6276ba54102413576bb9a658eb5532140ad25342",
+  "contractLine": 50,
+  "serviceBlob": "de6cc630f3b2493c3629a0f21d010930f3160f0b",
+  "serviceLine": 217,
+  "expected": {
+    "contractVersion": "0.1.2",
+    "error": {
+      "code": "SERVICE_UNAVAILABLE"
+    }
+  },
+  "actual": {
+    "contractVersion": "0.1.2",
+    "error": {
+      "code": "INGRESS_DISABLED"
+    }
+  },
+  "firstCase": {
+    "method": "POST",
+    "origin": null,
+    "status503": "passed",
+    "noStore": "passed",
+    "exactEnvelope": "failed"
+  },
+  "remainingCases": 8,
+  "finalCounters": "not reached: body pulls, RPC, provider",
+  "frontend": "Both 503 codes generic persistence unknown/intelligence unavailable; no distinct consumer behavior.",
+  "recommendation": "Change only public ingress-denial code to SERVICE_UNAVAILABLE; retain no-store 503 and early gate. Alternatively explicit Management contract successor approval and reconciliation. Do not weaken probe. Rerun only when authorized, include all nine cases and zero side effects per case plus successor accessibility.",
+  "status": "open"
+}

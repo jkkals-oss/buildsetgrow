@@ -1,0 +1,313 @@
+{
+  "candidate": "b81269d1db2b478e485da52dda8bd3120a71d5f8",
+  "tree": "be47f0714e74b10ec50ec0a11e04511376eaced1",
+  "activation": "a85ad2807cd8b8a20e0dc3cbb9ce4706c3b01849",
+  "workflowBlob": "7a0a879a2e9666ecb6f5686e185da5d63d4027f2",
+  "manifestBlob": "87546e5b87e52ffbce808dae9abf79f5542da850",
+  "run": 49663905543,
+  "job": 152969648029,
+  "conclusion": "failure",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Exact candidate and ancestry",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Shared contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Intelligence mechanics",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Frontend lifecycle",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Production differential",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Independent corrective correlation",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Install Deno",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Install database tools",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Install browser tools",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Deno type check and lint",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    },
+    {
+      "name": "Mocked Deno service",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14
+    },
+    {
+      "name": "Cumulative elapsed deadline",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15
+    },
+    {
+      "name": "Disposable PostgreSQL",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16
+    },
+    {
+      "name": "Native authority",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17
+    },
+    {
+      "name": "Native integrated handler",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18
+    },
+    {
+      "name": "Install application lockfile",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19
+    },
+    {
+      "name": "Default production build",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20
+    },
+    {
+      "name": "RC2 native controls",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21
+    },
+    {
+      "name": "RC2 manifest and bundle scan",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 22
+    },
+    {
+      "name": "RC2 dedicated browser",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 23
+    },
+    {
+      "name": "RC2 independent ingress probes",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 24
+    },
+    {
+      "name": "Stop disposable database",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 25
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 49
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 50
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 51
+    }
+  ],
+  "suites": [
+    {
+      "name": "shared contracts",
+      "passed": 9,
+      "total": 9
+    },
+    {
+      "name": "intelligence mechanics",
+      "passed": 51,
+      "total": 51
+    },
+    {
+      "name": "frontend lifecycle",
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "name": "independent corrective correlation",
+      "passed": 13,
+      "total": 13
+    },
+    {
+      "name": "Deno service",
+      "passed": 16,
+      "total": 16
+    },
+    {
+      "name": "RC2 native controls",
+      "passed": 7,
+      "total": 7
+    },
+    {
+      "name": "valid arithmetic",
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "name": "invalid arithmetic",
+      "passed": 15,
+      "total": 15
+    },
+    {
+      "name": "synthetic calculations",
+      "passed": 13,
+      "total": 13
+    },
+    {
+      "name": "pressure differential",
+      "passed": 4096,
+      "total": 4096
+    }
+  ],
+  "enumeratedSuiteChecks": 4240,
+  "browser": [
+    {
+      "width": 1280,
+      "fixture": false,
+      "assessmentRequests": 0,
+      "interceptedInquiries": 0
+    },
+    {
+      "width": 320,
+      "fixture": true,
+      "assessmentRequests": 5,
+      "interceptedInquiries": 1
+    },
+    {
+      "width": 1024,
+      "fixture": true,
+      "assessmentRequests": 5,
+      "interceptedInquiries": 1
+    }
+  ],
+  "browserAssertionCount": "not individually emitted; three journeys passed; no live network; deliberate Formspree POST intercepted by fixture",
+  "deadline": {
+    "stream": 1,
+    "submit": 3510,
+    "provider": 7514,
+    "finish": 21520,
+    "total": 25002,
+    "status": 503
+  },
+  "authority": "exact native authority and integrated suites passed; 16 concurrent service-role requests/one claim and 28 denied operations inferred from exact source assertions",
+  "scan": "14 dist files heuristic scan; 14 manifest hashes verified",
+  "failure": {
+    "id": "QUAL-BE-06",
+    "classification": "unapproved public response-contract deviation; local release-critical",
+    "candidate": "b81269d1db2b478e485da52dda8bd3120a71d5f8",
+    "run": 49663905543,
+    "job": 152969648029,
+    "contractBlob": "6276ba54102413576bb9a658eb5532140ad25342",
+    "contractLine": 50,
+    "serviceBlob": "de6cc630f3b2493c3629a0f21d010930f3160f0b",
+    "serviceLine": 217,
+    "expected": {
+      "contractVersion": "0.1.2",
+      "error": {
+        "code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    "actual": {
+      "contractVersion": "0.1.2",
+      "error": {
+        "code": "INGRESS_DISABLED"
+      }
+    },
+    "firstCase": {
+      "method": "POST",
+      "origin": null,
+      "status503": "passed",
+      "noStore": "passed",
+      "exactEnvelope": "failed"
+    },
+    "remainingCases": 8,
+    "finalCounters": "not reached: body pulls, RPC, provider",
+    "frontend": "Both 503 codes generic persistence unknown/intelligence unavailable; no distinct consumer behavior.",
+    "recommendation": "Change only public ingress-denial code to SERVICE_UNAVAILABLE; retain no-store 503 and early gate. Alternatively explicit Management contract successor approval and reconciliation. Do not weaken probe. Rerun only when authorized, include all nine cases and zero side effects per case plus successor accessibility.",
+    "status": "open"
+  },
+  "logExtract": [
+    "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+    "+     code: 'INGRESS_DISABLED'",
+    "-     code: 'SERVICE_UNAVAILABLE'",
+    "  actual: { contractVersion: '0.1.2', error: { code: 'INGRESS_DISABLED' } },",
+    "  expected: { contractVersion: '0.1.2', error: { code: 'SERVICE_UNAVAILABLE' } },",
+    "##[error]Process completed with exit code 1."
+  ],
+  "limitations": [
+    "RC2 no new Axe scan; RC1 historical only for changed UI.",
+    "No independent nine-case ingress completion.",
+    "No managed runtime, provider semantic or release acceptance.",
+    "Browser counts are journey summaries, not assertion-level output."
+  ]
+}
