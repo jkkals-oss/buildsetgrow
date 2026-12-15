@@ -1,7 +1,7 @@
 // BSG-04: presentation-only controller. No production transport is bound by default.
 import schema from '../../../shared/intelligence/v0.1.2/output.schema.json' with {type:'json'};
 import {strictParse,validate} from '../../../shared/intelligence/v0.1.2/validate.mjs';
-import {prepare,newCapability,validateResponse,canonicalJSON} from '../../../shared/assessment/v1/contracts.mjs';
+import {prepare,newCapability,validateResponse} from '../../../shared/assessment/v1/contracts.mjs';
 import {intelligenceInput} from '../../../shared/assessment/v1/intelligence.mjs';
 export const localNotice='Your results are calculated on this device. In this local-only experience, assessment answers are not sent or stored by BuildSetGrow or processed by AI. No email or account is needed. Avoid confidential or identifying information. Estimates are indicative, not guarantees.';
 export const reviewCopy='This controlled integration preview uses a test transport, not a live assessment service. For the connected service, submitting sends answers to BuildSetGrow for storage with server-calculated results; relevant context, reported answers, annual hours and scores may be processed by OpenAI. Compensation and labor-cost fields are excluded from structured AI input. Avoid confidential or identifying information, including in free text. No email or account is required; this does not guarantee anonymity. Approved retention is 90 days for assessment and usage records, 24 hours for abuse counters; provider and backup retention may differ. See the Privacy Policy for deletion requests. Estimates are indicative, not guarantees.';
@@ -37,7 +37,7 @@ export function createCoordinator({transport,notify,windowMs=30000,pollMs=2000,n
     prepared=candidate;
     request=Object.freeze({...candidate.request,answers:Object.freeze({...candidate.request.answers})});
    }
-   const result=await transport({...request,intent},abort.signal);
+   const result=await transport(Object.freeze({...request,intent}),abort.signal);
    if(rev!==revision||op!==operation)return;
    let v=classify(result,prepared);
    if(state.requestId&&v.requestId&&(state.requestId!==v.requestId||state.digest!==v.digest))v={persistence:state.persistence,requestId:state.requestId,digest:state.digest,intelligence:'rejected'};

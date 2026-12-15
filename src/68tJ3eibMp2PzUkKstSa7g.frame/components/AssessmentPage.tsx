@@ -11,6 +11,7 @@ export function AssessmentPage({transport}: {transport?: (request: any, signal?:
   const [step,setStep] = useState(0)
   const [answers,setAnswers] = useState({...empty})
   const [error,setError] = useState('')
+  const [contextErrors,setContextErrors]=useState<Record<string,string>>({})
   const [isSample,setIsSample] = useState(false)
   const [highConfirmed,setHighConfirmed] = useState(false)
   const [view,setView] = useState<any>({persistence:'not_stored',intelligence:'not_requested'})
@@ -23,7 +24,7 @@ export function AssessmentPage({transport}: {transport?: (request: any, signal?:
   const startOver = () => {resetRequest();setAnswers({...empty});setIsSample(false);setHighConfirmed(false);go(0)}
   useEffect(()=>{const c=controller.current;const reset=()=>{c.reset();submitted.current=false;setSnapshot(null);previous.current=null;setAnswers({...empty});setIsSample(false);setHighConfirmed(false);setStep(0)};const restore=(event:PageTransitionEvent)=>{if(event.persisted)reset()};window.addEventListener('pageshow',restore);return ()=>{window.removeEventListener('pageshow',restore);c.reset(false)}},[])
   const formRef=useRef<HTMLFormElement>(null)
-  useEffect(()=>{if(error) (formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"], :invalid')||formRef.current?.querySelector<HTMLElement>('#ba-form-error'))?.focus()},[error])
+  useEffect(()=>{if(error) (formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')||formRef.current?.querySelector<HTMLElement>(':invalid')||formRef.current?.querySelector<HTMLElement>('#ba-form-error'))?.focus()},[error,contextErrors])
 
   const activeLaborFields = [...laborFields.slice(0,2), answers.basis==='annual'?{key:'salary',label:'Average annual salary ($)',min:0,max:10000000,step:0.01}:{key:'rate',label:'Average hourly labor cost ($)',min:0,max:1000,step:0.01},laborFields[2]]
   const laborError = (f:typeof activeLaborFields[number]) => {
@@ -50,26 +51,33 @@ export function AssessmentPage({transport}: {transport?: (request: any, signal?:
     heading.current?.focus({preventScroll:true})
     heading.current?.scrollIntoView({block:'nearest'})
   }, [step])
-  const change = (key:string,value:string) => {if(value===answers[key])return;if(previous.current!==null)resetRequest();if(key==='people'||key==='hours')setHighConfirmed(false);setAnswers(a=>({...a,[key]:value,...(key==='industry' && value!=='Other'?{industryOther:''}:{})}));setError('')}
-  const go = (next:number) => {setError('');setStep(next)}
+  const change = (key:string,value:string) => {if(value===answers[key])return;if(previous.current!==null)resetRequest();if(key==='people'||key==='hours')setHighConfirmed(false);setAnswers(a=>({...a,[key]:value,...(key==='industry' && value!=='Other'?{industryOther:''}:{})}));setContextErrors(old=>{const next={...old};delete next[key];return next});setError('')}
+  const go = (next:number) => {setError('');setContextErrors({});setStep(next)}
+  const contextError = (key:string) => {
+    const value=answers[key]
+    // Validate optional text through the shared normalizer using an otherwise valid fixture.
+    try{normalizeAnswers({...sample,[key]:value});return ''}catch{return 'Enter up to 500 characters of text without unsupported characters.'}
+  }
+  const contextIssues = () => Object.fromEntries(['businessDescription','businessChallenge'].map(key=>[key,contextError(key)]).filter(([,message])=>message))
+
   const valid = (i:number) => {
-    if (i===0) return industries.includes(answers.industry) && sizes.includes(answers.size) && priorities.includes(answers.priority) && (answers.industry!=='Other' || (answers.industryOther.trim().length>0 && answers.industryOther.trim().length<=120 && !/[\u0000-\u001f\u007f-\u009f]/.test(answers.industryOther))) && [answers.businessDescription,answers.businessChallenge].every(v=>v.length<=500&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/.test(v))
+    if (i===0) return industries.includes(answers.industry) && sizes.includes(answers.size) && priorities.includes(answers.priority) && (answers.industry!=='Other' || (answers.industryOther.trim().length>0 && answers.industryOther.trim().length<=120 && !/[\u0000-\u001f\u007f-\u009f]/.test(answers.industryOther))) && Object.keys(contextIssues()).length===0
     if (i===1) return activeLaborFields.every(f=>!laborError(f)) && (Number(answers.hours)<=40 || highConfirmed)
     if (i===5) return growthQuestions.every(q=>q.options.some((_,j)=>answers[q.key]===String(j)))
     return questions.slice((i-2)*2,(i-1)*2).every(q=>['0','1','2','3'].includes(answers[q.key]))
   }
   const submit = (e:React.FormEvent, localOnly=false) => {
     e.preventDefault()
-    if (!valid(step)) {setError(step===1?activeLaborFields.map(laborError).filter(Boolean).join(' ') || 'Confirm the average weekly hours per person before continuing.':step===0?'Choose your industry, team size and business priority; specify your industry if you selected Other. Check optional text for unsupported characters.':'Answer all questions before continuing.');return}
+    if (!valid(step)) {if(step===0)setContextErrors(contextIssues());setError(step===1?activeLaborFields.map(laborError).filter(Boolean).join(' ') || 'Confirm the average weekly hours per person before continuing.':step===0?'Choose your industry, team size and business priority; specify your industry if you selected Other. Check optional text for unsupported characters.':'Answer all questions before continuing.');return}
     if (step===steps.length-1) {
       const invalid = steps.map((_,i)=>i).find(i=>!valid(i))
-      if (invalid!==undefined) {setStep(invalid);setError('Please review your answers.');return}
+      if (invalid!==undefined) {if(invalid===0)setContextErrors(contextIssues());setStep(invalid);setError('Please review your answers.');return}
     }
     if(step===steps.length-1){
       if(submitted.current)return
       submitted.current=true
       let frozen:Record<string,string>
-      try{frozen=Object.freeze(normalizeAnswers(answers))}catch(err:any){submitted.current=false;const field=err?.field;const index=['industry','industryOther','size','priority','businessDescription','businessChallenge'].includes(field)?0:['people','hours','weeks','basis','rate','salary'].includes(field)?1:5;setStep(index);setError('Please review '+(field||'your answers')+' before continuing.');return}
+      try{frozen=Object.freeze(normalizeAnswers(answers))}catch(err:any){submitted.current=false;const field=err?.field;const index=['industry','industryOther','size','priority','businessDescription','businessChallenge'].includes(field)?0:['people','hours','weeks','basis','rate','salary'].includes(field)?1:5;if(index===0)setContextErrors(contextIssues());setStep(index);setError('Please review '+(field||'your answers')+' before continuing.');return}
       const local=isSample||localOnly||!transport
       const confirmed=Number(frozen.hours)>40&&highConfirmed
       const fingerprint=canonicalJSON({answers:frozen,confirmed,local})
@@ -106,8 +114,8 @@ export function AssessmentPage({transport}: {transport?: (request: any, signal?:
                   {answers.industry==='Other' && <label className="ba-industry-other">Specify your industry<input type="text" aria-invalid={Boolean(error&&(!answers.industryOther.trim()||/[\u0000-\u001f\u007f-\u009f]/.test(answers.industryOther)))} aria-describedby={error?'ba-form-error':undefined} value={answers.industryOther} onChange={e=>change('industryOther',e.target.value)} maxLength={120} placeholder="Enter your industry (no identifying details)" required/></label>}
                 </div>
                 <div className="ba-fields ba-context">
-                  <label className="ba-industry-other">What does your business do? (Optional)<textarea rows={3} maxLength={500} value={answers.businessDescription} onChange={e=>change('businessDescription',e.target.value)} placeholder="e.g. We grow and distribute specialty grapes to wineries."/><small>Describe your products, services or customers. Do not include confidential or identifying information.</small></label>
-                  <label className="ba-industry-other">What is one challenge or opportunity you would like to address? (Optional)<textarea rows={3} maxLength={500} value={answers.businessChallenge} onChange={e=>change('businessChallenge',e.target.value)} placeholder="e.g. We want to offer buyers an online ordering experience."/><small>Do not enter confidential or identifying details.</small></label>
+                  <label className="ba-industry-other">What does your business do? (Optional)<textarea id="ba-businessDescription" aria-invalid={Boolean(contextErrors.businessDescription)} aria-describedby={'ba-businessDescription-help'+(contextErrors.businessDescription?' ba-businessDescription-error':'')} rows={3} maxLength={500} value={answers.businessDescription} onChange={e=>change('businessDescription',e.target.value)} placeholder="e.g. We grow and distribute specialty grapes to wineries."/><small id="ba-businessDescription-help">Describe your products, services or customers. Do not include confidential or identifying information.</small>{contextErrors.businessDescription&&<small id="ba-businessDescription-error" className="ba-field-error">{contextErrors.businessDescription}</small>}</label>
+                  <label className="ba-industry-other">What is one challenge or opportunity you would like to address? (Optional)<textarea id="ba-businessChallenge" aria-invalid={Boolean(contextErrors.businessChallenge)} aria-describedby={'ba-businessChallenge-help'+(contextErrors.businessChallenge?' ba-businessChallenge-error':'')} rows={3} maxLength={500} value={answers.businessChallenge} onChange={e=>change('businessChallenge',e.target.value)} placeholder="e.g. We want to offer buyers an online ordering experience."/><small id="ba-businessChallenge-help">Do not enter confidential or identifying details.</small>{contextErrors.businessChallenge&&<small id="ba-businessChallenge-error" className="ba-field-error">{contextErrors.businessChallenge}</small>}</label>
                 </div>
                 <fieldset className="ba-priority"><legend>What is your primary business priority?</legend><div className="ba-choices">{priorities.map(v=><label key={v} className={'ba-choice'+(answers.priority===v?' ba-selected':'')}><input type="radio" name="priority" required aria-invalid={Boolean(error&&!priorities.includes(answers.priority))} aria-describedby={error&&!priorities.includes(answers.priority)?'ba-form-error':undefined} checked={answers.priority===v} onChange={()=>change('priority',v)}/><span>{v}</span></label>)}</div></fieldset>
                 <button className="ba-link" type="button" onClick={()=>{resetRequest();setHighConfirmed(false);setAnswers({...sample});setIsSample(true);go(1)}}>Try with fictional sample data</button>
