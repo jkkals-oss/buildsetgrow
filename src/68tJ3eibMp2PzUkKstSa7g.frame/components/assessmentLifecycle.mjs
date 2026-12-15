@@ -8,12 +8,14 @@ export function pressureSummary(scores){if(!scores[0]?.score)return 'Your answer
 const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
 const same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
 // UI-side registry projection for the shared validator; replace with the BSG-02 shared registry when published.
-export function evidenceForValidation(answers,local){const ev=[];const add=(id,value,kind='reported')=>ev.push({id,value,kind});const context={industry:'industry',industryOther:'industry_other',businessDescription:'description',businessChallenge:'challenge',size:'team_size',priority:'priority'};for(const [key,id] of Object.entries(context)){const value=answers[key]?.trim();if(value&&(key!=='industryOther'||answers.industry==='Other'))add('context.'+id,value)}const aliases={customerData:'customer_data',customerExperience:'customer_experience',revenueChannels:'revenue_channels',growthBarrier:'growth_barrier'};for(const q of [...questions,...growthQuestions])add('answer.'+(aliases[q.key]||q.key),q.options[Number(answers[q.key])]);add('metric.annual_hours',local.annualHours,'deterministic');for(const s of local.scores)add('score.'+s.id,s.score,'deterministic');return ev}
+export function evidenceForValidation(answers,local){const ev=[];const add=(id,value,kind='reported')=>ev.push({id,value,kind});const context={industry:'industry',industryOther:'industry_other',businessDescription:'description',businessChallenge:'challenge',size:'team_size',priority:'priority'};for(const [key,id] of Object.entries(context)){const value=answers[key]?.trim().normalize('NFC');if(value&&(key!=='industryOther'||answers.industry==='Other'))add('context.'+id,value)}const aliases={customerData:'customer_data',customerExperience:'customer_experience',revenueChannels:'revenue_channels',growthBarrier:'growth_barrier'};for(const q of [...questions,...growthQuestions])add('answer.'+(aliases[q.key]||q.key),q.options[Number(answers[q.key])]);add('metric.annual_hours',local.annualHours,'deterministic');for(const s of local.scores)add('score.'+s.id,s.score,'deterministic');return ev}
 export function validOutput(x,evidence){try{return validate(x,schema,evidence).length===0}catch{return false}}
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const acceptedKeys=['contractVersion','assessmentVersion','requestId','snapshotId','snapshotDigest','persistenceStatus','generationStatus','intelligenceStatus','results','intelligence','mode','failureCode','retryAfterSeconds'];
 export function classify(response,local,evidence){const x=response?.body;if(!x||x.contractVersion!=='0.1.2')return {persistence:'unknown',intelligence:'unavailable'};
-if(response.status===429)return {persistence:'unknown',intelligence:'unavailable',limited:true,retryAfter:Math.max(0,Number(response.retryAfterSeconds??x.error?.retryAfterSeconds)||0)};
+if(response.status===429&&x.error?.code==='RATE_LIMITED'){const body=Number(x.error.retryAfterSeconds);const raw=response.retryAfterSeconds;const header=raw==null?0:/^[0-9]+$/.test(String(raw))?Number(raw):Math.ceil((Date.parse(raw)-Date.now())/1000);return {persistence:'unknown',intelligence:'unavailable',limited:true,retryAfter:Math.max(2,Number.isFinite(body)?body:0,Number.isFinite(header)?header:0)}}
+if(response.status===404&&x.error?.code==='RECOVERY_UNAVAILABLE')return {persistence:'unknown',intelligence:'unavailable',recoveryUnavailable:true};
+if(response.status===409&&['IDEMPOTENCY_CONFLICT','ASSESSMENT_EXPIRED'].includes(x.error?.code))return {persistence:'unknown',intelligence:'unavailable',recoveryUnavailable:true};
 if(response.status!==200&&response.status!==202)return {persistence:'unknown',intelligence:'unavailable'};
 if(Object.keys(x).length!==acceptedKeys.length||!acceptedKeys.every(k=>Object.hasOwn(x,k))||x.assessmentVersion!=='1'||x.persistenceStatus!=='stored'||!uuid.test(x.requestId)||x.snapshotId!==x.requestId||!(/^[a-f0-9]{64}$/).test(x.snapshotDigest))return {persistence:'unknown',intelligence:'unavailable'};
 const p={persistence:'stored',requestId:x.requestId,digest:x.snapshotDigest};if(!same(x.results,local))return {...p,intelligence:'rejected'};
@@ -39,15 +41,15 @@ export function createCoordinator({transport,notify,windowMs=30000,pollMs=2000,n
    let v=classify(result,local,evidenceForValidation(request.answers,local));
    if(state.requestId&&v.requestId&&(state.requestId!==v.requestId||state.digest!==v.digest))v={persistence:state.persistence,requestId:state.requestId,digest:state.digest,intelligence:'rejected'};
    if(state.persistence==='stored'&&v.persistence==='unknown')v={...v,persistence:'stored',requestId:state.requestId,digest:state.digest};
-   if(v.limited)nextRecovery=now()+v.retryAfter*1000;
+   if(v.limited){nextRecovery=now()+v.retryAfter*1000;v.retryAt=nextRecovery}
    if(now()>=deadline){expire();return}
    const pending=['pending','generating'].includes(v.intelligence);
-   publish({...v,recoverable:v.persistence==='unknown'||Boolean(v.limited)});
+   publish({...v,recoverable:!v.recoveryUnavailable&&(v.persistence==='unknown'||Boolean(v.limited))});
    if(pending)timer=schedule(()=>send('recover'),pollMs);else clear();
   }catch{if(rev===revision&&op===operation){clear();publish({...state,persistence:state.persistence==='stored'?'stored':'unknown',intelligence:'unavailable',recoverable:true})}}
   finally{if(rev===revision&&op===operation){busy=false;abort=null}}
  }
- return {reset,
+ return {reset,suspend(){clear();detach();if(request&&['pending','generating'].includes(state.intelligence))publish({...state,persistence:state.persistence==='pending'?'unknown':state.persistence,intelligence:'unavailable',recoverable:true,expired:true})},
  submit(answers,confirmed,localOnly,results){
   if(request||busy)return;
   if(localOnly||!transport){publish({persistence:'not_stored',intelligence:'not_requested'});return}
@@ -57,4 +59,4 @@ export function createCoordinator({transport,notify,windowMs=30000,pollMs=2000,n
  recover(){if(!request||busy||!state.recoverable||now()<nextRecovery)return;arm();publish({...state,intelligence:'pending',recoverable:false});void send('recover')}
  }
 }
-export function createTransport(endpoint,fetchImpl){if(typeof fetchImpl!=='function')throw Error('Explicit approved transport required');return async (request,signal)=>{const r=await fetchImpl(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),cache:'no-store',credentials:'omit',redirect:'error',signal});const reader=r.body?.getReader();if(!reader)throw Error('Missing response stream');let count=0;const decoder=new TextDecoder('utf-8',{fatal:true});let body='';try{while(true){const {done,value}=await reader.read();if(done)break;count+=value.byteLength;if(count>96*1024)throw Error('Response too large');body+=decoder.decode(value,{stream:true})}body+=decoder.decode();return {status:r.status,retryAfterSeconds:r.headers?.get('Retry-After'),body:strictParse(body,96*1024)}}finally{await reader.cancel().catch(()=>{})}}}
+export function createTransport(endpoint,fetchImpl){if(typeof fetchImpl!=='function')throw Error('Explicit approved transport required');return async (request,signal)=>{const bodyText=JSON.stringify(request);if(request.isSample!==false||new TextEncoder().encode(bodyText).byteLength>16*1024)throw Error('Request is not eligible');const r=await fetchImpl(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:bodyText,cache:'no-store',credentials:'omit',redirect:'error',signal});const reader=r.body?.getReader();if(!reader)throw Error('Missing response stream');let count=0;const decoder=new TextDecoder('utf-8',{fatal:true});let body='';try{while(true){const {done,value}=await reader.read();if(done)break;count+=value.byteLength;if(count>96*1024)throw Error('Response too large');body+=decoder.decode(value,{stream:true})}body+=decoder.decode();return {status:r.status,retryAfterSeconds:r.headers?.get('Retry-After'),body:strictParse(body,96*1024)}}finally{await reader.cancel().catch(()=>{})}}}

@@ -22,14 +22,15 @@ export function AssessmentPage({transport}: {transport?: (request: any, signal?:
   const startOver = () => {resetRequest();setAnswers({...empty});setIsSample(false);setHighConfirmed(false);go(0)}
   useEffect(()=>{const c=controller.current;const reset=()=>{c.reset();submitted.current=false;setSnapshot(null);previous.current=null;setAnswers({...empty});setIsSample(false);setHighConfirmed(false);setStep(0)};const restore=(event:PageTransitionEvent)=>{if(event.persisted)reset()};window.addEventListener('pageshow',restore);return ()=>{window.removeEventListener('pageshow',restore);c.reset(false)}},[])
   const formRef=useRef<HTMLFormElement>(null)
-  useEffect(()=>{if(error) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"], :invalid')?.focus()},[error])
+  useEffect(()=>{if(error) (formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"], :invalid')||formRef.current?.querySelector<HTMLElement>('#ba-form-error'))?.focus()},[error])
 
   const activeLaborFields = [...laborFields.slice(0,2), answers.basis==='annual'?{key:'salary',label:'Average annual salary ($)',min:0,max:10000000,step:0.01}:{key:'rate',label:'Average hourly labor cost ($)',min:0,max:1000,step:0.01},laborFields[2]]
   const laborError = (f:typeof activeLaborFields[number]) => {
     const raw=answers[f.key].trim(), n=Number(raw)
     if (!/^[0-9]+(?:\.[0-9]+)?$/.test(raw) || !Number.isFinite(n)) return `Enter ${f.label.toLowerCase()}.`
     if (n<f.min || n>f.max) return `${f.label}: enter a value from ${f.min} to ${f.max}.`
-    if (Math.abs((n-f.min)/f.step-Math.round((n-f.min)/f.step))>0.000001) return `${f.label}: use increments of ${f.step}.`
+    const fraction=(raw.split('.')[1]||'').replace(/0+$/,'')
+    if ((f.step===1&&fraction!=='')||(f.step===0.5&&fraction!==''&&fraction!=='5')||(f.step===0.01&&fraction.length>2)) return `${f.label}: use increments of ${f.step}.`
     return ''
   }
   const heading = useRef<HTMLHeadingElement>(null)
@@ -48,17 +49,17 @@ export function AssessmentPage({transport}: {transport?: (request: any, signal?:
     heading.current?.focus({preventScroll:true})
     heading.current?.scrollIntoView({block:'nearest'})
   }, [step])
-  const change = (key:string,value:string) => {if(key==='people'||key==='hours')setHighConfirmed(false);setAnswers(a=>({...a,[key]:value,...(key==='industry' && value!=='Other'?{industryOther:''}:{})}));setError('')}
+  const change = (key:string,value:string) => {if(value===answers[key])return;if(previous.current!==null)resetRequest();if(key==='people'||key==='hours')setHighConfirmed(false);setAnswers(a=>({...a,[key]:value,...(key==='industry' && value!=='Other'?{industryOther:''}:{})}));setError('')}
   const go = (next:number) => {setError('');setStep(next)}
   const valid = (i:number) => {
-    if (i===0) return industries.includes(answers.industry) && sizes.includes(answers.size) && priorities.includes(answers.priority) && (answers.industry!=='Other' || (answers.industryOther.trim().length>0 && answers.industryOther.trim().length<=120))
+    if (i===0) return industries.includes(answers.industry) && sizes.includes(answers.size) && priorities.includes(answers.priority) && (answers.industry!=='Other' || (answers.industryOther.trim().length>0 && answers.industryOther.trim().length<=120 && !/[\u0000-\u001f\u007f-\u009f]/.test(answers.industryOther))) && [answers.businessDescription,answers.businessChallenge].every(v=>v.length<=500&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/.test(v))
     if (i===1) return activeLaborFields.every(f=>!laborError(f)) && (Number(answers.hours)<=40 || highConfirmed)
     if (i===5) return growthQuestions.every(q=>q.options.some((_,j)=>answers[q.key]===String(j)))
     return questions.slice((i-2)*2,(i-1)*2).every(q=>['0','1','2','3'].includes(answers[q.key]))
   }
   const submit = (e:React.FormEvent, localOnly=false) => {
     e.preventDefault()
-    if (!valid(step)) {setError(step===1?activeLaborFields.map(laborError).filter(Boolean).join(' ') || 'Confirm the average weekly hours per person before continuing.':step===0?'Choose your industry, team size and business priority; specify your industry if you selected Other.':'Answer all questions before continuing.');return}
+    if (!valid(step)) {setError(step===1?activeLaborFields.map(laborError).filter(Boolean).join(' ') || 'Confirm the average weekly hours per person before continuing.':step===0?'Choose your industry, team size and business priority; specify your industry if you selected Other. Check optional text for unsupported characters.':'Answer all questions before continuing.');return}
     if (step===steps.length-1) {
       const invalid = steps.map((_,i)=>i).find(i=>!valid(i))
       if (invalid!==undefined) {setStep(invalid);setError('Please review your answers.');return}
@@ -77,7 +78,7 @@ export function AssessmentPage({transport}: {transport?: (request: any, signal?:
   }
   const current=snapshot||answers
   const results=calculate(current)
-  const {annualHours:annual,hourlyRateUsd:hourlyRate,annualLaborCostUsd:cost,scores,growthOpportunities,solutions,implementationApproach:approach,barrierLabel:barrier}=results
+  const {annualHours:annual,hourlyRateUsd:hourlyRate,annualLaborCostUsd:cost,scores,growthOpportunities,barrierLabel:barrier}=results
   const acceptedAI=view.intelligence==='complete'?view.output:null
   return (
     <div className="bsg-assessment">
@@ -98,25 +99,25 @@ export function AssessmentPage({transport}: {transport?: (request: any, signal?:
               <p className="ba-intro">{steps[step].intro}</p>{isSample&&<p className="ba-note">You are using fictional sample data. No sample information is sent. <button type="button" className="ba-link" onClick={startOver}>Start a real assessment</button></p>}
               {step===0 && <>
                 <div className="ba-fields">
-                  <label>Industry<select value={answers.industry} onChange={e=>change('industry',e.target.value)} required><option value="">Choose an industry</option>{industries.map(v=><option key={v}>{v}</option>)}</select></label>
-                  <label>Team size<select value={answers.size} onChange={e=>change('size',e.target.value)} required><option value="">Choose team size</option>{sizes.map(v=><option key={v}>{v}</option>)}</select></label>
-                  {answers.industry==='Other' && <label className="ba-industry-other">Specify your industry<input type="text" value={answers.industryOther} onChange={e=>change('industryOther',e.target.value)} maxLength={120} placeholder="Enter your industry (no identifying details)" required/></label>}
+                  <label>Industry<select aria-invalid={Boolean(error&&!industries.includes(answers.industry))} aria-describedby={error&&!industries.includes(answers.industry)?'ba-form-error':undefined} value={answers.industry} onChange={e=>change('industry',e.target.value)} required><option value="">Choose an industry</option>{industries.map(v=><option key={v}>{v}</option>)}</select></label>
+                  <label>Team size<select aria-invalid={Boolean(error&&!sizes.includes(answers.size))} aria-describedby={error&&!sizes.includes(answers.size)?'ba-form-error':undefined} value={answers.size} onChange={e=>change('size',e.target.value)} required><option value="">Choose team size</option>{sizes.map(v=><option key={v}>{v}</option>)}</select></label>
+                  {answers.industry==='Other' && <label className="ba-industry-other">Specify your industry<input type="text" aria-invalid={Boolean(error&&(!answers.industryOther.trim()||/[\u0000-\u001f\u007f-\u009f]/.test(answers.industryOther)))} aria-describedby={error?'ba-form-error':undefined} value={answers.industryOther} onChange={e=>change('industryOther',e.target.value)} maxLength={120} placeholder="Enter your industry (no identifying details)" required/></label>}
                 </div>
                 <div className="ba-fields ba-context">
                   <label className="ba-industry-other">What does your business do? (Optional)<textarea rows={3} maxLength={500} value={answers.businessDescription} onChange={e=>change('businessDescription',e.target.value)} placeholder="e.g. We grow and distribute specialty grapes to wineries."/><small>Describe your products, services or customers. Do not include confidential or identifying information.</small></label>
                   <label className="ba-industry-other">What is one challenge or opportunity you would like to address? (Optional)<textarea rows={3} maxLength={500} value={answers.businessChallenge} onChange={e=>change('businessChallenge',e.target.value)} placeholder="e.g. We want to offer buyers an online ordering experience."/><small>Do not enter confidential or identifying details.</small></label>
                 </div>
-                <fieldset className="ba-priority"><legend>What is your primary business priority?</legend><div className="ba-choices">{priorities.map(v=><label key={v} className={'ba-choice'+(answers.priority===v?' ba-selected':'')}><input type="radio" name="priority" checked={answers.priority===v} onChange={()=>change('priority',v)}/><span>{v}</span></label>)}</div></fieldset>
+                <fieldset className="ba-priority"><legend>What is your primary business priority?</legend><div className="ba-choices">{priorities.map(v=><label key={v} className={'ba-choice'+(answers.priority===v?' ba-selected':'')}><input type="radio" name="priority" required aria-invalid={Boolean(error&&!priorities.includes(answers.priority))} aria-describedby={error&&!priorities.includes(answers.priority)?'ba-form-error':undefined} checked={answers.priority===v} onChange={()=>change('priority',v)}/><span>{v}</span></label>)}</div></fieldset>
                 <button className="ba-link" type="button" onClick={()=>{resetRequest();setHighConfirmed(false);setAnswers({...sample});setIsSample(true);go(1)}}>Try with fictional sample data</button>
               </>}
               {step===1 && <div className="ba-fields">{activeLaborFields.map((f,i)=><React.Fragment key={f.key}>{i===2&&<label className="ba-industry-other">How do you estimate employee costs?<select value={answers.basis} onChange={e=>change('basis',e.target.value)}><option value="annual">Annual salary</option><option value="hourly">Hourly cost</option></select></label>}<label>{f.label}<input type="number" min={f.min} max={f.max} step={f.step} value={answers[f.key]} required aria-invalid={Boolean(error&&laborError(f))} aria-describedby={error&&laborError(f)?`labor-error-${f.key}`:undefined} onChange={e=>change(f.key,e.target.value)}/>{f.key==='people'&&<small>People performing repetitive or manual operational tasks.</small>}{f.key==='hours'&&<small>Enter average hours for one person, not the combined hours for your team.</small>}{f.key==='salary'&&<small>Per person; converted using 2,080 paid hours per year.</small>}{f.key==='rate'&&<small>Include benefits and overhead if known.</small>}{f.key==='weeks'&&<small>1–52 weeks per year.</small>}{error&&laborError(f)&&<small id={`labor-error-${f.key}`} className="ba-field-error">{laborError(f)}</small>}</label></React.Fragment>)}</div>}
               {step===1 && <>
                 {answers.people!==''&&answers.hours!==''&&activeLaborFields.slice(0,2).every(f=>!laborError(f))&&<p className="ba-note">Estimated combined team hours per week: <strong>{number(calculate(answers).weeklyTeamHours)}</strong> ({answers.people} people × {answers.hours} hours each).</p>}
-                {Number(answers.hours)>40&&<fieldset className="ba-confirm"><legend>Confirm your weekly hours estimate</legend><p id="high-hours-help">You entered more than 40 repetitive hours per person per week. Check that this is not the combined team total.</p><label className="ba-choice"><input type="checkbox" checked={highConfirmed} aria-describedby="high-hours-help" aria-invalid={Boolean(error&&!highConfirmed)} onChange={e=>{setHighConfirmed(e.target.checked);setError('')}}/>I confirm these are average repetitive hours per person per week.</label></fieldset>}
+                {Number(answers.hours)>40&&<fieldset className="ba-confirm"><legend>Confirm your weekly hours estimate</legend><p id="high-hours-help" role="status">You entered more than 40 repetitive hours per person per week. Check that this is not the combined team total.</p><label className="ba-choice"><input type="checkbox" checked={highConfirmed} aria-describedby="high-hours-help" aria-invalid={Boolean(error&&!highConfirmed)} onChange={e=>{if(previous.current!==null)resetRequest();setHighConfirmed(e.target.checked);setError('')}}/>I confirm these are average repetitive hours per person per week.</label></fieldset>}
               </>}
-              {step>=2 && (step===5?growthQuestions:questions.slice((step-2)*2,(step-1)*2)).map(q=><fieldset key={q.key}><legend>{q.label}</legend><div className="ba-choices">{q.options.map((v,i)=><label key={v} className={'ba-choice'+(answers[q.key]===String(i)?' ba-selected':'')}><input type="radio" name={q.key} value={i} checked={answers[q.key]===String(i)} onChange={e=>change(q.key,e.target.value)}/><span>{v}</span></label>)}</div></fieldset>)}
+              {step>=2 && (step===5?growthQuestions:questions.slice((step-2)*2,(step-1)*2)).map(q=><fieldset key={q.key}><legend>{q.label}</legend><div className="ba-choices">{q.options.map((v,i)=><label key={v} className={'ba-choice'+(answers[q.key]===String(i)?' ba-selected':'')}><input type="radio" name={q.key} required aria-invalid={Boolean(error&&!q.options.some((_,j)=>answers[q.key]===String(j)))} aria-describedby={error&&!q.options.some((_,j)=>answers[q.key]===String(j))?'ba-form-error':undefined} value={i} checked={answers[q.key]===String(i)} onChange={e=>change(q.key,e.target.value)}/><span>{v}</span></label>)}</div></fieldset>)}
               {step===5&&<div className="ba-disclosure" aria-label="Assessment privacy"><h3>Before viewing results</h3><p>{isSample||!transport?localNotice:reviewCopy}</p><p><a href="/privacy">Privacy Policy</a></p></div>}
-              {error&&<p role="alert" className="ba-error">{error}</p>}
+              {error&&<p id="ba-form-error" role="alert" tabIndex={-1} className="ba-error">{error}</p>}
               <div className="ba-actions">{step>0&&<button className="ba-btn ba-secondary" type="button" onClick={()=>go(step-1)}>Back</button>}<button className="ba-btn" type="submit">{step===steps.length-1?'See my results':'Continue'} <ArrowRight size={16}/></button>{step===5&&transport&&!isSample&&<button type="button" className="ba-btn ba-secondary" onClick={e=>submit(e,true)}>View results without submitting</button>}</div>
             </form> : <section aria-label="Assessment results">
               <p className="ba-kicker">Your assessment{isSample?' · Sample data':''}</p><h2 ref={heading} tabIndex={-1}>Where to focus first.</h2>
@@ -146,7 +147,7 @@ export function AssessmentPage({transport}: {transport?: (request: any, signal?:
                 <div className="ba-actions ba-consult"><a className="ba-btn" href="/#contact">Explore your opportunities with BuildSetGrow <ArrowRight size={16}/></a></div>
                 <small>No commitment. Start with a conversation about your business.</small>
               </section>
-              <div className="ba-actions"><button className="ba-btn ba-secondary" onClick={()=>{resetRequest();go(0)}}>Edit answers</button><button className="ba-btn ba-secondary" onClick={startOver}>{isSample?'Start a real assessment':'Start over'}</button></div>
+              <div className="ba-actions"><button className="ba-btn ba-secondary" onClick={()=>{controller.current.suspend();submitted.current=false;setSnapshot(null);go(0)}}>Edit answers</button><button className="ba-btn ba-secondary" onClick={startOver}>{isSample?'Start a real assessment':'Start over'}</button></div>
             </section>}
           </section>
           <aside className="ba-panel ba-sidebar"><p className="ba-kicker">What you'll get</p><h3>A clearer picture of where to invest your time.</h3><p>01 · An estimate of repetitive operational time and its labor-cost equivalent.</p><p>02 · A view of owner dependency, system friction and growth readiness.</p><p>03 · Product, customer experience and revenue opportunities, plus practical priorities for improving operations.</p><p className="ba-note">Approximate answers are fine. Do not enter confidential business information.</p></aside>
