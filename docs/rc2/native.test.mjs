@@ -196,8 +196,32 @@ test("preflight, cooldown visibility and ingress denial without Origin", async (
     (await limited.json()).error.retryAfterSeconds,
     Number(limited.headers.get("Retry-After")),
   );
-  const closed = service({ ingress: false, rpc: () => assert.fail() });
-  assert.equal((await closed(new Request(url, post))).status, 503);
+  let persistenceCalls = 0, providerCalls = 0, bodyReads = 0;
+  const closed = service({
+    ingress: false, origins: [origin],
+    rpc: () => { persistenceCalls++; throw Error("RPC forbidden"); },
+    provider: () => { providerCalls++; throw Error("Provider forbidden"); },
+  });
+  for (const method of ["POST", "GET", "OPTIONS"]) {
+    for (const requestOrigin of [null, origin, "https://invalid.example"]) {
+      // Poisoned body getter proves denial before parsing, not just malformed input rejection.
+      const req = {
+        method,
+        headers: new Headers({
+          "content-type": "application/json",
+          ...(requestOrigin ? { origin: requestOrigin } : {}),
+        }),
+        get body() { bodyReads++; throw Error("Body access forbidden"); },
+      };
+      const denied = await closed(req);
+      assert.equal(denied.status, 503);
+      assert.equal(denied.headers.get("cache-control"), "no-store");
+      assert.deepEqual(await denied.json(), {
+        contractVersion: "0.1.2", error: { code: "SERVICE_UNAVAILABLE" },
+      });
+    }
+  }
+  assert.deepEqual([bodyReads, persistenceCalls, providerCalls], [0, 0, 0]);
 });
 test("interrupted provider stream gives one terminal failure without leaking detail", async () => {
   let attempts = 0, finish;
