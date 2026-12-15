@@ -1,0 +1,57 @@
+{
+  "arithmetic": [
+    "3a4658359703adb49151cbd672f9720872a0938c",
+    "qualification/bsg-05/reference/arithmetic-reference.mjs",
+    "11954bf8120b6595fbf4d24883b2b3cd1c309d04"
+  ],
+  "pressure": [
+    "3a4658359703adb49151cbd672f9720872a0938c",
+    "qualification/bsg-05/reference/pressure-reference.mjs",
+    "a0f2214eec48bef53db9cd3c976e5cf891d0d005"
+  ],
+  "historicalAgriculture": [
+    "3a4658359703adb49151cbd672f9720872a0938c",
+    "qualification/bsg-05/fixtures/historical-agriculture.json",
+    "f4ab3f7c739268040bec3076201ec6cf0e6e76b5"
+  ],
+  "historicalAutomotive": [
+    "3a4658359703adb49151cbd672f9720872a0938c",
+    "qualification/bsg-05/fixtures/historical-automotive.json",
+    "12d24b11866cc4e325e8a84fc3b84e1c5f7c6406"
+  ],
+  "validator": [
+    "3bca66cfd34c2e20361b345d5905c93865ee5b23",
+    "shared/intelligence/v0.1.2/validate.mjs",
+    "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95"
+  ],
+  "developerTests": [
+    "3bca66cfd34c2e20361b345d5905c93865ee5b23",
+    "shared/intelligence/v0.1.2/tests.mjs",
+    "309273a211da2c40a3cff0baed7b60db95c7aaee"
+  ],
+  "schema": [
+    "3bca66cfd34c2e20361b345d5905c93865ee5b23",
+    "shared/intelligence/v0.1.2/output.schema.json",
+    "79f6aeb40584c48d551a2d4af01c18be6e5cada8"
+  ],
+  "prompt": [
+    "3bca66cfd34c2e20361b345d5905c93865ee5b23",
+    "shared/intelligence/v0.1.2/prompt.md",
+    "29752c21d96a513c3d3a13ac2babae79b8aac219"
+  ],
+  "campaign": [
+    "3bca66cfd34c2e20361b345d5905c93865ee5b23",
+    "shared/intelligence/v0.1.2/campaign.json",
+    "7dc0058a8f5249b56ad96cb9374bea6b8612bab6"
+  ],
+  "baseline": [
+    "c8abc97b93233f8b39460d1fbc2a02f7b18ae478",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentPage.tsx",
+    "450840288305a7c031a3872dd4d3fbb6e046dec9"
+  ],
+  "contract": [
+    "a12c22d96b3b982ba8531ee58228ce197c4f6e9a",
+    "docs/contracts/BSG-INTEGRATION-v0.1.2.md",
+    "6276ba54102413576bb9a658eb5532140ad25342"
+  ]
+}
