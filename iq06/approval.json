@@ -1,12 +1,9 @@
 {
-  "enabled": false,
-  "run_number": null,
-  "archive_sha256": null,
-  "recipient_sha256": null,
-  "request_sha256": null,
-  "model": null,
-  "observed_usd": null,
-  "maximum_call_usd": null,
-  "input_usd_per_million": null,
-  "output_usd_per_million": null
+  "assignment":"QF-01#1",
+  "archive_sha256":"ddba7aac2f5e5cd85781b994297285a9ecf2213523c1804df3fe63ac80516649",
+  "request_sha256":"77e0783dcce4ee0417b11cf8a8a1060ca81a742e948cddbedb70f93a2c532038",
+  "prepare_sha256":"1e1b806c9064aea2d614086e1d63360d555caa390f959f7558af7d04a9c29873",
+  "model":"gpt-6.3-astra",
+  "observed_usd":"0",
+  "checkpoint_usd":"25"
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { writeFileSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
@@ -134,9 +134,5 @@ assert.throws(() =>
   )
 );
 assert.throws(() => checkRequest(JSON.stringify({ ...expected, store: true })));
-if (process.argv[4] === "QF-01#1") {
-  assert.ok(lock.enabled === true, "HOLD. No package approval.");
-  checkRequest(
-    readFileSync(resolve(import.meta.dirname, "QF-01-1.json"), "utf8"),
-  );
-}
+assert.equal(lock.model,"gpt-6.3-astra");
+writeFileSync(process.argv[4], JSON.stringify(expected), {flag:"wx",mode:0o600});

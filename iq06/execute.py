@@ -1,75 +1,135 @@
-"""Fixed-destination, one-generation broker. No SDK, redirects or retries."""
+"""Broker the original CLI. Only this parent can access a live credential."""
+import base64
+from decimal import Decimal
 import http.client
 import json
 import os
-from decimal import Decimal
-from hashlib import sha256
 from pathlib import Path
+import signal
 import ssl
+import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gate import LIMIT, TARGET, encrypt, gate, require
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from gate import CLEAN, LOCK, REPO, ROOT, TARGET, encrypt, policy, prepare, recipient, require, sha256
+
+HOST="api.openai.com"
+GET="/v1/models/"+LOCK["model"]
+POST="/v1/responses"
 
 
-def exchange(method, path, body, key):
-    conn = http.client.HTTPSConnection("api.openai.com", timeout=60,
-                                      context=ssl.create_default_context())
+def timeout(*_):
+    raise TimeoutError()
+
+
+def exchange(method,path,body,key):
+    seconds=10 if method=="GET" else 15
+    signal.signal(signal.SIGALRM,timeout)
+    signal.alarm(seconds)
     try:
-        conn.request(method, path, body=body, headers={
-            "Authorization": "Bearer " + key, "Content-Type": "application/json"})
-        response = conn.getresponse()
-        require(response.status == 200)
-        data = response.read(262145)
-        require(len(data) <= 262144 and key.encode() not in data)
-        return data
+        conn=http.client.HTTPSConnection(HOST,timeout=seconds,context=ssl.create_default_context())
+        try:
+            conn.request(method,path,body=body,headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+            response=conn.getresponse()
+            limit=65536 if method=="GET" else 262144
+            data=response.read(limit+1)
+            ident=response.getheader("x-request-id")
+            require(len(data)<=limit and key.encode() not in data and key not in (ident or ""))
+            return response.status,ident,data
+        finally:
+            conn.close()
     finally:
-        conn.close()
+        signal.alarm(0)
 
 
-def one(lock, body, send, retain):
-    model = lock["model"]
-    preflight = json.loads(send("GET", "/v1/models/" + model, None))
-    require(preflight.get("id") == model and preflight.get("object") == "model")
-    record = dict(assignment=TARGET, model=model, archive=lock["archive_sha256"],
-                  request_sha256=sha256(body).hexdigest(), observed_before=lock["observed_usd"],
-                  state="uncertain", checkpoint_usd="25")
-    try:
-        raw = send("POST", "/v1/responses", body)
-        # Preserve exact UTF-8 for subsequent frozen validation, including rejected output.
-        record["raw"] = raw.decode("utf8")
-        result = json.loads(raw)
-        usage = result["usage"]
-        counts = [usage[k] for k in ("input_tokens", "output_tokens")]
-        require(all(type(n) is int and n >= 0 for n in counts))
-        # Reasoning is already included in output. No cached-input discount assumed.
-        cost = sum(n * Decimal(lock[k]) for n,k in zip(counts,
-            ("input_usd_per_million","output_usd_per_million"))) / 1000000
-        total = Decimal(lock["observed_usd"]) + cost
-        record.update(estimated_usd=str(cost), cumulative_estimate_usd=str(total))
-        require(total < LIMIT and cost <= Decimal(lock["maximum_call_usd"]))
-        require(result.get("status") == "completed" and result.get("model") == model)
-        record["state"] = "pending independent validation"
-    finally:
-        retain(record)
+def command(folder,args,method,expected,send):
+    # One CLI invocation, one permitted message. Pipe EOF closes the transport.
+    env=dict(CLEAN,OPENAI_API_KEY="iq06-placeholder-no-authority")
+    with subprocess.Popen(["node","--import",ROOT/"bridge.mjs",folder/"runner.mjs",*args],
+            env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL) as child:
+        try:
+            packet=json.loads(child.stdout.readline(65536))
+            path=GET if method=="GET" else POST
+            require(packet["method"]==method and packet["url"]=="https://"+HOST+path)
+            body=packet["body"]
+            require(body is None if method=="GET" else body.encode()==expected)
+            try:
+                status,ident,data=send(method,path,None if body is None else body.encode())
+                if method=="GET":
+                    model=json.loads(data)
+                    require(status==200 and model["id"]==LOCK["model"] and model["object"]=="model")
+                reply=dict(status=status,id=ident,data=base64.b64encode(data).decode())
+            except Exception:
+                reply={"error":True}
+            child.communicate(json.dumps(reply).encode(),timeout=30)
+            require(child.returncode==0 and not reply.get("error"))
+        finally:
+            if child.poll() is None:
+                child.kill()
+
+
+def one(folder,expected,out,auth,send):
+    out.mkdir(mode=0o700,exist_ok=False)
+    cfg=json.loads((folder/"config.proposed.json").read_bytes())
+    cfg.update(authorized=True,authorizationId=auth,acceptAliasWithoutSnapshot=True,
+               acceptRegistryOrderOnlyDifferences=True)
+    require(cfg["requestedModelId"]==LOCK["model"] and cfg["allowedReturnedModelIds"]==[LOCK["model"]])
+    require(cfg["providerTimeoutMs"]==15000 and cfg["estimatedSpendCheckpointUsd"]==25)
+    config=out/"config.json"
+    config.write_text(json.dumps(cfg))
+    preflight=out/"preflight.json"
+    command(folder,["--preflight","--config",config,"--out",preflight],"GET",expected,send)
+    command(folder,["--execute","--repo",REPO,"--config",config,"--preflight",preflight,
+                    "--out",out],"POST",expected,send)
+    records=json.loads((out/"records.json").read_bytes())
+    require(len(records)==1)
+    record=records[0]
+    require(record["generationId"]==TARGET and record["requestDigest"]==LOCK["request_sha256"])
+    require(record["httpStatus"]==200 and record["usageKnown"] and not record["failure"])
+    require(record["validationStatus"]=="passed_mechanical" and record["actualModelId"]==LOCK["model"])
+    require(Decimal(str(record["estimatedUsd"]))<Decimal(LOCK["checkpoint_usd"]))
+    return record
+
+
+def retain(out,cert,dest,metadata,key):
+    files={str(p.relative_to(out)):p.read_text() for p in out.rglob("*") if p.is_file()}
+    data=json.dumps(dict(metadata=metadata,files=files),ensure_ascii=False).encode()
+    require(key.encode() not in data)
+    sealed=encrypt(data,cert)
+    with dest.open("xb") as stream:
+        stream.write(sealed)
+        stream.flush()
+        os.fsync(stream.fileno())
+    print("Encrypted receipt SHA256",sha256(sealed).hexdigest())
 
 
 def main():
-    lock, cert, body = gate()
-    key = os.environ.pop("OPENAI_API_KEY")
+    os.umask(0o077)
+    policy(os.environ)
+    key=os.environ.pop("OPENAI_API_KEY")
     require(key and key.isascii() and not any(c.isspace() for c in key))
-    def retain(record):
-        record.update(revision=os.environ["GITHUB_SHA"], run=os.environ["GITHUB_RUN_ID"])
-        data = json.dumps(record,ensure_ascii=False).encode()
-        require(key.encode() not in data)
-        ciphertext = encrypt(data,cert)
-        with open(Path(os.environ["RUNNER_TEMP"]) / "IQ06-QF01-1.cms","xb") as out:
-            out.write(ciphertext)
-    one(lock,body,lambda m,p,b: exchange(m,p,b,key),retain)
+    temp=Path(os.environ["RUNNER_TEMP"])
+    dest=temp/"IQ06-QF01-1.cms"
+    with TemporaryDirectory(dir=temp) as work:
+        tmp=Path(work)
+        cert=recipient(tmp,os.environ)
+        folder,expected=prepare(tmp)
+        require(not dest.exists())
+        # A reserved run is consumed even on a timeout, cancellation or missing artifact.
+        (temp/"iq06-first.lock").touch(exist_ok=False)
+        out=tmp/"evidence"
+        meta=dict(revision=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],
+                  assignment=TARGET,policy=LOCK,recipient=os.environ["RECIPIENT_SHA"],state="uncertain")
+        try:
+            one(folder,expected,out,os.environ["AUTHORIZATION_ID"],lambda m,p,b:exchange(m,p,b,key))
+            meta["state"]="first-review-required"
+        finally:
+            retain(out,cert,dest,meta,key)
 
 
-if __name__ == "__main__":
+if __name__=="__main__":
     try:
         main()
     except Exception:
-        sys.exit("IQ-06 stopped. Reconcile evidence and spend before any new authorization.")
+        sys.exit("IQ-06 stopped. Reconcile evidence and spend. Never retry.")

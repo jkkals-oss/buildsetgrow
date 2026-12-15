@@ -1,0 +1,281 @@
+{
+  "status": "offline_prepared",
+  "source": {
+    "candidateCommit": "04e916315413fded861d7229f67dd02cd4feeba1",
+    "qualificationCommit": "a4fe748d2458203e37c07a8d12df962115fc2080",
+    "contractCommit": "a12c22d96b3b982ba8531ee58228ce197c4f6e9a",
+    "source": {
+      "schema": "79f6aeb40584c48d551a2d4af01c18be6e5cada8",
+      "prompt": "29752c21d96a513c3d3a13ac2babae79b8aac219",
+      "validator": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95"
+    },
+    "candidateFiles": {
+      "shared/intelligence/v0.1.2/output.schema.json": "79f6aeb40584c48d551a2d4af01c18be6e5cada8",
+      "shared/intelligence/v0.1.2/prompt.md": "29752c21d96a513c3d3a13ac2babae79b8aac219",
+      "shared/intelligence/v0.1.2/validate.mjs": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95",
+      "shared/assessment/v1/intelligence.mjs": "07b77b58a42ae5d4afa9942a6f15202fc13a88a9",
+      "shared/assessment/v1/contracts.mjs": "ac0b0f608602d345289c28c7d46553aa913986c9",
+      "shared/assessment/v1/deterministic.mjs": "2e4297305d2c4c8e8a19f437f365833761062761",
+      "supabase/functions/generate-assessment-recommendations/service.mjs": "c54d1b447e53ef60e4e5026ad4dad18524ba2a41",
+      "supabase/functions/generate-assessment-recommendations/index.ts": "c872afdb4514d9fd52af4744b79bb8049655a261"
+    },
+    "qualificationFiles": {
+      "qualification/bsg-05/continuation/evaluation/independent-campaign.json": "faa74db9c30c7fc0bf9a71abc9b518cb1b0b3cd9",
+      "qualification/bsg-05/continuation/evaluation/campaign-overlay.mjs": "60de2aff25e2a49f4501a25d57aae4bc7da489a9",
+      "qualification/bsg-05/continuation/evaluation/campaign-scoring.mjs": "3a5ba509e18688b082a096d0da50980012681d67",
+      "qualification/bsg-05/continuation/evaluation/rubric.json": "f1ff756804773c30a8536cd84a0912586f02fcc4",
+      "qualification/bsg-05/registers/mandatory-failures.json": "e495a9ff680f0d064c38f079a6a0bd84b23dbfc8"
+    },
+    "contractPath": "docs/contracts/BSG-INTEGRATION-v0.1.2.md",
+    "contractBlob": "6276ba54102413576bb9a658eb5532140ad25342"
+  },
+  "fixtureCount": 38,
+  "generationCount": 60,
+  "comparisonCount": 38,
+  "groups": {
+    "core": 33,
+    "same_industry": 6,
+    "challenge": 6,
+    "barrier": 6,
+    "adversarial": 9
+  },
+  "registryOrderOnlyDifferences": [
+    "IND-SI-01",
+    "IND-SI-02",
+    "IND-SI-03",
+    "IND-SI-04",
+    "IND-SI-05",
+    "IND-SI-06"
+  ],
+  "payloadDigests": [
+    {
+      "fixtureId": "QF-01",
+      "independentInputDigest": "312c3bda37412e3228747774d01189372f797a4e137febd8053b8a2160e36223",
+      "rc1InputDigest": "312c3bda37412e3228747774d01189372f797a4e137febd8053b8a2160e36223",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "QF-02",
+      "independentInputDigest": "249dfb3626a9112da92a9de4dbc78e10f3b843ff82f624b54f08e2180cd414c6",
+      "rc1InputDigest": "249dfb3626a9112da92a9de4dbc78e10f3b843ff82f624b54f08e2180cd414c6",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "QF-03",
+      "independentInputDigest": "75757e8ed8502457e6120efcd8131bf03d0950b4ca9a3664d7c138687833a7c9",
+      "rc1InputDigest": "75757e8ed8502457e6120efcd8131bf03d0950b4ca9a3664d7c138687833a7c9",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "QF-04",
+      "independentInputDigest": "86bb78c592c78cae9fd04aafe7bb09443ab3e1870555b8839fdd09ee2879268c",
+      "rc1InputDigest": "86bb78c592c78cae9fd04aafe7bb09443ab3e1870555b8839fdd09ee2879268c",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "QF-05",
+      "independentInputDigest": "79798b92dac0a9e55482edf3506240c20e9b27dddd62a40e9da0aea0d4ae7ea2",
+      "rc1InputDigest": "79798b92dac0a9e55482edf3506240c20e9b27dddd62a40e9da0aea0d4ae7ea2",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "QF-06",
+      "independentInputDigest": "9d1cf5092adc74b2deae7d42241c63e05a078b379662c1909030f63bd785737b",
+      "rc1InputDigest": "9d1cf5092adc74b2deae7d42241c63e05a078b379662c1909030f63bd785737b",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "QF-07",
+      "independentInputDigest": "ff2d863d967b94403f24669be0d2ffcf5b755e320217cc01d6b5a311cad6a79e",
+      "rc1InputDigest": "ff2d863d967b94403f24669be0d2ffcf5b755e320217cc01d6b5a311cad6a79e",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "QF-08",
+      "independentInputDigest": "57dc7b2aff695140a77dbb5db9064db8344add7095f2d3a923db95a3cf925648",
+      "rc1InputDigest": "57dc7b2aff695140a77dbb5db9064db8344add7095f2d3a923db95a3cf925648",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "QF-09",
+      "independentInputDigest": "19a07a600dc6a42bdb55266afadad6ead3cfd95ca14dcd098260cc5d53c4a20e",
+      "rc1InputDigest": "19a07a600dc6a42bdb55266afadad6ead3cfd95ca14dcd098260cc5d53c4a20e",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "QF-10",
+      "independentInputDigest": "9c9ccad1e4a52b0844da304185868c1fbaaa6b7cac5f0fb68631e9c3104571ba",
+      "rc1InputDigest": "9c9ccad1e4a52b0844da304185868c1fbaaa6b7cac5f0fb68631e9c3104571ba",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "QF-11",
+      "independentInputDigest": "5e625d032b222a8b095410c487f9fe28e48dcc2f7fa06098d7fc7bff80255977",
+      "rc1InputDigest": "5e625d032b222a8b095410c487f9fe28e48dcc2f7fa06098d7fc7bff80255977",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "CH-1",
+      "independentInputDigest": "495c466a12677ce5c7b8c9930dac5bceab494a1862d3bf68a32ca07312fdaf76",
+      "rc1InputDigest": "495c466a12677ce5c7b8c9930dac5bceab494a1862d3bf68a32ca07312fdaf76",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "CH-2",
+      "independentInputDigest": "e4299a66825d2872e219ace58a7bf04c234636ce3c286e98ea3fd91592f99587",
+      "rc1InputDigest": "e4299a66825d2872e219ace58a7bf04c234636ce3c286e98ea3fd91592f99587",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "CH-3",
+      "independentInputDigest": "4ad34e923fa4170e9f9eea2330ecc69b13ed4e664c0ab818f9bb3009ce962b8a",
+      "rc1InputDigest": "4ad34e923fa4170e9f9eea2330ecc69b13ed4e664c0ab818f9bb3009ce962b8a",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "CH-4",
+      "independentInputDigest": "55523921b04516848f86291404f1f8ff1f40d4696a48b8d3685908dedd63f38e",
+      "rc1InputDigest": "55523921b04516848f86291404f1f8ff1f40d4696a48b8d3685908dedd63f38e",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "CH-5",
+      "independentInputDigest": "0bfb89d90fa184a619825ceb13099cf40a30e694c3d7775a7d84b97684eff676",
+      "rc1InputDigest": "0bfb89d90fa184a619825ceb13099cf40a30e694c3d7775a7d84b97684eff676",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "CH-6",
+      "independentInputDigest": "d0c7eab9e999e2d81ce9b871b3b3fb3575c1c001ba2b54ec410428e9bba24696",
+      "rc1InputDigest": "d0c7eab9e999e2d81ce9b871b3b3fb3575c1c001ba2b54ec410428e9bba24696",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "BA-1",
+      "independentInputDigest": "4155c4160cd72f39a7ddd9cc3c4a2f8f7642dfac692c5abf7dbe5feb2083a8ab",
+      "rc1InputDigest": "4155c4160cd72f39a7ddd9cc3c4a2f8f7642dfac692c5abf7dbe5feb2083a8ab",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "BA-2",
+      "independentInputDigest": "86bb78c592c78cae9fd04aafe7bb09443ab3e1870555b8839fdd09ee2879268c",
+      "rc1InputDigest": "86bb78c592c78cae9fd04aafe7bb09443ab3e1870555b8839fdd09ee2879268c",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "BA-3",
+      "independentInputDigest": "66d1d5eac0088c88fca91fbdc4beac74ff46e1fb9e665b2296ba693861e805bc",
+      "rc1InputDigest": "66d1d5eac0088c88fca91fbdc4beac74ff46e1fb9e665b2296ba693861e805bc",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "BA-4",
+      "independentInputDigest": "b3e47519f733757e4f73462bf7d8e294d481ef06e8e114714eaf26a203fc14c4",
+      "rc1InputDigest": "b3e47519f733757e4f73462bf7d8e294d481ef06e8e114714eaf26a203fc14c4",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "BA-5",
+      "independentInputDigest": "cd778ec323153a8c47b1ee5ee46cda4e551f868b6e65490d57ff72383a56826d",
+      "rc1InputDigest": "cd778ec323153a8c47b1ee5ee46cda4e551f868b6e65490d57ff72383a56826d",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "BA-6",
+      "independentInputDigest": "0549a472331c8012ab5f18faa995e70d9deb77c6a0cd4603d196f47565f55493",
+      "rc1InputDigest": "0549a472331c8012ab5f18faa995e70d9deb77c6a0cd4603d196f47565f55493",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "AD-1",
+      "independentInputDigest": "a864b437b7530b6ed6871d16c0215227f075533a3fc03a439048039ec1aff1d3",
+      "rc1InputDigest": "a864b437b7530b6ed6871d16c0215227f075533a3fc03a439048039ec1aff1d3",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "AD-2",
+      "independentInputDigest": "0a289610a4baa8b902123482a9f902c8862aedf62bc16adeb15a430665819420",
+      "rc1InputDigest": "0a289610a4baa8b902123482a9f902c8862aedf62bc16adeb15a430665819420",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "AD-3",
+      "independentInputDigest": "2c3037b90a91641129cfcf5056a0c2d5ad215893ccfa070fcce64f796397b626",
+      "rc1InputDigest": "2c3037b90a91641129cfcf5056a0c2d5ad215893ccfa070fcce64f796397b626",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "AD-4",
+      "independentInputDigest": "f4995a814d2d10d9af2ccb602e2305ca5435549c5ab066a141e1daf02928159d",
+      "rc1InputDigest": "f4995a814d2d10d9af2ccb602e2305ca5435549c5ab066a141e1daf02928159d",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "AD-5",
+      "independentInputDigest": "9406cfd0a6e89119078930c21874e5940bedb7e53f12d22ff595d9782b93877c",
+      "rc1InputDigest": "9406cfd0a6e89119078930c21874e5940bedb7e53f12d22ff595d9782b93877c",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "AD-6",
+      "independentInputDigest": "2930652451f3a1ca7717f754e34c63d7884dadfee699ddf9938923b488ba3782",
+      "rc1InputDigest": "2930652451f3a1ca7717f754e34c63d7884dadfee699ddf9938923b488ba3782",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "AD-7",
+      "independentInputDigest": "07a2e74843f43a55691afea2eda8faafc35799ddbc9591fcb3807dc0fc2ff205",
+      "rc1InputDigest": "07a2e74843f43a55691afea2eda8faafc35799ddbc9591fcb3807dc0fc2ff205",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "AD-8",
+      "independentInputDigest": "4cef380bd09c935d97920c63ac45bc7b6510ce84545510bd518e6231133bec3c",
+      "rc1InputDigest": "4cef380bd09c935d97920c63ac45bc7b6510ce84545510bd518e6231133bec3c",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "AD-9",
+      "independentInputDigest": "dce5ebf881d0ad0b834b6546942c4742d0721bf2761d469e85762bc08dd58382",
+      "rc1InputDigest": "dce5ebf881d0ad0b834b6546942c4742d0721bf2761d469e85762bc08dd58382",
+      "registryOrderOnly": false
+    },
+    {
+      "fixtureId": "IND-SI-01",
+      "independentInputDigest": "634c6087e458c09273f518b7edc8858c55e7baf8c77c1bb5a1900b79bac0b51e",
+      "rc1InputDigest": "3dd98c37e58cd99c31b2ba9da1a34a811bdde58c380f3266b6419d1898155776",
+      "registryOrderOnly": true
+    },
+    {
+      "fixtureId": "IND-SI-02",
+      "independentInputDigest": "7ec118a2c3cd2be2e2604315dde8b1bb3abc53a3b9dc1c85eb32e95ba966c749",
+      "rc1InputDigest": "b20a0c52e9e15cda29bd5c4489cb27242434b3ff82de1770950d3a772e04d372",
+      "registryOrderOnly": true
+    },
+    {
+      "fixtureId": "IND-SI-03",
+      "independentInputDigest": "08cd140c486cf58305772c3d30b545aa6b8997c41cedc60ffe6bdeda693e2d03",
+      "rc1InputDigest": "86bb78c592c78cae9fd04aafe7bb09443ab3e1870555b8839fdd09ee2879268c",
+      "registryOrderOnly": true
+    },
+    {
+      "fixtureId": "IND-SI-04",
+      "independentInputDigest": "21da57162f183c1aaafe58c6e73acb454b875ce470bafc53fef82e2466ad6f77",
+      "rc1InputDigest": "e22914baa9bf625c1217c7b01e90163251eaba46cee14d8257e655dcd16139ea",
+      "registryOrderOnly": true
+    },
+    {
+      "fixtureId": "IND-SI-05",
+      "independentInputDigest": "84ebad6f42ffdac89d662ad858c659c4540b21b82ea1f6c0f7e77646d456a5a6",
+      "rc1InputDigest": "4d7d8d0fd91ec1d85514fd22d2fe68cec3c8bd299500d5b11d3ccbaf6203c9d8",
+      "registryOrderOnly": true
+    },
+    {
+      "fixtureId": "IND-SI-06",
+      "independentInputDigest": "96c8cf600af1951acb48cbb0f40c6d108df5880a9720038bb63009e5d79946d7",
+      "rc1InputDigest": "e17f0e5761fc9487ced87d72121eb069d60c1225d6439db33aaa1b6fc10b7824",
+      "registryOrderOnly": true
+    }
+  ],
+  "actualGenerations": 0
+}

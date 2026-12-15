@@ -1,16 +1,20 @@
-"""Read-only campaign gate. No package code runs in the credential step."""
-from decimal import Decimal
+"""Reproduce the transferred CLI offline. All subprocesses use a minimal environment."""
+import base64
 from hashlib import sha256
-from pathlib import Path
 import json
 import os
+from pathlib import Path
 import re
 import subprocess
-import sys
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
-LIMIT = Decimal("25")
+REPO = ROOT.parent
+LOCK = json.loads((ROOT/'approval.json').read_bytes())
 TARGET = "QF-01#1"
+CLEAN = {"PATH":os.environ["PATH"],"LANG":"C.UTF-8"}
+ARCHIVE = 'qualification/iq-06/preparation/IQ-06-RC1-execution-package.zip'
+TRANSFER = '430bde4fdd1576fc7ba5e006765687a169270a26'
 
 
 def require(ok):
@@ -19,63 +23,63 @@ def require(ok):
 
 
 def verified(path, digest):
-    require(isinstance(digest, str) and re.fullmatch("[0-9a-f]{64}", digest))
+    require(re.fullmatch("[0-9a-f]{64}", digest))
     require(path.is_file() and not path.is_symlink())
     data = path.read_bytes()
     require(sha256(data).hexdigest() == digest)
     return data
 
 
-def policy(lock, env):
-    require(lock["enabled"] is True and env["GITHUB_RUN_ATTEMPT"] == "1")
-    require(env["GITHUB_EVENT_NAME"] == "workflow_dispatch")
-    require(env["GITHUB_REPOSITORY"] == "jkkals-oss/buildsetgrow")
-    require(env["GITHUB_REF"] == "refs/heads/preparation/iq-06-hosted")
-    require(env["GITHUB_SHA"] == env["APPROVED_SHA"] and
-            re.fullmatch("[a-f0-9]{40}", env["GITHUB_SHA"]))
-    require(type(lock["run_number"]) is int and str(lock["run_number"]) == env["GITHUB_RUN_NUMBER"])
-    require(re.fullmatch("[a-z0-9._-]{1,100}", lock["model"]))
-    for k in ("observed_usd", "maximum_call_usd", "input_usd_per_million", "output_usd_per_million"):
-        value = Decimal(lock[k])
-        require(value.is_finite() and (value >= 0 if k == "observed_usd" else value > 0))
-    require(Decimal(lock["observed_usd"]) + Decimal(lock["maximum_call_usd"]) < LIMIT)
+def policy(env):
+    require(env["GITHUB_RUN_ATTEMPT"]=="1" and env["GITHUB_EVENT_NAME"]=="workflow_dispatch")
+    require(env["GITHUB_REPOSITORY"]=="jkkals-oss/buildsetgrow")
+    require(env["GITHUB_REF"]=="refs/heads/preparation/iq-06-activation")
+    require(env["GITHUB_SHA"]==env["APPROVED_SHA"] and re.fullmatch("[a-f0-9]{40}",env["GITHUB_SHA"]))
+    require(env["GITHUB_RUN_NUMBER"]==env["APPROVED_RUN"] and re.fullmatch("[1-9][0-9]*",env["APPROVED_RUN"]))
+    require(env["ACTIVATION"]=="APPROVE-QF-01-ONLY" and env["OPERATION"]==TARGET)
+    require(env["OBSERVED_USD"]==LOCK["observed_usd"]=="0" and LOCK["checkpoint_usd"]=="25")
+    require(LOCK["assignment"]==TARGET and LOCK["model"]=="gpt-6.3-astra")
+    require(re.fullmatch("[A-Za-z0-9._-]{1,120}",env["AUTHORIZATION_ID"]))
 
 
-def encrypt(data, cert):
-    # No inherited environment or plaintext files. Only a public recipient certificate.
-    result = subprocess.run(
-        ["/usr/bin/openssl", "cms", "-encrypt", "-binary", "-aes-256-gcm",
-         "-outform", "DER", str(cert)], input=data, capture_output=True,
-        check=True, env={}, timeout=10)
-    require(len(result.stdout) > len(data))
+def encrypt(data,cert):
+    result=subprocess.run(["/usr/bin/openssl","cms","-encrypt","-binary","-aes-256-gcm",
+        "-outform","DER",str(cert)],input=data,capture_output=True,check=True,env={},timeout=10)
+    require(len(result.stdout)>len(data))
     return result.stdout
 
 
-def gate():
-    lock = json.loads((ROOT / "approval.json").read_bytes())
-    policy(lock, os.environ)
-    verified(ROOT / "executable.archive", lock["archive_sha256"])
-    cert = ROOT / "recipient.pem"
-    verified(cert, lock["recipient_sha256"])
-    encrypt(b"IQ06 synthetic readiness probe", cert)
-    body = verified(ROOT / "QF-01-1.json", lock["request_sha256"])
-    request = json.loads(body)
-    require(request["model"] == lock["model"] and request["store"] is False)
-    require(type(request["max_output_tokens"]) is int and 0 < request["max_output_tokens"] <= 8192)
-    require(request["text"]["format"]["strict"] is True)
-    require(set(request) == {"model","instructions","input","store","reasoning","max_output_tokens","text"})
-    return lock, cert, body
+def recipient(tmp,env):
+    cert=tmp/'recipient.pem'
+    cert.write_bytes(base64.b64decode(env["RECIPIENT_B64"],validate=True))
+    content=verified(cert,env["RECIPIENT_SHA"])
+    require(content.count(b"BEGIN CERTIFICATE")==1 and b"PRIVATE KEY" not in content)
+    subprocess.run(["openssl","x509","-checkend","604800","-noout","-in",cert],
+                   env=CLEAN,capture_output=True,check=True)
+    encrypt(b"IQ06 readiness",cert)
+    return cert
 
 
-def original_offline_adapter():
-    # Intentionally not guessed. Bind Thread 2's audited CLI and compare its
-    # single prepared request byte-for-byte before allowing this job to pass.
-    raise RuntimeError("Missing original archive adapter")
-
-
-if __name__ == "__main__":
-    try:
-        gate()
-        original_offline_adapter()
-    except Exception:
-        sys.exit("HOLD. Original package, exact approval or evidence readiness unverified.")
+def prepare(tmp):
+    path=REPO/ARCHIVE
+    raw=verified(path,LOCK["archive_sha256"])
+    require(len(raw)==15413)
+    blob=subprocess.check_output(["git","-C",REPO,"rev-parse",TRANSFER+":"+ARCHIVE],env=CLEAN).decode().strip()
+    require(blob=="25c49dbeef949616730a1535ad234fe03ab6324e")
+    require(subprocess.check_output(["git","hash-object",path],env=CLEAN).decode().strip()==blob)
+    folder=tmp/"iq06_execution"
+    with ZipFile(path) as z:
+        names={"bindings.json","README.md","preparation-evidence.json","SHA256SUMS","runner.mjs","config.proposed.json"}
+        require(sorted(z.namelist())==sorted(["iq06_execution/"]+["iq06_execution/"+n for n in names]))
+        z.extractall(tmp)
+    def run(*args):
+        return subprocess.check_output(args,env=CLEAN,cwd=folder,stderr=subprocess.PIPE,timeout=60)
+    checks=run("sha256sum","--strict","-c","SHA256SUMS")
+    require(checks.count(b": OK")==5)
+    require(b"7/7" in run("node","runner.mjs","--self-test"))
+    out=tmp/"prepare.json"
+    run("node","runner.mjs","--prepare","--repo",REPO,"--out",out)
+    require(verified(out,LOCK["prepare_sha256"])==(ROOT/"offline-preparation.json").read_bytes())
+    expected=tmp/"request.json"
+    run("node",ROOT/"offline.mjs",REPO/"frozen",REPO/"qualification-source",expected)
+    return folder,verified(expected,LOCK["request_sha256"])
