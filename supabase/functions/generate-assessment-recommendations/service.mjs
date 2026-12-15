@@ -50,11 +50,12 @@ async function read(body, limit, signal) {
 }
 
 export function database(url, key) {
-  return async (p) => {
+  return async (p, deadline) => {
+    const signal = AbortSignal.any([deadline, AbortSignal.timeout(5000)]);
     const response = await fetch(new URL("/rest/v1/rpc/assessment_v012", url), {
       method: "POST",
       redirect: "error",
-      signal: AbortSignal.timeout(5000),
+      signal,
       headers: {
         apikey: key,
         Authorization: "Bearer " + key,
@@ -67,7 +68,7 @@ export function database(url, key) {
       throw Error();
     }
     return parseStrictJSON(
-      await read(response.body, 262144, AbortSignal.timeout(5000)),
+      await read(response.body, 262144, signal),
     );
   };
 }
@@ -99,11 +100,11 @@ function usage(u) {
   }
 }
 
-async function generate(provider, prompt, input, claim) {
+async function generate(provider, prompt, input, claim, deadline) {
   const meta = {};
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), claim.timeout);
-  const { signal } = controller;
+  const signal = AbortSignal.any([controller.signal, deadline]);
   try {
     const request = {
       model: claim.model,
@@ -186,10 +187,17 @@ async function pseudonym(identity, secret) {
 }
 
 export function service(
-  { rpc, provider, prompt, origins, secret = undefined },
+  { rpc, provider, prompt, origins, secret = undefined, overallMs = 25000 },
 ) {
   // Identity can only come from a separately verified transport, never request headers.
   return async (req, verifiedIdentity = undefined) => {
+    const started = performance.now();
+    const controller = new AbortController();
+    const deadline = controller.signal;
+    const check = () => {
+      if (performance.now() - started >= overallMs) controller.abort();
+      deadline.throwIfAborted();
+    };
     const headers = new Headers({
       "Cache-Control": "no-store",
       "Vary": "Origin",
@@ -205,135 +213,175 @@ export function service(
         headers,
       });
     };
-    const origin = req.headers.get("origin");
-    if (origin !== null) {
-      if (
-        !["https://buildsetgrow.com", "https://www.buildsetgrow.com"].includes(
-          origin,
-        ) || !origins?.includes(origin)
-      ) return fail(403, "ORIGIN_NOT_ALLOWED");
-      headers.set("Access-Control-Allow-Origin", origin);
-    }
-    if (req.method === "OPTIONS") {
-      headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
-      headers.set(
-        "Access-Control-Allow-Headers",
-        "Content-Type, Authorization, Apikey, X-Client-Info",
-      );
-      return new Response(null, { headers, status: 204 });
-    }
-    if (req.method !== "POST") return fail(405, "METHOD_NOT_ALLOWED");
-    if (
-      !/^application\/json(?:\s*;\s*charset\s*=\s*"?utf-8"?)?$/i.test(
-        req.headers.get("content-type") || "",
-      )
-    ) return fail(415, "UNSUPPORTED_MEDIA_TYPE");
-    let prepared;
-    try {
-      prepared = await prepare(
-        parseStrictJSON(await read(req.body, 16384, AbortSignal.timeout(5000))),
-      );
-    } catch (e) {
-      if (e instanceof Overflow) return fail(413, "BODY_TOO_LARGE");
-      if (e instanceof ContractError && e.code !== "INVALID_REQUEST") {
-        return fail(422, e.code);
-      }
-      return fail(400, "INVALID_REQUEST");
-    }
-    try {
-      const {
-        request,
-        capabilityDigest: key,
-        requestFingerprint: fingerprint,
-        results,
-        snapshotDigest: snapshot,
-      } = prepared;
-      const input = intelligenceInput(prepared);
-      let row = await rpc({
-        op: request.intent,
-        key,
-        fingerprint,
-        snapshot,
-        answers: request.answers,
-        confirmed: request.highHoursConfirmed,
-        results,
-        configured: !!(provider && prompt),
-        artifacts,
-        client: await pseudonym(verifiedIdentity, secret),
-      });
-      if (row.error) {
-        const status = {
-          RATE_LIMITED: 429,
-          RECOVERY_UNAVAILABLE: 404,
-          ASSESSMENT_EXPIRED: 409,
-          IDEMPOTENCY_CONFLICT: 409,
-        }[row.error];
-        if (typeof status !== "number") throw Error();
-        return fail(status, row.error);
-      }
-      const project = (row) => {
-        const { id, status, failure, output } = row;
-        const active = ["generating", "pending"].includes(status);
-        const intelligenceStatus = status !== "failed"
-          ? status
-          : failure === "AI_DISABLED"
-          ? "disabled"
-          : failure === "INVALID_OUTPUT"
-          ? "rejected"
-          : "unavailable";
-        return validateResponse(
-          {
-            contractVersion: version,
-            assessmentVersion: "1",
-            requestId: id,
-            snapshotId: id,
-            snapshotDigest: row.snapshot,
-            persistenceStatus: "stored",
-            generationStatus: status,
-            intelligenceStatus,
-            results: row.results,
-            intelligence: output,
-            mode: status === "complete" ? "ai" : "deterministic",
-            failureCode: failure,
-            retryAfterSeconds: active ? 2 : null,
-          },
-          results,
-          snapshot,
-          (value) => validate(value, schema, input.evidence).length === 0,
-        );
-      };
-      if (row.claim) {
+    const execute = async () => {
+      const origin = req.headers.get("origin");
+      if (origin !== null) {
         if (
-          request.intent !== "submit" ||
-          project(row).generationStatus !== "generating"
-        ) throw Error();
-        const outcome = await generate(provider, prompt, input, row.claim);
-        if (outcome.output) {
-          try {
-            project({ ...row, status: "complete", output: outcome.output });
-          } catch {
-            delete outcome.output;
-            outcome.failure = "INVALID_OUTPUT";
-          }
-        }
-        const saved = await rpc({
-          op: "finish",
-          key,
-          id: row.id,
-          snapshot,
-          attempt: row.claim.attempt,
-          ...outcome,
-        });
-        if (saved.id !== row.id) throw Error();
-        row = saved;
+          !["https://buildsetgrow.com", "https://www.buildsetgrow.com"]
+            .includes(
+              origin,
+            ) || !origins?.includes(origin)
+        ) return fail(403, "ORIGIN_NOT_ALLOWED");
+        headers.set("Access-Control-Allow-Origin", origin);
       }
-      const body = project(row);
-      return Response.json(body, {
-        headers,
-        status: body.retryAfterSeconds ? 202 : 200,
+      if (req.method === "OPTIONS") {
+        headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+        headers.set(
+          "Access-Control-Allow-Headers",
+          "Content-Type, Authorization, Apikey, X-Client-Info",
+        );
+        return new Response(null, { headers, status: 204 });
+      }
+      if (req.method !== "POST") return fail(405, "METHOD_NOT_ALLOWED");
+      if (
+        !/^application\/json(?:\s*;\s*charset\s*=\s*"?utf-8"?)?$/i.test(
+          req.headers.get("content-type") || "",
+        )
+      ) return fail(415, "UNSUPPORTED_MEDIA_TYPE");
+      let prepared;
+      try {
+        prepared = await prepare(
+          parseStrictJSON(
+            await read(
+              req.body,
+              16384,
+              AbortSignal.any([deadline, AbortSignal.timeout(5000)]),
+            ),
+          ),
+        );
+      } catch (e) {
+        if (e instanceof Overflow) return fail(413, "BODY_TOO_LARGE");
+        if (e instanceof ContractError && e.code !== "INVALID_REQUEST") {
+          return fail(422, e.code);
+        }
+        return fail(400, "INVALID_REQUEST");
+      }
+      try {
+        const {
+          request,
+          capabilityDigest: key,
+          requestFingerprint: fingerprint,
+          results,
+          snapshotDigest: snapshot,
+        } = prepared;
+        const input = intelligenceInput(prepared);
+        const client = await pseudonym(verifiedIdentity, secret);
+        check();
+        let row = await rpc({
+          op: request.intent,
+          key,
+          fingerprint,
+          snapshot,
+          answers: request.answers,
+          confirmed: request.highHoursConfirmed,
+          results,
+          configured: !!(provider && prompt),
+          artifacts,
+          client,
+        }, deadline);
+        check();
+        if (row.error) {
+          const status = {
+            RATE_LIMITED: 429,
+            RECOVERY_UNAVAILABLE: 404,
+            ASSESSMENT_EXPIRED: 409,
+            IDEMPOTENCY_CONFLICT: 409,
+          }[row.error];
+          if (typeof status !== "number") throw Error();
+          return fail(status, row.error);
+        }
+        const project = (row) => {
+          const { id, status, failure, output } = row;
+          const active = ["generating", "pending"].includes(status);
+          const intelligenceStatus = status !== "failed"
+            ? status
+            : failure === "AI_DISABLED"
+            ? "disabled"
+            : failure === "INVALID_OUTPUT"
+            ? "rejected"
+            : "unavailable";
+          return validateResponse(
+            {
+              contractVersion: version,
+              assessmentVersion: "1",
+              requestId: id,
+              snapshotId: id,
+              snapshotDigest: row.snapshot,
+              persistenceStatus: "stored",
+              generationStatus: status,
+              intelligenceStatus,
+              results: row.results,
+              intelligence: output,
+              mode: status === "complete" ? "ai" : "deterministic",
+              failureCode: failure,
+              retryAfterSeconds: active ? 2 : null,
+            },
+            results,
+            snapshot,
+            (value) => validate(value, schema, input.evidence).length === 0,
+          );
+        };
+        if (row.claim) {
+          if (
+            request.intent !== "submit" ||
+            project(row).generationStatus !== "generating"
+          ) throw Error();
+          check();
+          const outcome = await generate(
+            provider,
+            prompt,
+            input,
+            row.claim,
+            deadline,
+          );
+          check();
+          if (outcome.output) {
+            try {
+              project({ ...row, status: "complete", output: outcome.output });
+            } catch {
+              delete outcome.output;
+              outcome.failure = "INVALID_OUTPUT";
+            }
+          }
+          check();
+          const saved = await rpc({
+            op: "finish",
+            key,
+            id: row.id,
+            snapshot,
+            attempt: row.claim.attempt,
+            ...outcome,
+          }, deadline);
+          check();
+          if (saved.id !== row.id) throw Error();
+          row = saved;
+        }
+        const body = project(row);
+        return Response.json(body, {
+          headers,
+          status: body.retryAfterSeconds ? 202 : 200,
+        });
+      } catch {
+        return fail(503, "SERVICE_UNAVAILABLE");
+      }
+    };
+    // Bound even adapters that ignore abort. Never dispatch a subsequent stage
+    // after expiry. An interrupted write has an unknown commit outcome.
+    let timer;
+    try {
+      const expiry = new Promise((_, reject) => {
+        timer = setTimeout(() => {
+          controller.abort();
+          reject(Error());
+        }, overallMs);
       });
+      const response = await Promise.race([execute(), expiry]);
+      check();
+      return response;
     } catch {
       return fail(503, "SERVICE_UNAVAILABLE");
+    } finally {
+      clearTimeout(timer);
     }
   };
 }

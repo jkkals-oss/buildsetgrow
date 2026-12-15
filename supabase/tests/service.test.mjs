@@ -239,3 +239,63 @@ test("uncertain commit yields only generic 503", async () => {
   });
   assert.equal(calls.length, 2);
 });
+
+for (const stalled of ["stream", "submit", "provider", "finish", "none"]) {
+  test("shared request clock across stages: " + stalled, async () => {
+    const stages = [];
+    const wait = async (stage) => {
+      stages.push(stage);
+      if (stage === stalled) await new Promise(() => {});
+      await new Promise((resolve) => setTimeout(resolve, 30));
+    };
+    const rpc = async (p, signal) => {
+      await wait(p.op);
+      signal.throwIfAborted();
+      return {
+        id: p.id ?? crypto.randomUUID(),
+        snapshot: p.snapshot,
+        results: p.results,
+        status: "generating",
+        failure: null,
+        output: null,
+        claim: { timeout: 1000, attempt: crypto.randomUUID(), tokens: 8192 },
+      };
+    };
+    const handler = service({
+      origins: [origin],
+      overallMs: 110,
+      rpc,
+      prompt,
+      provider: async () => {
+        await wait("provider");
+        return Response.json(envelope);
+      },
+    });
+    const body = new ReadableStream({
+      async pull(c) {
+        await wait("stream");
+        c.enqueue(new TextEncoder().encode(JSON.stringify(input)));
+        c.close();
+      },
+    });
+    const started = performance.now();
+    const result = await handler(request(body, { duplex: "half" }));
+    const elapsed = performance.now() - started;
+    console.log(stages.join(" -> "), Math.round(elapsed), "ms");
+    assert(elapsed >= 100 && elapsed < 260);
+    assert.equal(result.status, 503);
+    assert.deepEqual(await result.json(), {
+      contractVersion: "0.1.2",
+      error: { code: "SERVICE_UNAVAILABLE" },
+    });
+    assert.deepEqual(
+      stages,
+      ["stream", "submit", "provider", "finish"].slice(
+        0,
+        stalled === "none"
+          ? 4
+          : ["stream", "submit", "provider", "finish"].indexOf(stalled) + 1,
+      ),
+    );
+  });
+}

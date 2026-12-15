@@ -87,6 +87,28 @@ async function run() {
         body: JSON.stringify({ ...data, ...changes }),
       }),
     );
+  const { digest } = await import("../../shared/assessment/v1/contracts.mjs");
+  const legacyKey = newCapability();
+  await db.query("reset role");
+  await db.query(
+    "insert into assessment_responses(assessment_version,responses,results,idempotency_key) values('legacy','{\"private\":true}','{}',$1)",
+    [await digest(legacyKey)],
+  );
+  await db.query("set local role service_role");
+  for (
+    const [intent, status, code] of [["submit", 409, "IDEMPOTENCY_CONFLICT"], [
+      "recover",
+      404,
+      "RECOVERY_UNAVAILABLE",
+    ]]
+  ) {
+    const result = await send({ intent, idempotencyKey: legacyKey });
+    assert.equal(result.status, status);
+    assert.deepEqual(await result.json(), {
+      contractVersion: "0.1.2",
+      error: { code },
+    });
+  }
   assert.equal((await (await send()).json()).failureCode, "AI_DISABLED");
   await db.query(
     "reset role;update assessment_ai_config set ai_enabled=true;set local role service_role",

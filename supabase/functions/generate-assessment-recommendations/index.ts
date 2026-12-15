@@ -5,7 +5,11 @@ const apiKey = env("OPENAI_API_KEY");
 const prompt = await Deno.readTextFile(
   new URL("../../../shared/intelligence/v0.1.2/prompt.md", import.meta.url),
 ).catch(() => "");
+const budget = Number(env("ASSESSMENT_OVERALL_MS"));
 const handle = service({
+  overallMs: Number.isSafeInteger(budget) && budget > 0 && budget <= 25000
+    ? budget
+    : 25000,
   rpc: database(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY")),
   provider: apiKey ? responses(apiKey) : undefined,
   prompt,

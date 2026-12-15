@@ -19,8 +19,18 @@ const submit = {
   configured: true,
   artifacts: {},
 };
+const servicePool = new Pool({
+  host: process.argv[2],
+  database: "postgres",
+  user: require("node:os").userInfo().username,
+  options: "-c role=service_role",
+  max: 16,
+});
 const call = async (fields = {}) =>
-  (await q("select assessment_v012($1) as data", [{ ...submit, ...fields }]))[0]
+  (await servicePool.query("select assessment_v012($1) as data", [{
+    ...submit,
+    ...fields,
+  }])).rows[0]
     .data;
 async function run() {
   assert.equal(
@@ -58,6 +68,48 @@ async function run() {
       );
     }
   }
+  for (const role of ["anon", "authenticated"]) {
+    const session = await db.connect();
+    try {
+      await session.query("set role " + role);
+      for (
+        const sql of [
+          "select assessment_v012('{}')",
+          "select assessment_cleanup_v012(null)",
+          ...[
+            "assessment_responses",
+            "assessment_ai_usage",
+            "assessment_ai_config",
+            "assessment_rate_events",
+          ].flatMap(
+            (table) => [
+              "select * from " + table,
+              "delete from " + table + " where false",
+              "insert into " + table + " default values",
+            ],
+          ),
+        ]
+      ) {
+        await assert.rejects(session.query(sql), { code: "42501" });
+      }
+    } finally {
+      session.release(true);
+    }
+  }
+  assert.equal(
+    (await servicePool.query("select current_user")).rows[0].current_user,
+    "service_role",
+  );
+  await q(
+    "insert into assessment_responses(assessment_version,responses,results,idempotency_key) values('legacy','{\"private\":true}','{}',$1)",
+    [submit.key],
+  );
+  assert.deepEqual(await call(), { error: "IDEMPOTENCY_CONFLICT" });
+  assert.deepEqual(await call({ op: "recover" }), {
+    error: "RECOVERY_UNAVAILABLE",
+  });
+  assert.equal((await q("select * from assessment_ai_usage")).length, 0);
+  await q("delete from assessment_responses where assessment_version='legacy'");
   assert.equal((await call({ op: "recover" })).error, "RECOVERY_UNAVAILABLE");
   await q("update assessment_ai_config set ai_enabled=true");
   const all = await Promise.all(Array.from({ length: 16 }, () => call()));
@@ -131,4 +183,4 @@ async function run() {
   ) assert.equal((await q("select * from " + table)).length, 0);
   console.log("authority suite passed");
 }
-run().finally(() => db.end());
+run().finally(() => Promise.all([db.end(), servicePool.end()]));

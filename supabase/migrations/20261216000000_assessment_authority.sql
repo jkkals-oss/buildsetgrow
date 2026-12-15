@@ -82,6 +82,10 @@ begin
    end if;
    insert into public.assessment_rate_events values(t,is_new,client);
    if not is_new then
+     -- Legacy rows cannot prove a matching immutable request.
+     if op='submit' and r.contract_version is distinct from '0.1.2' then
+       return '{"error":"IDEMPOTENCY_CONFLICT"}';
+     end if;
      if r.contract_version is distinct from '0.1.2' or
         (op='recover' and (r.created_at<=t-interval '90 days' or r.request_fingerprint is distinct from p->>'fingerprint')) then
        return '{"error":"RECOVERY_UNAVAILABLE"}';
