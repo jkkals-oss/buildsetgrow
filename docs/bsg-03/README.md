@@ -1,0 +1,29 @@
+# BSG-03-INTEL-v0.1.1 — shared-contract refinement
+Status: proposal, not frozen. Additive successor to accepted conversation deliverable v0.1.0; original proposal, findings INT-F01–10, SC-01–16, VAL-01–15, SEM-01–12, rubric and examples remain historical. No runtime edits.
+
+Baseline commit c8abc97b93233f8b39460d1fbc2a02f7b18ae478. Inspected blobs: AssessmentPage.tsx 450840288305a7c031a3872dd4d3fbb6e046dec9; businessNeeds.ts 27946dc4196c15bf6149952829f88535a44dc353; edge function 41502c18a3b082c8ad4b97862f8d4d138ab84180; migration ba741858ba32945f376982aa3f89915dc1b95d36.
+
+## MR01 proportionality
+Schema is a strict Structured Outputs candidate: root object, every property required, closed objects, nullable via anyOf, primitive enums. No provider-dependent bounds: enforce locally. Actual provider acceptance untested. One invocation; deterministic projection for presentation. Findings hold evidence once; solutions link findings; order holds ordinal priority once; prerequisites local to concept, dependsOn only solution IDs. Internal: identifiers, findings, references, assumptions, prerequisites, conflicts, taxonomy, provenance. Customer projection: diagnosis summary, material uncertainty/conflicts, ordered titles, problem, capabilities, workflow, qualitative value, readiness, priority rationale, prerequisites and initial focus. Do not hide uncertainty; no second summarizer.
+
+## MR02/03 value and capacity
+Value mechanisms are explicit enum + qualitative explanation. Capacity recovery, mix, yield, retention, reliability, recurring revenue, new products/services. Distinguish demand creation from qualification, better selection, margin-aware allocation, customer self-service and delivery efficiency. Constrained fulfillment may justify the latter. Never invent margins, costs, dates, savings or revenues. No automatic engagement assignment.
+
+## MR04 evidence and validation
+Backend owns immutable snapshot, normalized labels, evidence registry, deterministic values, provenance. Industry hints are not evidence. Reported means user assertion, not independently verified. Hypotheses, unknowns and conflicts remain explicit. Mechanical validator checks shape, references, graph/order, cardinality, disposition; semantic entailment, duplication of concepts, unsupported financial prose, injection compliance, proportionality require independent qualification. A passing validator is not a semantic certification. Whole response rejected on detected material invalidity; no repair or second review call authorized. Provider refusal/truncation/invalid JSON checked before validator. Render inert text. Bound payload and token size before parse. No output may update input authority.
+
+## Interface reconciliation (BE-INT-01–18)
+01–05: BSG-02 normalizes raw answer indices against versioned dictionary; validates unchanged formulas; binds immutable snapshot ID/digest to canonical payload; registry stable IDs from v0.1.0 (context.*, answer.*, metric.annual_hours, score.*); omit absent evidence, preserve raw answers. Input includes questionnaire version, assessment version, sample flag, context, labeled answers, growth barrier, validated hours/pressure/commercial signals; exclude salary/rate unless separately approved. No independent scoring in intelligence.
+06–09: server builds versioned prompt + untrusted data payload; server-controlled model/schema, no tools; strict response plus local validation. Provider schema representation: responses text.format = {type:"json_schema",name:"bsg03_v011",strict:true,schema:<output.schema.json>}. No live request authorized.
+10–13: server provenance assessment ID, snapshot ID/digest, questionnaire/assessment/contract/prompt/validator versions, actual model/snapshot, timestamp, validation outcome; valid zero solutions is success; reject incomplete/stale outputs; deterministic results always available.
+14–18: proposed statuses disabled/pending/generating/complete/rejected/unavailable (map to backend physical states, not migration authorization); sample isolated and labeled, no live sample inference until approved; idempotency scoped to immutable snapshot + generation policy; minimize input; no model tools or retrieval. Backend owns access control and atomic result publication. Never expose raw provider errors/config.
+
+## Interface reconciliation (UX-INT-01–14)
+01–05: independent deterministic metrics; label personalized interpretation; show diagnosis first, distinct commercial concepts, zero–three only.
+06–10: no-investment success; order and prerequisites; material uncertainty visible; label deterministic fallback explicitly; conflicting evidence displayed, not silently resolved.
+11–14: retain 25% hypothetical disclosure; render only matching snapshot, discard late responses after edit/reset; disclose persistence/AI processing before activation; inert text. Client cannot assert validation. No second presentation model.
+
+## MR05/06 qualification
+Candidates GPT-6.3 Astra and GPT-6.2 Sol, project availability unverified; medium reasoning, 8192 output ceiling, evaluation only. Capture actual model ID, completeness/refusal/truncation, input/output/reasoning tokens when available, end-to-end and provider latency, quality score. Three independent generations per core scenario per candidate, subject to BSG-05 reconciliation. Original weights 15/20/15/15/10/10/10/5, each 0–4; mean >=85, each non-adversarial >=75, interpretation and challenge >=3/4, all hard gates and comparison pairs pass. Preserve multiple valid concepts; no exact title matching. No executed model tests.
+## Freeze blockers
+BSG-02/04/05 reconciliation, provider schema acceptance, complete normalized input fixtures, actual model access, independent semantic qualification. Output bounds (32 entries per array, 2000 chars/string) and readiness enum are proposed; customer projection and status mapping require acceptance. No runtime implementation authorized.

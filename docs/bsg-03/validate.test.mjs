@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {validate} from "./validate.mjs";
+const schema=JSON.parse(readFileSync(new URL("./output.schema.json",import.meta.url)));
+const evidence=["context.challenge","answer.growth_barrier"];
+const zero={contractVersion:"0.1.1",diagnosis:{summary:"No immediate opportunity supported.",primaryConstraint:"none_identified",constraintEvidenceRefs:[],findings:[],unknowns:[],conflicts:[]},disposition:"no_immediate_investment",solutions:[],sequence:null,restraintRationale:"No material opportunity reported."};
+assert.deepEqual(validate(zero,schema,evidence),[]);
+const pos=structuredClone(zero);pos.diagnosis.primaryConstraint="decision";pos.diagnosis.constraintEvidenceRefs=["context.challenge"];pos.diagnosis.findings=[{id:"f1",dimension:"decision_bottlenecks",status:"reported",statement:"Backlog cannot be prioritized.",evidenceRefs:["context.challenge"]}];pos.disposition="conditional_opportunities";pos.restraintRationale=null;pos.solutions=[{id:"s1",title:"Build intake",primaryFamily:"decision_intelligence",supportingFamilies:[],findingIds:["f1"],problem:"Prioritization",capabilities:["Rank build requests"],workflow:[{actor:"Owner",action:"Review requests",outcome:"Select work"}],value:[{mechanism:"project_customer_mix",explanation:"Select suitable work"}],implementation:"evaluate_first",existingTechnologyConsideration:"Inspect current tools",readiness:"conditional",priorityRationale:"Direct challenge",prerequisites:[{id:"p1",description:"Acceptance criteria"}],dependsOn:[],assumptions:[],unlocks:[]}];pos.sequence={orderedSolutionIds:["s1"],initialFocus:"Intake",growthBarrierResponse:"Bound scope",expansionConditions:[]};
+assert.deepEqual(validate(pos,schema,evidence),[]);
+const mutations=[o=>o.score=0,o=>o.solutions[0].findingIds=["missing"],o=>o.diagnosis.findings[0].evidenceRefs=["invented"],o=>o.solutions[0].dependsOn=["s1"],o=>o.sequence.orderedSolutionIds=[],o=>o.solutions.push(...Array(3).fill(o.solutions[0])),o=>o.disposition="no_immediate_investment",o=>delete o.solutions[0].value,o=>o.solutions[0].value=[],o=>o.solutions[0].readiness="ready",o=>{const s=structuredClone(o.solutions[0]);s.id="s2";s.dependsOn=["s1"];o.solutions[0].dependsOn=["s2"];o.solutions.push(s);o.sequence.orderedSolutionIds=["s1","s2"];}];
+for(const mutate of mutations){const o=structuredClone(pos);mutate(o);assert.ok(validate(o,schema,evidence).length);}
+console.log("13 mechanical controls passed; no semantic or provider qualification");
