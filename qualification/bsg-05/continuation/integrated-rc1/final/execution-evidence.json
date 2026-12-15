@@ -1,0 +1,344 @@
+{
+  "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+  "tree": "bb39284cfe5be700729792606c3bf81403565858",
+  "activation": "dcc72cc173eaf34eea085c138bc4cb0110f8fa04",
+  "workflowBlob": "227a5e1178b7c54bfa4b3d5fbc69b273128e88b5",
+  "manifestBlob": "28836685067510bac18c5fcdfd10ff246074e27a",
+  "run": 49657779063,
+  "job": 152947834087,
+  "conclusion": "success",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Exact candidate and ancestry",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Shared contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Intelligence mechanics",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Frontend lifecycle",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Production differential",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Independent corrective correlation",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Install Deno",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Install database tools",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Install browser tools",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Deno type check and lint",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    },
+    {
+      "name": "Mocked Deno service",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14
+    },
+    {
+      "name": "Cumulative elapsed deadline",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15
+    },
+    {
+      "name": "Disposable PostgreSQL",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16
+    },
+    {
+      "name": "Native authority",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17
+    },
+    {
+      "name": "Native integrated handler",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18
+    },
+    {
+      "name": "Install application lockfile",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19
+    },
+    {
+      "name": "Default production build",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20
+    },
+    {
+      "name": "Controlled fixture build",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21
+    },
+    {
+      "name": "Default desktop and mobile",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 22
+    },
+    {
+      "name": "Connected desktop and mobile",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 23
+    },
+    {
+      "name": "Emit browser evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 24
+    },
+    {
+      "name": "Stop disposable database",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 25
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 49
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 50
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 51
+    }
+  ],
+  "suites": [
+    {
+      "name": "shared contracts",
+      "total": 9,
+      "passed": 9
+    },
+    {
+      "name": "intelligence mechanics",
+      "total": 51,
+      "passed": 51
+    },
+    {
+      "name": "frontend lifecycle",
+      "total": 10,
+      "passed": 10
+    },
+    {
+      "name": "independent corrective correlation",
+      "total": 13,
+      "passed": 13
+    },
+    {
+      "name": "Deno mocked service",
+      "total": 16,
+      "passed": 16
+    },
+    {
+      "name": "valid arithmetic",
+      "total": 10,
+      "passed": 10
+    },
+    {
+      "name": "invalid arithmetic",
+      "total": 15,
+      "passed": 15
+    },
+    {
+      "name": "synthetic calculations",
+      "total": 13,
+      "passed": 13
+    },
+    {
+      "name": "pressure differential",
+      "total": 4096,
+      "passed": 4096
+    },
+    {
+      "name": "desktop default",
+      "total": 28,
+      "passed": 28
+    },
+    {
+      "name": "mobile default",
+      "total": 27,
+      "passed": 27
+    },
+    {
+      "name": "desktop connected",
+      "total": 21,
+      "passed": 21
+    },
+    {
+      "name": "mobile connected",
+      "total": 21,
+      "passed": 21
+    }
+  ],
+  "total": 4330,
+  "environment": {
+    "node": "24.22.3",
+    "deno": "2.9.9",
+    "postgres": "16.16",
+    "browser": "Chrome for Testing 160.0.8195.19"
+  },
+  "deadline": {
+    "stream": 1,
+    "submit": 3509,
+    "provider": 7513,
+    "finish": 21519,
+    "total": 25001,
+    "status": 503
+  },
+  "authority": {
+    "concurrentServiceRoleCalls": 16,
+    "claims": 1,
+    "deniedOperations": 28,
+    "attribution": "inferred from successful exact-source assertion suites"
+  },
+  "browser": [
+    {
+      "file": "desktop-default.json",
+      "checks": 28,
+      "passed": 28,
+      "requestOutcomes": {
+        "local": 49
+      },
+      "external": 0,
+      "violations": [],
+      "incomplete": [
+        [
+          {
+            "rule": "color-contrast",
+            "selectors": [
+              [
+                "p:nth-child(5)"
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "file": "mobile-default.json",
+      "checks": 27,
+      "passed": 27,
+      "requestOutcomes": {
+        "local": 49
+      },
+      "external": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "file": "desktop-connected.json",
+      "checks": 21,
+      "passed": 21,
+      "requestOutcomes": {
+        "local": 28,
+        "intercepted fixture": 4
+      },
+      "external": 0,
+      "violations": [],
+      "incomplete": [
+        [
+          {
+            "rule": "color-contrast",
+            "selectors": [
+              [
+                "p:nth-child(5)"
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "file": "mobile-connected.json",
+      "checks": 21,
+      "passed": 21,
+      "requestOutcomes": {
+        "local": 28,
+        "intercepted fixture": 4
+      },
+      "external": 0,
+      "violations": [],
+      "incomplete": []
+    }
+  ],
+  "limitations": [
+    "No live model or managed runtime; logs-only screenshots not retained.",
+    "Native suite pass does not cover every negative subcase or browser requirement.",
+    "No independent before-state attribution rerun.",
+    "Exact developer suites reproduced; no new adversarial execution in closeout."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "state": "paused_pending_management",
+  "IQ01": "pass local identity/build scope",
+  "IQ02": "pass executed native service scope; residual controls open",
+  "IQ03": "pass executed disposable authority scope; managed gates open",
+  "IQ04": "pass production differential scope; display/historical limitations open",
+  "IQ05": "pass 97 executed browser checks; remaining accessibility/experience scope open",
+  "IQ06": [
+    "provider strict schema/model compatibility",
+    "60-generation independent semantic campaign with comparison/rubric gates",
+    "usage/pricing certainty"
+  ],
+  "IQ07": [
+    "managed Bolt project and migration history",
+    "effective privileges and RPC exposure",
+    "edge packaging and trusted gateway identity",
+    "retention scheduler, backup and provider retention",
+    "verified origins, privacy, monitoring, rollback and smoke",
+    "portrait publication rights confirmation"
+  ],
+  "authorization": "No more runs or implementation; no live models, managed DB, deploy or production activation."
+}
