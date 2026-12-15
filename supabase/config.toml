@@ -1,2 +1,3 @@
 [functions.generate-assessment-recommendations]
 verify_jwt = false
+static_files = ["../shared/intelligence/v0.1.2/prompt.md"]
