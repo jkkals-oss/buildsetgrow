@@ -7,6 +7,7 @@ const prompt = await Deno.readTextFile(
 ).catch(() => "");
 const budget = Number(env("ASSESSMENT_OVERALL_MS"));
 const handle = service({
+  ingress: Deno.env.get("ASSESSMENT_INGRESS_ENABLED") === "true",
   overallMs: Number.isSafeInteger(budget) && budget > 0 && budget <= 25000
     ? budget
     : 25000,

@@ -187,7 +187,7 @@ async function pseudonym(identity, secret) {
 }
 
 export function service(
-  { rpc, provider, prompt, origins, secret = undefined, overallMs = 25000 },
+  { rpc, provider, prompt, origins, secret = undefined, overallMs = 25000, ingress = true },
 ) {
   // Identity can only come from a separately verified transport, never request headers.
   return async (req, verifiedIdentity = undefined) => {
@@ -214,6 +214,7 @@ export function service(
       });
     };
     const execute = async () => {
+      if (ingress !== true) return fail(503, "INGRESS_DISABLED");
       const origin = req.headers.get("origin");
       if (origin !== null) {
         if (
@@ -223,6 +224,7 @@ export function service(
             ) || !origins?.includes(origin)
         ) return fail(403, "ORIGIN_NOT_ALLOWED");
         headers.set("Access-Control-Allow-Origin", origin);
+        headers.set("Access-Control-Expose-Headers", "Retry-After");
       }
       if (req.method === "OPTIONS") {
         headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");

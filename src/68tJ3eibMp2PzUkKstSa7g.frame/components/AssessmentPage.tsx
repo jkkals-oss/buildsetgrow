@@ -5,9 +5,9 @@ import './assessment.css'
 
 import {industries,sizes,questions,growthQuestions,priorities,steps,empty,sample,laborFields,money,number,calculate} from '../../../shared/assessment/v1/deterministic.mjs'
 import {normalizeAnswers,canonicalJSON} from '../../../shared/assessment/v1/contracts.mjs'
-import {createCoordinator, pressureSummary, reviewCopy, localNotice} from './assessmentLifecycle.mjs'
+import {createCoordinator, pressureSummary, reviewCopy, connectedNotice, localNotice} from './assessmentLifecycle.mjs'
 import {IntelligenceResults, ConsultationSummary} from './AssessmentIntelligence'
-export function AssessmentPage({transport}: {transport?: (request: any, signal?:AbortSignal)=>Promise<any>} = {}) {
+export function AssessmentPage({transport,mode}: {mode?:string,transport?: (request: any, signal?:AbortSignal)=>Promise<any>} = {}) {
   const [step,setStep] = useState(0)
   const [answers,setAnswers] = useState({...empty})
   const [error,setError] = useState('')
@@ -102,7 +102,7 @@ export function AssessmentPage({transport}: {transport?: (request: any, signal?:
         </section>
         <div className="ba-layout">
           <section className="ba-panel" aria-label="Business growth assessment">
-            {step<steps.length ? <form ref={formRef} onSubmit={submit} noValidate>
+            {step<steps.length ? <form autoComplete="off" ref={formRef} onSubmit={submit} noValidate>
               <div className="ba-progressrow"><span className="ba-kicker">Step {step+1} of {steps.length}</span><span>{steps[step].name}</span></div>
               <div className="ba-track" role="progressbar" aria-label="Assessment progress" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={step+1}><span style={{width:(step+1)/steps.length*100+'%'}}/></div>
               <h2 ref={heading} tabIndex={-1}>{steps[step].title}</h2>
@@ -126,13 +126,13 @@ export function AssessmentPage({transport}: {transport?: (request: any, signal?:
                 {Number(answers.hours)>40&&<fieldset className="ba-confirm"><legend>Confirm your weekly hours estimate</legend><p id="high-hours-help" role="status">You entered more than 40 repetitive hours per person per week. Check that this is not the combined team total.</p><label className="ba-choice"><input type="checkbox" checked={highConfirmed} aria-describedby="high-hours-help" aria-invalid={Boolean(error&&!highConfirmed)} onChange={e=>{if(previous.current!==null)resetRequest();setHighConfirmed(e.target.checked);setError('')}}/>I confirm these are average repetitive hours per person per week.</label></fieldset>}
               </>}
               {step>=2 && (step===5?growthQuestions:questions.slice((step-2)*2,(step-1)*2)).map(q=><fieldset key={q.key}><legend>{q.label}</legend><div className="ba-choices">{q.options.map((v,i)=><label key={v} className={'ba-choice'+(answers[q.key]===String(i)?' ba-selected':'')}><input type="radio" name={q.key} required aria-invalid={Boolean(error&&!q.options.some((_,j)=>answers[q.key]===String(j)))} aria-describedby={error&&!q.options.some((_,j)=>answers[q.key]===String(j))?'ba-form-error':undefined} value={i} checked={answers[q.key]===String(i)} onChange={e=>change(q.key,e.target.value)}/><span>{v}</span></label>)}</div></fieldset>)}
-              {step===5&&<div className="ba-disclosure" aria-label="Assessment privacy"><h3>Before viewing results</h3><p>{isSample||!transport?localNotice:reviewCopy}</p><p><a href="/privacy">Privacy Policy</a></p></div>}
+              {step===5&&<div className="ba-disclosure" aria-label="Assessment privacy"><h3>Before viewing results</h3><p>{isSample||!transport?localNotice:mode==='production'?connectedNotice:reviewCopy}</p><p><a href="/privacy">Privacy Policy</a></p></div>}
               {error&&<p id="ba-form-error" role="alert" tabIndex={-1} className="ba-error">{error}</p>}
-              <div className="ba-actions">{step>0&&<button className="ba-btn ba-secondary" type="button" onClick={()=>go(step-1)}>Back</button>}<button className="ba-btn" type="submit">{step===steps.length-1?'See my results':'Continue'} <ArrowRight size={16}/></button>{step===5&&transport&&!isSample&&<button type="button" className="ba-btn ba-secondary" onClick={e=>submit(e,true)}>View results without submitting</button>}</div>
+              <div className="ba-actions">{step>0&&<button className="ba-btn ba-secondary" type="button" onClick={()=>go(step-1)}>Back</button>}<button className="ba-btn" type="submit">{step===steps.length-1?(mode==='production'&&!isSample?'Submit and see results':'See my results'):'Continue'} <ArrowRight size={16}/></button>{step===5&&transport&&!isSample&&<button type="button" className="ba-btn ba-secondary" onClick={e=>submit(e,true)}>View results without submitting</button>}</div>
             </form> : <section aria-label="Assessment results">
               <p className="ba-kicker">Your assessment{isSample?' · Sample data':''}</p><h2 ref={heading} tabIndex={-1}>Where to focus first.</h2>
               <p className="ba-note">Your stated priority: {current.priority}</p>
-              <p role="status" aria-live="polite" className="ba-note">{isSample?'Fictional sample · not submitted':view.persistence==='stored'?(transport?'Fixture reports assessment saved (no real storage)':'Assessment saved'):view.persistence==='pending'?'Saving assessment…':view.persistence==='unknown'?'Assessment storage could not be confirmed':'Assessment not submitted or stored by this experience.'}</p>
+              <p role="status" aria-live="polite" className="ba-note">{isSample?'Fictional sample · not submitted':view.persistence==='stored'?(mode==='fixture'?'Fixture reports assessment saved (no real storage)':'Assessment saved'):view.persistence==='pending'?'Saving assessment…':view.persistence==='unknown'?'Assessment storage could not be confirmed':'Assessment not submitted or stored by this experience.'}</p>
               <h3>01 · Financial findings</h3>
               <div className="ba-fields ba-metrics"><div className="ba-metric"><span>Annual repetitive operational hours</span><strong>{number(annual)} hrs</strong></div><div className="ba-metric"><span>Annual labor-cost equivalent</span><strong>{money(cost)}</strong><small>Value of reported time, not cash savings.</small></div></div>
               <div className="ba-metric"><span>Hypothetical 25% time reduction</span><strong>{money(results.hypotheticalScenario.annualLaborValueUsd)}</strong><small>{number(results.hypotheticalScenario.annualHoursAvailable)} potentially available hours annually. Not a measured gain or guaranteed outcome.</small></div>
@@ -143,7 +143,7 @@ export function AssessmentPage({transport}: {transport?: (request: any, signal?:
               {growthOpportunities.length?<ul>{growthOpportunities.map(q=><li key={q.id}>{growthQuestions.find(x=>x.key===q.id)?.label} — {growthQuestions.find(x=>x.key===q.id)?.options[Number(current[q.id])]}</li>)}</ul>:<p>No specific affirmative commercial opportunities were identified.</p>}
               <p className="ba-note">Reported growth barrier: {barrier}</p>
               <section className="ba-solutions" aria-label="Business recommendations">
-                <IntelligenceResults view={view} output={acceptedAI} results={results} industry={current.industry} fixture={Boolean(transport)} onRecover={()=>controller.current.recover()}/>
+                <IntelligenceResults view={view} output={acceptedAI} results={results} industry={current.industry} fixture={mode==='fixture'} onRecover={()=>controller.current.recover()}/>
                 <p className="ba-note">These are possible starting points, not prescribed investments or guaranteed outcomes.</p>
                 <h3>07 · How BuildSetGrow can help</h3>
 
@@ -153,7 +153,7 @@ export function AssessmentPage({transport}: {transport?: (request: any, signal?:
                   <article className="ba-metric"><h4>Set</h4><p>Build, launch and embed the solution into your everyday operations.</p></article>
                   <article className="ba-metric"><h4>Grow</h4><p>Continuously evolve your technology and products as your business grows.</p></article>
                 </div>
-                <ConsultationSummary answers={current} results={results}/>
+                {!isSample&&<ConsultationSummary answers={current} results={results}/>}
                 <div className="ba-actions ba-consult"><a className="ba-btn" href="/#contact">Explore your opportunities with BuildSetGrow <ArrowRight size={16}/></a></div>
                 <small>No commitment. Start with a conversation about your business.</small>
               </section>

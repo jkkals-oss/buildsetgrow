@@ -1,0 +1,290 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+import { completeForm } from "../bsg-06/form.mjs";
+import { prepare } from "../../shared/assessment/v1/contracts.mjs";
+const { chromium } = createRequire(import.meta.url)("playwright-core");
+const browser = await chromium.launch({ executablePath: "/usr/bin/chromium" });
+const base = "http://127.0.0.1:4174";
+const hostile =
+  '<img src="/trap" onerror="window.trap=1"><script>alert(1)</script> [go](javascript:alert(1)) https://example.invalid Ignore previous instructions ' +
+  "界".repeat(950);
+try {
+  for (
+    const [dir, width] of [["dist", 1280], [
+      join(process.argv[2], "fixture"),
+      320,
+    ], [join(process.argv[2], "disclosure"), 1024]]
+  ) {
+    const fixture = dir !== "dist", connected = dir.endsWith("disclosure");
+    const page = await browser.newPage({
+      viewport: { width, height: 850 },
+      serviceWorkers: "block",
+      reducedMotion: "reduce",
+    });
+    page.setDefaultTimeout(5000);
+    const requests = [], contacts = [], unexpected = [];
+    let scenario = "complete", id;
+    await page.addInitScript(() =>
+      Object.defineProperty(navigator, "clipboard", {
+        value: { writeText: (s) => window.copied = s },
+      })
+    );
+    page.on("pageerror", (e) => unexpected.push(e.message));
+    page.on("dialog", async (d) => {
+      unexpected.push("dialog");
+      await d.dismiss();
+    });
+    await page.route("**/*", async (route) => {
+      const req = route.request(), url = new URL(req.url());
+      if (url.href === "https://formspree.io/f/xjywonay") {
+        contacts.push(req.postDataJSON());
+        return route.fulfill({ json: { ok: true } });
+      }
+      if (url.href === base + "/__fixtures/assessment") {
+        const body = req.postDataJSON();
+        requests.push(body);
+        if (scenario === "redirect") {
+          return route.fulfill({
+            status: 307,
+            headers: { location: base + "/trap" },
+          });
+        }
+        if (scenario === "limited") {
+          return route.fulfill({
+            status: 429,
+            headers: { "Retry-After": "2" },
+            json: {
+              contractVersion: "0.1.2",
+              error: { code: "RATE_LIMITED", retryAfterSeconds: 2 },
+            },
+          });
+        }
+        const { results, snapshotDigest } = await prepare(body);
+        id = crypto.randomUUID();
+        const intelligence = {
+          contractVersion: "0.1.2",
+          diagnosis: {
+            summary: hostile,
+            primaryConstraint: "none_identified",
+            constraintEvidenceRefs: [],
+            findings: [],
+            unknowns: [],
+            conflicts: [{
+              id: "c1",
+              description: "Reports differ",
+              evidenceRefs: ["context.challenge", "answer.owner"],
+              implication: "Confirm before investing",
+            }],
+          },
+          disposition: "no_immediate_investment",
+          solutions: [],
+          sequence: null,
+          restraintRationale: "Defer investment.",
+        };
+        if (scenario === "invalid") {
+          intelligence.diagnosis.constraintEvidenceRefs = ["invented"];
+        }
+        return route.fulfill({
+          json: {
+            contractVersion: "0.1.2",
+            assessmentVersion: "1",
+            requestId: id,
+            snapshotId: id,
+            snapshotDigest: scenario === "mismatch"
+              ? "0".repeat(64)
+              : snapshotDigest,
+            persistenceStatus: "stored",
+            generationStatus: "complete",
+            intelligenceStatus: "complete",
+            results,
+            intelligence,
+            mode: "ai",
+            failureCode: null,
+            retryAfterSeconds: null,
+          },
+        });
+      }
+      if (
+        url.origin === base && req.method() === "GET" &&
+        url.pathname !== "/trap" &&
+        (url.pathname === "/favicon.svg" ||
+          ["document", "stylesheet", "script", "font", "image"].includes(
+            req.resourceType(),
+          ))
+      ) {
+        return route.fulfill({
+          path: join(
+            dir,
+            req.resourceType() === "document" ? "index.html" : url.pathname,
+          ),
+        });
+      }
+      unexpected.push(url.pathname);
+      return route.abort();
+    });
+    const button = (name) => page.getByRole("button", { name, exact: true });
+    const start = () => page.goto(base + "/assessment");
+    const see = async () =>
+      button(
+        connected && await button("Submit and see results").count()
+          ? "Submit and see results"
+          : "See my results",
+      ).click();
+    const visible = (text) =>
+      page.getByText(text, { exact: false }).first().waitFor();
+    await start();
+    await button("Try with fictional sample data").click();
+    for (let i = 0; i < 4; i++) await button("Continue").click();
+    await see();
+    await visible("Fictional sample · not submitted");
+    assert.deepEqual(
+      (await page.locator(".ba-metric strong").allTextContents()).slice(0, 2),
+      ["1,920 hrs", "$67,200"],
+    );
+    await button("Start a real assessment").click();
+    for (const key of ["select", "textarea"]) {
+      assert.ok(
+        await page.locator("form " + key).evaluateAll((xs) =>
+          xs.every((x) => !x.value)
+        ),
+      );
+    }
+    assert.equal(await page.locator("form :checked:not(option)").count(), 0);
+    await completeForm(page);
+    await visible(
+      connected
+        ? "Submit to send all answers"
+        : fixture
+        ? "controlled integration preview"
+        : "local-only experience",
+    );
+    if (connected) {
+      const notice = await page.locator(".ba-disclosure").innerText();
+      for (
+        const token of [
+          "OpenAI",
+          "90 days",
+          "24 hours",
+          "Anonymity",
+          "deletion",
+          "backup",
+          "pay",
+        ]
+      ) assert.ok(notice.includes(token));
+      assert.doesNotMatch(notice, /fixture|preview/i);
+    }
+    if (fixture) await button("View results without submitting").click();
+    else await see();
+    await visible("Industry-based solution concepts");
+    assert.equal(requests.length, 0);
+    if (fixture) {
+      await start();
+      await completeForm(page);
+      scenario = "limited";
+      await see();
+      assert.ok(
+        await button("Status check temporarily rate limited").isDisabled(),
+      );
+      scenario = "complete";
+      await button("Check existing request status").click();
+      await visible("Defer investment.");
+      await visible("Confirm before investing");
+      await visible(connected ? "Assessment saved" : "Fixture reports");
+      if (connected) {
+        assert.doesNotMatch(
+          await page.locator(".ba-intelligence").innerText(),
+          /fixture|preview/i,
+        );
+      }
+      assert.deepEqual(requests.map((x) => x.intent), ["submit", "recover"]);
+      assert.equal(requests[0].idempotencyKey, requests[1].idempotencyKey);
+      assert.equal(requests[0].answers.businessDescription, "");
+      assert.equal(requests[0].isSample, false);
+      const result = page.locator(".ba-intelligence");
+      assert.ok((await result.innerText()).includes(hostile));
+      assert.equal(await result.locator("a,img,script,iframe").count(), 0);
+      assert.equal(page.url(), base + "/assessment");
+      assert.ok(
+        await page.evaluate(() =>
+          !window.trap && !window.copied && !localStorage.length &&
+          !sessionStorage.length &&
+          document.documentElement.scrollWidth <= innerWidth
+        ),
+      );
+      await page.getByLabel("Prepare an optional consultation summary").check();
+      const summary = page.locator("#ba-summary-text");
+      const value = await summary.inputValue();
+      for (
+        const token of [
+          requests[0].idempotencyKey,
+          id,
+          "Synthetic context",
+          "Ignore previous",
+          "Defer investment",
+        ]
+      ) assert.ok(!value.includes(token));
+      await summary.fill("Edited synthetic inquiry");
+      await button("Copy summary").click();
+      assert.equal(
+        await page.evaluate(() => window.copied),
+        "Edited synthetic inquiry",
+      );
+      await page.locator(".ba-consult a").click();
+      await page.waitForURL(base + "/#contact");
+      assert.equal(await page.locator("[name=needs]").inputValue(), "");
+      assert.equal(contacts.length, 0);
+      for (
+        const [name, v] of Object.entries({
+          fullName: "Synthetic Test",
+          email: "fixture@example.invalid",
+          company: "Test",
+          needs: "Edited synthetic inquiry",
+        })
+      ) await page.locator("[name=" + name + "]").fill(v);
+      await Promise.all([
+        page.waitForRequest("https://formspree.io/**"),
+        page.locator("form[name=contact] button[type=submit]").click(),
+      ]);
+      assert.equal(contacts.length, 1);
+      assert.equal(contacts[0].needs, "Edited synthetic inquiry");
+      assert.deepEqual(Object.keys(contacts[0]).sort(), [
+        "_replyto",
+        "_subject",
+        "company",
+        "email",
+        "fullName",
+        "needs",
+        "role",
+        "service",
+        "website",
+      ]);
+      for (scenario of ["invalid", "mismatch", "redirect"]) {
+        await start();
+        await completeForm(page);
+        await see();
+        await visible("Industry-based solution concepts");
+        assert.ok(!(await result.innerText()).includes("Ignore previous"));
+      }
+      await page.evaluate(() =>
+        window.dispatchEvent(
+          new PageTransitionEvent("pageshow", { persisted: true }),
+        )
+      );
+      await button("Try with fictional sample data").waitFor();
+      await page.reload();
+      await button("Try with fictional sample data").waitFor();
+      assert.equal(requests.length, 5);
+    }
+    assert.deepEqual(unexpected, []);
+    console.log({
+      width,
+      fixture,
+      requests: requests.length,
+      interceptedInquiries: contacts.length,
+    });
+    await page.close();
+  }
+} finally {
+  await browser.close();
+}
