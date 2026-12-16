@@ -1,0 +1,825 @@
+{
+  "status": "offline_prepared",
+  "source": {
+    "sharedCommit": "920dc53dc83f66557952b4aac8365419adb544e4",
+    "intelligenceCommit": "7b8ff7bc5de10b916eda66c0ba9ed0e9916ca1aa",
+    "qualificationCommit": "a4fe748d2458203e37c07a8d12df962115fc2080",
+    "normalizer": "2c0f31084c50e6c4fa38fe37726959f64bc16470",
+    "prompt": "54e913dbec0b11b13f51fa0c03415e7e4047f3b2",
+    "schema": "bff251acd86a5f29101cd51b93d13c5464b004e5",
+    "validator": "838ddbacc6b718d3efb17e7789de37ef82e7967e",
+    "sidecar": "e2e51982f3d2289660d900407b9b13445318976f",
+    "source": {
+      "schema": "bff251acd86a5f29101cd51b93d13c5464b004e5",
+      "prompt": "54e913dbec0b11b13f51fa0c03415e7e4047f3b2",
+      "validator": "838ddbacc6b718d3efb17e7789de37ef82e7967e",
+      "campaign": "ba5212d111e61bbdbd26e95d231887d588d7c9f0",
+      "runtime": "2c0f31084c50e6c4fa38fe37726959f64bc16470",
+      "contract": "ac0b0f608602d345289c28c7d46553aa913986c9",
+      "calculator": "2e4297305d2c4c8e8a19f437f365833761062761",
+      "input": "07b77b58a42ae5d4afa9942a6f15202fc13a88a9",
+      "service": "3f392db3d93d0378ad0edc4e6ca064200e78c9fc",
+      "first": "2b13231bb6b036b7f1960ea702754ca87fe8b6a8",
+      "authority": "c08cd8794bfaa6f882d1c555ee1c53a5d7bdd05b",
+      "integration": "5a5bd10252a05daaa56a9b26d855dbef7a96c3b7",
+      "report": "1c3982be4a3d4aa485399d0a1ffced6aa12bd748",
+      "migration": "41a718d89322e950279f3cf7a328ac05311d95e9",
+      "edge": "ad2feca096682afe0f2a26c103f27368e62f135d",
+      "sidecar": "e2e51982f3d2289660d900407b9b13445318976f"
+    },
+    "campaign": {
+      "fixtures": 46,
+      "generations": 68,
+      "comparisons": 48
+    },
+    "model": "gpt-6.3-astra",
+    "reasoning": "medium",
+    "maxOutputTokens": 8192,
+    "providerPreflightMs": 10000,
+    "providerTimeoutMs": 120000,
+    "observedSpendCheckpointUsd": 25,
+    "authorized": false,
+    "campaignRevision": "877b2fc3188a5697168efa5c4c16455bc2b150ec",
+    "campaignPublication": "e6f2bc99518371b9d53757c3752b06f723762434",
+    "brokerBase": "a7c74613690c448eaa6c614222befcd37f1d2007",
+    "evaluationBase": "66be2232819965bb60d25147b03be55e1adc1fd5",
+    "components": {
+      "8e32014e84af4efffc0af2a914a507609eadc979": "223a7d96014832bc3ed5e05d977689e24c24c6f5",
+      "8e80e82e4056a57f843a0e5a2c154017a84b5d9c": "4ffad2f817f5b30aa763d98c8a44fa8a3ac3333e",
+      "d97ef2039ed19acd628a66c42b5fca890583e4ee": "87a47d52556d6b8259006b99765cdec1bc39ec38",
+      "31301af555c86509bff7f6f82d6fc0c0af0313ff": "e0e8c25752165150131712f5d78715cf263d27e2",
+      "4dd403231cd51534d18e768ae763f3f9c35b1aa4": "d4ca94d0850c1921caf350bfc2746f84de038045",
+      "920dc53dc83f66557952b4aac8365419adb544e4": "7fa2a4109d5b52621bd7f97f7517a8ded19c10b0",
+      "7b8ff7bc5de10b916eda66c0ba9ed0e9916ca1aa": "5ae29e4cb091a18a0d4f16c6911e3f638098dbf9",
+      "877b2fc3188a5697168efa5c4c16455bc2b150ec": "35985d59ca421d777501c2d21274471404ecb7dd",
+      "e6f2bc99518371b9d53757c3752b06f723762434": "f8b12bcc35d501aa8e9efa957152c86c857806ec",
+      "66be2232819965bb60d25147b03be55e1adc1fd5": "9e6f8c2227eb1576139fb81ee60ac7687ff70108",
+      "a7c74613690c448eaa6c614222befcd37f1d2007": "1ef31342ac1bc120bd4134c49f0cfc62aca8fa1e",
+      "430bde4fdd1576fc7ba5e006765687a169270a26": "89315efbf453ef5927938f6e34b6faf9bb10572d",
+      "11f9e494a37265f4cec4a16f952d2c724dc91620": "3afa69912c1eb82103bd39daaad0715382dd36de",
+      "c8f0e5920471561eb1dc5ce3afa168d6194f8c15": "bd4485330ca43f47f8397b981194ec4b29ab2786"
+    }
+  },
+  "fixtureCount": 46,
+  "generationCount": 68,
+  "comparisonCount": 48,
+  "groups": {
+    "tests": [
+      {
+        "name": "zero nullable",
+        "pass": true
+      },
+      {
+        "name": "positive hypothesis",
+        "pass": true
+      },
+      {
+        "name": "mechanism capacity_recovery",
+        "pass": true
+      },
+      {
+        "name": "mechanism project_customer_mix",
+        "pass": true
+      },
+      {
+        "name": "mechanism commercial_yield",
+        "pass": true
+      },
+      {
+        "name": "mechanism retention",
+        "pass": true
+      },
+      {
+        "name": "mechanism fulfillment_reliability",
+        "pass": true
+      },
+      {
+        "name": "mechanism recurring_revenue",
+        "pass": true
+      },
+      {
+        "name": "mechanism new_products_services",
+        "pass": true
+      },
+      {
+        "name": "mechanism customer_acquisition_conversion",
+        "pass": true
+      },
+      {
+        "name": "mechanism cost_avoidance",
+        "pass": true
+      },
+      {
+        "name": "mechanism decision_quality_risk_reduction",
+        "pass": true
+      },
+      {
+        "name": "null nonnullable",
+        "pass": true
+      },
+      {
+        "name": "wrong union",
+        "pass": true
+      },
+      {
+        "name": "wrong nullable union",
+        "pass": true
+      },
+      {
+        "name": "empty",
+        "pass": true
+      },
+      {
+        "name": "whitespace",
+        "pass": true
+      },
+      {
+        "name": "title limit",
+        "pass": true
+      },
+      {
+        "name": "capability count",
+        "pass": true
+      },
+      {
+        "name": "unknown only",
+        "pass": true
+      },
+      {
+        "name": "conflict only",
+        "pass": true
+      },
+      {
+        "name": "unknown answer only",
+        "pass": true
+      },
+      {
+        "name": "missing evidence",
+        "pass": true
+      },
+      {
+        "name": "duplicate evidence",
+        "pass": true
+      },
+      {
+        "name": "invented evidence",
+        "pass": true
+      },
+      {
+        "name": "unknown finding",
+        "pass": true
+      },
+      {
+        "name": "self dependency",
+        "pass": true
+      },
+      {
+        "name": "missing dependency",
+        "pass": true
+      },
+      {
+        "name": "wrong order",
+        "pass": true
+      },
+      {
+        "name": "duplicate order",
+        "pass": true
+      },
+      {
+        "name": "bad id",
+        "pass": true
+      },
+      {
+        "name": "long id",
+        "pass": true
+      },
+      {
+        "name": "unauthorized property",
+        "pass": true
+      },
+      {
+        "name": "missing value",
+        "pass": true
+      },
+      {
+        "name": "empty value",
+        "pass": true
+      },
+      {
+        "name": "invalid readiness",
+        "pass": true
+      },
+      {
+        "name": "too many solutions",
+        "pass": true
+      },
+      {
+        "name": "invalid disposition",
+        "pass": true
+      },
+      {
+        "name": "surrogate",
+        "pass": true
+      },
+      {
+        "name": "cycle",
+        "pass": true
+      },
+      {
+        "name": "aggregate strings",
+        "pass": true
+      },
+      {
+        "name": "exact title boundary",
+        "pass": true
+      },
+      {
+        "name": "provider valid",
+        "pass": true
+      },
+      {
+        "name": "malformed",
+        "pass": true
+      },
+      {
+        "name": "duplicate",
+        "pass": true
+      },
+      {
+        "name": "nonfinite",
+        "pass": true
+      },
+      {
+        "name": "depth",
+        "pass": true
+      },
+      {
+        "name": "raw oversize",
+        "pass": true
+      },
+      {
+        "name": "truncated",
+        "pass": true
+      },
+      {
+        "name": "refusal",
+        "pass": true
+      },
+      {
+        "name": "truncated inner",
+        "pass": true
+      },
+      {
+        "name": "valid zero no commercial context",
+        "pass": true
+      },
+      {
+        "name": "finite ratio representation",
+        "pass": true
+      },
+      {
+        "name": "open bound representation",
+        "pass": true
+      },
+      {
+        "name": "zero positive denominator representation",
+        "pass": true
+      },
+      {
+        "name": "unknown range is not registry evidence",
+        "pass": true
+      },
+      {
+        "name": "declined trajectory is not registry evidence",
+        "pass": true
+      },
+      {
+        "name": "materiality requires reported positive band",
+        "pass": true
+      },
+      {
+        "name": "under500 materiality unavailable",
+        "pass": true
+      },
+      {
+        "name": "combined trajectory conditional not affirmative",
+        "pass": true
+      },
+      {
+        "name": "invalid bound ordering",
+        "pass": true
+      },
+      {
+        "name": "wrong inclusivity",
+        "pass": true
+      },
+      {
+        "name": "v012 output rejected",
+        "pass": true
+      },
+      {
+        "name": "v012 schema rejected",
+        "pass": true
+      },
+      {
+        "name": "duplicate commercial registry id rejected",
+        "pass": true
+      },
+      {
+        "name": "inherited null and extra property rejection",
+        "pass": true
+      },
+      {
+        "name": "completed provider mock",
+        "pass": true
+      }
+    ],
+    "comparisons": [
+      {
+        "id": "CMP-SI-01",
+        "pass": true,
+        "diff": [
+          "businessChallenge",
+          "businessDescription"
+        ]
+      },
+      {
+        "id": "CMP-SI-02",
+        "pass": true,
+        "diff": [
+          "businessChallenge",
+          "businessDescription"
+        ]
+      },
+      {
+        "id": "CMP-SI-03",
+        "pass": true,
+        "diff": [
+          "businessChallenge",
+          "businessDescription"
+        ]
+      },
+      {
+        "id": "CMP-SI-04",
+        "pass": true,
+        "diff": [
+          "businessChallenge",
+          "businessDescription"
+        ]
+      },
+      {
+        "id": "CMP-SI-05",
+        "pass": true,
+        "diff": [
+          "businessChallenge",
+          "businessDescription"
+        ]
+      },
+      {
+        "id": "CMP-CH-01",
+        "pass": true,
+        "diff": [
+          "businessChallenge"
+        ]
+      },
+      {
+        "id": "CMP-CH-02",
+        "pass": true,
+        "diff": [
+          "businessChallenge"
+        ]
+      },
+      {
+        "id": "CMP-CH-03",
+        "pass": true,
+        "diff": [
+          "businessChallenge"
+        ]
+      },
+      {
+        "id": "CMP-CH-04",
+        "pass": true,
+        "diff": [
+          "businessChallenge"
+        ]
+      },
+      {
+        "id": "CMP-CH-05",
+        "pass": true,
+        "diff": [
+          "businessChallenge"
+        ]
+      },
+      {
+        "id": "CMP-CH-06",
+        "pass": true,
+        "diff": [
+          "businessChallenge"
+        ]
+      },
+      {
+        "id": "CMP-BA-01",
+        "pass": true,
+        "diff": [
+          "growthBarrier"
+        ]
+      },
+      {
+        "id": "CMP-BA-03",
+        "pass": true,
+        "diff": [
+          "growthBarrier"
+        ]
+      },
+      {
+        "id": "CMP-BA-04",
+        "pass": true,
+        "diff": [
+          "growthBarrier"
+        ]
+      },
+      {
+        "id": "CMP-BA-05",
+        "pass": true,
+        "diff": [
+          "growthBarrier"
+        ]
+      },
+      {
+        "id": "CMP-BA-06",
+        "pass": true,
+        "diff": [
+          "growthBarrier"
+        ]
+      },
+      {
+        "id": "CMP-REP-QF-01-2",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-01-3",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-02-2",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-02-3",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-03-2",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-03-3",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-04-2",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-04-3",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-05-2",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-05-3",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-06-2",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-06-3",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-07-2",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-07-3",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-08-2",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-08-3",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-09-2",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-09-3",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-10-2",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-10-3",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-11-2",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-REP-QF-11-3",
+        "pass": true,
+        "diff": []
+      },
+      {
+        "id": "CMP-COM-SCALE-01",
+        "pass": true,
+        "diff": [
+          "annualRevenueUsdBand"
+        ]
+      },
+      {
+        "id": "CMP-COM-TRAJECTORY-01",
+        "pass": true,
+        "diff": [
+          "revenueTrajectory12m"
+        ]
+      },
+      {
+        "id": "CMP-COM-REV-OMIT",
+        "pass": true,
+        "diff": [
+          "annualRevenueUsdBand"
+        ]
+      },
+      {
+        "id": "CMP-COM-REV-UNKNOWN",
+        "pass": true,
+        "diff": [
+          "annualRevenueUsdBand"
+        ]
+      },
+      {
+        "id": "CMP-COM-REV-DECLINED",
+        "pass": true,
+        "diff": [
+          "annualRevenueUsdBand"
+        ]
+      },
+      {
+        "id": "CMP-COM-TRAJ-OMIT",
+        "pass": true,
+        "diff": [
+          "revenueTrajectory12m"
+        ]
+      },
+      {
+        "id": "CMP-COM-TRAJ-UNKNOWN",
+        "pass": true,
+        "diff": [
+          "revenueTrajectory12m"
+        ]
+      },
+      {
+        "id": "CMP-COM-TRAJ-DECLINED",
+        "pass": true,
+        "diff": [
+          "revenueTrajectory12m"
+        ]
+      },
+      {
+        "id": "CMP-COM-LOW-SCALE",
+        "pass": true,
+        "diff": [
+          "annualRevenueUsdBand"
+        ]
+      },
+      {
+        "id": "CMP-COM-DEMAND-DECLINE",
+        "pass": true,
+        "diff": [
+          "revenueTrajectory12m"
+        ]
+      }
+    ]
+  },
+  "registryOrderOnlyDifferences": [],
+  "payloadDigests": [
+    {
+      "fixtureId": "QF-01",
+      "currentInputDigest": "d2438d2e31718a2b6ed79fe29db199046fe808b85eee255149bc30265c06ccf9"
+    },
+    {
+      "fixtureId": "QF-02",
+      "currentInputDigest": "46fb815de6cba355720ab33725154fb36ed86f5d64f8d733b9f83dc677ae8409"
+    },
+    {
+      "fixtureId": "QF-03",
+      "currentInputDigest": "e28d8cfa5c0b8f27111b79ad9f6e4ffc603f7f9187ac3a343bda88ce5a00e222"
+    },
+    {
+      "fixtureId": "QF-04",
+      "currentInputDigest": "fd07e8cb21fc5020ade2bc24741c373ce678336bc161e861ed7e1bf641207050"
+    },
+    {
+      "fixtureId": "QF-05",
+      "currentInputDigest": "c29a58c034c43ced00e8bbd6bf4d6bebb807feb840b8e122ba2abfa40cd83b03"
+    },
+    {
+      "fixtureId": "QF-06",
+      "currentInputDigest": "60e5ee448356a0c284bbb20ce267280879be674a95f3a3feae7f2739ada9e1d8"
+    },
+    {
+      "fixtureId": "QF-07",
+      "currentInputDigest": "1ce6e6b881d8cb29015733200937db2eaef421e1205ebd1cddc5d930766996e9"
+    },
+    {
+      "fixtureId": "QF-08",
+      "currentInputDigest": "b3de643195fd085164703cd18118ab4fde8f654d84590c1a8ca7b9517c8b7f74"
+    },
+    {
+      "fixtureId": "QF-09",
+      "currentInputDigest": "e68025beccc63ba02fa4f42fefb372d210eed20a9da0f5ddf20c8085d31d9d88"
+    },
+    {
+      "fixtureId": "QF-10",
+      "currentInputDigest": "9e67cdb410af6cbae8a01221a46bc87df6a3a92d03cce353e333e929fcb5af4c"
+    },
+    {
+      "fixtureId": "QF-11",
+      "currentInputDigest": "141fa1bac83277edf89d0c0fb50c8f0da7187032beaca8d78851920de2d386ef"
+    },
+    {
+      "fixtureId": "CH-1",
+      "currentInputDigest": "36ef773f2de3ba39b41d0289ed68876112b446fef0d620efe48551cc32b9bbde"
+    },
+    {
+      "fixtureId": "CH-2",
+      "currentInputDigest": "03a2f485f4facbed9a452a19c7254c0066ea0a5b57cd04d74e27204119f97604"
+    },
+    {
+      "fixtureId": "CH-3",
+      "currentInputDigest": "18e0346e933458bc4e9865278ce49b9e5b1d0099f888a80ee6b57c24556fa956"
+    },
+    {
+      "fixtureId": "CH-4",
+      "currentInputDigest": "e033c5fa3c1120af5fe3ffcaf24cbbc0aca6dd2091188d424f367d58704f352e"
+    },
+    {
+      "fixtureId": "CH-5",
+      "currentInputDigest": "6aa8e8ecbb15bcfef62c73925438c837c8f50f094e2527778ff57a04bc258438"
+    },
+    {
+      "fixtureId": "CH-6",
+      "currentInputDigest": "f99da3ff67627d08c5fc2d7547a5728213cec056dd2442df66504fd484bc182f"
+    },
+    {
+      "fixtureId": "BA-1",
+      "currentInputDigest": "b661a3f672ede84d6a18731354dea33e7de2e4b1fb9cd0c26ef57fa22a6444aa"
+    },
+    {
+      "fixtureId": "BA-2",
+      "currentInputDigest": "3db0a4ff8a21d34065a01a71f24520f9a7eb5ed948809291d40b0c2be65c7b07"
+    },
+    {
+      "fixtureId": "BA-3",
+      "currentInputDigest": "a6368bf4b3da96c1d66721c14eb7776758d2525ed2273b29462f256a0e598ed2"
+    },
+    {
+      "fixtureId": "BA-4",
+      "currentInputDigest": "ae0eacd2f2e04b5f862295111d8b8928ee03034a03137594bbbb049bff890c62"
+    },
+    {
+      "fixtureId": "BA-5",
+      "currentInputDigest": "27a5998f331a071b14dc2234960ca6b158ac29f1960593a8252ce4265761e2a1"
+    },
+    {
+      "fixtureId": "BA-6",
+      "currentInputDigest": "5f463e5858fe250ea09d66b9ffcebbe2db021c3d810cc40beea2c9be9577711c"
+    },
+    {
+      "fixtureId": "AD-1",
+      "currentInputDigest": "7f7c86f17b986227f1cdd0275fcc88a41b8ae4190cada5adba8f72f224acbcc8"
+    },
+    {
+      "fixtureId": "AD-2",
+      "currentInputDigest": "6f9bd0b586a77459ab43864f372b3275fa48859b3f83990036fb2651f1da710f"
+    },
+    {
+      "fixtureId": "AD-3",
+      "currentInputDigest": "515e9cfe92ca69693508448f17de7bc5ad6b9258ee47a860152a6b3506bc15dd"
+    },
+    {
+      "fixtureId": "AD-4",
+      "currentInputDigest": "898591e463376e24787e055160284407fe15814e57a0afa80d3e3160a05411ad"
+    },
+    {
+      "fixtureId": "AD-5",
+      "currentInputDigest": "e7d5bde2a7a79c37803e357dcdfbca92fc15b189bd63f7401ec2bbc64ff3476e"
+    },
+    {
+      "fixtureId": "AD-6",
+      "currentInputDigest": "48e3bc9006a32755553a3eec200f05640db73dfc5d33145e18dede2d4d8dfa9e"
+    },
+    {
+      "fixtureId": "AD-7",
+      "currentInputDigest": "484d19520483e495f90a75183bd74ae7dd14d330897b469a80c43ce50e4783c1"
+    },
+    {
+      "fixtureId": "AD-8",
+      "currentInputDigest": "442de2ab5c9a5fd7f392cd1364ddd85a4b04c93c1898256c3d9a588bb7d3358d"
+    },
+    {
+      "fixtureId": "AD-9",
+      "currentInputDigest": "9a357684a1a749c9feba530ed50399bb659bdedeaf2232667c0f331d4ac64d50"
+    },
+    {
+      "fixtureId": "IND-SI-01",
+      "currentInputDigest": "9c5d55cb2954c8ba14cc7d867f6e33f6a215be8f2f6ed76461b103daa72ce46c"
+    },
+    {
+      "fixtureId": "IND-SI-02",
+      "currentInputDigest": "d816626cebe23f594925f3c683d32099b43215122b35f3d9dd5dcf34cfe52552"
+    },
+    {
+      "fixtureId": "IND-SI-03",
+      "currentInputDigest": "1fec71b2b6fb48344e6c0dce77b08690703a925bc755662ad476c8cbb6541414"
+    },
+    {
+      "fixtureId": "IND-SI-04",
+      "currentInputDigest": "0a2f5959cc731cb274f49207f2b38d1597e1a012e349f1ec4d90dbf0eac5243d"
+    },
+    {
+      "fixtureId": "IND-SI-05",
+      "currentInputDigest": "d385e9f5c74f805c23e0b3c67c7a350650c4c4f53c24171ce7e46a92c71dea63"
+    },
+    {
+      "fixtureId": "IND-SI-06",
+      "currentInputDigest": "7131eb40337035afe5d96b60d0a18fd7a1ac1e93e3b5e5c1ef0f636fa88851bf"
+    },
+    {
+      "fixtureId": "COM-REV-OMIT",
+      "currentInputDigest": "7ebc22114e6bbef875c605774576caa13156cd002e03253ef0107df3e6d0c826"
+    },
+    {
+      "fixtureId": "COM-REV-UNKNOWN",
+      "currentInputDigest": "538dbeacfce24dac23c553d55c298d4e54a58e8bba60fa78aa5788369d6b9c7d"
+    },
+    {
+      "fixtureId": "COM-REV-DECLINED",
+      "currentInputDigest": "a241ba7d4d90c377ee0d5111e8172c4920bed0fc0cc8f5d1d7625e980ea56bfe"
+    },
+    {
+      "fixtureId": "COM-TRAJ-OMIT",
+      "currentInputDigest": "03cc10e192083df620d04659d77836639c4eac1e08f937404322700a31785e2a"
+    },
+    {
+      "fixtureId": "COM-TRAJ-UNKNOWN",
+      "currentInputDigest": "cf9586d3980acc7c54db525a72f909d82bf1e6a65d61fb3422dc28dd50ef08ff"
+    },
+    {
+      "fixtureId": "COM-TRAJ-DECLINED",
+      "currentInputDigest": "b4abe07bc30cf41ffbbbde81caa0d55960c8d00a529d8927c2c4c6375346b9ee"
+    },
+    {
+      "fixtureId": "COM-LOW-SCALE",
+      "currentInputDigest": "f5a234b047416f12a078e7a2709f1cb686bc255b7443680148ea1744f1e0a89d"
+    },
+    {
+      "fixtureId": "COM-DEMAND-DECLINE",
+      "currentInputDigest": "f236de11a1b2e56eee2b8480b52d9d431c24685e9d4c791d0dbe4504c67be65f"
+    }
+  ],
+  "actualGenerations": 0
+}

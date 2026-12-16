@@ -1,0 +1,23 @@
+✔ historical assignments and normalized comparisons (30.343103ms)
+✔ reject extra (3.155492ms)
+✔ reject duplicate (2.772455ms)
+✔ reject nonsynthetic (0.662175ms)
+✔ reject absent (2.331995ms)
+✔ reject confound (10.687028ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.811224
+Pinned inputs verified; offline preparation complete. No provider calls.
+Pinned inputs verified; offline preparation complete. No provider calls.
+........
+----------------------------------------------------------------------
+Ran 8 tests in 4.069s
+
+OK
+Encrypted receipt SHA256 15ac6a21ffa45dfe103d63b8e9c8744e27012a9a17fc45d548c0ff668b1eb251
+Clean extraction and byte reproduction passed

@@ -1,0 +1,2 @@
+cf9cead2d655e86c3b8ec111f91b120a6979bcc1 e916fa6dbecc7b08c931b54f5455a650d9d8cc27 Integrate versioned RC3 authority and Thread 3 successor with offline IQ-06 execution sources
+d97ef2039ed19acd628a66c42b5fca890583e4ee 87a47d52556d6b8259006b99765cdec1bc39ec38 Verify RC3 report snapshot and evidence with pinned validator before projection
