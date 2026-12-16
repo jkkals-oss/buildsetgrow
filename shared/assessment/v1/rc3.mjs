@@ -27,7 +27,7 @@ export function normalizeCommercial(raw={}){
  const out={};
  for(const k of Object.keys(raw)){
   if(!Object.hasOwn(fields,k)||typeof raw[k]!=='string')throw new ContractError('INVALID_ANSWERS',k);
-  if(raw[k].length>16384||/[\\x00-\\x1f\\x7f-\\x9f]/.test(raw[k]))throw new ContractError('INVALID_ANSWERS',k);
+  if(raw[k].length>16384||/[\x00-\x1f\x7f-\x9f]/.test(raw[k]))throw new ContractError('INVALID_ANSWERS',k);
   const v=raw[k].trim();
   if(!v)continue;
   if(!fields[k].some(x=>x[0]===v))throw new ContractError('INVALID_ANSWERS',k);
