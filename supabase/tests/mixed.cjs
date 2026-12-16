@@ -27,9 +27,12 @@ async function run() {
   await q(
     "update assessment_ai_config set ai_enabled=true,active_limit=1,global_new=30;delete from assessment_rate_events",
   );
+  let legacySubmit;
   let endpoint = "assessment_v012", calls = 0, hold = false;
   const started = Promise.withResolvers(), release = Promise.withResolvers();
   const rpc = async (p) => {
+    if (endpoint === "assessment_v012" && p.op === "submit" && !legacySubmit)
+      legacySubmit = structuredClone(p);
     await q("set role service_role");
     try {
       return (await q("select " + endpoint + "($1) as body", [p]))[0].body;
@@ -198,6 +201,45 @@ async function run() {
   endpoint = "assessment_v012";
   assert.deepEqual(await send({ ...old, intent: "recover" }), before);
   assert.deepEqual(await rows(), saved);
+  // Exercise the service-only wrapper after direct v013 access is revoked.
+  const approved = require("../../shared/assessment/v1/integration.json").runtime["0.1.2"];
+  assert.deepEqual(legacySubmit.artifacts, approved);
+  assert.equal(legacySubmit.configured, true);
+  const fresh = { ...legacySubmit, key: "b".repeat(64) };
+  const usage = () => q("select count(*) from assessment_ai_usage");
+  const priorUsage = await usage();
+  for (const artifacts of [undefined, {}, ...Object.keys(approved).map(
+    key => ({ ...approved, [key]: "wrong" }),
+  )]) {
+    await assert.rejects(rpc({ ...fresh, artifacts }), /invalid dependencies/);
+  }
+  assert.deepEqual(await rows(), saved);
+  assert.deepEqual(await usage(), priorUsage);
+  await q("update assessment_ai_config set ai_enabled=false");
+  const disabled = await rpc({ ...fresh, configured: false, artifacts: undefined });
+  assert.equal(disabled.failure, "AI_DISABLED");
+  assert.equal(disabled.claim, null);
+  assert.deepEqual(await usage(), priorUsage);
+  console.log("legacy wrapper rejected missing, empty and five mismatched identities before claim; disabled path passed");
+
+  if (process.argv[3]) {
+    const root = process.argv[3];
+    const legacy = await import(root + "/supabase/functions/generate-assessment-recommendations/service.mjs");
+    const historical = legacy.service({
+      rpc, provider, prompt: file(root + "/shared/intelligence/v0.1.2/prompt.md"),
+    });
+    assert.deepEqual(await send({ ...old, intent: "recover" }, 200, historical), before);
+    const disabledRequest = { ...old, idempotencyKey: newCapability() };
+    assert.equal((await send(disabledRequest, 200, historical)).failureCode, "AI_DISABLED");
+    assert.equal(calls, 2);
+    await q("update assessment_ai_config set ai_enabled=true");
+    const submitted = { ...old, idempotencyKey: newCapability() };
+    const generated = await send(submitted, 200, historical);
+    assert.equal(generated.mode, "ai");
+    assert.deepEqual(await send({ ...submitted, intent: "recover" }, 200, historical), generated);
+    assert.equal(calls, 3);
+    console.log("RC2.1 archived service after rollback: recovery, disabled, configured mock and replay passed");
+  }
   console.log(
     "pre-migration recovery, mock RC3, shared limits, rollback passed",
   );

@@ -192,6 +192,21 @@ for (const contractVersion of ["0.1.2", "0.1.3"]) {
         response: { ...response, ...changes },
         validator: () => true,
       });
+    if (contractVersion === "0.1.3") {
+      for (const [field, value] of Object.entries({
+        annualRevenueUsdBand: "1m_under_5m",
+        revenueTrajectory12m: "declining",
+        businessDescription: "A regional plumbing contractor.",
+        businessChallenge: "Improve scheduling.",
+      })) {
+        const changed = await current({ [field]: value });
+        assert.notEqual(changed.snapshotDigest, prepared.snapshotDigest);
+        assert.deepEqual(changed.results, prepared.results);
+        assert.throws(() => reportProjection({
+          prepared: { ...prepared, request: changed.request }, response,
+        }), { code: "INVALID_RESPONSE" }, field);
+      }
+    }
     const forged = "a".repeat(64);
     assert.throws(() => reportProjection({
       prepared: { ...prepared, snapshotDigest: forged },

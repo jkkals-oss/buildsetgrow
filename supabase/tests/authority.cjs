@@ -17,7 +17,7 @@ const submit = {
   results: {},
   confirmed: false,
   configured: true,
-  artifacts: {},
+  artifacts: require("../../shared/assessment/v1/integration.json").runtime["0.1.2"],
 };
 const servicePool = new Pool({
   host: process.argv[2],

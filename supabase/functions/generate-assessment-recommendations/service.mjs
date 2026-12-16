@@ -4,6 +4,7 @@ import {
   version as legacyVersion,
 } from "../../../shared/assessment/v1/contracts.mjs";
 import {
+  version as currentVersion,
   intelligenceInput,
   prepare,
 } from "../../../shared/assessment/v1/rc3.mjs";
@@ -260,15 +261,15 @@ export function service(
       ) return fail(415, "UNSUPPORTED_MEDIA_TYPE");
       let prepared;
       try {
-        prepared = await prepare(
-          parseStrictJSON(
-            await read(
-              req.body,
-              16384,
-              AbortSignal.any([deadline, AbortSignal.timeout(5000)]),
-            ),
+        const raw = parseStrictJSON(
+          await read(
+            req.body,
+            16384,
+            AbortSignal.any([deadline, AbortSignal.timeout(5000)]),
           ),
         );
+        if (raw?.contractVersion === currentVersion) version = currentVersion;
+        prepared = await prepare(raw);
       } catch (e) {
         if (e instanceof Overflow) return fail(413, "BODY_TOO_LARGE");
         if (e instanceof ContractError && e.code !== "INVALID_REQUEST") {
@@ -284,7 +285,6 @@ export function service(
           results,
           snapshotDigest: snapshot,
         } = prepared;
-        version = request.contractVersion;
         const { artifacts } = binding(version);
         const prompt = version === legacyVersion ? legacyPrompt : prompt013;
         const configured = !!provider &&

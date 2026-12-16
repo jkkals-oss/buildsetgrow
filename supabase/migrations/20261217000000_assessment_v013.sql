@@ -137,9 +137,7 @@ end $$;
 -- Existing service clients stay on v0.1.2 even if supplied a version field.
 create or replace function public.assessment_v012(p jsonb) returns jsonb
 language sql security definer set search_path=pg_catalog,pg_temp as $$
- select public.assessment_v013(
-   (case when p->'artifacts'='{}'::jsonb then p || jsonb_build_object('artifacts',
-      '{"schemaVersion": "0.1.2", "validatorVersion": "0.1.2", "schemaBlob": "79f6aeb40584c48d551a2d4af01c18be6e5cada8", "promptBlob": "29752c21d96a513c3d3a13ac2babae79b8aac219", "validatorBlob": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95"}'::jsonb) else p end) || '{"version":"0.1.2"}'::jsonb)
+ select public.assessment_v013(p || '{"version":"0.1.2"}'::jsonb)
 $$;
 revoke all on function public.assessment_v013(jsonb) from public,anon,authenticated;
 grant execute on function public.assessment_v013(jsonb) to service_role;
