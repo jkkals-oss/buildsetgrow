@@ -2279,6 +2279,11 @@ async function answersDigest(answers) {
   ).join("");
 }
 Deno.serve(async (req) => {
+  // QUALIFICATION CLOSED (post-run containment): the single authorized QF-01#1
+  // generation completed 2026-12-16. Provider dispatch is permanently removed;
+  // every request, gated or not, receives the unchanged closed public service.
+  void answersDigest;
+  return publicHandle(req);
   if (req.method !== "POST") return publicHandle(req);
   let answersSha = "", key = "", sample = true;
   try {
