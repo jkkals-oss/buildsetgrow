@@ -3,7 +3,15 @@
   "functions": {
     "generate-assessment-recommendations": {
       "hasChanged": false,
-      "hash": "cab61c3903c6c6db302d29e19aa71dc26a4fe6980ba10cd19aceae3d3adf0d4d"
+      "hash": "d2b5df1d91ead3158223561cdf388a24d977d94575ad0ff27f568ea39d256251"
+    },
+    "bsg-rc3-private": {
+      "hasChanged": false,
+      "hash": "768fc06395e3f58dbbd0b77f18fc815dc74fa99b9eabd690c45a562cf61e4261"
+    },
+    "bsg-rc3-driver": {
+      "hasChanged": false,
+      "hash": "83aedc8bdcd77faff40ded0ac1e3b0363f9c59a6a3ae2a3e6ad01a664f23957c"
     }
   }
 }
