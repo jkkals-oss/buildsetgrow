@@ -1,0 +1,18 @@
+{
+  "workflowBlob": "55b13432609f76ef17920698de972dbf65570d77",
+  "parser": "PyYAML 6.0.3 BaseLoader, exact local file matched Git blob",
+  "steps": 18,
+  "bashSyntax": "15/15",
+  "stepReferenceValidation": "passed",
+  "actionlint": "unavailable",
+  "condition": "BSG-05: activate RC3 supplemental independent qualification",
+  "candidate": "45601d3c28dfdcca5a6df2055ab7853f7d84a346",
+  "prerequisites": "independent Deno, signed PGDG PostgreSQL 17, browser and Poppler provisioning; exact version recorded",
+  "limits": "35 minutes, one-day retention, read-only, no credentials or retries",
+  "coverageLimitations": [
+    "The accessibility extension adds Axe to the existing browser journey; it does not add a separate delayed-response case despite the workflow step label. Do not claim that case passed.",
+    "Independent database sessions are exercised by the inherited pool-based authority suite; the mixed-version suite itself uses a single client. Mixed-version simultaneous independent-session races require separate evidence.",
+    "No new residual broker security tests beyond previously completed 11; operational external gates remain open.",
+    "No rerun of completed IQ06 archive, arithmetic, ingress or report mechanics."
+  ]
+}
