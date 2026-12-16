@@ -140,10 +140,15 @@ try {
     assert.equal(await revenue.getAttribute('required'),null);
     assert.equal(await trajectory.getAttribute('required'),null);
     assert.equal(await revenue.getAttribute('aria-describedby'),'ba-annualRevenueUsdBand-help');
+    assert.equal(await page.locator('#ba-annualRevenueUsdBand-help').innerText(),'This helps us identify opportunities appropriate to the scale of your business.');
+    assert.equal(await revenue.getAttribute('aria-invalid'),'false');
+    assert.equal(await trajectory.getAttribute('aria-invalid'),'false');
     assert.equal(await page.locator('label[for=ba-revenueTrajectory12m]').count(),1);
     await revenue.focus();await page.keyboard.press('ArrowDown');assert.notEqual(await revenue.inputValue(),'');
+    await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),'ba-revenueTrajectory12m');
     await revenue.selectOption('not_sure');await trajectory.selectOption('prefer_not_to_disclose');
     await revenue.selectOption('');assert.equal(await revenue.inputValue(),'');
+    if(process.env.BSG07_SCREENSHOTS)await page.screenshot({path:join(process.env.BSG07_SCREENSHOTS,'commercial-'+width+'.png'),fullPage:true});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await button("Try with fictional sample data").click();
     for (let i = 0; i < 4; i++) await button("Continue").click();
@@ -162,6 +167,21 @@ try {
       );
     }
     assert.equal(await page.locator("form :checked:not(option)").count(), 0);
+    // Each optional combination must permit a full local journey with no submissions.
+    for(const values of [['1m_under_5m',''],['','declining'],['not_sure','prefer_not_to_disclose']]){
+      await start();await completeForm(page);
+      for(let i=0;i<5;i++)await button("Back").click();
+      await revenue.selectOption(values[0]);await trajectory.selectOption(values[1]);
+      for(let i=0;i<5;i++)await button("Continue").click();
+      if(fixture)await button("View results without submitting").click();else await see();
+      await visible("Industry-based solution concepts");
+      assert.equal(requests.length,0);
+      assert.deepEqual((await page.locator(".ba-metric strong").allTextContents()).slice(0,2),["1,920 hrs","$67,200"]);
+      await button("Edit answers").click();
+      assert.equal(await revenue.inputValue(),values[0]);assert.equal(await trajectory.inputValue(),values[1]);
+      await revenue.selectOption('');await trajectory.selectOption('');
+    }
+    await start();
     await completeForm(page);
     await visible(
       connected
