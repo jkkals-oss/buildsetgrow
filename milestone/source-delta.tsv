@@ -1,0 +1,12 @@
+M	iq06/README.md
+M	iq06/SOURCES.sha256
+M	iq06/bridge.mjs
+M	iq06/campaign-scoring.test.mjs
+M	iq06/check.py
+M	iq06/evaluate.mjs
+M	iq06/execute.py
+M	iq06/gate.py
+A	iq06/preparation.mjs
+M	iq06/protected.yml
+A	iq06/reproduce.sh
+M	iq06/runner.mjs
