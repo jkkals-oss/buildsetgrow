@@ -67,8 +67,8 @@ class Checks(TestCase):
             v=preflight if method=="GET" else generation
             if isinstance(v,Exception):
                 raise v
-            return 200,"req_synthetic",json.dumps(v).encode()
-        return one(self.folder,body or self.body,self.out,"synthetic",send)
+            return 200,"req_synthetic",json.dumps(v).encode(),{}
+        return one(self.folder,body or self.body,self.out,"synthetic",send,lambda:None)
 
     def test_guard(self):
         policy(approval)
@@ -130,6 +130,76 @@ class Checks(TestCase):
             retain(self.out,cert,dest,meta,"unused-secret-marker")
         with self.assertRaises(ValueError):
             retain(self.out,cert,self.tmp/"leak.cms",meta,"Synthetic fixture")
+
+    def test_private_wire(self):
+        import copy
+        cert=certs(self.tmp)
+        def with_output(value):
+            r=copy.deepcopy(response)
+            r["output"][0]["content"][0]["text"]=json.dumps(value)
+            return r
+        invalid=dict(zero,diagnosis=dict(zero["diagnosis"],constraintEvidenceRefs=["invented"]))
+        refusal=copy.deepcopy(response)
+        refusal["output"][0]["content"]=[dict(type="refusal",refusal="declined")]
+        cases=[
+            ("accepted",200,response,None,None),
+            ("schema",200,with_output(dict(zero,extra=True)),"schema-or-bound","$.extra"),
+            ("evidence",200,with_output(invalid),"semantic","$.diagnosis.constraintEvidenceRefs"),
+            ("refusal",200,refusal,"provider-envelope","$.output[0].content"),
+            ("truncation",200,dict(response,status="incomplete"),"provider-envelope","$.status"),
+            ("http",503,dict(error=dict(code="unavailable")),"http","$"),
+        ]
+        for label,status,value,stage,path in cases:
+            with self.subTest(label=label):
+                dest=self.tmp/(label+".cms")
+                out=self.tmp/label
+                raw=(json.dumps(value,indent=1)+"\n").encode()
+                calls=[]
+                def snapshot():
+                    retain(out,cert,dest,dict(phase="uncertain"),"fake-secret",replace=dest.exists())
+                def read(name):
+                    clear=decrypt(self.tmp,dest.read_bytes())
+                    self.assertNotIn(b"fake-secret",clear)
+                    files=json.loads(clear)["files"]
+                    return json.loads(files[name])
+                def send(method,url,body):
+                    calls.append(method)
+                    if method=="GET":
+                        return 200,"probe",json.dumps(model).encode(),{}
+                    self.assertEqual(body,self.body)
+                    self.assertEqual(base64.b64decode(read("request.json")["bodyBase64"]),body)
+                    return status,"req_synthetic",raw,{"authorization":"fake-secret","content-type":"application/json"}
+                def checkpoint():
+                    snapshot()
+                    if (out/"response.json").exists():
+                        self.assertFalse((out/"records.json").exists())
+                        self.assertEqual(base64.b64decode(read("response.json")["bodyBase64"]),raw)
+                def run():
+                    return one(self.folder,self.body,out,"synthetic",send,checkpoint)
+                if stage:
+                    with self.assertRaises(ValueError):
+                        run()
+                else:
+                    self.assertEqual(run()["validatedOutput"],zero)
+                self.assertEqual(calls,["GET","POST"])
+                snapshot()
+                wire=read("response.json")
+                self.assertEqual(wire["sha256"],sha256(raw).hexdigest())
+                self.assertEqual(wire["headers"],{"content-type":"application/json"})
+                self.assertEqual(wire["httpStatus"],status)
+                self.assertEqual(wire["capture"],"complete")
+                self.assertEqual(read("request.json")["sha256"],LOCK["request_sha256"])
+                self.assertGreaterEqual(wire["latencyMs"],0)
+                row=read("records.json")[0]
+                if status==200:
+                    self.assertEqual(row["estimatedUsd"],0.04724)
+                    self.assertEqual(row["actualModelId"],model["id"])
+                    self.assertEqual(row["providerResponseId"],"resp_synthetic")
+                if stage:
+                    self.assertIsNone(row["validatedOutput"])
+                    self.assertEqual(row["diagnostics"][0]["stage"],stage)
+                    self.assertEqual(row["diagnostics"][0]["path"],path)
+                print(label,"private receipt verified")
 
     def test_release(self):
         from execute import verify_release

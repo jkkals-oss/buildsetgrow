@@ -22,12 +22,12 @@ const stable = (x) =>
   Array.isArray(x)
     ? x.map(stable)
     : x && typeof x === "object"
-    ? Object.fromEntries(
-      Object.keys(x)
-        .sort()
-        .map((k) => [k, stable(x[k])]),
-    )
-    : x;
+      ? Object.fromEntries(
+          Object.keys(x)
+            .sort()
+            .map((k) => [k, stable(x[k])]),
+        )
+      : x;
 const canonical = (x) => JSON.stringify(stable(x));
 const json = (x) => JSON.stringify(x, null, 2) + "\n";
 const own = (o, k) => Object.hasOwn(o, k);
@@ -313,9 +313,10 @@ function usage(envelope, c) {
     outputTokens: u.output_tokens,
     reasoningTokens: reasoning,
     cachedInputTokens: cached,
-    estimatedUsd: ((u.input_tokens - discount) * p.uncachedInputPerMillion +
-      discount * p.cachedInputPerMillion +
-      u.output_tokens * p.outputPerMillion) /
+    estimatedUsd:
+      ((u.input_tokens - discount) * p.uncachedInputPerMillion +
+        discount * p.cachedInputPerMillion +
+        u.output_tokens * p.outputPerMillion) /
       1e6,
   };
 }
@@ -323,10 +324,10 @@ function recordsAt(out) {
   const p = path.join(out, "records");
   return fs.existsSync(p)
     ? fs
-      .readdirSync(p)
-      .filter((x) => x.endsWith(".json"))
-      .sort()
-      .map((x) => readJson(path.join(p, x)))
+        .readdirSync(p)
+        .filter((x) => x.endsWith(".json"))
+        .sort()
+        .map((x) => readJson(path.join(p, x)))
     : [];
 }
 function writeSummary(out, s, c, records) {
@@ -354,13 +355,105 @@ function writeSummary(out, s, c, records) {
     ).length,
     unknownUsageCount: unknown,
     estimatedKnownSpendUsd: total,
-    all68MechanicallyValid: records.length === 68 &&
+    all68MechanicallyValid:
+      records.length === 68 &&
       records.every((r) => r.validationStatus === "passed_mechanical"),
     semanticQualification: "not_evaluated",
   };
   atomicWrite(path.join(out, "manifest.json"), json(manifest));
   atomicWrite(path.join(out, "records.json"), json(records));
   return manifest;
+}
+// Supplemental private diagnostics. Only decodeProvider and validatedResponse
+// determine acceptance. Resolve semantic labels against the rejected object.
+function explain(raw, s, evidence, message) {
+  let envelope, output;
+  try {
+    envelope = s.v.strictParse(raw, 262144);
+  } catch {
+    return [{ stage: "provider-json", path: "$", condition: message }];
+  }
+  const index = envelope?.output?.findIndex?.((x) => x?.type === "message");
+  const item = envelope?.output?.[index]?.content?.[0];
+  if (
+    envelope?.status !== "completed" ||
+    !Array.isArray(envelope?.output) ||
+    item?.type !== "output_text" ||
+    message.startsWith("provider ") ||
+    message === "unexpected output item"
+  ) {
+    return [
+      {
+        stage: "provider-envelope",
+        path:
+          envelope?.status !== "completed"
+            ? "$.status"
+            : index >= 0
+              ? "$.output[" + index + "].content"
+              : "$.output",
+        condition: message,
+      },
+    ];
+  }
+  try {
+    output = s.v.strictParse(item.text, 65536);
+  } catch {
+    return [
+      {
+        stage: "output-json",
+        path: "$.output[" + index + "].content[0].text",
+        condition: message,
+      },
+    ];
+  }
+  const errors = s.v.validate(output, s.schema, evidence);
+  return errors.map((detail) => {
+    const split = detail.indexOf(": ");
+    const label = split < 0 ? "$" : detail.slice(0, split);
+    const condition = split < 0 ? detail : detail.slice(split + 2);
+    const paths = {
+      constraint: "$.diagnosis.constraintEvidenceRefs",
+      sequence: "$.sequence",
+      disposition: "$.disposition",
+      "solution IDs": "$.solutions",
+      "diagnostic IDs": "$.diagnosis",
+    };
+    let path = label.startsWith("$")
+      ? label
+      : Object.hasOwn(paths, label)
+        ? paths[label]
+        : "$";
+    if (!label.startsWith("$")) {
+      for (const field of ["findings", "conflicts", "unknowns", "solutions"]) {
+        const list =
+          field === "solutions"
+            ? output?.solutions
+            : output?.diagnosis?.[field];
+        if (!Array.isArray(list)) continue;
+        const i = list.findIndex((x) => x?.id === label);
+        if (i >= 0)
+          path =
+            (field === "solutions" ? "$" : "$.diagnosis") +
+            "." +
+            field +
+            "[" +
+            i +
+            "]";
+      }
+      if (
+        condition.includes("evidence") &&
+        label !== "constraint" &&
+        path.startsWith("$.diagnosis.")
+      )
+        path += ".evidenceRefs";
+    }
+    return {
+      stage: label.startsWith("$") ? "schema-or-bound" : "semantic",
+      path,
+      condition,
+      detail,
+    };
+  });
 }
 async function execute(s, c, out, preflight, continuationId) {
   assert(!continuationId, "continuation prohibited");
@@ -400,11 +493,11 @@ async function execute(s, c, out, preflight, continuationId) {
     let records = recordsAt(out);
     let attempts = fs.existsSync(journal)
       ? fs
-        .readFileSync(journal, "utf8")
-        .trim()
-        .split("\n")
-        .filter(Boolean)
-        .map(JSON.parse)
+          .readFileSync(journal, "utf8")
+          .trim()
+          .split("\n")
+          .filter(Boolean)
+          .map(JSON.parse)
       : [];
     assert(
       new Set(attempts.map((a) => a.generationId)).size === attempts.length,
@@ -417,7 +510,7 @@ async function execute(s, c, out, preflight, continuationId) {
             (r) =>
               r.generationId === a.generationId &&
               r.executionId === a.executionId,
-          )
+          ),
         ),
       "unresolved dispatch: do not retry; Management reconciliation required",
     );
@@ -501,9 +594,10 @@ async function execute(s, c, out, preflight, continuationId) {
         executionId,
         receiptId: randomUUID(),
         continuationAuthorizationId: continuationId || null,
-        evidenceKind: c.authorizationId === "synthetic"
-          ? "synthetic_selftest"
-          : "live_provider",
+        evidenceKind:
+          c.authorizationId === "synthetic"
+            ? "synthetic_selftest"
+            : "live_provider",
         authorizationId: c.authorizationId,
         candidateCommit: process.env.CANDIDATE,
         source: binding.source,
@@ -532,6 +626,7 @@ async function execute(s, c, out, preflight, continuationId) {
         failure: null,
         ...usage(null, c),
       };
+      let stage = "transport";
       const signal = AbortSignal.timeout(c.providerTimeoutMs);
       try {
         const response = await fetch("https://api.openai.com/v1/responses", {
@@ -546,14 +641,14 @@ async function execute(s, c, out, preflight, continuationId) {
         });
         record.httpStatus = response.status;
         record.providerRequestId = safeId(response.headers.get("x-request-id"));
-        if (!response.ok) {
-          void response.body?.cancel();
-          record.failure = "PROVIDER_HTTP_ERROR";
-        } else {
-          const raw = await bounded(response, 262144, signal);
-          assert(!raw.includes(secret), "credential-like output");
-          record.rawProviderResponse = raw;
-          record.rawProviderDigest = hash(raw);
+        stage = "response-body";
+        const raw = await bounded(response, 262144, signal);
+        assert(!raw.includes(secret), "credential-like output");
+        record.rawProviderResponse = raw;
+        record.rawProviderDigest = hash(raw);
+        stage = response.ok ? "provider-json" : "http";
+        if (!response.ok) record.failure = "PROVIDER_HTTP_ERROR";
+        {
           const envelope = s.contracts.parseStrictJSON(raw);
           record.actualModelId = safeId(envelope.model);
           record.providerResponseId = safeId(envelope.id);
@@ -563,16 +658,22 @@ async function execute(s, c, out, preflight, continuationId) {
             ? envelope.max_output_tokens
             : null;
           Object.assign(record, usage(envelope, c));
-          record.refused = Array.isArray(envelope.output) &&
+          record.refused =
+            Array.isArray(envelope.output) &&
             envelope.output.some(
               (x) =>
                 x.type === "message" &&
                 Array.isArray(x.content) &&
                 x.content.some((y) => y.type === "refusal"),
             );
-          record.truncated = envelope.status === "incomplete" ||
+          record.truncated =
+            envelope.status === "incomplete" ||
             envelope.incomplete_details != null;
-          if (!c.allowedReturnedModelIds.includes(record.actualModelId)) {
+          if (!response.ok) {
+            record.failure = "PROVIDER_HTTP_ERROR";
+          } else if (
+            !c.allowedReturnedModelIds.includes(record.actualModelId)
+          ) {
             record.failure = "MODEL_ID_MISMATCH";
           } else if (
             (record.returnedReasoning !== null &&
@@ -586,13 +687,16 @@ async function execute(s, c, out, preflight, continuationId) {
           ) {
             record.failure = "PROVIDER_SETTINGS_MISMATCH";
           } else {
+            stage = "decode";
             const value = s.v.decodeProvider(raw, s.schema, f.payload.evidence);
+            stage = "database-compatibility";
             assert(
               !JSON.stringify(value).match(/(?<!\\)(?:\\\\)*\\u0000/),
               "NUL incompatible with jsonb",
             );
             const prepared = s.preparedBy.get(f.id),
               id = randomUUID();
+            stage = "response-contract";
             validatedResponse(
               {
                 contractVersion: "0.1.3",
@@ -617,22 +721,45 @@ async function execute(s, c, out, preflight, continuationId) {
             if (!record.usageKnown) record.failure = "USAGE_UNKNOWN";
             else if (record.outputTokens > c.maxOutputTokens) {
               record.failure = "TOKEN_LIMIT_EXCEEDED";
-            } else if (
-              !record.providerResponseId || !record.providerRequestId
-            ) record.failure = "MISSING_RECEIPT_ID";
+            } else if (!record.providerResponseId || !record.providerRequestId)
+              record.failure = "MISSING_RECEIPT_ID";
           }
         }
       } catch (e) {
-        record.failure = signal.aborted
+        record.diagnostics = [
+          { stage, path: "$", condition: String(e.message) },
+        ];
+        if (stage === "decode") {
+          try {
+            const issues = explain(
+              record.rawProviderResponse,
+              s,
+              f.payload.evidence,
+              String(e.message),
+            );
+            if (issues.length) record.diagnostics = issues;
+          } catch {
+            /* preserve the original decoder error */
+          }
+        }
+        record.failure ??= signal.aborted
           ? "PROVIDER_TIMEOUT"
           : "PROVIDER_OR_OUTPUT_FAILURE";
-        record.validationStatus = record.rawProviderResponse === null
-          ? "not_run"
-          : "rejected";
+        record.validationStatus =
+          record.rawProviderResponse === null ? "not_run" : "rejected";
+      }
+      if (record.failure && !record.diagnostics) {
+        record.diagnostics = [
+          {
+            stage: stage === "http" ? "http" : "provider-metadata",
+            path: "$",
+            condition: record.failure,
+          },
+        ];
       }
       record.endedAt = new Date().toISOString();
-      record.latencyMs = Date.parse(record.endedAt) -
-        Date.parse(record.startedAt);
+      record.latencyMs =
+        Date.parse(record.endedAt) - Date.parse(record.startedAt);
       privateWrite(
         path.join(recordsDir, g.id.replace("#", "_") + ".json"),
         json(record),

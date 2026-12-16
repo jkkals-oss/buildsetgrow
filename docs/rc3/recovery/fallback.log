@@ -1,0 +1,18 @@
+✔ closed transport and strict input before RPC (41.714228ms)
+✔ minimized strict Responses request, successful restraint, usage and replay (21.951503ms)
+✔ malformed UTF-8 gives deterministic terminal fallback (2.558134ms)
+✔ oversize gives deterministic terminal fallback (3.619509ms)
+✔ duplicate key gives deterministic terminal fallback (3.659498ms)
+✔ truncated gives deterministic terminal fallback (2.021728ms)
+✔ refused gives deterministic terminal fallback (2.105424ms)
+✔ invalid evidence gives deterministic terminal fallback (2.214066ms)
+✔ HTTP error gives deterministic terminal fallback (3.82063ms)
+✔ timeout gives deterministic terminal fallback (104.476953ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 292.058368

@@ -1,5 +1,9 @@
 # RC3 synthetic IQ-06 • engineering hold
 
+**Historical first assignment consumed.** NO_PRIOR_DISPATCH is no longer true. The initial approval template below cannot be used for another run. No retry or continuation is provided.
+
+Offline receipt check from the root: `python3 -IB iq06/check.py Checks.test_private_wire`. The existing encrypted CMS receipt now checkpoints request.json before sending and response.json before handing the response to the decoder. Decode bodyBase64 only in private custody and verify the byte length and SHA-256. Review records.json for validation diagnostics, identifiers, usage and estimated cost. A checkpoint without final records remains uncertain. Keep every decrypted file private.
+
 The archive is self-contained for offline IQ-06 tests. The engineering checkout also contains the website and browser fixtures. Use Linux, Node 24.22.3, Python 3.12, OpenSSL 3.5 with CMS AES-GCM, Git and GNU coreutils. Use an empty work directory and no provider credentials. Run from the extracted root.
 
 ```sh

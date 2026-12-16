@@ -4,13 +4,16 @@
 set -e
 cd "$(dirname "$0")/../.."
 
-OUT=/tmp/rc3-bundle
+OUT=${1:-$(mktemp -d)}
+TEMP=$(mktemp)
+trap 'rm -f "$TEMP"' EXIT
+export OUT TEMP
 mkdir -p "$OUT"
 
-cd supabase/functions/generate-assessment-recommendations
-npx esbuild index.ts --bundle --platform=neutral --format=esm \
-  --external:npm:@supabase/supabase-js@2 --outfile="$OUT/index.bundled.ts" >/dev/null
-cd ../../..
+node iq06/provenance.mjs
+npx --yes esbuild@0.25.12 supabase/functions/generate-assessment-recommendations/index.ts --bundle --platform=neutral --format=esm \
+  --outfile="$TEMP" >/dev/null
+
 
 node - <<'EOF'
 const fs = require('fs');
@@ -29,15 +32,21 @@ const expected = {
 if (blob(p12) !== expected.v012) throw new Error('v0.1.2 prompt digest mismatch');
 if (blob(p13) !== expected.v013) throw new Error('v0.1.3 prompt digest mismatch');
 
-let src = fs.readFileSync('/tmp/rc3-bundle/index.bundled.ts', 'utf8');
+let src = fs.readFileSync(process.env.TEMP, 'utf8');
 const lit = (buf) => JSON.stringify(buf.toString('utf8'));
 
 const re12 = /Deno\.readTextFile\(\s*new URL\("\.\.\/\.\.\/\.\.\/shared\/intelligence\/v0\.1\.2\/prompt\.md", import\.meta\.url\)\s*\)\.catch\(\(\) => ""\)/;
 const re13 = /Deno\.readTextFile\(\s*new URL\("\.\.\/\.\.\/\.\.\/shared\/intelligence\/v0\.1\.3\/prompt\.md", import\.meta\.url\)\s*\)\.catch\(\(\) => ""\)/;
 if (!re12.test(src)) throw new Error('v0.1.2 readTextFile pattern not found');
 if (!re13.test(src)) throw new Error('v0.1.3 readTextFile pattern not found');
-src = src.replace(re12, lit(p12)).replace(re13, lit(p13));
+src = src.replace(re12, () => lit(p12)).replace(re13, () => lit(p13));
 
-fs.writeFileSync('/tmp/rc3-bundle/index.ts', src);
-console.log('bundle written; inlined prompt digests verified');
+const ingress = 'Deno.env.get("ASSESSMENT_INGRESS_ENABLED") === "true"';
+if (!src.includes(ingress)) throw Error("unknown ingress configuration");
+src = src.replace(ingress, 'false');
+if (/Deno\.readTextFile|GATE_ANSWERS_SHA|privateHandle|^import\s/m.test(src)) throw Error("non-standalone or gated entry");
+for (const prompt of [p12,p13]) if (!src.includes(lit(prompt))) throw Error("prompt bytes");
+fs.writeFileSync(process.env.OUT+'/runtime.mjs', src);
+fs.writeFileSync(process.env.OUT+'/index.ts', 'import "./runtime.mjs";\n');
+console.log('Closed-ingress bundle:', process.env.OUT+'/index.ts');
 EOF
