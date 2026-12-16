@@ -1,0 +1,98 @@
+name: IQ-06 isolated first assignment
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Offline by default
+        type: choice
+        required: true
+        options: [offline, 'QF-01#1']
+        default: offline
+permissions:
+  contents: read
+concurrency:
+  group: iq06-first-assignment
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch' && github.run_attempt == '1' && github.repository == 'jkkals-oss/buildsetgrow' && github.ref == 'refs/heads/qualification/iq06-rc3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - name: Reproduce original package and test first assignment offline
+        run: |
+          python3 -IB iq06/check.py
+          node --test iq06/construction.test.mjs
+          node iq06/evaluate.mjs
+          python3 -IB iq06/check.py seal
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: synthetic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/synthetic-seal/probe.cms
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: synthetic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/synthetic-seal/restored
+      - run: python3 -IB iq06/check.py verify
+      - if: always()
+        run: python3 -IB iq06/check.py cleanup
+
+  first:
+    needs: prepare
+    if: >-
+      needs.prepare.result == 'success' && github.event_name == 'workflow_dispatch' &&
+      inputs.operation == 'QF-01#1' && github.run_attempt == '1' &&
+      github.actor == 'jkkals-oss' && github.triggering_actor == 'jkkals-oss' &&
+      github.workflow_sha == github.sha &&
+      vars.IQ06_APPROVED_SHA == github.sha && vars.IQ06_APPROVED_RUN == format('{0}', github.run_number) &&
+      vars.IQ06_ACTIVATION == 'APPROVE-QF-01-ONLY' &&
+      github.ref == 'refs/heads/qualification/iq06-rc3'
+    environment: iq06-protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - name: Approved first assignment only
+        env:
+          APPROVED_TREE: ${{ vars.IQ06_APPROVED_TREE }}
+          APPROVED_MANIFEST: ${{ vars.IQ06_APPROVED_MANIFEST }}
+          APPROVED_REQUEST: ${{ vars.IQ06_APPROVED_REQUEST }}
+          APPROVED_BUDGET: ${{ vars.IQ06_APPROVED_BUDGET }}
+          PRIOR_OUTCOME: ${{ vars.IQ06_PRIOR_OUTCOME }}
+          APPROVED_RUN_ID: ${{ vars.IQ06_APPROVED_RUN_ID }}
+          APPROVED_PACKAGE: ${{ vars.IQ06_APPROVED_PACKAGE }}
+          APPROVED_WORKFLOW: ${{ vars.IQ06_APPROVED_WORKFLOW }}
+          APPROVED_SHA: ${{ vars.IQ06_APPROVED_SHA }}
+          APPROVED_RUN: ${{ vars.IQ06_APPROVED_RUN }}
+          ACTIVATION: ${{ vars.IQ06_ACTIVATION }}
+          AUTHORIZATION_ID: ${{ vars.IQ06_AUTHORIZATION_ID }}
+          OBSERVED_USD: ${{ vars.IQ06_OBSERVED_USD }}
+          RECIPIENT_B64: ${{ vars.IQ06_RECIPIENT_B64 }}
+          RECIPIENT_SHA: ${{ vars.IQ06_RECIPIENT_SHA }}
+          OPERATION: ${{ inputs.operation }}
+          OPENAI_API_KEY: ${{ secrets.IQ06_OPENAI_API_KEY }}
+        run: python3 -IB iq06/execute.py
+      - name: Retain encrypted first receipt only
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: IQ06-QF01-1-${{ github.run_id }}
+          path: ${{ runner.temp }}/IQ06-QF01-1.cms
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
