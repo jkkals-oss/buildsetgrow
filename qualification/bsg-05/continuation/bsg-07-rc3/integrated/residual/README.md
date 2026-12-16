@@ -1,0 +1,1 @@
+Only residual mixed-version contention, delayed edit/reset and caption contrast. Prior evidence preserved. No application source changes. One authorized run.

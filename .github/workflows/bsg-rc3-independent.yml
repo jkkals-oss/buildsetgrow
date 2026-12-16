@@ -12,7 +12,7 @@ jobs:
   qualify:
     if: >-
       github.run_attempt == 1 &&
-      github.event.head_commit.message == 'BSG-05: activate RC3 supplemental independent qualification'
+      github.event.head_commit.message == 'BSG-05: activate RC3 residual independent qualification'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -41,20 +41,6 @@ jobs:
           printf '%s  %s\n' f8643c0a04a25026dc60e64ecf833f90a4dbfba5231633193492961005a1c3d4 closure/SHA256SUMS c321efbd84c655a5643df72633490edd59b899c6bf56c36e7346afcbb992a513 iq06/SOURCES.sha256 015a360b692ceee8db1e70fafec64d04e2eb4d4a00e0f29938c4532a4c3e33e5 qualification/bsg-07/iq06-executable/first-request.json 95cea5e8264f52e4fed3631bb69aef897161d1bc21e16971b80822440052126a closure/IQ06-RC3.zip | sha256sum -c -
           sha256sum --strict -c closure/SHA256SUMS
           sha256sum --strict -c iq06/SOURCES.sha256
-      - name: Deno provisioning
-        id: deno
-        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/denodeps"
-          cd "$RUNNER_TEMP/denodeps"
-          printf '%s\n' '{"private":true,"allowScripts":{"deno":true}}' > package.json
-          npm install --no-audit --no-fund --save-exact deno@2.9.9
-          if ! ./node_modules/.bin/deno --version; then
-            (cd node_modules/deno && node ./install.cjs)
-          fi
-          ./node_modules/.bin/deno --version
-          echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
       - name: PostgreSQL 17 provisioning
         id: pg
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
@@ -91,49 +77,22 @@ jobs:
           sudo ln -sf "$BROWSER" /usr/bin/chromium
           /usr/bin/chromium --version
           node -e "console.log(require('$RUNNER_TEMP/browserdeps/node_modules/axe-core').version)"
-      - name: PDF tools
-        id: pdf
-        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
-        run: |
-          if ! command -v pdftoppm || ! command -v pdftotext || ! command -v pdfinfo; then
-            sudo apt-get update && sudo apt-get install -y poppler-utils
-          fi
-          pdftotext -v
       - name: Install locked application
         id: install
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/rc3
         run: npm ci --no-audit --no-fund
-      - name: Corrective Node and historical native service
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        working-directory: ${{ runner.temp }}/rc3
-        run: |
-          node --check shared/assessment/v1/rc3.mjs
-          node --test supabase/tests/envelopes.test.mjs shared/assessment/v1/{contracts,rc3}.test.mjs supabase/tests/service.test.mjs supabase/tests/current.test.mjs
-      - name: Deno native type and service
-        if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.deno.outcome == 'success' }}
-        working-directory: ${{ runner.temp }}/rc3
-        run: |
-          deno check supabase/functions/generate-assessment-recommendations/index.ts
-          deno test --allow-read=shared supabase/tests/envelopes.test.mjs supabase/tests/service.test.mjs supabase/tests/current.test.mjs
-      - name: Historical cumulative deadline
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        working-directory: ${{ runner.temp }}/rc3/supabase/tests
-        run: |
-          set -o pipefail
-          sed 's|prompt: "fixture"|prompt: (await import("node:fs")).readFileSync("../../shared/intelligence/v0.1.2/prompt.md","utf8")|' elapsed.mjs | node --input-type=module
-      - name: Corrective mixed database and archived rollback
+      - name: Mixed version contention only
         if: ${{ !cancelled() && steps.pg.outcome == 'success' && steps.install.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/rc3
         run: |
+          set -euo pipefail
           export NODE_PATH="$RUNNER_TEMP/dbdeps/node_modules"
-          bash supabase/tests/closure.sh
-      - name: Independent database concurrency and current authority
-        if: ${{ !cancelled() && steps.pg.outcome == 'success' && steps.install.outcome == 'success' }}
-        working-directory: ${{ runner.temp }}/rc3
-        run: |
-          export NODE_PATH="$RUNNER_TEMP/dbdeps/node_modules"
-          bash "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/integrated/supplemental/database.sh"
+          socket=$(mktemp -d /tmp/bsgXXXXXXXX)
+          initdb -D "$socket/data" -A trust --locale=C -E UTF8 >/dev/null
+          pg_ctl -D "$socket/data" -l "$socket/log" -o "-k $socket -h ''" start
+          trap 'pg_ctl -D "$socket/data" -m fast stop; rm -rf -- "$socket"' EXIT
+          node "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/integrated/residual/contention.cjs" "$socket"
       - name: Production and fixture build
         id: build
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
@@ -141,42 +100,20 @@ jobs:
         run: |
           npm run build
           node docs/rc2/build.mjs > "$RUNNER_TEMP/fixture-path"
-      - name: RC3 browser and actual exports
-        id: journey
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' }}
-        working-directory: ${{ runner.temp }}/rc3
-        run: |
-          mkdir -p "$RUNNER_TEMP/rc3-evidence"
-          export BSG07_SCREENSHOTS="$RUNNER_TEMP/rc3-evidence"
-          export NODE_PATH="$RUNNER_TEMP/browserdeps/node_modules"
-          node docs/bsg-07/browser.mjs "$(cat "$RUNNER_TEMP/fixture-path")"
-      - name: Independent accessibility and delayed snapshot browser
-        id: accessibility
+      - name: Delayed response and metric contrast only
+        id: residual
         if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' }}
         working-directory: ${{ runner.temp }}/rc3
         run: |
           export NODE_PATH="$RUNNER_TEMP/browserdeps/node_modules"
-          export BSG07_SCREENSHOTS="$RUNNER_TEMP/rc3-evidence"
-          mkdir -p "$BSG07_SCREENSHOTS"
-          cp "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/integrated/supplemental/browser.mjs" docs/bsg-07/independent-browser.mjs
-          node docs/bsg-07/independent-browser.mjs "$(cat "$RUNNER_TEMP/fixture-path")"
-      - name: Render actual PDF evidence
-        if: ${{ !cancelled() && steps.pdf.outcome == 'success' && (steps.journey.outcome == 'success' || steps.accessibility.outcome == 'success') }}
-        run: |
-          shopt -s nullglob
-          files=("$RUNNER_TEMP/rc3-evidence/"*.pdf)
-          test "${#files[@]}" -gt 0
-          for f in "${files[@]}"; do
-            pdfinfo "$f"
-            pdftotext -layout "$f" "${f%.pdf}.txt"
-            pdftoppm -scale-to 1300 -png "$f" "${f%.pdf}-page"
-            sha256sum "$f"
-          done
-      - name: Publish synthetic evidence
-        if: ${{ always() && steps.identity.outcome == 'success' && (steps.journey.outcome != 'skipped' || steps.accessibility.outcome != 'skipped') }}
+          export EVIDENCE="$RUNNER_TEMP/rc3-residual"
+          mkdir -p "$EVIDENCE"
+          node "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/integrated/residual/browser.mjs" "$(cat "$RUNNER_TEMP/fixture-path")"
+      - name: Publish residual evidence
+        if: ${{ always() && steps.residual.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
-          name: rc3-supplemental-synthetic-evidence
-          path: ${{ runner.temp }}/rc3-evidence/
+          name: rc3-residual-evidence
+          path: ${{ runner.temp }}/rc3-residual/
           retention-days: 1
           if-no-files-found: error
