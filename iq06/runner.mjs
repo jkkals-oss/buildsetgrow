@@ -1,4 +1,6 @@
 import "./provenance.mjs";
+import { validatedResponse } from "../shared/assessment/v1/authority.mjs";
+import { preparation } from "./preparation.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -20,12 +22,12 @@ const stable = (x) =>
   Array.isArray(x)
     ? x.map(stable)
     : x && typeof x === "object"
-      ? Object.fromEntries(
-          Object.keys(x)
-            .sort()
-            .map((k) => [k, stable(x[k])]),
-        )
-      : x;
+    ? Object.fromEntries(
+      Object.keys(x)
+        .sort()
+        .map((k) => [k, stable(x[k])]),
+    )
+    : x;
 const canonical = (x) => JSON.stringify(stable(x));
 const json = (x) => JSON.stringify(x, null, 2) + "\n";
 const own = (o, k) => Object.hasOwn(o, k);
@@ -44,15 +46,16 @@ const key = () => {
   assert(globalThis.iqBridge === true, "broker required");
   const v = process.env.OPENAI_API_KEY;
   assert(
-    nonblank(v),
-    "OPENAI_API_KEY absent; load through authorized secret store",
+    v === "iq06-placeholder-no-authority",
+    "runner accepts broker placeholder only",
   );
   return v;
 };
 // Do not print raw exception/provider content; evidence is written to private files only.
 function privateWrite(file, text, exclusive = true) {
-  if (process.env.OPENAI_API_KEY && text.includes(process.env.OPENAI_API_KEY))
+  if (process.env.OPENAI_API_KEY && text.includes(process.env.OPENAI_API_KEY)) {
     throw Error("credential-like content rejected");
+  }
   const fd = fs.openSync(file, exclusive ? "wx" : "w", 0o600);
   try {
     fs.writeFileSync(fd, text);
@@ -68,8 +71,9 @@ function privateWrite(file, text, exclusive = true) {
   }
 }
 function privateAppend(file, text) {
-  if (process.env.OPENAI_API_KEY && text.includes(process.env.OPENAI_API_KEY))
+  if (process.env.OPENAI_API_KEY && text.includes(process.env.OPENAI_API_KEY)) {
     throw Error("credential-like content rejected");
+  }
   const fd = fs.openSync(file, "a", 0o600);
   try {
     fs.writeFileSync(fd, text);
@@ -106,10 +110,9 @@ async function load(repo) {
   const base = "qualification/bsg-07/",
     dir = base + "iq06-executable/",
     rev = base + "commercial-revision/";
-  const side = construct(
-    data(evalPath + "independent-campaign.json"),
-    data(rev + "revision.json"),
-  );
+  const original = data(evalPath + "independent-campaign.json");
+  const spec = data(rev + "revision.json");
+  const side = construct(original, spec);
   assert(
     canonical(side) === canonical(data(rev + "campaign-sidecar.json")),
     "construction",
@@ -187,6 +190,7 @@ async function load(repo) {
     contracts,
     differences: [],
     groups: {
+      preparation: preparation(original, spec, side, plan),
       tests: tests.results.concat(extra),
       comparisons: plan.normalizedChecks,
     },
@@ -291,7 +295,7 @@ function usage(envelope, c) {
     (reasoning !== null &&
       (!count(reasoning) || reasoning > u.output_tokens)) ||
     (cached !== null && (!count(cached) || cached > u.input_tokens))
-  )
+  ) {
     return {
       usageKnown: false,
       inputTokens: null,
@@ -300,6 +304,7 @@ function usage(envelope, c) {
       cachedInputTokens: null,
       estimatedUsd: null,
     };
+  }
   const p = c.pricing;
   const discount = cached ?? 0;
   return {
@@ -308,10 +313,9 @@ function usage(envelope, c) {
     outputTokens: u.output_tokens,
     reasoningTokens: reasoning,
     cachedInputTokens: cached,
-    estimatedUsd:
-      ((u.input_tokens - discount) * p.uncachedInputPerMillion +
-        discount * p.cachedInputPerMillion +
-        u.output_tokens * p.outputPerMillion) /
+    estimatedUsd: ((u.input_tokens - discount) * p.uncachedInputPerMillion +
+      discount * p.cachedInputPerMillion +
+      u.output_tokens * p.outputPerMillion) /
       1e6,
   };
 }
@@ -319,10 +323,10 @@ function recordsAt(out) {
   const p = path.join(out, "records");
   return fs.existsSync(p)
     ? fs
-        .readdirSync(p)
-        .filter((x) => x.endsWith(".json"))
-        .sort()
-        .map((x) => readJson(path.join(p, x)))
+      .readdirSync(p)
+      .filter((x) => x.endsWith(".json"))
+      .sort()
+      .map((x) => readJson(path.join(p, x)))
     : [];
 }
 function writeSummary(out, s, c, records) {
@@ -350,8 +354,7 @@ function writeSummary(out, s, c, records) {
     ).length,
     unknownUsageCount: unknown,
     estimatedKnownSpendUsd: total,
-    all68MechanicallyValid:
-      records.length === 68 &&
+    all68MechanicallyValid: records.length === 68 &&
       records.every((r) => r.validationStatus === "passed_mechanical"),
     semanticQualification: "not_evaluated",
   };
@@ -388,20 +391,20 @@ async function execute(s, c, out, preflight, continuationId) {
       recordsDir = path.join(out, "records");
     fs.mkdirSync(recordsDir, { recursive: true, mode: 0o700 });
     const configPath = path.join(out, "approved-config.json");
-    if (fs.existsSync(configPath))
+    if (fs.existsSync(configPath)) {
       assert(
         canonical(readJson(configPath)) === canonical(c),
         "configuration changed",
       );
-    else privateWrite(configPath, json(c));
+    } else privateWrite(configPath, json(c));
     let records = recordsAt(out);
     let attempts = fs.existsSync(journal)
       ? fs
-          .readFileSync(journal, "utf8")
-          .trim()
-          .split("\n")
-          .filter(Boolean)
-          .map(JSON.parse)
+        .readFileSync(journal, "utf8")
+        .trim()
+        .split("\n")
+        .filter(Boolean)
+        .map(JSON.parse)
       : [];
     assert(
       new Set(attempts.map((a) => a.generationId)).size === attempts.length,
@@ -414,7 +417,7 @@ async function execute(s, c, out, preflight, continuationId) {
             (r) =>
               r.generationId === a.generationId &&
               r.executionId === a.executionId,
-          ),
+          )
         ),
       "unresolved dispatch: do not retry; Management reconciliation required",
     );
@@ -453,7 +456,7 @@ async function execute(s, c, out, preflight, continuationId) {
         "existing result integrity mismatch",
       );
     }
-    if (records.length && continueAfterFirst)
+    if (records.length && continueAfterFirst) {
       privateAppend(
         path.join(out, "continuation.ndjson"),
         JSON.stringify({
@@ -462,12 +465,14 @@ async function execute(s, c, out, preflight, continuationId) {
           at: new Date().toISOString(),
         }) + "\n",
       );
+    }
     if (records.length === 1 && !continueAfterFirst) {
       console.log("First generation review required; no new call.");
       return;
     }
-    if (records.length > 1 && !continueAfterFirst)
+    if (records.length > 1 && !continueAfterFirst) {
       throw Error("continuation approval flag required");
+    }
     for (const g of s.plan.generations.slice(0, 1)) {
       assert(g.id === "QF-01#1", "assignment");
       if (records.some((r) => r.generationId === g.id)) continue;
@@ -496,10 +501,9 @@ async function execute(s, c, out, preflight, continuationId) {
         executionId,
         receiptId: randomUUID(),
         continuationAuthorizationId: continuationId || null,
-        evidenceKind:
-          c.authorizationId === "synthetic"
-            ? "synthetic_selftest"
-            : "live_provider",
+        evidenceKind: c.authorizationId === "synthetic"
+          ? "synthetic_selftest"
+          : "live_provider",
         authorizationId: c.authorizationId,
         candidateCommit: process.env.CANDIDATE,
         source: binding.source,
@@ -559,16 +563,14 @@ async function execute(s, c, out, preflight, continuationId) {
             ? envelope.max_output_tokens
             : null;
           Object.assign(record, usage(envelope, c));
-          record.refused =
-            Array.isArray(envelope.output) &&
+          record.refused = Array.isArray(envelope.output) &&
             envelope.output.some(
               (x) =>
                 x.type === "message" &&
                 Array.isArray(x.content) &&
                 x.content.some((y) => y.type === "refusal"),
             );
-          record.truncated =
-            envelope.status === "incomplete" ||
+          record.truncated = envelope.status === "incomplete" ||
             envelope.incomplete_details != null;
           if (!c.allowedReturnedModelIds.includes(record.actualModelId)) {
             record.failure = "MODEL_ID_MISMATCH";
@@ -591,7 +593,7 @@ async function execute(s, c, out, preflight, continuationId) {
             );
             const prepared = s.preparedBy.get(f.id),
               id = randomUUID();
-            current.validateResponse(
+            validatedResponse(
               {
                 contractVersion: "0.1.3",
                 assessmentVersion: "1",
@@ -608,24 +610,29 @@ async function execute(s, c, out, preflight, continuationId) {
                 retryAfterSeconds: null,
               },
               prepared,
-              (x) => s.v.validate(x, s.schema, f.payload.evidence).length === 0,
             );
             record.validatedOutput = value;
             record.outputDigest = hash(canonical(value));
             record.validationStatus = "passed_mechanical";
             if (!record.usageKnown) record.failure = "USAGE_UNKNOWN";
+            else if (record.outputTokens > c.maxOutputTokens) {
+              record.failure = "TOKEN_LIMIT_EXCEEDED";
+            } else if (
+              !record.providerResponseId || !record.providerRequestId
+            ) record.failure = "MISSING_RECEIPT_ID";
           }
         }
       } catch (e) {
         record.failure = signal.aborted
           ? "PROVIDER_TIMEOUT"
           : "PROVIDER_OR_OUTPUT_FAILURE";
-        record.validationStatus =
-          record.rawProviderResponse === null ? "not_run" : "rejected";
+        record.validationStatus = record.rawProviderResponse === null
+          ? "not_run"
+          : "rejected";
       }
       record.endedAt = new Date().toISOString();
-      record.latencyMs =
-        Date.parse(record.endedAt) - Date.parse(record.startedAt);
+      record.latencyMs = Date.parse(record.endedAt) -
+        Date.parse(record.startedAt);
       privateWrite(
         path.join(recordsDir, g.id.replace("#", "_") + ".json"),
         json(record),
@@ -784,6 +791,16 @@ async function main() {
         json({
           status: "offline_prepared",
           source: binding,
+          campaignSHA256: hash(JSON.stringify(s.plan) + "\n"),
+          firstRequestSHA256: hash(
+            JSON.stringify(
+              requestBody(
+                s.fBy.get("QF-01"),
+                readJson(path.join(here, "config.proposed.json")),
+                s,
+              ),
+            ),
+          ),
           fixtureCount: s.plan.fixtures.length,
           generationCount: s.plan.generations.length,
           comparisonCount: s.plan.comparisons.length,

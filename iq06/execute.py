@@ -49,7 +49,12 @@ def command(folder,args,method,expected,send):
     with subprocess.Popen(["node","--import",ROOT/"bridge.mjs",folder/"runner.mjs",*args],
             env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL) as child:
         try:
-            packet=json.loads(child.stdout.readline(65536))
+            signal.signal(signal.SIGALRM,timeout)
+            signal.alarm(30)
+            try:
+                packet=json.loads(child.stdout.readline(65536))
+            finally:
+                signal.alarm(0)
             path=GET if method=="GET" else POST
             require(packet["method"]==method and packet["url"]=="https://"+HOST+path)
             body=packet["body"]
@@ -86,6 +91,7 @@ def one(folder,expected,out,auth,send):
     require(len(records)==1)
     record=records[0]
     require(record["generationId"]==TARGET and record["requestDigest"]==LOCK["request_sha256"])
+    require(record["providerResponseId"] and record["providerRequestId"])
     require(record["httpStatus"]==200 and record["usageKnown"] and not record["failure"])
     require(record["validationStatus"]=="passed_mechanical" and record["actualModelId"]==LOCK["model"])
     require(Decimal(str(record["estimatedUsd"]))<Decimal(LOCK["checkpoint_usd"]))
@@ -105,6 +111,7 @@ def retain(out,cert,dest,metadata,key):
 
 
 def main():
+    signal.signal(signal.SIGTERM,timeout)
     os.umask(0o077)
     policy(os.environ)
     verify_release(os.environ)
@@ -114,11 +121,17 @@ def main():
 
 def verify_release(env):
     from gate import verified
+    verified(ROOT/"SOURCES.sha256",env["APPROVED_MANIFEST"])
+    require(subprocess.check_output(["git","rev-parse","HEAD^{tree}"],cwd=REPO,env=CLEAN,text=True).strip()==env["APPROVED_TREE"])
     verified(REPO/".github/workflows/iq06-rc3.yml",env["APPROVED_WORKFLOW"])
     verified(ROOT/"protected.yml",env["APPROVED_WORKFLOW"])
     from package import archive
     require(sha256(archive()).hexdigest()==env["APPROVED_PACKAGE"])
     require(subprocess.check_output(["git","rev-parse","HEAD"],cwd=REPO,env=CLEAN,text=True).strip()==env["GITHUB_SHA"])
+
+
+def reserve(temp):
+    (temp/"iq06-first.lock").touch(exist_ok=False)
 
 
 def run(key):
@@ -131,10 +144,13 @@ def run(key):
         folder,expected=prepare(tmp)
         require(not dest.exists())
         # A reserved run is consumed even on a timeout, cancellation or missing artifact.
-        (temp/"iq06-first.lock").touch(exist_ok=False)
+        reserve(temp)
         out=tmp/"evidence"
         meta=dict(revision=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],
                   workflow=os.environ["APPROVED_WORKFLOW"],package=os.environ["APPROVED_PACKAGE"],
+                  tree=os.environ["APPROVED_TREE"],manifest=os.environ["APPROVED_MANIFEST"],
+                  authorizationId=os.environ["AUTHORIZATION_ID"],runNumber=os.environ["APPROVED_RUN"],
+                  budget=os.environ["APPROVED_BUDGET"],priorOutcome=os.environ["PRIOR_OUTCOME"],
                   attempt=1,owner=os.environ["GITHUB_ACTOR"],assignment=TARGET,policy=LOCK,recipient=os.environ["RECIPIENT_SHA"],state="uncertain")
         try:
             one(folder,expected,out,os.environ["AUTHORIZATION_ID"],lambda m,p,b:exchange(m,p,b,key))

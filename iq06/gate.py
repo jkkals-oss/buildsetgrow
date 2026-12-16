@@ -43,6 +43,11 @@ def policy(env):
     require(env["ACTIVATION"]=="APPROVE-QF-01-ONLY" and env["OPERATION"]==TARGET)
     require(env["OBSERVED_USD"]==LOCK["observed_usd"]=="0" and LOCK["checkpoint_usd"]=="25")
     require(LOCK["assignment"]==TARGET and LOCK["model"]=="gpt-6.3-astra")
+    require(env["APPROVED_REQUEST"]==LOCK["request_sha256"])
+    require(env["APPROVED_BUDGET"]==LOCK["checkpoint_usd"])
+    require(env["PRIOR_OUTCOME"]=="NO_PRIOR_DISPATCH")
+    require(re.fullmatch("[a-f0-9]{40}",env["APPROVED_TREE"]))
+    require(re.fullmatch("[a-f0-9]{64}",env["APPROVED_MANIFEST"]))
     require(env["AUTHORIZATION_ID"]!="synthetic")
     require(re.fullmatch("[A-Za-z0-9._-]{1,120}",env["AUTHORIZATION_ID"]))
 

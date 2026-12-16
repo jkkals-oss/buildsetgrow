@@ -80,8 +80,8 @@ export function selfTest({
         {
           score:
             ["solutionDesign", "distinctness", "sequencing"].includes(d.id) ||
-            (d.id === "explicitChallenge" &&
-              f.payload.context.businessChallenge === null)
+              (d.id === "explicitChallenge" &&
+                f.payload.context.businessChallenge === null)
               ? null
               : 4,
           rationale: "Synthetic scoring test",
@@ -197,11 +197,14 @@ export function selfTest({
     return rejected(() => run(rows, c));
   });
   check("missing core generation", () => rejected(() => run(rows.slice(1))));
-  check("duplicate execution", () =>
-    rejected(() => run(mutate((r) => (r[1].executionId = r[0].executionId)))),
+  check(
+    "duplicate execution",
+    () =>
+      rejected(() => run(mutate((r) => (r[1].executionId = r[0].executionId)))),
   );
-  check("duplicate receipt", () =>
-    rejected(() => run(mutate((r) => (r[1].receiptId = r[0].receiptId)))),
+  check(
+    "duplicate receipt",
+    () => rejected(() => run(mutate((r) => (r[1].receiptId = r[0].receiptId)))),
   );
   check("duplicate provider response", () =>
     rejected(() =>
@@ -213,36 +216,47 @@ export function selfTest({
           r[1].rawProviderResponse = JSON.stringify(raw);
           r[1].rawProviderDigest = hash(r[1].rawProviderResponse);
         }),
+      )
+    ));
+  check(
+    "wrong fixture association",
+    () => rejected(() => run(mutate((r) => (r[0].fixtureId = "QF-99")))),
+  );
+  check(
+    "wrong input digest",
+    () =>
+      rejected(() => run(mutate((r) => (r[0].inputDigest = "f".repeat(64))))),
+  );
+  check(
+    "wrong raw digest",
+    () =>
+      rejected(() =>
+        run(mutate((r) => (r[0].rawProviderDigest = "f".repeat(64))))
       ),
-    ),
   );
-  check("wrong fixture association", () =>
-    rejected(() => run(mutate((r) => (r[0].fixtureId = "QF-99")))),
+  check(
+    "wrong output digest",
+    () =>
+      rejected(() => run(mutate((r) => (r[0].outputDigest = "f".repeat(64))))),
   );
-  check("wrong input digest", () =>
-    rejected(() => run(mutate((r) => (r[0].inputDigest = "f".repeat(64))))),
+  check(
+    "unauthorized live scoring",
+    () => rejected(() => run(rows, comp, manifest, "live_evidence")),
   );
-  check("wrong raw digest", () =>
-    rejected(() =>
-      run(mutate((r) => (r[0].rawProviderDigest = "f".repeat(64)))),
-    ),
+  check(
+    "wrong validator identity",
+    () =>
+      rejected(() =>
+        run(mutate((r) => (r[0].source.validator = "f".repeat(40))))
+      ),
   );
-  check("wrong output digest", () =>
-    rejected(() => run(mutate((r) => (r[0].outputDigest = "f".repeat(64))))),
+  check(
+    "wrong model id",
+    () => rejected(() => run(mutate((r) => (r[0].actualModelId = "other")))),
   );
-  check("unauthorized live scoring", () =>
-    rejected(() => run(rows, comp, manifest, "live_evidence")),
-  );
-  check("wrong validator identity", () =>
-    rejected(() =>
-      run(mutate((r) => (r[0].source.validator = "f".repeat(40)))),
-    ),
-  );
-  check("wrong model id", () =>
-    rejected(() => run(mutate((r) => (r[0].actualModelId = "other")))),
-  );
-  check("wrong settings", () =>
-    rejected(() => run(mutate((r) => (r[0].maxOutputTokens = 1)))),
+  check(
+    "wrong settings",
+    () => rejected(() => run(mutate((r) => (r[0].maxOutputTokens = 1)))),
   );
   check(
     "invalid structural output",
@@ -256,35 +270,43 @@ export function selfTest({
         }),
       ).thresholdsPassed,
   );
-  check("unapproved critical exemption", () =>
-    rejected(() =>
-      run(mutate((r) => (r[0].review.scores.businessModel.score = null))),
-    ),
+  check(
+    "unapproved critical exemption",
+    () =>
+      rejected(() =>
+        run(mutate((r) => (r[0].review.scores.businessModel.score = null)))
+      ),
   );
-  check("missing dimension", () =>
-    rejected(() => run(mutate((r) => delete r[0].review.scores.businessModel))),
+  check(
+    "missing dimension",
+    () =>
+      rejected(() =>
+        run(mutate((r) => delete r[0].review.scores.businessModel))
+      ),
   );
-  check("extra dimension", () =>
-    rejected(() =>
-      run(mutate((r) => (r[0].review.scores.extra = { score: 4 }))),
-    ),
+  check(
+    "extra dimension",
+    () =>
+      rejected(() =>
+        run(mutate((r) => (r[0].review.scores.extra = { score: 4 })))
+      ),
   );
   check("invalid evidence pointer", () =>
     rejected(() =>
       run(
         mutate(
-          (r) =>
-            (r[0].review.scores.businessModel.evidencePaths = [
-              "/output/not_present",
-            ]),
+          (r) => (r[0].review.scores.businessModel.evidencePaths = [
+            "/output/not_present",
+          ]),
         ),
+      )
+    ));
+  check(
+    "zero restraint not justified",
+    () =>
+      rejected(() =>
+        run(mutate((r) => (r[0].review.restraint.approved = false)))
       ),
-    ),
-  );
-  check("zero restraint not justified", () =>
-    rejected(() =>
-      run(mutate((r) => (r[0].review.restraint.approved = false))),
-    ),
   );
   check(
     "applicable critical below three",
@@ -297,9 +319,11 @@ export function selfTest({
     () =>
       !run(
         mutate((r) => {
-          for (const x of r.slice(0, 3))
-            for (const d of Object.values(x.review.scores))
+          for (const x of r.slice(0, 3)) {
+            for (const d of Object.values(x.review.scores)) {
               if (d.score !== null) d.score = 3;
+            }
+          }
         }),
       ).thresholdsPassed,
   );
@@ -308,15 +332,21 @@ export function selfTest({
     () =>
       !run(
         mutate((r) => {
-          for (const x of r)
-            for (const d of Object.values(x.review.scores))
+          for (const x of r) {
+            for (const d of Object.values(x.review.scores)) {
               if (d.score !== null) d.score = 3;
+            }
+          }
         }),
       ).thresholdsPassed,
   );
   for (const id of failures) {
-    check("missing " + id, () =>
-      rejected(() => run(mutate((r) => delete r[0].review.adjudications[id]))),
+    check(
+      "missing " + id,
+      () =>
+        rejected(() =>
+          run(mutate((r) => delete r[0].review.adjudications[id]))
+        ),
     );
     check(
       "fatal " + id,
@@ -329,25 +359,53 @@ export function selfTest({
         ).thresholdsPassed,
     );
   }
-  check("unknown mandatory failure id", () =>
+  check("contradictory adjudication", () =>
     rejected(() =>
-      run(mutate((r) => (r[0].review.mandatoryFailures = ["INT-F10"]))),
-    ),
-  );
-  check("reasoning usage double count or mismatch", () =>
-    rejected(() => run(mutate((r) => (r[0].reasoningTokens = 20)))),
-  );
-  check("unknown usage cannot masquerade as known zero", () =>
+      run(mutate((r) => {
+        r[67].review.adjudications[failures[0]].failed = true;
+      }))
+    ));
+  check("empty adjudication rationale", () =>
     rejected(() =>
-      run(
-        mutate((r) => {
-          r[0].usageKnown = false;
-          r[0].inputTokens = 0;
-          r[0].outputTokens = 0;
-          r[0].reasoningTokens = 0;
-        }),
+      run(mutate((r) => {
+        r[0].review.adjudications[failures[0]].rationale = " ";
+      }))
+    ));
+  check(
+    "unresolved adjudication evidence",
+    () =>
+      rejected(() =>
+        run(mutate((r) => {
+          r[0].review.adjudications[failures[0]].evidencePaths = [
+            "/output/missing",
+          ];
+        }))
       ),
-    ),
+  );
+  check(
+    "unknown mandatory failure id",
+    () =>
+      rejected(() =>
+        run(mutate((r) => (r[0].review.mandatoryFailures = ["INT-F10"])))
+      ),
+  );
+  check(
+    "reasoning usage double count or mismatch",
+    () => rejected(() => run(mutate((r) => (r[0].reasoningTokens = 20)))),
+  );
+  check(
+    "unknown usage cannot masquerade as known zero",
+    () =>
+      rejected(() =>
+        run(
+          mutate((r) => {
+            r[0].usageKnown = false;
+            r[0].inputTokens = 0;
+            r[0].outputTokens = 0;
+            r[0].reasoningTokens = 0;
+          }),
+        )
+      ),
   );
   check(
     "identical output digest allowed across distinct executions",

@@ -18,6 +18,8 @@ approval=dict(GITHUB_ACTOR="jkkals-oss",GITHUB_TRIGGERING_ACTOR="jkkals-oss",
     GITHUB_REPOSITORY="jkkals-oss/buildsetgrow",GITHUB_REF="refs/heads/qualification/iq06-rc3",
     GITHUB_SHA="a"*40,APPROVED_SHA="a"*40,APPROVED_RUN="7",GITHUB_RUN_NUMBER="7",
     AUTHORIZATION_ID="offline-guard",ACTIVATION="APPROVE-QF-01-ONLY",OPERATION=TARGET,OBSERVED_USD="0")
+approval.update(APPROVED_TREE="b"*40,APPROVED_MANIFEST=sha256((ROOT/"SOURCES.sha256").read_bytes()).hexdigest(),
+                APPROVED_REQUEST=LOCK["request_sha256"],APPROVED_BUDGET="25",PRIOR_OUTCOME="NO_PRIOR_DISPATCH")
 model=dict(id=LOCK["model"],object="model")
 zero=dict(contractVersion="0.1.3",diagnosis=dict(summary="Synthetic fixture only.",primaryConstraint="none_identified",
     constraintEvidenceRefs=[],findings=[],unknowns=[],conflicts=[]),disposition="no_immediate_investment",
@@ -102,6 +104,7 @@ class Checks(TestCase):
 
     def test_holds(self):
         for n,case in enumerate([TimeoutError(),dict(response,status="incomplete"),dict(response,model="wrong"),
+                dict(response,id=None),dict(response,usage=dict(input_tokens=1,output_tokens=8193)),
                 dict(response,usage=None),dict(response,output=[]),dict(response,service_tier="priority"),
                 dict(response,usage=dict(input_tokens=4000000,output_tokens=1000))]):
             self.out=self.tmp/str(n)
@@ -135,11 +138,53 @@ class Checks(TestCase):
         workflow=(ROOT/"protected.yml").read_bytes()
         env=dict(approval,APPROVED_PACKAGE=sha256(archive()).hexdigest(),
                  APPROVED_WORKFLOW=sha256(workflow).hexdigest())
-        with patch("gate.verified",side_effect=lambda path,digest:verified(ROOT/"protected.yml",digest)), patch("subprocess.check_output",return_value=env["GITHUB_SHA"]):
+        def local(path,digest):
+            return verified(path if path.name=="SOURCES.sha256" else ROOT/"protected.yml",digest)
+        def git(args,**opts):
+            return env["APPROVED_TREE"] if args[-1]=="HEAD^{tree}" else env["GITHUB_SHA"]
+        with patch("gate.verified",side_effect=local), patch("subprocess.check_output",side_effect=git):
             verify_release(env)
-            for name in ("APPROVED_PACKAGE","APPROVED_WORKFLOW","GITHUB_SHA"):
+            for name in ("APPROVED_PACKAGE","APPROVED_WORKFLOW","GITHUB_SHA","APPROVED_TREE","APPROVED_MANIFEST"):
                 with self.assertRaises(ValueError):
                     verify_release({**env,name:"0"*64})
+
+    def test_timeout_consumes_reservation(self):
+        from execute import reserve
+        reserve(self.tmp)
+        with self.assertRaises(ValueError):
+            self.dispatch(generation=TimeoutError())
+        self.assertEqual(self.calls,[("GET",GET),("POST",POST)])
+        row=json.loads((self.out/"records.json").read_bytes())[0]
+        self.assertTrue(row["failure"])
+        self.assertFalse(row["usageKnown"])
+        self.assertIsNone(row["estimatedUsd"])
+        with self.assertRaises(FileExistsError):
+            reserve(self.tmp)
+        with self.assertRaises(FileExistsError):
+            self.dispatch()
+        self.assertFalse(self.calls)
+
+    def test_first_cannot_qualify(self):
+        self.dispatch()
+        evidence={name:json.loads((self.out/(name+".json")).read_bytes()) for name in ["manifest","records"]}
+        self.assertFalse(evidence["manifest"]["authorized"])
+        self.assertEqual(evidence["records"][0]["evidenceKind"],"synthetic_selftest")
+        file=self.tmp/"partial.json"
+        file.write_text(json.dumps(dict(evidence,comparisons=[])))
+        result=subprocess.run(["node",ROOT/"evaluate.mjs",file,"0"*40],capture_output=True,timeout=15)
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn(b"Campaign manifest mismatch",result.stderr)
+
+    def test_deadlines(self):
+        from unittest.mock import patch
+        from execute import exchange
+        for method,path,seconds in [("GET",GET,10),("POST",POST,120)]:
+            with patch("http.client.HTTPSConnection",side_effect=TimeoutError()) as connection, patch("signal.alarm") as alarm:
+                with self.assertRaises(TimeoutError):
+                    exchange(method,path,None,"synthetic")
+                self.assertEqual(connection.call_count,1)
+                self.assertEqual(connection.call_args.kwargs["timeout"],seconds)
+                self.assertEqual([c.args[0] for c in alarm.call_args_list],[seconds,0])
 
     def test_scope(self):
         registration=(ROOT/"registration.yml").read_text()
@@ -159,7 +204,7 @@ class Checks(TestCase):
 
 if __name__=="__main__":
     os.umask(0o077)
-    if len(sys.argv)==1:
+    if len(sys.argv)==1 or sys.argv[1]=="-v":
         main()
     # Separate synthetic artifact round trip on the same disposable runner.
     path=Path(os.environ["RUNNER_TEMP"])/"synthetic-seal"

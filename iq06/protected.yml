@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare:
-    if: github.repository == 'jkkals-oss/buildsetgrow' && github.ref == 'refs/heads/qualification/iq06-rc3'
+    if: github.event_name == 'workflow_dispatch' && github.run_attempt == '1' && github.repository == 'jkkals-oss/buildsetgrow' && github.ref == 'refs/heads/qualification/iq06-rc3'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -69,6 +69,11 @@ jobs:
           node-version: '24.22.3'
       - name: Approved first assignment only
         env:
+          APPROVED_TREE: ${{ vars.IQ06_APPROVED_TREE }}
+          APPROVED_MANIFEST: ${{ vars.IQ06_APPROVED_MANIFEST }}
+          APPROVED_REQUEST: ${{ vars.IQ06_APPROVED_REQUEST }}
+          APPROVED_BUDGET: ${{ vars.IQ06_APPROVED_BUDGET }}
+          PRIOR_OUTCOME: ${{ vars.IQ06_PRIOR_OUTCOME }}
           APPROVED_RUN_ID: ${{ vars.IQ06_APPROVED_RUN_ID }}
           APPROVED_PACKAGE: ${{ vars.IQ06_APPROVED_PACKAGE }}
           APPROVED_WORKFLOW: ${{ vars.IQ06_APPROVED_WORKFLOW }}
