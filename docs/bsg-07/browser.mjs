@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { join } from "node:path";
+import { readFile } from "node:fs/promises";
 import { completeForm } from "../bsg-06/form.mjs";
 import { prepare } from "../../shared/assessment/v1/rc3.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright-core");
@@ -63,7 +64,7 @@ try {
         const { results, snapshotDigest } = await prepare(body);
         id = crypto.randomUUID();
         const intelligence = {
-          contractVersion: "0.1.2",
+          contractVersion: "0.1.3",
           diagnosis: {
             summary: hostile,
             primaryConstraint: "none_identified",
@@ -131,6 +132,7 @@ try {
           ? "Submit and see results"
           : "See my results",
       ).click();
+    const downloadPdf=async()=>{const before=[requests.length,contacts.length,unexpected.length];const [download]=await Promise.all([page.waitForEvent("download"),button("Download assessment PDF").click()]);const bytes=await readFile(await download.path());assert.equal(bytes.subarray(0,8).toString(),"%PDF-1.4");assert.deepEqual([requests.length,contacts.length,unexpected.length],before);return bytes.toString("ascii")};
     const visible = (text) =>
       page.getByText(text, { exact: false }).first().waitFor();
     await start();
@@ -154,6 +156,7 @@ try {
     for (let i = 0; i < 4; i++) await button("Continue").click();
     await see();
     await visible("Fictional sample · not submitted");
+    assert.match(await downloadPdf(),/Fictional sample/);
     assert.deepEqual(
       (await page.locator(".ba-metric strong").allTextContents()).slice(0, 2),
       ["1,920 hrs", "$67,200"],
@@ -227,6 +230,7 @@ try {
       scenario = "complete";
       await button("Check existing request status").click();
       await visible("Defer investment.");
+      const exported=await downloadPdf();assert.match(exported,/Defer investment/);assert.doesNotMatch(exported,/idempotencyKey|Synthetic context excluded from handoff/);
       await visible("Confirm before investing");
       await visible(connected ? "Assessment saved" : "Fixture reports");
       if (connected) {
