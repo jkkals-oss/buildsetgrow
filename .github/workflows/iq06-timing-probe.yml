@@ -1,0 +1,12 @@
+name: IQ-06 credential-free timing probe
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  registration:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "Registration only"
