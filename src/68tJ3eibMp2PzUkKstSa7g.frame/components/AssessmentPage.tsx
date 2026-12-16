@@ -5,8 +5,10 @@ import './assessment.css'
 
 import {industries,sizes,questions,growthQuestions,priorities,steps,empty,sample,laborFields,money,number,calculate} from '../../../shared/assessment/v1/deterministic.mjs'
 import {normalizeAnswers,canonicalJSON} from '../../../shared/assessment/v1/contracts.mjs'
-import {normalizeCommercial,revenueBands,trajectoryOptions} from '../../../shared/assessment/v1/rc3.mjs'
+import {normalizeCommercial,revenueBands,trajectoryOptions,materialityProjection} from '../../../shared/assessment/v1/rc3.mjs'
 import {createCoordinator, pressureSummary, reviewCopy, connectedNotice, localNotice} from './assessmentLifecycle.mjs'
+import {AssessmentReportDownload} from './AssessmentReportDownload'
+import {materialityText,makeReportPresentation} from './assessmentReportPresentation.mjs'
 import {IntelligenceResults, ConsultationSummary} from './AssessmentIntelligence'
 export function AssessmentPage({transport,mode}: {mode?:string,transport?: (request: any, signal?:AbortSignal)=>Promise<any>} = {}) {
   const [step,setStep] = useState(0)
@@ -93,6 +95,8 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
   const results=calculate(current)
   const {annualHours:annual,hourlyRateUsd:hourlyRate,annualLaborCostUsd:cost,scores,growthOpportunities,barrierLabel:barrier}=results
   const acceptedAI=view.intelligence==='complete'?view.output:null
+  const reportInput=()=>makeReportPresentation({answers:current,results,fictional:isSample,view,context:controller.current.reportContext(current)})
+
   return (
     <div className="bsg-assessment">
       <header className="ba-header"><a href="/" aria-label="BuildSetGrow home"><Wordmark /></a><a href="/">Back to website</a></header>
@@ -142,6 +146,7 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
               <div className="ba-fields ba-metrics"><div className="ba-metric"><span>Annual repetitive operational hours</span><strong>{number(annual)} hrs</strong></div><div className="ba-metric"><span>Annual labor-cost equivalent</span><strong>{money(cost)}</strong><small>Value of reported time, not cash savings.</small></div></div>
               <div className="ba-metric"><span>Hypothetical 25% time reduction</span><strong>{money(results.hypotheticalScenario.annualLaborValueUsd)}</strong><small>{number(results.hypotheticalScenario.annualHoursAvailable)} potentially available hours annually. Not a measured gain or guaranteed outcome.</small></div>
               <p className="ba-note">{current.people} people × {current.hours} hours per person/week × {current.weeks} weeks × {new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(hourlyRate)}/hour{current.basis==='annual'?' (annual salary ÷ 2,080 paid hours)':''}.</p>
+              {snapshot&&!isSample&&<p className="ba-note">{materialityText(materialityProjection({request:{answers:current},results}))}</p>}
               <h3>02 · Operational pressure</h3><p>{pressureSummary(scores)}</p><small>Scores reflect reported answers, not industry benchmarks.</small>
               <div className="ba-bars">{scores.map(d=><div key={d.id}><div className="ba-progressrow"><span>{d.title}</span><span>{d.score}/100</span></div><div className="ba-track" aria-hidden="true"><span style={{width:d.score+'%'}}/></div></div>)}</div>
               <h3>03 · Reported commercial opportunities</h3>
@@ -162,6 +167,7 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
                 <div className="ba-actions ba-consult"><a className="ba-btn" href="/#contact">Explore your opportunities with BuildSetGrow <ArrowRight size={16}/></a></div>
                 <small>No commitment. Start with a conversation about your business.</small>
               </section>
+              <AssessmentReportDownload projection={reportInput}/>
               <div className="ba-actions"><button className="ba-btn ba-secondary" onClick={()=>{controller.current.suspend();submitted.current=false;setSnapshot(null);go(0)}}>Edit answers</button><button className="ba-btn ba-secondary" onClick={startOver}>{isSample?'Start a real assessment':'Start over'}</button></div>
             </section>}
           </section>

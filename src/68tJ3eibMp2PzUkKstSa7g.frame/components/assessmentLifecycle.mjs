@@ -1,7 +1,7 @@
 // BSG-04: presentation-only controller. No production transport is bound by default.
-import schema from '../../../shared/intelligence/v0.1.2/output.schema.json' with {type:'json'};
-import {strictParse,validate} from '../../../shared/intelligence/v0.1.2/validate.mjs';
-import {newCapability} from '../../../shared/assessment/v1/contracts.mjs';
+import schema from '../../../shared/intelligence/v0.1.3/output.schema.json' with {type:'json'};
+import {strictParse,validate} from '../../../shared/intelligence/v0.1.3/validate.mjs';
+import {newCapability,canonicalJSON} from '../../../shared/assessment/v1/contracts.mjs';
 import {prepare,validateResponse,intelligenceInput,version} from '../../../shared/assessment/v1/rc3.mjs';
 export const localNotice='Your results are calculated on this device. In this local-only experience, assessment answers are not sent or stored by BuildSetGrow or processed by AI. No email or account is needed. Avoid confidential or identifying information. Estimates are indicative, not guarantees.';
 export const connectedNotice='Submit to send all answers, including pay and optional text, to BuildSetGrow for storage with calculated results and to assess business opportunities. Consultation is optional and separate. OpenAI may process business context, reported answers, annual hours and scores to suggest opportunities. Structured AI input excludes compensation and labor costs. Keep confidential and identifying details out of free text. No account or email is required. Anonymity is not guaranteed. Retention targets are 90 days for assessments and usage, 24 hours for abuse counters. Provider and backup retention may differ. Starting over does not delete submissions. See the Privacy Policy to request deletion. Estimates are indicative. You can view local results without sending answers. Status checks resend the same answers to recover this request.'
@@ -17,7 +17,7 @@ try{
  const accepted=validateResponse(x,prepared,value=>validOutput(value,intelligenceInput(prepared).evidence));
  const active=['pending','generating'].includes(accepted.generationStatus);
  if(response.status!==(active?202:200))throw Error('status mismatch');
- return {persistence:'stored',requestId:accepted.requestId,digest:accepted.snapshotDigest,intelligence:accepted.intelligenceStatus,...(accepted.intelligenceStatus==='complete'?{output:accepted.intelligence}:{})};
+ return {persistence:'stored',requestId:accepted.requestId,digest:accepted.snapshotDigest,intelligence:accepted.intelligenceStatus,...(accepted.intelligenceStatus==='complete'?{output:accepted.intelligence,acceptedResponse:structuredClone(accepted)}:{})};
 }catch{return {persistence:'unknown',intelligence:'rejected'}}
 }
 export function createCoordinator({transport,notify,windowMs=30000,pollMs=2000,now=()=>Date.now(),makeCapability=newCapability,schedule=setTimeout,cancel=clearTimeout}){
@@ -51,7 +51,7 @@ export function createCoordinator({transport,notify,windowMs=30000,pollMs=2000,n
   }catch{if(rev===revision&&op===operation){clear();publish({...state,persistence:state.persistence==='stored'?'stored':'unknown',intelligence:'unavailable',recoverable:true})}}
   finally{if(rev===revision&&op===operation){busy=false;abort=null}}
  }
- return {reset,suspend(){clear();detach();if(request&&['pending','generating'].includes(state.intelligence))publish({...state,persistence:state.persistence==='pending'?'unknown':state.persistence,intelligence:'unavailable',recoverable:true,expired:true})},
+ return {reset,reportContext(answers){if(!prepared||!request||canonicalJSON(request.answers)!==canonicalJSON(answers))return null;return {prepared,response:state.intelligence==='complete'?state.acceptedResponse:null}},suspend(){clear();detach();if(request&&['pending','generating'].includes(state.intelligence))publish({...state,persistence:state.persistence==='pending'?'unknown':state.persistence,intelligence:'unavailable',recoverable:true,expired:true})},
  submit(answers,confirmed,localOnly){
   if(request||busy)return;
   if(localOnly||!transport){publish({persistence:'not_stored',intelligence:'not_requested'});return}
