@@ -1,20 +1,20 @@
 // BSG-04: presentation-only controller. No production transport is bound by default.
 import schema from '../../../shared/intelligence/v0.1.2/output.schema.json' with {type:'json'};
 import {strictParse,validate} from '../../../shared/intelligence/v0.1.2/validate.mjs';
-import {prepare,newCapability,validateResponse} from '../../../shared/assessment/v1/contracts.mjs';
-import {intelligenceInput} from '../../../shared/assessment/v1/intelligence.mjs';
+import {newCapability} from '../../../shared/assessment/v1/contracts.mjs';
+import {prepare,validateResponse,intelligenceInput,version} from '../../../shared/assessment/v1/rc3.mjs';
 export const localNotice='Your results are calculated on this device. In this local-only experience, assessment answers are not sent or stored by BuildSetGrow or processed by AI. No email or account is needed. Avoid confidential or identifying information. Estimates are indicative, not guarantees.';
 export const connectedNotice='Submit to send all answers, including pay and optional text, to BuildSetGrow for storage with calculated results and to assess business opportunities. Consultation is optional and separate. OpenAI may process business context, reported answers, annual hours and scores to suggest opportunities. Structured AI input excludes compensation and labor costs. Keep confidential and identifying details out of free text. No account or email is required. Anonymity is not guaranteed. Retention targets are 90 days for assessments and usage, 24 hours for abuse counters. Provider and backup retention may differ. Starting over does not delete submissions. See the Privacy Policy to request deletion. Estimates are indicative. You can view local results without sending answers. Status checks resend the same answers to recover this request.'
 export const reviewCopy='This controlled integration preview sends answers only to a local test fixture. Use synthetic data only. For the connected service, submitting sends answers to BuildSetGrow for storage with server-calculated results; relevant context, reported answers, annual hours and scores may be processed by OpenAI. Compensation and labor-cost fields are excluded from structured AI input. Avoid confidential or identifying information, including in free text. No email or account is required; this does not guarantee anonymity. Approved retention is 90 days for assessment and usage records, 24 hours for abuse counters; provider and backup retention may differ. See the Privacy Policy for deletion requests. Estimates are indicative, not guarantees.';
 export function pressureSummary(scores){if(!scores[0]?.score)return 'Your answers indicate low reported pressure across all three operational areas.';const names=scores.filter(s=>s.score===scores[0].score).map(s=>s.title.toLowerCase());names[0]=names[0][0].toUpperCase()+names[0].slice(1);return names.length===1?names[0]+' is your highest-scoring pressure area.':(names.length===2?names.join(' and '):names.slice(0,-1).join(', ')+', and '+names.at(-1))+' are tied for your highest pressure score.'}
 export function validOutput(x,evidence){try{return validate(x,schema,evidence).length===0}catch{return false}}
-export function classify(response,prepared){const x=response?.body;if(!x||x.contractVersion!=='0.1.2')return {persistence:'unknown',intelligence:'unavailable'};
+export function classify(response,prepared){const x=response?.body;if(!x||x.contractVersion!==prepared.request.contractVersion)return {persistence:'unknown',intelligence:'unavailable'};
 if(response.status===429&&x.error?.code==='RATE_LIMITED'){const body=Number(x.error.retryAfterSeconds);const raw=response.retryAfterSeconds;const header=raw==null?0:/^[0-9]+$/.test(String(raw))?Number(raw):Math.ceil((Date.parse(raw)-Date.now())/1000);return {persistence:'unknown',intelligence:'unavailable',limited:true,retryAfter:Math.max(2,Number.isFinite(body)?body:0,Number.isFinite(header)?header:0)}}
 if(response.status===404&&x.error?.code==='RECOVERY_UNAVAILABLE')return {persistence:'unknown',intelligence:'unavailable',recoveryUnavailable:true};
 if(response.status===409&&['IDEMPOTENCY_CONFLICT','ASSESSMENT_EXPIRED'].includes(x.error?.code))return {persistence:'unknown',intelligence:'unavailable',recoveryUnavailable:true};
 if(response.status!==200&&response.status!==202)return {persistence:'unknown',intelligence:'unavailable'};
 try{
- const accepted=validateResponse(x,prepared.results,prepared.snapshotDigest,value=>validOutput(value,intelligenceInput(prepared).evidence));
+ const accepted=validateResponse(x,prepared,value=>validOutput(value,intelligenceInput(prepared).evidence));
  const active=['pending','generating'].includes(accepted.generationStatus);
  if(response.status!==(active?202:200))throw Error('status mismatch');
  return {persistence:'stored',requestId:accepted.requestId,digest:accepted.snapshotDigest,intelligence:accepted.intelligenceStatus,...(accepted.intelligenceStatus==='complete'?{output:accepted.intelligence}:{})};
@@ -55,7 +55,7 @@ export function createCoordinator({transport,notify,windowMs=30000,pollMs=2000,n
  submit(answers,confirmed,localOnly){
   if(request||busy)return;
   if(localOnly||!transport){publish({persistence:'not_stored',intelligence:'not_requested'});return}
-  try{request=Object.freeze({contractVersion:'0.1.2',assessmentVersion:'1',intent:'submit',idempotencyKey:makeCapability(),isSample:false,highHoursConfirmed:confirmed,answers:Object.freeze({...answers})})}catch{publish({persistence:'not_stored',intelligence:'unavailable'});return}
+  try{request=Object.freeze({contractVersion:version,assessmentVersion:'1',intent:'submit',idempotencyKey:makeCapability(),isSample:false,highHoursConfirmed:confirmed,answers:Object.freeze({...answers})})}catch{publish({persistence:'not_stored',intelligence:'unavailable'});return}
   publish({persistence:'pending',intelligence:'pending'});arm();void send('submit')
  },
  recover(){if(!request||busy||!state.recoverable||now()<nextRecovery)return;arm();publish({...state,intelligence:'pending',recoverable:false});void send('recover')}

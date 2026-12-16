@@ -5,6 +5,7 @@ import './assessment.css'
 
 import {industries,sizes,questions,growthQuestions,priorities,steps,empty,sample,laborFields,money,number,calculate} from '../../../shared/assessment/v1/deterministic.mjs'
 import {normalizeAnswers,canonicalJSON} from '../../../shared/assessment/v1/contracts.mjs'
+import {normalizeCommercial,revenueBands,trajectoryOptions} from '../../../shared/assessment/v1/rc3.mjs'
 import {createCoordinator, pressureSummary, reviewCopy, connectedNotice, localNotice} from './assessmentLifecycle.mjs'
 import {IntelligenceResults, ConsultationSummary} from './AssessmentIntelligence'
 export function AssessmentPage({transport,mode}: {mode?:string,transport?: (request: any, signal?:AbortSignal)=>Promise<any>} = {}) {
@@ -53,12 +54,14 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
   }, [step])
   const change = (key:string,value:string) => {if(value===answers[key])return;if(previous.current!==null)resetRequest();if(key==='people'||key==='hours')setHighConfirmed(false);setAnswers(a=>({...a,[key]:value,...(key==='industry' && value!=='Other'?{industryOther:''}:{})}));setContextErrors(old=>{const next={...old};delete next[key];return next});setError('')}
   const go = (next:number) => {setError('');setContextErrors({});setStep(next)}
+  const commercialFields = ['annualRevenueUsdBand','revenueTrajectory12m']
   const contextError = (key:string) => {
     const value=answers[key]
+    if(commercialFields.includes(key)){try{normalizeCommercial({[key]:value??''});return ''}catch{return 'Choose a listed option or leave this question unanswered.'}}
     // Validate optional text through the shared normalizer using an otherwise valid fixture.
     try{normalizeAnswers({...sample,[key]:value});return ''}catch{return 'Enter up to 500 characters of text without unsupported characters.'}
   }
-  const contextIssues = () => Object.fromEntries(['businessDescription','businessChallenge'].map(key=>[key,contextError(key)]).filter(([,message])=>message))
+  const contextIssues = () => Object.fromEntries(['businessDescription','businessChallenge',...commercialFields].map(key=>[key,contextError(key)]).filter(([,message])=>message))
 
   const valid = (i:number) => {
     if (i===0) return industries.includes(answers.industry) && sizes.includes(answers.size) && priorities.includes(answers.priority) && (answers.industry!=='Other' || (answers.industryOther.trim().length>0 && answers.industryOther.trim().length<=120 && !/[\u0000-\u001f\u007f-\u009f]/.test(answers.industryOther))) && Object.keys(contextIssues()).length===0
@@ -77,7 +80,7 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
       if(submitted.current)return
       submitted.current=true
       let frozen:Record<string,string>
-      try{frozen=Object.freeze(normalizeAnswers(answers))}catch(err:any){submitted.current=false;const field=err?.field;const index=['industry','industryOther','size','priority','businessDescription','businessChallenge'].includes(field)?0:['people','hours','weeks','basis','rate','salary'].includes(field)?1:5;if(index===0)setContextErrors(contextIssues());setStep(index);setError('Please review '+(field||'your answers')+' before continuing.');return}
+      try{const {annualRevenueUsdBand='',revenueTrajectory12m='',...base}=answers;frozen=Object.freeze({...normalizeAnswers(base),...normalizeCommercial({annualRevenueUsdBand,revenueTrajectory12m})})}catch(err:any){submitted.current=false;const field=err?.field;const index=['industry','industryOther','size','priority','businessDescription','businessChallenge',...commercialFields].includes(field)?0:['people','hours','weeks','basis','rate','salary'].includes(field)?1:5;if(index===0)setContextErrors(contextIssues());setStep(index);setError('Please review '+(field||'your answers')+' before continuing.');return}
       const local=isSample||localOnly||!transport
       const confirmed=Number(frozen.hours)>40&&highConfirmed
       const fingerprint=canonicalJSON({answers:frozen,confirmed,local})
@@ -111,6 +114,8 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
                 <div className="ba-fields">
                   <label>Industry<select aria-invalid={Boolean(error&&!industries.includes(answers.industry))} aria-describedby={error&&!industries.includes(answers.industry)?'ba-form-error':undefined} value={answers.industry} onChange={e=>change('industry',e.target.value)} required><option value="">Choose an industry</option>{industries.map(v=><option key={v}>{v}</option>)}</select></label>
                   <label>Team size<select aria-invalid={Boolean(error&&!sizes.includes(answers.size))} aria-describedby={error&&!sizes.includes(answers.size)?'ba-form-error':undefined} value={answers.size} onChange={e=>change('size',e.target.value)} required><option value="">Choose team size</option>{sizes.map(v=><option key={v}>{v}</option>)}</select></label>
+                  <label className="ba-industry-other" htmlFor="ba-annualRevenueUsdBand">Estimated annual company revenue (Optional)<select id="ba-annualRevenueUsdBand" name="annualRevenueUsdBand" value={answers.annualRevenueUsdBand??''} onChange={e=>change('annualRevenueUsdBand',e.target.value)} aria-invalid={Boolean(contextErrors.annualRevenueUsdBand)} aria-describedby={'ba-annualRevenueUsdBand-help'+(contextErrors.annualRevenueUsdBand?' ba-annualRevenueUsdBand-error':'')}><option value="">Choose a revenue range (optional)</option>{revenueBands.map(([code,label])=><option key={code} value={code}>{label}</option>)}</select><small id="ba-annualRevenueUsdBand-help">This helps us identify opportunities appropriate to the scale of your business.</small>{contextErrors.annualRevenueUsdBand&&<small id="ba-annualRevenueUsdBand-error" className="ba-field-error">{contextErrors.annualRevenueUsdBand}</small>}</label>
+                  <label className="ba-industry-other" htmlFor="ba-revenueTrajectory12m">How has your company revenue changed over the past 12 months? (Optional)<select id="ba-revenueTrajectory12m" name="revenueTrajectory12m" value={answers.revenueTrajectory12m??''} onChange={e=>change('revenueTrajectory12m',e.target.value)} aria-invalid={Boolean(contextErrors.revenueTrajectory12m)} aria-describedby={contextErrors.revenueTrajectory12m?'ba-revenueTrajectory12m-error':undefined}><option value="">Choose a revenue trend (optional)</option>{trajectoryOptions.map(([code,label])=><option key={code} value={code}>{label}</option>)}</select>{contextErrors.revenueTrajectory12m&&<small id="ba-revenueTrajectory12m-error" className="ba-field-error">{contextErrors.revenueTrajectory12m}</small>}</label>
                   {answers.industry==='Other' && <label className="ba-industry-other">Specify your industry<input type="text" aria-invalid={Boolean(error&&(!answers.industryOther.trim()||/[\u0000-\u001f\u007f-\u009f]/.test(answers.industryOther)))} aria-describedby={error?'ba-form-error':undefined} value={answers.industryOther} onChange={e=>change('industryOther',e.target.value)} maxLength={120} placeholder="Enter your industry (no identifying details)" required/></label>}
                 </div>
                 <div className="ba-fields ba-context">
