@@ -1,18 +1,20 @@
 // Pure allowlisted export projection; no I/O, no rendering or transport.
-import {materialityProjection,revenueBands,trajectoryOptions,commercialState,validateResponse} from './rc3.mjs';
+import {materialityProjection,revenueBands,trajectoryOptions,commercialState} from './rc3.mjs';
 import {calculate} from './deterministic.mjs';
 import {normalizeAnswers,canonicalJSON,ContractError} from './contracts.mjs';
-import {normalizeCommercial} from './rc3.mjs';
+import {validatedResponse} from './authority.mjs';
+import {normalizeRequest,normalizeCommercial} from './rc3.mjs';
 const text=x=>typeof x==='string'?x:'';
 const labels={diagnostic:'Business Growth Assessment — Diagnostic Report',personalized:'Business Growth Assessment — Personalized Recommendations',unavailable:'Business Growth Assessment — Industry-Based Guidance',sample:'Fictional Sample — Illustrative Assessment'};
-export function reportProjection({prepared,response=null,fictional=false,unavailable=false,validator}){
+export function reportProjection({prepared,response=null,fictional=false,unavailable=false}){
  if(!prepared?.request?.answers)throw new ContractError('INVALID_REQUEST');
+ if(response!==null)normalizeRequest(prepared.request);
  const {annualRevenueUsdBand,revenueTrajectory12m,...base}=prepared.request.answers;
  const a={...normalizeAnswers(base),...normalizeCommercial(Object.fromEntries(Object.entries({annualRevenueUsdBand,revenueTrajectory12m}).filter(([,v])=>v!==undefined)))};
  const r=calculate(a);
  if(canonicalJSON(r)!==canonicalJSON(prepared.results))throw new ContractError('INVALID_RESPONSE');
  if(fictional&&response!==null)throw new ContractError('INVALID_RESPONSE');
- if(response!==null)validateResponse(response,prepared,validator);
+ if(response!==null)validatedResponse(response,prepared);
  const ai=!fictional&&response?.generationStatus==='complete'?response.intelligence:null;
  const state=fictional?'sample':ai?'personalized':unavailable||response?.generationStatus==='failed'?'unavailable':'diagnostic';
  const commercial={annualRevenueState:commercialState(a.annualRevenueUsdBand),annualRevenueLabel:revenueBands.find(x=>x[0]===a.annualRevenueUsdBand)?.[1]??null,revenueTrajectoryState:commercialState(a.revenueTrajectory12m),revenueTrajectoryLabel:trajectoryOptions.find(x=>x[0]===a.revenueTrajectory12m)?.[1]??null,materiality:materialityProjection({request:{answers:a},results:r})};
