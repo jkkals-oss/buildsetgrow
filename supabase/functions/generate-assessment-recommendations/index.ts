@@ -14,6 +14,9 @@ const handle = service({
   rpc: database(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY")),
   provider: apiKey ? responses(apiKey) : undefined,
   prompt,
+  prompt013: await Deno.readTextFile(
+    new URL("../../../shared/intelligence/v0.1.3/prompt.md", import.meta.url),
+  ).catch(() => ""),
   origins: env("ASSESSMENT_VERIFIED_ORIGINS").split(",").map((x) => x.trim()),
 });
 // Managed gateway identity is unverified. Use global limits only.
