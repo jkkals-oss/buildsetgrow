@@ -44,14 +44,10 @@ export function normalizeRequest(raw){
  const validated=legacyValidate({...raw,contractVersion:'0.1.2',answers:base});
  return {...validated,contractVersion:version,answers:{...validated.answers,...normalizeCommercial(optional)}};
 }
-// Associate accepted snapshots with immutable preparation bytes, including optional answers.
-const snapshots=new WeakMap();
 export async function prepare(raw){
  const request=normalizeRequest(raw);
  const {intent,idempotencyKey,...immutable}=request,results=calculate(request.answers);
- const prepared={request,results,capabilityDigest:await digest(idempotencyKey),requestFingerprint:await digest(canonicalJSON(immutable)),snapshotDigest:await digest(canonicalJSON({...immutable,questionnaireVersion:'1',results}))};
- snapshots.set(prepared,canonicalJSON(prepared));
- return prepared;
+ return {request,results,capabilityDigest:await digest(idempotencyKey),requestFingerprint:await digest(canonicalJSON(immutable)),snapshotDigest:await digest(canonicalJSON({...immutable,questionnaireVersion:'1',results}))};
 }
 // State codes are descriptive, never affirmative evidence.
 export function commercialState(value){
@@ -103,14 +99,7 @@ export function intelligenceInput(prepared){
  }
  return {...input,intelligenceVersion:version,context:{...input.context,commercialContext}};
 }
-import schema3 from '../../intelligence/v0.1.3/output.schema.json' with {type:'json'};
-import schema2 from '../../intelligence/v0.1.2/output.schema.json' with {type:'json'};
-import {validate as check3} from '../../intelligence/v0.1.3/validate.mjs';
-import {validate as check2} from '../../intelligence/v0.1.2/validate.mjs';
-export function validateResponse(response,prepared){
- if(!snapshots.has(prepared)||snapshots.get(prepared)!==canonicalJSON(prepared))throw new ContractError('INVALID_RESPONSE');
- const [check,schema]=prepared.request.contractVersion===version?[check3,schema3]:[check2,schema2];
- const validator=value=>check(value,schema,intelligenceInput(prepared).evidence).length===0;
+export function validateResponse(response,prepared,validator){
  if(response?.contractVersion!==prepared.request.contractVersion)throw new ContractError('INVALID_RESPONSE');
  legacyResponse({...response,contractVersion:'0.1.2'},prepared.results,prepared.snapshotDigest,validator);
  return response;
