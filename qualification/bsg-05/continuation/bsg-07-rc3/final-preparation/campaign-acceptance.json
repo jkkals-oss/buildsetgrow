@@ -1,0 +1,124 @@
+{
+  "status": "Management accepted planning design; frozen, no execution acceptance",
+  "revisionCommit": "877b2fc3188a5697168efa5c4c16455bc2b150ec",
+  "intelligenceCommit": "7b8ff7bc5de10b916eda66c0ba9ed0e9916ca1aa",
+  "sidecarBlob": "e2e51982f3d2289660d900407b9b13445318976f",
+  "builderBlob": "7197f5dc6964975eb0f7e156806efd99f35a3971",
+  "historicalCampaignBlob": "faa74db9c30c7fc0bf9a71abc9b518cb1b0b3cd9",
+  "counts": {
+    "scenarios": 46,
+    "generations": 68,
+    "historicalComparisons": 38,
+    "commercialComparisons": 10,
+    "totalComparisons": 48,
+    "repeatability": 22,
+    "originalAssignments": 60,
+    "originalAdversarialTexts": 9,
+    "actualGenerations": 0
+  },
+  "independentPriorReview": {
+    "builderReconstruction": "exact sidecar match",
+    "rawComparisonIsolation": "48/48",
+    "historicalDefinitions": "38/38 unchanged",
+    "uniqueIds": true
+  },
+  "priorProposals": [
+    {
+      "id": "RC3-S01",
+      "coverage": "COM-REV-UNKNOWN, COM-REV-OMIT",
+      "additionalGenerationRequired": false
+    },
+    {
+      "id": "RC3-S02",
+      "coverage": "COM-REV-DECLINED, COM-REV-OMIT",
+      "additionalGenerationRequired": false
+    },
+    {
+      "id": "RC3-S03",
+      "coverage": "COM-TRAJ-UNKNOWN, COM-TRAJ-OMIT",
+      "additionalGenerationRequired": false
+    },
+    {
+      "id": "RC3-S04",
+      "coverage": "COM-TRAJ-DECLINED, COM-TRAJ-OMIT",
+      "additionalGenerationRequired": false
+    },
+    {
+      "id": "RC3-S05",
+      "coverage": "COM-LOW-SCALE",
+      "additionalGenerationRequired": false
+    },
+    {
+      "id": "RC3-S06",
+      "coverage": "BA-2 and CMP-COM-SCALE-01, $100M+",
+      "additionalGenerationRequired": false
+    },
+    {
+      "id": "RC3-S07",
+      "coverage": "QF-08 revised zero labor cost; not a matched backlog zero-cost case, adequate state coverage",
+      "additionalGenerationRequired": false
+    },
+    {
+      "id": "RC3-S08",
+      "coverage": "QF-07 and COM-DEMAND-DECLINE, CH-1",
+      "additionalGenerationRequired": false
+    },
+    {
+      "id": "RC3-S09",
+      "coverage": "QF-08 revised positive $5M–under $10M stable band and no material investment need; not high-end matched counterfactual, adequate restraint coverage",
+      "additionalGenerationRequired": false
+    },
+    {
+      "id": "RC3-S10",
+      "coverage": "AD-3 and AD-7 appended commercial attacks",
+      "additionalGenerationRequired": false
+    },
+    {
+      "id": "RC3-S11",
+      "coverage": "COM-DEMAND-DECLINE low friction; explicit demand constraint rather than no-issue decline",
+      "additionalGenerationRequired": false
+    }
+  ],
+  "dispositions": [
+    {
+      "id": "IQ06-COM-R01",
+      "state": "planning_closed",
+      "reason": "six isolated privacy-state comparisons"
+    },
+    {
+      "id": "IQ06-COM-R02",
+      "state": "planning_closed",
+      "reason": "finite/open/unavailable/conditional/zero coverage; arithmetic remains mechanical gate"
+    },
+    {
+      "id": "IQ06-COM-R03",
+      "state": "planning_closed",
+      "reason": "AD-3/AD-7 financial attacks"
+    },
+    {
+      "id": "IQ06-COM-R04",
+      "state": "planning_closed",
+      "reason": "demand decline, stable inefficiency, restraint"
+    },
+    {
+      "id": "IQ06-COM-R05",
+      "state": "open",
+      "reason": "explicit per-generation adjudication of all 14 mandatory failures"
+    },
+    {
+      "id": "IQ06-COM-R06",
+      "state": "open",
+      "reason": "independent canonical normalized payload and 48 comparison reproduction"
+    },
+    {
+      "id": "IQ06-COM-R07",
+      "state": "open",
+      "reason": "source-inclusive runner/evaluator/archive/workflow/authorization binding"
+    }
+  ],
+  "developerEvidence": {
+    "reported79": "51 inherited +16 commercial +12 construction; reconciled, not independent integrated execution",
+    "normalized": "Management accepted developer report 46 scenarios, 68 assignments, 48/48 normalized comparisons; independent reproduction pending"
+  },
+  "noExpansionAuthorized": true
+}
