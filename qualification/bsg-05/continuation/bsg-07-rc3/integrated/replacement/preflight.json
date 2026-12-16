@@ -1,0 +1,26 @@
+{
+  "originalRun": 49869100189,
+  "originalActivation": "d92db027b16a7b22e54f76455a9b24701eabf1c1",
+  "originalWorkflowBlob": "a510cba53dd9b5b410afd240b1c4dfba68340c38",
+  "correctedWorkflowBlob": "dbd9fe00a3d09fcd5b2fd06392e9edede079510d",
+  "validation": {
+    "parser": "PyYAML 6.0.3 BaseLoader, complete exact workflow bytes; original reproduced ScannerError",
+    "bashSyntax": "12/12",
+    "stepReferences": "passed",
+    "steps": 15,
+    "actionlint": "not installed",
+    "manualActionInputs": "checkout v4 fetch-depth/persist-credentials; setup-node v4 node-version/package-manager-cache; upload-artifact v4 name/path/retention-days/if-no-files-found reviewed; runner contexts and step IDs reviewed",
+    "toolchain": "Node 24.22.3, Deno 2.9.9, pg 8.23.1, playwright-core 1.66.0, axe-core 4.14.1, PostgreSQL 17 install fallback, Python/OpenSSL/Poppler/unzip on runner to be verified at runtime",
+    "commitMessage": "BSG-05: activate RC3 independent integrated qualification",
+    "candidate": "45601d3c28dfdcca5a6df2055ab7853f7d84a346",
+    "permission": "contents: read",
+    "timeoutMinutes": 35,
+    "retentionDays": 1,
+    "credentials": "empty",
+    "scope": "workflow scalar correction and additive preflight record only"
+  },
+  "limitations": [
+    "Static review does not establish actual tool availability, semantic correctness of test harness or full coverage of requested independent controls.",
+    "Account-level billing and Actions settings unavailable; standard public runner eligibility established previously."
+  ]
+}

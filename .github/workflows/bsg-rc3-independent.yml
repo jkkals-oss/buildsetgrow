@@ -10,7 +10,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.run_attempt == 1 && github.event.head_commit.message == 'BSG-05: activate RC3 independent integrated qualification'
+    if: >-
+      github.run_attempt == 1 &&
+      github.event.head_commit.message == 'BSG-05: activate RC3 independent integrated qualification'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
