@@ -2,8 +2,8 @@
   "projectId": "73071816",
   "functions": {
     "generate-assessment-recommendations": {
-      "hasChanged": true,
-      "hash": "a01c1753c7526d893b4252c32ac16151fb3e085247a27a6c0b5be940ea8a047b+static_files:[\"../shared/intelligence/v0.1.2/prompt.md\",\"../shared/intelligence/v0.1.3/prompt.md\"]"
+      "hasChanged": false,
+      "hash": "e67ab4ee662e40872a5ac6a3436582bd66304c33b00f187eadf11336b9298b6e"
     }
   }
 }

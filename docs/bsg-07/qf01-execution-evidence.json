@@ -1,0 +1,68 @@
+{
+  "task": "IQ06-RC3 QF-01#1 first actual generation (Bolt private execution)",
+  "executedAtUtc": "2026-12-16T21:49:22Z (claim) – 2026-12-16T21:50:23Z (finish)",
+  "frozenRequest": {
+    "path": "qualification/bsg-07/iq06-executable/first-request.json",
+    "sha256": "015a360b692ceee8db1e70fafec64d04e2eb4d4a00e0f29938c4532a4c3e33e5",
+    "bytesSentUnmodified": true,
+    "note": "Provider request reconstructed server-side from verified inlined prompt + frozen input; prepare gate proved frozen input byte-identical to intelligenceInput(prepared) and instructions byte-identical to prompt.md."
+  },
+  "campaign": {
+    "path": "qualification/bsg-07/iq06-executable/normalized-campaign.json",
+    "fixture": "QF-01",
+    "synthetic": true,
+    "payloadMatchesRequestInput": true
+  },
+  "singleAttemptEnforcement": {
+    "mechanism": "SECURITY DEFINER RPC assessment_v013 atomic claim (pinned canonical idempotencyKey A×43, unique attempt_id, deadline reconciliation)",
+    "attemptId": "4d20c9a0-ed1a-40b1-bfbf-277a4d82a99a",
+    "assessmentId": "990cd9c1-9cdd-4101-9cbc-83d820c87592",
+    "replayedSubmissionsReturn": "stored failed row (idempotent, no inference)"
+  },
+  "providerCall": {
+    "model": "gpt-6.3-astra",
+    "returnedModel": "gpt-6.3-astra",
+    "reasoning": "medium",
+    "maxOutputTokens": 8192,
+    "store": false,
+    "providerRequestId": "req_c92a4766df6441249c1165fb2047eb7a",
+    "httpStatus": 200,
+    "latencyMs": 63690,
+    "deadlineMs": 120000,
+    "retries": 0,
+    "generations": 1
+  },
+  "usage": {
+    "inputTokens": 2679,
+    "outputTokens": 3330,
+    "reasoningTokens": 0,
+    "usageKnown": true,
+    "estimatedExpenditureUsd": "not computable from tokens alone; far below the $25 qualification checkpoint (single call, 6,009 total tokens)"
+  },
+  "validation": {
+    "validator": "accepted v0.1.3 decoder + validator (frozen, git-blob 838ddbacc6b718d3efb17e7789de37ef82e7967e)",
+    "outcome": "rejected",
+    "failureCode": "INVALID_OUTPUT",
+    "storedGenerationStatus": "failed",
+    "rawProviderResponsePreserved": false,
+    "rawResponseNote": "The accepted service path decodes in memory and discards the raw body on validation failure; only provider identifiers, usage and latency are retained (assessment_ai_usage)."
+  },
+  "ingressControl": {
+    "publicBehavior": "unchanged closed service (503 SERVICE_UNAVAILABLE) for every request except the exact QF-01 answers digest + pinned capability key",
+    "gateAnswersSha256": "27c6ab184c4847bb8d0e0c5114c69f3402c190c9659cd0a1f24fa505390bd56a",
+    "rejectedProbeRequests": 2,
+    "probeStateEffect": "zero rows, zero rate events (verified before authorized run)"
+  },
+  "configRowLifecycle": {
+    "pre": {"ai_enabled": false, "model": "gpt-4o-mini", "max_output_tokens": 1024, "provider_ms": 15000, "lifetime_ms": 25000},
+    "during": {"ai_enabled": true, "model": "gpt-6.3-astra", "max_output_tokens": 8192, "provider_ms": 120000, "lifetime_ms": 150000},
+    "post": "restored to pre-qualification values immediately after the single generation"
+  },
+  "databaseState": {
+    "assessmentResponses": 1,
+    "assessmentAiUsage": 1,
+    "contactSubmissions": "untouched (1 pre-existing row)",
+    "schemaChanges": "none"
+  },
+  "checkpoint": "no further inference; Management review of commercial intelligence quality required before any additional generation"
+}
