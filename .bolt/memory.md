@@ -4,7 +4,7 @@
 
 - Marketing site for **BuildSetGrow** with a Business Growth Assessment feature (frontend, scoring engine, rule-based recommendations) maintained via GitHub (`jkkals-oss/buildsetgrow`).
 - Visitor actions: submit contact/inquiry form; complete growth assessment; view AI-generated personalized recommendations and download a PDF report.
-- Current phase: RC3 intelligence qualification — goal is to review one actual AI-generated assessment and the customer-facing report before launch.
+- Current phase: RC3 — bundling resolved; one actual QF-01#1 AI generation prepared and awaiting explicit authorization.
 
 ## Brand personality & voice
 
@@ -21,24 +21,22 @@
 
 - **Database provider:** Supabase (native project). Stack: **Vite + React**.
 - `contact_submissions` table: visitors insert only; no read/update/delete via site; viewed in Supabase dashboard. No email notifications currently.
-- **Assessment infrastructure (bounded scope):**
-  - Migration: `supabase/migrations/20261215192317_create_assessment_infrastructure.sql`.
-  - Tables: `assessment_responses` (uuid PK, timestamps, version, JSONB responses/results/recommendations, generation_status, is_sample, unique idempotency_key), `assessment_ai_usage` (FK to responses, model, tokens, reserved/actual cost, request_status), `assessment_ai_config` (singleton CHECK id=1: `ai_enabled=false`, gpt-4o-mini, $1/day and $10/month caps, 1024 max output tokens).
-  - RLS enabled on all three; grants/policies revoked for anon/authenticated — access only via service-role edge function (verified: 401 on browser-key requests).
-- **RC3 integration (from authoritative commit `45601d3c28dfdcca5a6df2055ab7853f7d84a346`, branch `engineering/rc3-iq06-native`):**
-  - 12 frozen files under `shared/intelligence/v0.1.3/` and `shared/assessment/v1/` verified byte-for-byte against accepted manifest digests.
-  - Frozen canonical request `qualification/bsg-07/iq06-executable/first-request.json` verified (SHA-256 `015a360b…33e5`); bytes must be preserved, never reserialized.
-  - Two additional authority migrations applied (after the original): create service-role-only RPC `assessment_v013` with atomic single-attempt claim, deadline/attempt-id uniqueness, rate limits, expiry reconciliation.
-  - Edge function `supabase/functions/generate-assessment-recommendations/service.mjs` exists; production build of frontend passes.
-- **OpenAI credential:** server-side (`OPENAI_API_KEY`) only; never exposed to browser. Frozen target model for QF-01#1: `gpt-6.3-astra`, reasoning medium, 8192 max output tokens, response storage false, ≤10 s preflight, ≤120 s inference, zero retries, one generation after explicit approval, $25 expenditure checkpoint. Note: DB config row still holds gpt-4o-mini and legacy timeouts — must be updated at authorization time.
-- **Edge function registered** in `supabase/config.toml` with `verify_jwt = false` (site has no auth).
-- **Deployment constraints (confirmed against Bolt docs):** Bolt applies migrations itself (MCP tool); `supabase/migrations` files are a record only. Edge functions: GitHub push does not auto-deploy; requires asking Bolt to deploy. **Material limitation discovered:** Bolt's bundler cannot follow the function's parent-path imports (`../../../shared/assessment/...`) — deploy fails; authorized path would be a bundled single-file deployment. The previously deployed mock function remains ACTIVE and unchanged (safe; no AI).
+- **Applied migrations (state preserved, none reversed):** contact submissions; `20261215192317_create_assessment_infrastructure`; authority migrations `20261216212204_apply_assessment_authority` and `20261216212219_apply_assessment_v013` (applied without prior explicit authorization; accepted as-is, no further DB mutations allowed).
+- **Current DB state (verified read-only):** config row disabled (`ai_enabled=false`, legacy model/timeout values — gpt-4o-mini, 1024 tokens, 15 s provider / 25 s lifetime); `assessment_v013` RPC granted to postgres + service_role only; `assessment_v012` also grants anon/authenticated but rejects unsupported versions; SECURITY DEFINER, locked search_path. Customer data unaffected (1 contact row, 0 assessment rows). Two authority migrations create the service-role-only RPC `assessment_v013` with atomic single-attempt claim, deadline/attempt-id uniqueness, rate limits, expiry reconciliation — durable single-attempt protection confirmed live.
+- **Bundling blocker resolved:** self-contained single-file esbuild bundle (script `docs/rc3/build-bundle.sh` → ~96 KB artifact, zero parent-path imports). Frozen prompt blobs inlined byte-exact (digests verified before/after). Intelligence, validator, deterministic, and report logic preserved unmodified. Targeted module-loading test passed (closed ingress → 503 `SERVICE_UNAVAILABLE`; open ingress → correct CORS/400/end-to-end logic). Active production function NOT replaced; bundle awaits authorization.
+- **Private server-side execution confirmed feasible:** Bolt edge functions can call OpenAI server-side; no short platform wall-clock cap — the 15 s provider timeout is app config, not platform limit; 120 s deadline achievable. Caveat: frozen QF-01#1 flow normally uses IQ-06 brokered runner (GitHub Actions) for sealed evidence, unavailable in Bolt; in-Bolt execution captures all fields (IDs, model, tokens, latency, cost) via `assessment_ai_usage` + `assessment_responses.provenance`, but not IQ-06 sealed-evidence format.
+- **Authorization-ready execution plan (gated on explicit approval):** replace active function with bundle; update config row (model `gpt-6.3-astra`, 8192 tokens, provider 120 s, lifetime 150 s, `ai_enabled=true`); verify ingress; complete questionnaire at `/assessment`; single generation fires via atomic claim; report + repeatable PDF from validated v0.1.3 output with zero further inference.
+- **RC3 frozen artifacts:** 12 frozen files under `shared/intelligence/v0.1.3/` and `shared/assessment/v1/` verified byte-for-byte; frozen canonical request `qualification/bsg-07/iq06-executable/first-request.json` verified (SHA-256 `015a360b…33e5`) — bytes preserved, never reserialized.
+- **OpenAI credential:** server-side only (`OPENAI_API_KEY`), never exposed to browser. No inference until explicitly authorized; zero automatic retries; $25 expenditure checkpoint; one generation after authorization.
+- Edge function registered in `supabase/config.toml` with `verify_jwt = false` (site has no auth).
+- **Deployment constraints:** Bolt applies migrations itself (MCP tool); `supabase/migrations` files are a record only; edge functions require asking Bolt to deploy (GitHub push doesn't). Previously deployed mock production function remains ACTIVE and unchanged (safe; no AI).
 - Infrastructure files exist only in workspace/deployed Supabase — not synced to GitHub; user pushes from their side. Do not regenerate, modify, redeploy, or reapply existing infrastructure files.
-- Working style: strictly bounded scopes with explicit do-not lists; concise readiness reports (deliverables, policies, endpoints, sync status, test results, blockers). No new admin interfaces, workflows, credentials, migrations, or paid resources without approval; no public deployment or merge to main.
+- Working style: strictly bounded scopes with explicit do-not lists; concise readiness reports (deliverables, policies, endpoints, sync status, test results, blockers). No new admin interfaces, workflows, credentials, migrations, or paid resources without approval; no public deployment, public ingress, production publication, or merge to main.
 
 ## Open questions & assumptions
 
-- Real AI execution (QF-01#1) blocked in this environment by the edge-function deployment limitation (parent-path imports); bundled single-file deploy proposed as resolution.
-- At authorization time: flip `ai_enabled=true`, update config row (model gpt-6.3-astra, token/timeout values), deploy function, open ingress.
+- Sole remaining blocker for first actual assessment: Management authorization to deploy the bundle and update the config row (steps fully prepared).
+- At authorization time: flip `ai_enabled=true`, update config row to `gpt-6.3-astra` with 120 s provider / 150 s lifetime, deploy bundled function, open ingress privately.
+- IQ-06 sealed-evidence format not reproducible in Bolt; whether Management accepts in-Bolt evidence capture as sufficient is unresolved.
 - Email notifications for contact submissions likely future request; admin/CRM workflow for submissions undefined.
 - Assumed contact form is the only other data-entry surface needing DB access.
