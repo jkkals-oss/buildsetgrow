@@ -1,0 +1,3 @@
+{ width: 1280, fixture: false, requests: 0, interceptedInquiries: 0 }
+{ width: 320, fixture: true, requests: 6, interceptedInquiries: 1 }
+{ width: 1024, fixture: true, requests: 6, interceptedInquiries: 1 }

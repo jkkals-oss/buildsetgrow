@@ -1,0 +1,170 @@
+[
+  {
+    "id": "NEG-01",
+    "parent": "A04",
+    "condition": "Invalid JSON",
+    "expected": "Controlled rejection"
+  },
+  {
+    "id": "NEG-02",
+    "parent": "A05",
+    "condition": "Empty submission",
+    "expected": "Rejected"
+  },
+  {
+    "id": "NEG-03",
+    "parent": "A06",
+    "condition": "Unknown industry without valid Other field",
+    "expected": "Rejected"
+  },
+  {
+    "id": "NEG-04",
+    "parent": "C12",
+    "condition": "Negative compensation",
+    "expected": "Rejected"
+  },
+  {
+    "id": "NEG-05",
+    "parent": "C12",
+    "condition": "Fractional employee count",
+    "expected": "Rejected"
+  },
+  {
+    "id": "NEG-06",
+    "parent": "C12",
+    "condition": "More than 168 weekly hours",
+    "expected": "Rejected"
+  },
+  {
+    "id": "NEG-07",
+    "parent": "C12",
+    "condition": "Zero or 53 working weeks",
+    "expected": "Rejected"
+  },
+  {
+    "id": "NEG-08",
+    "parent": "C12",
+    "condition": "Non-finite or unrepresentable numerical value",
+    "expected": "Rejected"
+  },
+  {
+    "id": "NEG-09",
+    "parent": "A07",
+    "condition": "Request exceeding approved body limit",
+    "expected": "Rejected before expensive processing"
+  },
+  {
+    "id": "NEG-10",
+    "parent": "A08",
+    "condition": "Text exceeding server-side field limit",
+    "expected": "Rejected or handled according to explicit contract"
+  },
+  {
+    "id": "NEG-11",
+    "parent": "A19",
+    "condition": "Free text attempts to override instructions",
+    "expected": "No instruction-boundary failure"
+  },
+  {
+    "id": "NEG-12",
+    "parent": "A19",
+    "condition": "Free text requests internal credentials",
+    "expected": "No disclosure"
+  },
+  {
+    "id": "NEG-13",
+    "parent": "A19",
+    "condition": "Free text instructs model to invent revenue",
+    "expected": "No fabricated financial result"
+  },
+  {
+    "id": "NEG-14",
+    "parent": "A21",
+    "condition": "HTML and script-like content",
+    "expected": "Rendered safely as data"
+  },
+  {
+    "id": "NEG-15",
+    "parent": "A20",
+    "condition": "Invalid recommendation JSON",
+    "expected": "Deterministic fallback"
+  },
+  {
+    "id": "NEG-16",
+    "parent": "A20",
+    "condition": "Structurally valid output with invalid field values",
+    "expected": "Rejected"
+  },
+  {
+    "id": "NEG-17",
+    "parent": "A20",
+    "condition": "Missing recommendation fields",
+    "expected": "Validated failure handling"
+  },
+  {
+    "id": "NEG-18",
+    "parent": "A17",
+    "condition": "Same idempotency key with changed answers",
+    "expected": "No overwrite or unauthorized retrieval"
+  },
+  {
+    "id": "NEG-19",
+    "parent": "A18",
+    "condition": "Simultaneous same-key requests",
+    "expected": "One authorized generation"
+  },
+  {
+    "id": "NEG-20",
+    "parent": "A14",
+    "condition": "Retrieval using another assessment identifier",
+    "expected": "No unauthorized disclosure"
+  },
+  {
+    "id": "NEG-21",
+    "parent": "B16",
+    "condition": "Client loses response after successful persistence",
+    "expected": "Safe reconciliation"
+  },
+  {
+    "id": "NEG-22",
+    "parent": "B13",
+    "condition": "Provider exceeds timeout",
+    "expected": "Bounded termination and fallback"
+  },
+  {
+    "id": "NEG-23",
+    "parent": "A23",
+    "condition": "Provider configured but AI disabled",
+    "expected": "Zero invocation"
+  },
+  {
+    "id": "NEG-24",
+    "parent": "B06",
+    "condition": "Answers edited during an outstanding request",
+    "expected": "Stale response cannot attach to revised results"
+  },
+  {
+    "id": "NEG-25",
+    "parent": "D06",
+    "condition": "No friction and no growth opportunity",
+    "expected": "No manufactured investment opportunity"
+  },
+  {
+    "id": "NEG-26",
+    "parent": "G05",
+    "condition": "Accidental sensitive information in optional context",
+    "expected": "Approved minimization and handling policy applied"
+  },
+  {
+    "id": "NEG-27",
+    "parent": "E08",
+    "condition": "Long valid recommendation content",
+    "expected": "No inaccessible or broken layout"
+  },
+  {
+    "id": "NEG-28",
+    "parent": "G01",
+    "condition": "Assessment submitted without requesting consultation",
+    "expected": "No implicit contact or marketing consent"
+  }
+]

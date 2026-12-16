@@ -1,0 +1,2 @@
+# BSG-05 bounded closeout
+Management accepts the native hosted regression and build evidence and QUAL-EXP-01 corrective component evidence. QUAL-EXP-02 remains partial; QUAL-EXP-08 remains open without evidence of disclosure. Backend findings retain source/coverage/runtime distinctions. The original hosted evidence and 112-control reconciliation at ef4108f5d4b5c1cb658dc0b929ad36385a813260 remain authoritative and unchanged. The next integrated candidate is not yet bound. No new hosted run or upstream change is authorized. Pause pending BSG-06.

@@ -1,0 +1,50 @@
+✔ closed transport and strict input before RPC (43.373404ms)
+✔ minimized strict Responses request, successful restraint, usage and replay (29.505367ms)
+✔ malformed UTF-8 gives deterministic terminal fallback (4.819934ms)
+✔ oversize gives deterministic terminal fallback (4.907338ms)
+✔ duplicate key gives deterministic terminal fallback (5.92344ms)
+✔ truncated gives deterministic terminal fallback (4.853234ms)
+✔ refused gives deterministic terminal fallback (7.292119ms)
+✔ invalid evidence gives deterministic terminal fallback (3.451657ms)
+✔ HTTP error gives deterministic terminal fallback (5.020036ms)
+✔ timeout gives deterministic terminal fallback (105.086045ms)
+✔ uncertain commit yields only generic 503 (4.659933ms)
+stream 112 ms
+✔ shared request clock across stages: stream (112.504021ms)
+stream -> submit 111 ms
+✔ shared request clock across stages: submit (111.417295ms)
+stream -> submit -> provider 111 ms
+✔ shared request clock across stages: provider (111.071824ms)
+stream -> submit -> provider -> finish 111 ms
+✔ shared request clock across stages: finish (111.009089ms)
+stream -> submit -> provider -> finish 111 ms
+✔ shared request clock across stages: none (111.247482ms)
+✔ closed transport and strict input before RPC (47.15039ms)
+✔ minimized strict Responses request, successful restraint, usage and replay (27.128801ms)
+✔ malformed UTF-8 gives deterministic terminal fallback (3.937729ms)
+✔ oversize gives deterministic terminal fallback (4.461024ms)
+✔ duplicate key gives deterministic terminal fallback (5.667021ms)
+✔ truncated gives deterministic terminal fallback (3.164539ms)
+✔ refused gives deterministic terminal fallback (3.684444ms)
+✔ invalid evidence gives deterministic terminal fallback (4.449707ms)
+✔ HTTP error gives deterministic terminal fallback (3.814596ms)
+✔ timeout gives deterministic terminal fallback (102.986142ms)
+✔ uncertain commit yields only generic 503 (3.849394ms)
+stream 112 ms
+✔ shared request clock across stages: stream (112.85673ms)
+stream -> submit 111 ms
+✔ shared request clock across stages: submit (111.927281ms)
+stream -> submit -> provider 111 ms
+✔ shared request clock across stages: provider (111.158193ms)
+stream -> submit -> provider -> finish 111 ms
+✔ shared request clock across stages: finish (111.128662ms)
+stream -> submit -> provider -> finish 111 ms
+✔ shared request clock across stages: none (110.871188ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1792.970613

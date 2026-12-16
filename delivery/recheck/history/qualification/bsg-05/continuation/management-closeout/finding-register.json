@@ -1,0 +1,137 @@
+[
+  {
+    "id": "QUAL-EXP-01",
+    "status": "corrective component evidence accepted by Management",
+    "observation": "Initial digest format accepted without independent expected snapshot binding.",
+    "next": "Reproduce original regression against successor; additionally test initial and recovery correlation using complete canonical snapshots.",
+    "historicalStatus": "High; release-blocking; Management accepted",
+    "currentEvidence": "Candidate.1 original failure preserved; candidate.2 isolated 12/12; candidate.3 hosted independent 13/13 and developer 10/10. No integrated release acceptance."
+  },
+  {
+    "id": "QUAL-EXP-02",
+    "status": "partially qualified",
+    "observation": "Optional context fields lack equivalent explicit error associations.",
+    "next": "Browser and accessibility checks outstanding.",
+    "historicalStatus": "Observation",
+    "currentEvidence": "Both viewports passed description aria-invalid, describedby and focus assertions before final network gate; challenge field and manual accessibility remain open."
+  },
+  {
+    "id": "QUAL-EXP-03",
+    "status": "source correction verified; integrated binding pending",
+    "observation": "Temporary UI-side evidence registry projection.",
+    "next": "Bind corrected authoritative shared dependency.",
+    "historicalStatus": "Observation",
+    "currentEvidence": "Shared registry used in corrected lifecycle; candidate.3 exact dependencies verified."
+  },
+  {
+    "id": "QUAL-EXP-04",
+    "status": "open production transport distinction",
+    "observation": "Injected transports labeled controlled fixtures.",
+    "next": "Production transport distinction outstanding.",
+    "historicalStatus": "Observation",
+    "currentEvidence": "Local sample browser journey only; connected transport injection outstanding."
+  },
+  {
+    "id": "QUAL-EXP-05",
+    "status": "partial browser evidence",
+    "observation": "Consultation summary excludes optional free text, Other description and generated recommendations by default.",
+    "next": "Browser clipboard, navigation and network isolation outstanding.",
+    "historicalStatus": "Positive source observation",
+    "currentEvidence": "Optional summary and consultation navigation exercised; clipboard and no-send proof outstanding."
+  },
+  {
+    "id": "QUAL-EXP-06",
+    "status": "source observation only",
+    "observation": "Generated recommendations rendered through React text expressions.",
+    "next": "Actual browser injection checks outstanding.",
+    "historicalStatus": "Positive source observation",
+    "currentEvidence": "No adversarial browser rendering executed."
+  },
+  {
+    "id": "QUAL-EXP-07",
+    "status": "partial native controller evidence; backend authority pending",
+    "observation": "Recovery changes intent and retains capability.",
+    "next": "Backend read-only recovery authority outstanding.",
+    "historicalStatus": "Preliminary isolated pass",
+    "currentEvidence": "Recovery intent, capability and correlation reproduced natively; SQL read-only authority not tested in hosted run."
+  },
+  {
+    "id": "QUAL-EXP-08",
+    "status": "open",
+    "observed": "8 intercepted non-local requests in each viewport; final assertion external.length===0 failed",
+    "sourceDependencies": [
+      {
+        "path": "src/3G6TKXp14Q9oTfWkFDmKAK.prototype/index.css",
+        "blob": "07f9c2570a9ed63fd15375bcbdd81090ea310ca3",
+        "origin": "https://fonts.googleapis.com"
+      },
+      {
+        "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Founder.tsx",
+        "blob": "0524d3c7aa89d7959854071d8771853859112c66",
+        "origin": "https://cdn.magicpatterns.com"
+      }
+    ],
+    "limitation": "Historical array not logged; exact eight events cannot be attributed; no transmission established.",
+    "recommendations": [
+      "Instrument per-request route, sanitized origin/path, method, resource type, phase, block disposition; never log query values or bodies.",
+      "Separate static external resource policy from assessment and consultation data transmission assertions; preserve zero external egress by default.",
+      "Review self-hosting external assets subject to owner approval and licensing; do not weaken network restriction to pass.",
+      "Assert every journey behavior independently; preserve evidence on failures; add both context field errors and manual desktop contrast inspection.",
+      "Use explicitly injected mocked transport for connected-state browser tests; no live services."
+    ],
+    "classification": "external-request attribution; harness evidence gap and application resource dependency review",
+    "managementDisposition": "open; not evidence of assessment-data disclosure"
+  },
+  {
+    "id": "QUAL-BE-01",
+    "classification": "source-inspection finding; Medium",
+    "observation": "No single end-to-end invocation deadline identified; individual request, provider and database fences exist.",
+    "next": "Measure cumulative controlled delays and terminal fencing; verify overall bound.",
+    "status": "open",
+    "candidate": "4058154c418057026ac8a49a53ccbc9fc723b987",
+    "independentRuntimeReproduced": false
+  },
+  {
+    "id": "QUAL-BE-02",
+    "classification": "source-inspection finding; Medium",
+    "observation": "Legacy contract row returns RECOVERY_UNAVAILABLE for submit as well as recover.",
+    "next": "Reconcile exact public error disposition; prove no legacy content or unauthorized regeneration.",
+    "status": "open",
+    "candidate": "4058154c418057026ac8a49a53ccbc9fc723b987",
+    "independentRuntimeReproduced": false
+  },
+  {
+    "id": "QUAL-BE-03",
+    "classification": "managed-runtime gate",
+    "observation": "Entry point supplies no verified client identity or HMAC secret; global limits remain.",
+    "next": "Verify gateway identity or document approved global-only operation; never trust caller headers.",
+    "status": "open",
+    "candidate": "4058154c418057026ac8a49a53ccbc9fc723b987",
+    "independentRuntimeReproduced": false
+  },
+  {
+    "id": "QUAL-BE-04",
+    "classification": "managed-runtime gate",
+    "observation": "Cleanup RPC exists; scheduler not installed.",
+    "next": "Verify authorized scheduler/operator, deletion cadence and evidence; provider/backup retention separately.",
+    "status": "open",
+    "candidate": "4058154c418057026ac8a49a53ccbc9fc723b987",
+    "independentRuntimeReproduced": false
+  },
+  {
+    "id": "QUAL-BE-05",
+    "classification": "qualification coverage gap",
+    "observation": "Developer concurrent authority suite uses owner connection; separate integration uses service role.",
+    "next": "Run distinct concurrent service-role connections; actual denied anon/authenticated operations.",
+    "status": "open",
+    "candidate": "4058154c418057026ac8a49a53ccbc9fc723b987",
+    "independentRuntimeReproduced": false
+  },
+  {
+    "id": "QUAL-CAMP-01",
+    "classification": "qualification design defect; Medium",
+    "status": "original failure preserved; independent overlay available; live evaluation not authorized",
+    "observation": "Original same-industry design confounded structured answers and lacked automotive/construction comparisons.",
+    "evidence": "Hosted 2/4 design checks; independent overlay and 32/32 scoring tests preserved."
+  }
+]

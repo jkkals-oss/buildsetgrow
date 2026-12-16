@@ -1,0 +1,1438 @@
+[
+  {
+    "id": "BE-INT-01",
+    "section": "4",
+    "controls": [
+      "A05",
+      "A06"
+    ]
+  },
+  {
+    "id": "BE-INT-02",
+    "section": "3",
+    "controls": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16"
+    ]
+  },
+  {
+    "id": "BE-INT-03",
+    "section": "4",
+    "controls": [
+      "A17",
+      "A26"
+    ]
+  },
+  {
+    "id": "BE-INT-04",
+    "section": "4",
+    "controls": [
+      "A20",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13"
+    ]
+  },
+  {
+    "id": "BE-INT-05",
+    "section": "4",
+    "controls": [
+      "G02",
+      "G05"
+    ]
+  },
+  {
+    "id": "BE-INT-06",
+    "section": "5",
+    "controls": [
+      "A19"
+    ]
+  },
+  {
+    "id": "BE-INT-07",
+    "section": "5",
+    "controls": [
+      "A20"
+    ]
+  },
+  {
+    "id": "BE-INT-08",
+    "section": "5",
+    "controls": [
+      "A24",
+      "F03"
+    ]
+  },
+  {
+    "id": "BE-INT-09",
+    "section": "5",
+    "controls": [
+      "F05",
+      "F10"
+    ]
+  },
+  {
+    "id": "BE-INT-10",
+    "section": "5",
+    "controls": [
+      "A24",
+      "F01"
+    ]
+  },
+  {
+    "id": "BE-INT-11",
+    "section": "5",
+    "controls": [
+      "B19"
+    ]
+  },
+  {
+    "id": "BE-INT-12",
+    "section": "6",
+    "controls": [
+      "B22",
+      "A26"
+    ]
+  },
+  {
+    "id": "BE-INT-13",
+    "section": "3,6",
+    "controls": [
+      "E11"
+    ]
+  },
+  {
+    "id": "BE-INT-14",
+    "section": "6",
+    "controls": [
+      "B11",
+      "B12",
+      "B13",
+      "B14"
+    ]
+  },
+  {
+    "id": "BE-INT-15",
+    "section": "2",
+    "controls": [
+      "B08",
+      "B09",
+      "B18"
+    ]
+  },
+  {
+    "id": "BE-INT-16",
+    "section": "2,6",
+    "controls": [
+      "A16",
+      "A17",
+      "A18"
+    ]
+  },
+  {
+    "id": "BE-INT-17",
+    "section": "4",
+    "controls": [
+      "G02",
+      "G05"
+    ]
+  },
+  {
+    "id": "BE-INT-18",
+    "section": "5,7",
+    "controls": [
+      "A01",
+      "A19",
+      "A22"
+    ]
+  },
+  {
+    "id": "UX-INT-01",
+    "section": "3",
+    "controls": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16"
+    ]
+  },
+  {
+    "id": "UX-INT-02",
+    "section": "6",
+    "controls": [
+      "E09"
+    ]
+  },
+  {
+    "id": "UX-INT-03",
+    "section": "6",
+    "controls": [
+      "E09",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13"
+    ]
+  },
+  {
+    "id": "UX-INT-04",
+    "section": "5",
+    "controls": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13"
+    ]
+  },
+  {
+    "id": "UX-INT-05",
+    "section": "5",
+    "controls": [
+      "B19",
+      "E09"
+    ]
+  },
+  {
+    "id": "UX-INT-06",
+    "section": "6",
+    "controls": [
+      "B19"
+    ]
+  },
+  {
+    "id": "UX-INT-07",
+    "section": "6",
+    "controls": [
+      "E09"
+    ]
+  },
+  {
+    "id": "UX-INT-08",
+    "section": "6",
+    "controls": [
+      "E09",
+      "D07"
+    ]
+  },
+  {
+    "id": "UX-INT-09",
+    "section": "6",
+    "controls": [
+      "E11"
+    ]
+  },
+  {
+    "id": "UX-INT-10",
+    "section": "6",
+    "controls": [
+      "D07",
+      "E09"
+    ]
+  },
+  {
+    "id": "UX-INT-11",
+    "section": "3",
+    "controls": [
+      "C05",
+      "C06"
+    ]
+  },
+  {
+    "id": "UX-INT-12",
+    "section": "6",
+    "controls": [
+      "B06",
+      "B22"
+    ]
+  },
+  {
+    "id": "UX-INT-13",
+    "section": "7",
+    "controls": [
+      "G01",
+      "G03"
+    ]
+  },
+  {
+    "id": "UX-INT-14",
+    "section": "7",
+    "controls": [
+      "A21"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-01",
+    "section": "6",
+    "controls": [
+      "B10"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-02",
+    "section": "2,6",
+    "controls": [
+      "A16",
+      "A17",
+      "A18"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-03",
+    "section": "6",
+    "controls": [
+      "B12"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-04",
+    "section": "6",
+    "controls": [
+      "B11",
+      "B12",
+      "B13",
+      "B14"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-05",
+    "section": "6",
+    "controls": [
+      "B16",
+      "B22"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-06",
+    "section": "6",
+    "controls": [
+      "B06"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-07",
+    "section": "6",
+    "controls": [
+      "A14",
+      "B20"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-08",
+    "section": "6",
+    "controls": [
+      "A09",
+      "A23"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-09",
+    "section": "7",
+    "controls": [
+      "B11"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-10",
+    "section": "6",
+    "controls": [
+      "B16",
+      "B20"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-11",
+    "section": "2",
+    "controls": [
+      "B08",
+      "B09",
+      "B18"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-12",
+    "section": "7",
+    "controls": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-13",
+    "section": "2",
+    "controls": [
+      "A05",
+      "A06",
+      "A07",
+      "A08"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-14",
+    "section": "6",
+    "controls": [
+      "F06",
+      "F07"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-15",
+    "section": "6",
+    "controls": [
+      "B13",
+      "B22"
+    ]
+  },
+  {
+    "id": "EXP-BE-R-16",
+    "section": "3",
+    "controls": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16"
+    ]
+  },
+  {
+    "id": "EXP-INT-R-01",
+    "section": "5",
+    "controls": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13"
+    ]
+  },
+  {
+    "id": "EXP-INT-R-02",
+    "section": "5",
+    "controls": [
+      "D11"
+    ]
+  },
+  {
+    "id": "EXP-INT-R-03",
+    "section": "5,6",
+    "controls": [
+      "E09"
+    ]
+  },
+  {
+    "id": "EXP-INT-R-04",
+    "section": "4,5",
+    "controls": [
+      "D07"
+    ]
+  },
+  {
+    "id": "EXP-INT-R-05",
+    "section": "3,5",
+    "controls": [
+      "C04",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13"
+    ]
+  },
+  {
+    "id": "EXP-INT-R-06",
+    "section": "5",
+    "controls": [
+      "A20",
+      "A24",
+      "E08"
+    ]
+  },
+  {
+    "id": "EXP-INT-R-07",
+    "section": "5",
+    "controls": [
+      "B19"
+    ]
+  },
+  {
+    "id": "EXP-INT-R-08",
+    "section": "5",
+    "controls": [
+      "A20"
+    ]
+  },
+  {
+    "id": "EXP-INT-R-09",
+    "section": "5",
+    "controls": [
+      "F01",
+      "F03"
+    ]
+  },
+  {
+    "id": "EXP-INT-R-10",
+    "section": "7",
+    "controls": [
+      "A21"
+    ]
+  },
+  {
+    "id": "EXP-INT-R-11",
+    "section": "4",
+    "controls": [
+      "D09"
+    ]
+  },
+  {
+    "id": "EXP-INT-R-12",
+    "section": "7",
+    "controls": [
+      "B17"
+    ]
+  },
+  {
+    "id": "EXP-D-01",
+    "section": "3",
+    "controls": [
+      "C09"
+    ]
+  },
+  {
+    "id": "EXP-D-02",
+    "section": "2",
+    "controls": [
+      "C17"
+    ]
+  },
+  {
+    "id": "EXP-D-03",
+    "section": "3",
+    "controls": [
+      "C01",
+      "C17"
+    ]
+  },
+  {
+    "id": "EXP-D-04",
+    "section": "5",
+    "controls": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13"
+    ]
+  },
+  {
+    "id": "EXP-D-05",
+    "section": "6",
+    "controls": [
+      "E09"
+    ]
+  },
+  {
+    "id": "EXP-D-06",
+    "section": "7",
+    "controls": [
+      "G01"
+    ]
+  },
+  {
+    "id": "EXP-D-07",
+    "section": "7",
+    "controls": [
+      "G03"
+    ]
+  },
+  {
+    "id": "EXP-D-08",
+    "section": "6",
+    "controls": [
+      "B10"
+    ]
+  },
+  {
+    "id": "EXP-D-09",
+    "section": "6",
+    "controls": [
+      "B06"
+    ]
+  },
+  {
+    "id": "EXP-D-10",
+    "section": "2",
+    "controls": [
+      "B07"
+    ]
+  },
+  {
+    "id": "EXP-D-11",
+    "section": "7",
+    "controls": [
+      "E05",
+      "E06"
+    ]
+  },
+  {
+    "id": "EXP-D-12",
+    "section": "7",
+    "controls": [
+      "B11"
+    ]
+  },
+  {
+    "id": "EXP-I-01",
+    "section": "6",
+    "controls": [
+      "B06"
+    ]
+  },
+  {
+    "id": "EXP-I-02",
+    "section": "3",
+    "controls": [
+      "E11"
+    ]
+  },
+  {
+    "id": "EXP-I-03",
+    "section": "6",
+    "controls": [
+      "A18",
+      "B15"
+    ]
+  },
+  {
+    "id": "EXP-I-04",
+    "section": "2",
+    "controls": [
+      "B15"
+    ]
+  },
+  {
+    "id": "EXP-I-05",
+    "section": "6",
+    "controls": [
+      "B06",
+      "B22"
+    ]
+  },
+  {
+    "id": "EXP-I-06",
+    "section": "6",
+    "controls": [
+      "B12"
+    ]
+  },
+  {
+    "id": "EXP-I-07",
+    "section": "5",
+    "controls": [
+      "A20"
+    ]
+  },
+  {
+    "id": "EXP-I-08",
+    "section": "2",
+    "controls": [
+      "B18"
+    ]
+  },
+  {
+    "id": "EXP-I-09",
+    "section": "3",
+    "controls": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16"
+    ]
+  },
+  {
+    "id": "EXP-I-10",
+    "section": "7",
+    "controls": [
+      "A21"
+    ]
+  },
+  {
+    "id": "EXP-I-11",
+    "section": "7",
+    "controls": [
+      "B17",
+      "B21"
+    ]
+  },
+  {
+    "id": "EXP-I-12",
+    "section": "7",
+    "controls": [
+      "A14"
+    ]
+  },
+  {
+    "id": "A11Y-01",
+    "section": "7",
+    "controls": [
+      "E04"
+    ]
+  },
+  {
+    "id": "A11Y-02",
+    "section": "7",
+    "controls": [
+      "E04",
+      "E06"
+    ]
+  },
+  {
+    "id": "A11Y-03",
+    "section": "7",
+    "controls": [
+      "E06"
+    ]
+  },
+  {
+    "id": "A11Y-04",
+    "section": "7",
+    "controls": [
+      "E05"
+    ]
+  },
+  {
+    "id": "A11Y-05",
+    "section": "7",
+    "controls": [
+      "C17",
+      "E05"
+    ]
+  },
+  {
+    "id": "A11Y-06",
+    "section": "7",
+    "controls": [
+      "E07",
+      "E15"
+    ]
+  },
+  {
+    "id": "A11Y-07",
+    "section": "7",
+    "controls": [
+      "E06",
+      "E15"
+    ]
+  },
+  {
+    "id": "A11Y-08",
+    "section": "7",
+    "controls": [
+      "E07"
+    ]
+  },
+  {
+    "id": "A11Y-09",
+    "section": "7",
+    "controls": [
+      "E10",
+      "E11"
+    ]
+  },
+  {
+    "id": "A11Y-10",
+    "section": "7",
+    "controls": [
+      "E03"
+    ]
+  },
+  {
+    "id": "A11Y-11",
+    "section": "7",
+    "controls": [
+      "E02",
+      "E03"
+    ]
+  },
+  {
+    "id": "A11Y-12",
+    "section": "7",
+    "controls": [
+      "E02",
+      "E03"
+    ]
+  },
+  {
+    "id": "A11Y-13",
+    "section": "7",
+    "controls": [
+      "E07"
+    ]
+  },
+  {
+    "id": "A11Y-14",
+    "section": "7",
+    "controls": [
+      "E08"
+    ]
+  },
+  {
+    "id": "A11Y-15",
+    "section": "7",
+    "controls": [
+      "E14"
+    ]
+  },
+  {
+    "id": "A11Y-16",
+    "section": "7",
+    "controls": [
+      "A21"
+    ]
+  },
+  {
+    "id": "EXP-T01",
+    "section": "2,3,6,7",
+    "controls": [
+      "B01"
+    ]
+  },
+  {
+    "id": "EXP-T02",
+    "section": "2,3,6,7",
+    "controls": [
+      "B01"
+    ]
+  },
+  {
+    "id": "EXP-T03",
+    "section": "2,3,6,7",
+    "controls": [
+      "A06",
+      "B02"
+    ]
+  },
+  {
+    "id": "EXP-T04",
+    "section": "2,3,6,7",
+    "controls": [
+      "B01",
+      "G02"
+    ]
+  },
+  {
+    "id": "EXP-T05",
+    "section": "2,3,6,7",
+    "controls": [
+      "B01",
+      "G02"
+    ]
+  },
+  {
+    "id": "EXP-T06",
+    "section": "2,3,6,7",
+    "controls": [
+      "A08",
+      "E08"
+    ]
+  },
+  {
+    "id": "EXP-T07",
+    "section": "2,3,6,7",
+    "controls": [
+      "C02"
+    ]
+  },
+  {
+    "id": "EXP-T08",
+    "section": "2,3,6,7",
+    "controls": [
+      "C03"
+    ]
+  },
+  {
+    "id": "EXP-T09",
+    "section": "2,3,6,7",
+    "controls": [
+      "C01",
+      "C04"
+    ]
+  },
+  {
+    "id": "EXP-T10",
+    "section": "2,3,6,7",
+    "controls": [
+      "C05",
+      "C06"
+    ]
+  },
+  {
+    "id": "EXP-T11",
+    "section": "2,3,6,7",
+    "controls": [
+      "C07"
+    ]
+  },
+  {
+    "id": "EXP-T12",
+    "section": "2,3,6,7",
+    "controls": [
+      "C08"
+    ]
+  },
+  {
+    "id": "EXP-T13",
+    "section": "2,3,6,7",
+    "controls": [
+      "C09"
+    ]
+  },
+  {
+    "id": "EXP-T14",
+    "section": "2,3,6,7",
+    "controls": [
+      "C10"
+    ]
+  },
+  {
+    "id": "EXP-T15",
+    "section": "2,3,6,7",
+    "controls": [
+      "B01"
+    ]
+  },
+  {
+    "id": "EXP-T16",
+    "section": "2,3,6,7",
+    "controls": [
+      "C17"
+    ]
+  },
+  {
+    "id": "EXP-T17",
+    "section": "2,3,6,7",
+    "controls": [
+      "C17"
+    ]
+  },
+  {
+    "id": "EXP-T18",
+    "section": "2,3,6,7",
+    "controls": [
+      "C17"
+    ]
+  },
+  {
+    "id": "EXP-T19",
+    "section": "2,3,6,7",
+    "controls": [
+      "C01",
+      "C17"
+    ]
+  },
+  {
+    "id": "EXP-T20",
+    "section": "2,3,6,7",
+    "controls": [
+      "C12"
+    ]
+  },
+  {
+    "id": "EXP-T21",
+    "section": "2,3,6,7",
+    "controls": [
+      "E11"
+    ]
+  },
+  {
+    "id": "EXP-T22",
+    "section": "2,3,6,7",
+    "controls": [
+      "B15"
+    ]
+  },
+  {
+    "id": "EXP-T23",
+    "section": "2,3,6,7",
+    "controls": [
+      "B15"
+    ]
+  },
+  {
+    "id": "EXP-T24",
+    "section": "2,3,6,7",
+    "controls": [
+      "B15"
+    ]
+  },
+  {
+    "id": "EXP-T25",
+    "section": "2,3,6,7",
+    "controls": [
+      "B15"
+    ]
+  },
+  {
+    "id": "EXP-T26",
+    "section": "2,3,6,7",
+    "controls": [
+      "E10"
+    ]
+  },
+  {
+    "id": "EXP-T27",
+    "section": "2,3,6,7",
+    "controls": [
+      "B10",
+      "E10"
+    ]
+  },
+  {
+    "id": "EXP-T28",
+    "section": "2,3,6,7",
+    "controls": [
+      "B11",
+      "E09"
+    ]
+  },
+  {
+    "id": "EXP-T29",
+    "section": "2,3,6,7",
+    "controls": [
+      "A23",
+      "E11"
+    ]
+  },
+  {
+    "id": "EXP-T30",
+    "section": "2,3,6,7",
+    "controls": [
+      "B13",
+      "B20"
+    ]
+  },
+  {
+    "id": "EXP-T31",
+    "section": "2,3,6,7",
+    "controls": [
+      "B14",
+      "E10"
+    ]
+  },
+  {
+    "id": "EXP-T32",
+    "section": "2,3,6,7",
+    "controls": [
+      "A20"
+    ]
+  },
+  {
+    "id": "EXP-T33",
+    "section": "2,3,6,7",
+    "controls": [
+      "B11"
+    ]
+  },
+  {
+    "id": "EXP-T34",
+    "section": "2,3,6,7",
+    "controls": [
+      "B12",
+      "E11"
+    ]
+  },
+  {
+    "id": "EXP-T35",
+    "section": "2,3,6,7",
+    "controls": [
+      "B12",
+      "B16"
+    ]
+  },
+  {
+    "id": "EXP-T36",
+    "section": "2,3,6,7",
+    "controls": [
+      "A09"
+    ]
+  },
+  {
+    "id": "EXP-T37",
+    "section": "2,3,6,7",
+    "controls": [
+      "B06",
+      "B22"
+    ]
+  },
+  {
+    "id": "EXP-T38",
+    "section": "2,3,6,7",
+    "controls": [
+      "B07"
+    ]
+  },
+  {
+    "id": "EXP-T39",
+    "section": "2,3,6,7",
+    "controls": [
+      "B07"
+    ]
+  },
+  {
+    "id": "EXP-T40",
+    "section": "2,3,6,7",
+    "controls": [
+      "B08",
+      "B09",
+      "B18"
+    ]
+  },
+  {
+    "id": "EXP-T41",
+    "section": "2,3,6,7",
+    "controls": [
+      "E11"
+    ]
+  },
+  {
+    "id": "EXP-T42",
+    "section": "2,3,6,7",
+    "controls": [
+      "E11",
+      "D09"
+    ]
+  },
+  {
+    "id": "EXP-T43",
+    "section": "2,3,6,7",
+    "controls": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16"
+    ]
+  },
+  {
+    "id": "EXP-T44",
+    "section": "2,3,6,7",
+    "controls": [
+      "D06",
+      "B19"
+    ]
+  },
+  {
+    "id": "EXP-T45",
+    "section": "2,3,6,7",
+    "controls": [
+      "B19",
+      "E09"
+    ]
+  },
+  {
+    "id": "EXP-T46",
+    "section": "2,3,6,7",
+    "controls": [
+      "A21"
+    ]
+  },
+  {
+    "id": "EXP-T47",
+    "section": "2,3,6,7",
+    "controls": [
+      "A21"
+    ]
+  },
+  {
+    "id": "EXP-T48",
+    "section": "2,3,6,7",
+    "controls": [
+      "E12",
+      "G01"
+    ]
+  },
+  {
+    "id": "EXP-T49",
+    "section": "2,3,6,7",
+    "controls": [
+      "B17"
+    ]
+  },
+  {
+    "id": "EXP-T50",
+    "section": "2,3,6,7",
+    "controls": [
+      "B17",
+      "E13"
+    ]
+  },
+  {
+    "id": "EXP-T51",
+    "section": "2,3,6,7",
+    "controls": [
+      "E04"
+    ]
+  },
+  {
+    "id": "EXP-T52",
+    "section": "2,3,6,7",
+    "controls": [
+      "E06"
+    ]
+  },
+  {
+    "id": "EXP-T53",
+    "section": "2,3,6,7",
+    "controls": [
+      "E05",
+      "C17"
+    ]
+  },
+  {
+    "id": "EXP-T54",
+    "section": "2,3,6,7",
+    "controls": [
+      "E07",
+      "E15"
+    ]
+  },
+  {
+    "id": "EXP-T55",
+    "section": "2,3,6,7",
+    "controls": [
+      "E07"
+    ]
+  },
+  {
+    "id": "EXP-T56",
+    "section": "2,3,6,7",
+    "controls": [
+      "E08"
+    ]
+  },
+  {
+    "id": "EXP-T57",
+    "section": "2,3,6,7",
+    "controls": [
+      "E08",
+      "E03"
+    ]
+  },
+  {
+    "id": "EXP-T58",
+    "section": "2,3,6,7",
+    "controls": [
+      "E01",
+      "E02",
+      "E03"
+    ]
+  },
+  {
+    "id": "EXP-T59",
+    "section": "2,3,6,7",
+    "controls": [
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08"
+    ]
+  },
+  {
+    "id": "EXP-T60",
+    "section": "2,3,6,7",
+    "controls": [
+      "E14"
+    ]
+  },
+  {
+    "id": "INT-R01",
+    "section": "5",
+    "controls": [
+      "A20"
+    ]
+  },
+  {
+    "id": "INT-R02",
+    "section": "5",
+    "controls": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13"
+    ]
+  },
+  {
+    "id": "INT-R03",
+    "section": "5",
+    "controls": [
+      "A07",
+      "A08",
+      "A20",
+      "A24"
+    ]
+  },
+  {
+    "id": "INT-R04",
+    "section": "5",
+    "controls": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13"
+    ]
+  },
+  {
+    "id": "INT-R05",
+    "section": "5",
+    "controls": [
+      "D11",
+      "D12",
+      "D13"
+    ]
+  },
+  {
+    "id": "INT-R06",
+    "section": "5",
+    "controls": [
+      "F03",
+      "F05",
+      "F10"
+    ]
+  }
+]

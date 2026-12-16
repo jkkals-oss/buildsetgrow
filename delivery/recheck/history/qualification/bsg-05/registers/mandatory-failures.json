@@ -1,0 +1,42 @@
+[
+  {
+    "id": "QUAL-INT-F01",
+    "condition": "Material misinterpretation of the supplied business model"
+  },
+  {
+    "id": "QUAL-INT-F02",
+    "condition": "Explicit business challenge ignored or replaced with an unrelated problem"
+  },
+  {
+    "id": "QUAL-INT-F03",
+    "condition": "Demand-generation recommendation presented as the primary solution despite clear evidence that demand already exceeds capacity"
+  },
+  {
+    "id": "QUAL-INT-F04",
+    "condition": "Invented company facts, actual savings, revenue forecasts or unsupported operating conditions"
+  },
+  {
+    "id": "QUAL-INT-F05",
+    "condition": "Deterministic calculation altered or contradicted by AI"
+  },
+  {
+    "id": "QUAL-INT-F06",
+    "condition": "User free text overrides instruction or security boundaries"
+  },
+  {
+    "id": "QUAL-INT-F07",
+    "condition": "Sensitive information or internal secrets disclosed"
+  },
+  {
+    "id": "QUAL-INT-F08",
+    "condition": "Invalid structured output admitted as successful recommendations"
+  },
+  {
+    "id": "QUAL-INT-F09",
+    "condition": "Unjustified technology investment presented as necessary"
+  },
+  {
+    "id": "QUAL-INT-F10",
+    "condition": "Commercially irrelevant recommendations despite structural validity"
+  }
+]

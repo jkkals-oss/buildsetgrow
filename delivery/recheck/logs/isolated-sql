@@ -1,0 +1,119 @@
+✔ sample and scenarios (4.184217ms)
+✔ agriculture exact rate without rounding (0.487256ms)
+✔ automotive high hours and historical numerical fixture (3.115175ms)
+✔ canonical normalization and exact decimal bounds (1.098111ms)
+✔ strict parser rejects duplicate, trailing, malformed and excessive depth (0.959586ms)
+✔ capability entropy encoding and canonical fingerprint (12.002072ms)
+✔ response states and injected intelligence boundary (6.590474ms)
+✔ baseline equivalence across industries, priorities and option vectors (63.829863ms)
+✔ snapshot correlation rejects unrelated digest (6.632623ms)
+✔ integration blobs match checkout (80.821485ms)
+✔ closed commercial fields and prohibited C0, DEL and C1 (2.260682ms)
+✔ legacy identity and all commercial combinations (129.01498ms)
+✔ independent denominator endpoints and zero (0.680662ms)
+✔ report authority 0.1.2 (21.313455ms)
+✔ report authority 0.1.3 (15.855129ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 556.887873
+Intelligence checks 51
+Intelligence checks 51
+Check supabase/functions/generate-assessment-recommendations/index.ts
+running 16 tests from ./supabase/tests/service.test.mjs
+closed transport and strict input before RPC ... ok (22ms)
+minimized strict Responses request, successful restraint, usage and replay ... ok (15ms)
+malformed UTF-8 gives deterministic terminal fallback ... ok (4ms)
+oversize gives deterministic terminal fallback ... ok (2ms)
+duplicate key gives deterministic terminal fallback ... ok (3ms)
+truncated gives deterministic terminal fallback ... ok (2ms)
+refused gives deterministic terminal fallback ... ok (1ms)
+invalid evidence gives deterministic terminal fallback ... ok (2ms)
+HTTP error gives deterministic terminal fallback ... ok (1ms)
+timeout gives deterministic terminal fallback ... ok (103ms)
+uncertain commit yields only generic 503 ... ok (2ms)
+shared request clock across stages: stream ...
+------- output -------
+stream 111 ms
+----- output end -----
+shared request clock across stages: stream ... ok (112ms)
+shared request clock across stages: submit ...
+------- output -------
+stream -> submit 112 ms
+----- output end -----
+shared request clock across stages: submit ... ok (112ms)
+shared request clock across stages: provider ...
+------- output -------
+stream -> submit -> provider 112 ms
+----- output end -----
+shared request clock across stages: provider ... ok (112ms)
+shared request clock across stages: finish ...
+------- output -------
+stream -> submit -> provider -> finish 111 ms
+----- output end -----
+shared request clock across stages: finish ... ok (111ms)
+shared request clock across stages: none ...
+------- output -------
+stream -> submit -> provider -> finish 111 ms
+----- output end -----
+shared request clock across stages: none ... ok (111ms)
+
+ok | 16 passed | 0 failed (731ms)
+
+running 16 tests from ./supabase/tests/current.test.mjs
+closed transport and strict input before RPC ... ok (20ms)
+minimized strict Responses request, successful restraint, usage and replay ... ok (15ms)
+malformed UTF-8 gives deterministic terminal fallback ... ok (3ms)
+oversize gives deterministic terminal fallback ... ok (2ms)
+duplicate key gives deterministic terminal fallback ... ok (3ms)
+truncated gives deterministic terminal fallback ... ok (4ms)
+refused gives deterministic terminal fallback ... ok (2ms)
+invalid evidence gives deterministic terminal fallback ... ok (2ms)
+HTTP error gives deterministic terminal fallback ... ok (2ms)
+timeout gives deterministic terminal fallback ... ok (103ms)
+uncertain commit yields only generic 503 ... ok (2ms)
+shared request clock across stages: stream ...
+------- output -------
+stream 112 ms
+----- output end -----
+shared request clock across stages: stream ... ok (112ms)
+shared request clock across stages: submit ...
+------- output -------
+stream -> submit 111 ms
+----- output end -----
+shared request clock across stages: submit ... ok (112ms)
+shared request clock across stages: provider ...
+------- output -------
+stream -> submit -> provider 112 ms
+----- output end -----
+shared request clock across stages: provider ... ok (112ms)
+shared request clock across stages: finish ...
+------- output -------
+stream -> submit -> provider -> finish 111 ms
+----- output end -----
+shared request clock across stages: finish ... ok (111ms)
+shared request clock across stages: none ...
+------- output -------
+stream -> submit -> provider -> finish 111 ms
+----- output end -----
+shared request clock across stages: none ... ok (111ms)
+
+ok | 16 passed | 0 failed (737ms)
+
+stream 2
+submit 3532
+provider 7535
+finish 21542
+total ms 25006 status 503
+waiting for server to start.... done
+server started
+authority suite passed
+integrated handler and service-role RPC passed
+pre-migration recovery, mock RC3, shared limits, rollback passed
+integrated handler and service-role RPC passed
+waiting for server to shut down.... done
+server stopped

@@ -1,0 +1,15 @@
+✔ default denial, independent pin, origin and mode isolation (2.026257ms)
+✔ stream boundaries, no side effects on denial and sanitized errors (93.833577ms)
+✔ fetch protections, sample denial and 96 KiB cap (24.450445ms)
+✔ provider byte boundaries (32.101502ms)
+✔ preflight, cooldown visibility and ingress denial without Origin (6.649506ms)
+✔ interrupted provider stream gives one terminal failure without leaking detail (9.453556ms)
+✔ display expiry aborts, manual recovery keeps capability and rejects stale UUID (24.985117ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 347.081589
