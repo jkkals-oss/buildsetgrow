@@ -1,3 +1,8 @@
+import {sha256} from '@noble/hashes/sha2.js';
+import {bytesToHex} from '@noble/hashes/utils.js';
+import {version,normalizeRequest,intelligenceInput} from './rc3.mjs';
+import {validate} from '../../intelligence/v0.1.3/validate.mjs';
+import schema from '../../intelligence/v0.1.3/output.schema.json' with {type:'json'};
 // Pure allowlisted export projection; no I/O, no rendering or transport.
 import {materialityProjection,revenueBands,trajectoryOptions,commercialState,validateResponse} from './rc3.mjs';
 import {calculate} from './deterministic.mjs';
@@ -12,7 +17,16 @@ export function reportProjection({prepared,response=null,fictional=false,unavail
  const r=calculate(a);
  if(canonicalJSON(r)!==canonicalJSON(prepared.results))throw new ContractError('INVALID_RESPONSE');
  if(fictional&&response!==null)throw new ContractError('INVALID_RESPONSE');
- if(response!==null)validateResponse(response,prepared,validator);
+ if(prepared.request.contractVersion!==version)throw new ContractError('INVALID_REQUEST');
+ if(response!==null){
+  const {intent,idempotencyKey,...immutable}=normalizeRequest(prepared.request);
+  const snapshot=canonicalJSON({...immutable,questionnaireVersion:'1',results:r});
+  const expected=bytesToHex(sha256(new TextEncoder().encode(snapshot)));
+  if(expected!==prepared.snapshotDigest)throw new ContractError('INVALID_RESPONSE');
+  const evidence=intelligenceInput(prepared).evidence;
+  validateResponse(response,prepared,value=>validate(value,schema,evidence).length===0 &&
+    (validator===undefined || validator(structuredClone(value))===true));
+ }
  const ai=!fictional&&response?.generationStatus==='complete'?response.intelligence:null;
  const state=fictional?'sample':ai?'personalized':unavailable||response?.generationStatus==='failed'?'unavailable':'diagnostic';
  const commercial={annualRevenueState:commercialState(a.annualRevenueUsdBand),annualRevenueLabel:revenueBands.find(x=>x[0]===a.annualRevenueUsdBand)?.[1]??null,revenueTrajectoryState:commercialState(a.revenueTrajectory12m),revenueTrajectoryLabel:trajectoryOptions.find(x=>x[0]===a.revenueTrajectory12m)?.[1]??null,materiality:materialityProjection({request:{answers:a},results:r})};
