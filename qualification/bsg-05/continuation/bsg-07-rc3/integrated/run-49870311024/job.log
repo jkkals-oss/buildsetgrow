@@ -1,0 +1,918 @@
+﻿2026-12-16T18:19:32.5885680Z Current runner version: '2.338.2'
+2026-12-16T18:19:32.5912183Z ##[group]Runner Image Provisioner
+2026-12-16T18:19:32.5913446Z Hosted Compute Agent
+2026-12-16T18:19:32.5914171Z Version: 20261111.635
+2026-12-16T18:19:32.5914856Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T18:19:32.5915613Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T18:19:32.5916565Z Worker ID: {2835fdb6-dda5-4a7c-b46a-4199ed1ec819}
+2026-12-16T18:19:32.5917442Z Region: westus2
+2026-12-16T18:19:32.5917991Z Cloud: Azure
+2026-12-16T18:19:32.5918534Z ##[endgroup]
+2026-12-16T18:19:32.5919989Z ##[group]Operating System
+2026-12-16T18:19:32.5920602Z Ubuntu
+2026-12-16T18:19:32.5921197Z 24.04.5
+2026-12-16T18:19:32.5921702Z LTS
+2026-12-16T18:19:32.5922208Z ##[endgroup]
+2026-12-16T18:19:32.5922760Z ##[group]Runner Image
+2026-12-16T18:19:32.5923358Z Image: ubuntu-24.04
+2026-12-16T18:19:32.5923966Z Version: 20261129.29.1
+2026-12-16T18:19:32.5925293Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-16T18:19:32.5927085Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-16T18:19:32.5928097Z ##[endgroup]
+2026-12-16T18:19:32.5929345Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T18:19:32.5931706Z Contents: read
+2026-12-16T18:19:32.5932311Z Metadata: read
+2026-12-16T18:19:32.5932855Z ##[endgroup]
+2026-12-16T18:19:32.5934936Z Secret source: Actions
+2026-12-16T18:19:32.5935948Z Cache mode: write
+2026-12-16T18:19:32.5937118Z Prepare workflow directory
+2026-12-16T18:19:32.6342520Z Prepare all required actions
+2026-12-16T18:19:32.6415324Z Getting action download info
+2026-12-16T18:19:33.1125631Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-16T18:19:33.2472403Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-16T18:19:33.4771150Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-16T18:19:33.7560250Z Complete job name: qualify
+2026-12-16T18:19:33.8454850Z ##[group]Run actions/checkout@v4
+2026-12-16T18:19:33.8455884Z with:
+2026-12-16T18:19:33.8456580Z   fetch-depth: 0
+2026-12-16T18:19:33.8457247Z   persist-credentials: false
+2026-12-16T18:19:33.8457909Z   repository: jkkals-oss/buildsetgrow
+2026-12-16T18:19:33.8462819Z   token: ***
+2026-12-16T18:19:33.8463382Z   ssh-strict: true
+2026-12-16T18:19:33.8463919Z   ssh-user: git
+2026-12-16T18:19:33.8464432Z   clean: true
+2026-12-16T18:19:33.8465010Z   sparse-checkout-cone-mode: true
+2026-12-16T18:19:33.8465663Z   fetch-tags: false
+2026-12-16T18:19:33.8466247Z   show-progress: true
+2026-12-16T18:19:33.8467009Z   lfs: false
+2026-12-16T18:19:33.8467588Z   submodules: false
+2026-12-16T18:19:33.8468174Z   set-safe-directory: true
+2026-12-16T18:19:33.8468824Z   allow-unsafe-pr-checkout: false
+2026-12-16T18:19:33.8469675Z env:
+2026-12-16T18:19:33.8470155Z   OPENAI_API_KEY: 
+2026-12-16T18:19:33.8471015Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T18:19:33.8471739Z ##[endgroup]
+2026-12-16T18:19:34.1142402Z Syncing repository: jkkals-oss/buildsetgrow
+2026-12-16T18:19:34.1144908Z ##[group]Getting Git version info
+2026-12-16T18:19:34.1146053Z Working directory is '/home/runner/work/buildsetgrow/buildsetgrow'
+2026-12-16T18:19:34.1147867Z [command]/usr/bin/git version
+2026-12-16T18:19:34.1215586Z git version 2.56.1
+2026-12-16T18:19:34.1236015Z ##[endgroup]
+2026-12-16T18:19:34.1253164Z Temporarily overriding HOME='/home/runner/work/_temp/855d0fe5-b91e-4275-8929-b91b34db9420' before making global git config changes
+2026-12-16T18:19:34.1256113Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T18:19:34.1259155Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/buildsetgrow/buildsetgrow
+2026-12-16T18:19:34.1313665Z Deleting the contents of '/home/runner/work/buildsetgrow/buildsetgrow'
+2026-12-16T18:19:34.1316993Z ##[group]Initializing the repository
+2026-12-16T18:19:34.1320505Z [command]/usr/bin/git init /home/runner/work/buildsetgrow/buildsetgrow
+2026-12-16T18:19:34.1425591Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T18:19:34.1427656Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T18:19:34.1429779Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T18:19:34.1431132Z hint: call:
+2026-12-16T18:19:34.1431862Z hint:
+2026-12-16T18:19:34.1432853Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T18:19:34.1433915Z hint:
+2026-12-16T18:19:34.1435110Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T18:19:34.1436941Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T18:19:34.1438374Z hint:
+2026-12-16T18:19:34.1439153Z hint: 	git branch -m <name>
+2026-12-16T18:19:34.1440056Z hint:
+2026-12-16T18:19:34.1441225Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T18:19:34.1443293Z Initialized empty Git repository in /home/runner/work/buildsetgrow/buildsetgrow/.git/
+2026-12-16T18:19:34.1446988Z [command]/usr/bin/git remote add origin https://github.com/jkkals-oss/buildsetgrow
+2026-12-16T18:19:34.1507506Z ##[endgroup]
+2026-12-16T18:19:34.1508848Z ##[group]Disabling automatic garbage collection
+2026-12-16T18:19:34.1510669Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T18:19:34.1560138Z ##[endgroup]
+2026-12-16T18:19:34.1561220Z ##[group]Setting up auth
+2026-12-16T18:19:34.1567175Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T18:19:34.1610993Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T18:19:34.2004518Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T18:19:34.2064208Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T18:19:34.2286600Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T18:19:34.2322973Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T18:19:34.2519401Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T18:19:34.2565823Z ##[endgroup]
+2026-12-16T18:19:34.2567556Z ##[group]Fetching the repository
+2026-12-16T18:19:34.2580905Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-16T18:19:35.9271677Z From https://github.com/jkkals-oss/buildsetgrow
+2026-12-16T18:19:35.9276877Z  * [new branch]      agent-the-existing-contact-form-e4b2 -> origin/agent-the-existing-contact-form-e4b2
+2026-12-16T18:19:35.9282160Z  * [new branch]      assessment-buildsetgrow-solutions -> origin/assessment-buildsetgrow-solutions
+2026-12-16T18:19:35.9287953Z  * [new branch]      assessment-context-and-recommendations -> origin/assessment-context-and-recommendations
+2026-12-16T18:19:35.9293295Z  * [new branch]      assessment-growth-opportunities -> origin/assessment-growth-opportunities
+2026-12-16T18:19:35.9298096Z  * [new branch]      assessment-homepage-alignment -> origin/assessment-homepage-alignment
+2026-12-16T18:19:35.9301888Z  * [new branch]      assessment-industry-refinements -> origin/assessment-industry-refinements
+2026-12-16T18:19:35.9305453Z  * [new branch]      bsg-03/intelligence-contract-v0.1.1 -> origin/bsg-03/intelligence-contract-v0.1.1
+2026-12-16T18:19:35.9309595Z  * [new branch]      bsg-03/intelligence-v0.1.2 -> origin/bsg-03/intelligence-v0.1.2
+2026-12-16T18:19:35.9312485Z  * [new branch]      bsg-03/iq-06-package-transfer -> origin/bsg-03/iq-06-package-transfer
+2026-12-16T18:19:35.9315919Z  * [new branch]      bsg-06/rc2-production-transport -> origin/bsg-06/rc2-production-transport
+2026-12-16T18:19:35.9319474Z  * [new branch]      business-needs-positioning -> origin/business-needs-positioning
+2026-12-16T18:19:35.9322807Z  * [new branch]      engineering/bsg-02-contract -> origin/engineering/bsg-02-contract
+2026-12-16T18:19:35.9326689Z  * [new branch]      engineering/bsg-02-implementation -> origin/engineering/bsg-02-implementation
+2026-12-16T18:19:35.9330403Z  * [new branch]      engineering/bsg-04-experience -> origin/engineering/bsg-04-experience
+2026-12-16T18:19:35.9334470Z  * [new branch]      engineering/bsg-06-integrated-release -> origin/engineering/bsg-06-integrated-release
+2026-12-16T18:19:35.9338199Z  * [new branch]      engineering/bsg-07-experience -> origin/engineering/bsg-07-experience
+2026-12-16T18:19:35.9341094Z  * [new branch]      engineering/bsg-07-rc3 -> origin/engineering/bsg-07-rc3
+2026-12-16T18:19:35.9344402Z  * [new branch]      engineering/bsg-07-rc3-authority -> origin/engineering/bsg-07-rc3-authority
+2026-12-16T18:19:35.9347713Z  * [new branch]      engineering/bsg-07-rc3-evidence -> origin/engineering/bsg-07-rc3-evidence
+2026-12-16T18:19:35.9351547Z  * [new branch]      engineering/rc2.1-ingress-error -> origin/engineering/rc2.1-ingress-error
+2026-12-16T18:19:35.9354320Z  * [new branch]      engineering/rc3-delivery -> origin/engineering/rc3-delivery
+2026-12-16T18:19:35.9357248Z  * [new branch]      engineering/rc3-iq06-native -> origin/engineering/rc3-iq06-native
+2026-12-16T18:19:35.9360094Z  * [new branch]      engineering/rc3-report-boundary -> origin/engineering/rc3-report-boundary
+2026-12-16T18:19:35.9363235Z  * [new branch]      engineering/rc3-supplement -> origin/engineering/rc3-supplement
+2026-12-16T18:19:35.9367031Z  * [new branch]      fix/assessment-app-route -> origin/fix/assessment-app-route
+2026-12-16T18:19:35.9371100Z  * [new branch]      fix/assessment-cta-spacing -> origin/fix/assessment-cta-spacing
+2026-12-16T18:19:35.9375176Z  * [new branch]      fix/assessment-section-spacing -> origin/fix/assessment-section-spacing
+2026-12-16T18:19:35.9378133Z  * [new branch]      main                   -> origin/main
+2026-12-16T18:19:35.9381502Z  * [new branch]      preparation/bsg-07-commercial-intelligence -> origin/preparation/bsg-07-commercial-intelligence
+2026-12-16T18:19:35.9385813Z  * [new branch]      preparation/bsg-07-commercial-revision -> origin/preparation/bsg-07-commercial-revision
+2026-12-16T18:19:35.9389162Z  * [new branch]      preparation/iq-06-activation -> origin/preparation/iq-06-activation
+2026-12-16T18:19:35.9392731Z  * [new branch]      preparation/iq-06-hosted -> origin/preparation/iq-06-hosted
+2026-12-16T18:19:35.9395627Z  * [new branch]      preparation/iq-07-managed-runtime -> origin/preparation/iq-07-managed-runtime
+2026-12-16T18:19:35.9399032Z  * [new branch]      preparation/iq-07b-bolt-pg17 -> origin/preparation/iq-07b-bolt-pg17
+2026-12-16T18:19:35.9402393Z  * [new branch]      preparation/iq-07b-rc2 -> origin/preparation/iq-07b-rc2
+2026-12-16T18:19:35.9405284Z  * [new branch]      prototype/business-growth-assessment -> origin/prototype/business-growth-assessment
+2026-12-16T18:19:35.9408386Z  * [new branch]      qualification/bsg-05-v012 -> origin/qualification/bsg-05-v012
+2026-12-16T18:19:35.9411378Z  * [new branch]      refactor/consolidate-growth-audience -> origin/refactor/consolidate-growth-audience
+2026-12-16T18:19:35.9414331Z  * [new tag]         bolt/default-social-meta-tags -> bolt/default-social-meta-tags
+2026-12-16T18:19:35.9419172Z [command]/usr/bin/git branch --list --remote origin/qualification/bsg-05-v012
+2026-12-16T18:19:35.9421363Z   origin/qualification/bsg-05-v012
+2026-12-16T18:19:35.9424750Z [command]/usr/bin/git rev-parse refs/remotes/origin/qualification/bsg-05-v012
+2026-12-16T18:19:35.9426972Z c77938e20041eb88511fc4e7bd0f3603b07e90ed
+2026-12-16T18:19:35.9431024Z ##[endgroup]
+2026-12-16T18:19:35.9433052Z ##[group]Determining the checkout info
+2026-12-16T18:19:35.9435391Z ##[endgroup]
+2026-12-16T18:19:35.9437026Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T18:19:35.9447040Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T18:19:35.9482656Z ##[group]Checking out the ref
+2026-12-16T18:19:35.9486685Z [command]/usr/bin/git checkout --progress --force -B qualification/bsg-05-v012 refs/remotes/origin/qualification/bsg-05-v012
+2026-12-16T18:19:35.9655863Z Switched to a new branch 'qualification/bsg-05-v012'
+2026-12-16T18:19:35.9661686Z branch 'qualification/bsg-05-v012' set up to track 'origin/qualification/bsg-05-v012'.
+2026-12-16T18:19:35.9667630Z ##[endgroup]
+2026-12-16T18:19:35.9706473Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T18:19:35.9732589Z c77938e20041eb88511fc4e7bd0f3603b07e90ed
+2026-12-16T18:19:35.9742287Z ##[group]Removing auth
+2026-12-16T18:19:35.9746955Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T18:19:35.9777224Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T18:19:35.9978157Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T18:19:36.0008859Z http.https://github.com/.extraheader
+2026-12-16T18:19:36.0014872Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T18:19:36.0053430Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T18:19:36.0246007Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T18:19:36.0277200Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T18:19:36.0471004Z ##[endgroup]
+2026-12-16T18:19:36.0835939Z ##[warning]Unexpected input(s) 'package-manager-cache', valid inputs are ['always-auth', 'node-version', 'node-version-file', 'architecture', 'check-latest', 'registry-url', 'scope', 'token', 'cache', 'cache-dependency-path', 'mirror', 'mirror-token']
+2026-12-16T18:19:36.0865241Z ##[group]Run actions/setup-node@v4
+2026-12-16T18:19:36.0866540Z with:
+2026-12-16T18:19:36.0867466Z   node-version: 24.22.3
+2026-12-16T18:19:36.0868612Z   package-manager-cache: false
+2026-12-16T18:19:36.0869739Z   always-auth: false
+2026-12-16T18:19:36.0871045Z   check-latest: false
+2026-12-16T18:19:36.0879721Z   token: ***
+2026-12-16T18:19:36.0880674Z env:
+2026-12-16T18:19:36.0881708Z   OPENAI_API_KEY: 
+2026-12-16T18:19:36.0882709Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T18:19:36.0883734Z ##[endgroup]
+2026-12-16T18:19:36.2377633Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-16T18:19:36.2382276Z (node:2825) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T18:19:36.2386490Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T18:19:36.2390189Z ##[group]Environment details
+2026-12-16T18:19:36.6365446Z node: v24.22.3
+2026-12-16T18:19:36.6367164Z npm: 11.19.1
+2026-12-16T18:19:36.6368286Z yarn: 1.22.22
+2026-12-16T18:19:36.6370193Z ##[endgroup]
+2026-12-16T18:19:36.6554706Z ##[group]Run set -euo pipefail
+2026-12-16T18:19:36.6556228Z [36;1mset -euo pipefail[0m
+2026-12-16T18:19:36.6558804Z [36;1mgit fetch --no-tags origin 45601d3c28dfdcca5a6df2055ab7853f7d84a346 11fbf982b7e2a4e3e346c299267af3c5d95b30e0[0m
+2026-12-16T18:19:36.6561516Z [36;1mgit worktree add --detach "$RUNNER_TEMP/rc3" 45601d3c28dfdcca5a6df2055ab7853f7d84a346[0m
+2026-12-16T18:19:36.6564092Z [36;1mnode qualification/bsg-05/continuation/bsg-07-rc3/integrated/verify.mjs "$RUNNER_TEMP/rc3"[0m
+2026-12-16T18:19:36.6566027Z [36;1mcd "$RUNNER_TEMP/rc3"[0m
+2026-12-16T18:19:36.6572609Z [36;1mprintf '%s  %s\n' f8643c0a04a25026dc60e64ecf833f90a4dbfba5231633193492961005a1c3d4 closure/SHA256SUMS c321efbd84c655a5643df72633490edd59b899c6bf56c36e7346afcbb992a513 iq06/SOURCES.sha256 015a360b692ceee8db1e70fafec64d04e2eb4d4a00e0f29938c4532a4c3e33e5 qualification/bsg-07/iq06-executable/first-request.json 95cea5e8264f52e4fed3631bb69aef897161d1bc21e16971b80822440052126a closure/IQ06-RC3.zip | sha256sum -c -[0m
+2026-12-16T18:19:36.6579069Z [36;1msha256sum --strict -c closure/SHA256SUMS[0m
+2026-12-16T18:19:36.6580540Z [36;1msha256sum --strict -c iq06/SOURCES.sha256[0m
+2026-12-16T18:19:36.6628174Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T18:19:36.6630179Z env:
+2026-12-16T18:19:36.6631109Z   OPENAI_API_KEY: 
+2026-12-16T18:19:36.6632125Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T18:19:36.6633122Z ##[endgroup]
+2026-12-16T18:19:36.6781280Z From https://github.com/jkkals-oss/buildsetgrow
+2026-12-16T18:19:36.6783358Z  * branch            45601d3c28dfdcca5a6df2055ab7853f7d84a346 -> FETCH_HEAD
+2026-12-16T18:19:36.6785381Z  * branch            11fbf982b7e2a4e3e346c299267af3c5d95b30e0 -> FETCH_HEAD
+2026-12-16T18:19:36.6797026Z Preparing worktree (detached HEAD 45601d3)
+2026-12-16T18:19:36.7289180Z HEAD is now at 45601d3 Correct RC3 error version selection and legacy provenance enforcement; verify stale reports and archived rollback
+2026-12-16T18:19:37.4189052Z {"commit":"45601d3c28dfdcca5a6df2055ab7853f7d84a346","tree":"ec4c3ae27f2ad750db8f4a505ab01601d8f096b3","blobs":286,"trees":54,"ancestors":0}
+2026-12-16T18:19:37.4245302Z closure/SHA256SUMS: OK
+2026-12-16T18:19:37.4245910Z iq06/SOURCES.sha256: OK
+2026-12-16T18:19:37.4246781Z qualification/bsg-07/iq06-executable/first-request.json: OK
+2026-12-16T18:19:37.4259012Z closure/IQ06-RC3.zip: OK
+2026-12-16T18:19:37.4274464Z .bolt/memory.md: OK
+2026-12-16T18:19:37.4274887Z .gitignore: OK
+2026-12-16T18:19:37.4275248Z README.md: OK
+2026-12-16T18:19:37.4287501Z closure/IQ06-RC3.zip: OK
+2026-12-16T18:19:37.4288258Z closure/IQ06-RC3.zip.sha256: OK
+2026-12-16T18:19:37.4288830Z closure/README.md: OK
+2026-12-16T18:19:37.4289449Z closure/deno.log: OK
+2026-12-16T18:19:37.4289940Z closure/files.tsv: OK
+2026-12-16T18:19:37.4290489Z closure/native.log: OK
+2026-12-16T18:19:37.4290860Z closure/node.log: OK
+2026-12-16T18:19:37.4291383Z closure/postgres.log: OK
+2026-12-16T18:19:37.4291965Z docs/bsg-04/execution-evidence.json: OK
+2026-12-16T18:19:37.4292665Z docs/bsg-04/qual-exp-evidence.json: OK
+2026-12-16T18:19:37.4293165Z docs/bsg-04/qual-exp-regression.mjs: OK
+2026-12-16T18:19:37.4293814Z docs/bsg-06/README.md: OK
+2026-12-16T18:19:37.4294392Z docs/bsg-06/after/desktop-connected-recovered.png: OK
+2026-12-16T18:19:37.4294990Z docs/bsg-06/after/desktop-connected.json: OK
+2026-12-16T18:19:37.4295502Z docs/bsg-06/after/desktop-default-assessment.png: OK
+2026-12-16T18:19:37.4297500Z docs/bsg-06/after/desktop-default-results.png: OK
+2026-12-16T18:19:37.4298221Z docs/bsg-06/after/desktop-default.json: OK
+2026-12-16T18:19:37.4298731Z docs/bsg-06/after/desktop-sidebar.png: OK
+2026-12-16T18:19:37.4300388Z docs/bsg-06/after/mobile-connected-recovered.png: OK
+2026-12-16T18:19:37.4301095Z docs/bsg-06/after/mobile-connected.json: OK
+2026-12-16T18:19:37.4302096Z docs/bsg-06/after/mobile-default-assessment.png: OK
+2026-12-16T18:19:37.4305819Z docs/bsg-06/after/mobile-default-results.png: OK
+2026-12-16T18:19:37.4306948Z docs/bsg-06/after/mobile-default.json: OK
+2026-12-16T18:19:37.4308203Z docs/bsg-06/before/desktop-before-assessment.png: OK
+2026-12-16T18:19:37.4311194Z docs/bsg-06/before/desktop-before-results.png: OK
+2026-12-16T18:19:37.4311923Z docs/bsg-06/before/desktop-before.json: OK
+2026-12-16T18:19:37.4312572Z docs/bsg-06/before/desktop-sidebar.png: OK
+2026-12-16T18:19:37.4313426Z docs/bsg-06/before/mobile-before-assessment.png: OK
+2026-12-16T18:19:37.4315806Z docs/bsg-06/before/mobile-before-results.png: OK
+2026-12-16T18:19:37.4316749Z docs/bsg-06/before/mobile-before.json: OK
+2026-12-16T18:19:37.4317337Z docs/bsg-06/browser.mjs: OK
+2026-12-16T18:19:37.4317857Z docs/bsg-06/compare.mjs: OK
+2026-12-16T18:19:37.4318566Z docs/bsg-06/connected.mjs: OK
+2026-12-16T18:19:37.4319113Z docs/bsg-06/form.mjs: OK
+2026-12-16T18:19:37.4319663Z docs/bsg-06/harness.mjs: OK
+2026-12-16T18:19:37.4320253Z docs/bsg-06/reference/arithmetic.mjs: OK
+2026-12-16T18:19:37.4320888Z docs/bsg-06/reference/baseline.txt: OK
+2026-12-16T18:19:37.4321543Z docs/bsg-06/reference/pressure.mjs: OK
+2026-12-16T18:19:37.4322165Z docs/bsg-06/reference/synthetic.json: OK
+2026-12-16T18:19:37.4322875Z docs/bsg-06/reference/vectors.mjs: OK
+2026-12-16T18:19:37.4323459Z docs/bsg-07/README.md: OK
+2026-12-16T18:19:37.4324004Z docs/bsg-07/browser.mjs: OK
+2026-12-16T18:19:37.4324574Z docs/bsg-07/commercial-regression.mjs: OK
+2026-12-16T18:19:37.4325338Z docs/bsg-07/corrective-execution-evidence.json: OK
+2026-12-16T18:19:37.4326039Z docs/bsg-07/corrective-handoff.md: OK
+2026-12-16T18:19:37.4326805Z docs/bsg-07/execution-evidence.json: OK
+2026-12-16T18:19:37.4327498Z docs/bsg-07/pdf-regression.mjs: OK
+2026-12-16T18:19:37.4328103Z docs/bsg-07/report-fixtures.mjs: OK
+2026-12-16T18:19:37.4328674Z docs/bsg-07/report-integration.mjs: OK
+2026-12-16T18:19:37.4329438Z docs/contracts/BSG-INTEGRATION-v0.1.0.md: OK
+2026-12-16T18:19:37.4330135Z docs/contracts/BSG-INTEGRATION-v0.1.1.md: OK
+2026-12-16T18:19:37.4330888Z docs/contracts/BSG-INTEGRATION-v0.1.2.md: OK
+2026-12-16T18:19:37.4331538Z docs/contracts/BSG-INTEGRATION-v0.1.3.md: OK
+2026-12-16T18:19:37.4332147Z docs/iq-07/01-inspect.sql: OK
+2026-12-16T18:19:37.4332710Z docs/iq-07/02-history.sql: OK
+2026-12-16T18:19:37.4333254Z docs/iq-07/03-check.sql: OK
+2026-12-16T18:19:37.4333803Z docs/iq-07/04-monitor.sql: OK
+2026-12-16T18:19:37.4334199Z docs/iq-07/05-disable.sql: OK
+2026-12-16T18:19:37.4334661Z docs/iq-07/README.md: OK
+2026-12-16T18:19:37.4335070Z docs/iq-07/SHA256SUMS: OK
+2026-12-16T18:19:37.4335446Z docs/iq-07/bolt-rc2.1/README.md: OK
+2026-12-16T18:19:37.4335928Z docs/iq-07/bolt-rc2.1/entry.mjs: OK
+2026-12-16T18:19:37.4336609Z docs/iq-07/bolt-rc2.1/pack.py: OK
+2026-12-16T18:19:37.4337079Z docs/iq-07/bolt-rc2/10-before.sql: OK
+2026-12-16T18:19:37.4337534Z docs/iq-07/bolt-rc2/15-contact.sql: OK
+2026-12-16T18:19:37.4337984Z docs/iq-07/bolt-rc2/20-after.sql: OK
+2026-12-16T18:19:37.4338494Z docs/iq-07/bolt-rc2/30-capability.sql: OK
+2026-12-16T18:19:37.4338932Z docs/iq-07/bolt-rc2/31-schedule.sql: OK
+2026-12-16T18:19:37.4339357Z docs/iq-07/bolt-rc2/32-watch.sql: OK
+2026-12-16T18:19:37.4339821Z docs/iq-07/bolt-rc2/33-unschedule.sql: OK
+2026-12-16T18:19:37.4340290Z docs/iq-07/bolt-rc2/34-remove.sql: OK
+2026-12-16T18:19:37.4340784Z docs/iq-07/bolt-rc2/IQ-07B-RC2.zip: OK
+2026-12-16T18:19:37.4341279Z docs/iq-07/bolt-rc2/IQ-07B-RC2.zip.sha256: OK
+2026-12-16T18:19:37.4341760Z docs/iq-07/bolt-rc2/README.md: OK
+2026-12-16T18:19:37.4342200Z docs/iq-07/bolt-rc2/entry.mjs: OK
+2026-12-16T18:19:37.4342705Z docs/iq-07/bolt-rc2/local.cjs: OK
+2026-12-16T18:19:37.4343155Z docs/iq-07/bolt-rc2/local.sh: OK
+2026-12-16T18:19:37.4343574Z docs/iq-07/bolt-rc2/pack.py: OK
+2026-12-16T18:19:37.4344002Z docs/iq-07/bolt-rc2/results.txt: OK
+2026-12-16T18:19:37.4344449Z docs/iq-07/bolt-rc2/verify.sh: OK
+2026-12-16T18:19:37.4344892Z docs/iq-07/bolt/10-before.sql: OK
+2026-12-16T18:19:37.4345552Z docs/iq-07/bolt/20-after.sql: OK
+2026-12-16T18:19:37.4346165Z docs/iq-07/bolt/30-capability.sql: OK
+2026-12-16T18:19:37.4346941Z docs/iq-07/bolt/31-schedule.sql: OK
+2026-12-16T18:19:37.4347560Z docs/iq-07/bolt/32-watch.sql: OK
+2026-12-16T18:19:37.4348405Z docs/iq-07/bolt/33-unschedule.sql: OK
+2026-12-16T18:19:37.4349107Z docs/iq-07/bolt/34-remove.sql: OK
+2026-12-16T18:19:37.4349530Z docs/iq-07/bolt/IQ-07B-RC1.zip: OK
+2026-12-16T18:19:37.4349983Z docs/iq-07/bolt/IQ-07B-RC1.zip.sha256: OK
+2026-12-16T18:19:37.4350410Z docs/iq-07/bolt/README.md: OK
+2026-12-16T18:19:37.4350823Z docs/iq-07/bolt/local.cjs: OK
+2026-12-16T18:19:37.4351231Z docs/iq-07/bolt/local.sh: OK
+2026-12-16T18:19:37.4351655Z docs/iq-07/bolt/pack.py: OK
+2026-12-16T18:19:37.4352064Z docs/iq-07/bolt/results.txt: OK
+2026-12-16T18:19:37.4352463Z docs/iq-07/gates.md: OK
+2026-12-16T18:19:37.4352855Z docs/iq-07/rehearse.cjs: OK
+2026-12-16T18:19:37.4353330Z docs/iq-07/smoke.mjs: OK
+2026-12-16T18:19:37.4353692Z docs/iq-07/verify.sh: OK
+2026-12-16T18:19:37.4354092Z docs/rc2/README.md: OK
+2026-12-16T18:19:37.4354486Z docs/rc2/SHA256SUMS: OK
+2026-12-16T18:19:37.4354847Z docs/rc2/browser.mjs: OK
+2026-12-16T18:19:37.4355223Z docs/rc2/build.mjs: OK
+2026-12-16T18:19:37.4355579Z docs/rc2/inventory.txt: OK
+2026-12-16T18:19:37.4355948Z docs/rc2/native.test.mjs: OK
+2026-12-16T18:19:37.4356620Z docs/rc2/scan.mjs: OK
+2026-12-16T18:19:37.4357143Z docs/rc3/README.md: OK
+2026-12-16T18:19:37.4357626Z index.html: OK
+2026-12-16T18:19:37.4357964Z iq06/README.md: OK
+2026-12-16T18:19:37.4358299Z iq06/SOURCES.sha256: OK
+2026-12-16T18:19:37.4358716Z iq06/approval.json: OK
+2026-12-16T18:19:37.4359112Z iq06/bindings.json: OK
+2026-12-16T18:19:37.4359669Z iq06/bridge.mjs: OK
+2026-12-16T18:19:37.4360153Z iq06/campaign-scoring.mjs: OK
+2026-12-16T18:19:37.4360722Z iq06/campaign-scoring.test.mjs: OK
+2026-12-16T18:19:37.4361361Z iq06/check.py: OK
+2026-12-16T18:19:37.4361862Z iq06/config.proposed.json: OK
+2026-12-16T18:19:37.4362338Z iq06/construction.test.mjs: OK
+2026-12-16T18:19:37.4362711Z iq06/evaluate.mjs: OK
+2026-12-16T18:19:37.4363068Z iq06/execute.py: OK
+2026-12-16T18:19:37.4363434Z iq06/gate.py: OK
+2026-12-16T18:19:37.4363826Z iq06/offline-preparation.json: OK
+2026-12-16T18:19:37.4364228Z iq06/offline.mjs: OK
+2026-12-16T18:19:37.4364620Z iq06/package.py: OK
+2026-12-16T18:19:37.4364976Z iq06/preparation.mjs: OK
+2026-12-16T18:19:37.4365375Z iq06/protected.yml: OK
+2026-12-16T18:19:37.4365737Z iq06/provenance.mjs: OK
+2026-12-16T18:19:37.4366104Z iq06/rc1.sha256: OK
+2026-12-16T18:19:37.4366705Z iq06/registration.yml: OK
+2026-12-16T18:19:37.4367324Z iq06/reproduce.sh: OK
+2026-12-16T18:19:37.4367743Z iq06/runner.mjs: OK
+2026-12-16T18:19:37.4368163Z milestone/IQ06-RC3.zip: OK
+2026-12-16T18:19:37.4368754Z milestone/IQ06-RC3.zip.sha256: OK
+2026-12-16T18:19:37.4369311Z milestone/README.md: OK
+2026-12-16T18:19:37.4369946Z milestone/SHA256SUMS: OK
+2026-12-16T18:19:37.4370558Z milestone/evidence/integrity.txt: OK
+2026-12-16T18:19:37.4371157Z milestone/evidence/native.log: OK
+2026-12-16T18:19:37.4371725Z milestone/evidence/prepare.json: OK
+2026-12-16T18:19:37.4372156Z milestone/evidence/scores.json: OK
+2026-12-16T18:19:37.4372657Z milestone/source-delta.tsv: OK
+2026-12-16T18:19:37.4373020Z netlify.toml: OK
+2026-12-16T18:19:37.4373366Z package-lock.json: OK
+2026-12-16T18:19:37.4373735Z package.json: OK
+2026-12-16T18:19:37.4374076Z public/_redirects: OK
+2026-12-16T18:19:37.4374429Z public/favicon.svg: OK
+2026-12-16T18:19:37.4374907Z public/fonts/inter-LICENSE.txt: OK
+2026-12-16T18:19:37.4375379Z public/fonts/inter-latin-ext-wght-normal.woff2: OK
+2026-12-16T18:19:37.4375947Z public/fonts/inter-latin-wght-normal.woff2: OK
+2026-12-16T18:19:37.4376620Z public/fonts/newsreader-LICENSE.txt: OK
+2026-12-16T18:19:37.4377231Z public/fonts/newsreader-latin-ext-standard-italic.woff2: OK
+2026-12-16T18:19:37.4377873Z public/fonts/newsreader-latin-ext-standard-normal.woff2: OK
+2026-12-16T18:19:37.4378484Z public/fonts/newsreader-latin-standard-italic.woff2: OK
+2026-12-16T18:19:37.4379276Z public/fonts/newsreader-latin-standard-normal.woff2: OK
+2026-12-16T18:19:37.4379945Z public/jas.png: OK
+2026-12-16T18:19:37.4380690Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/README.md: OK
+2026-12-16T18:19:37.4381899Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/campaign-acceptance.json: OK
+2026-12-16T18:19:37.4382950Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/engineering-gates.json: OK
+2026-12-16T18:19:37.4383823Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/execution-security-review.json: OK
+2026-12-16T18:19:37.4384583Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/README.md: OK
+2026-12-16T18:19:37.4385408Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/contract-reconciliation.json: OK
+2026-12-16T18:19:37.4386173Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/delta-register.json: OK
+2026-12-16T18:19:37.4387405Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/execution-plan.json: OK
+2026-12-16T18:19:37.4388132Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/iq06-review.json: OK
+2026-12-16T18:19:37.4388906Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/predecessor-crosswalk.json: OK
+2026-12-16T18:19:37.4389696Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/README.md: OK
+2026-12-16T18:19:37.4390432Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/campaign-review.json: OK
+2026-12-16T18:19:37.4391292Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/engineering-readiness.json: OK
+2026-12-16T18:19:37.4392108Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/governance-decisions.json: OK
+2026-12-16T18:19:37.4392840Z qualification/bsg-05/continuation/evaluation/campaign-overlay.mjs: OK
+2026-12-16T18:19:37.4393537Z qualification/bsg-05/continuation/evaluation/campaign-scoring.mjs: OK
+2026-12-16T18:19:37.4394251Z qualification/bsg-05/continuation/evaluation/campaign-scoring.test.mjs: OK
+2026-12-16T18:19:37.4395245Z qualification/bsg-05/continuation/evaluation/independent-campaign.json: OK
+2026-12-16T18:19:37.4395931Z qualification/bsg-05/continuation/evaluation/rubric.json: OK
+2026-12-16T18:19:37.4396863Z qualification/bsg-05/continuation/evaluation/run-scoring.mjs: OK
+2026-12-16T18:19:37.4397613Z qualification/bsg-05/evaluation/evaluate-campaign.mjs: OK
+2026-12-16T18:19:37.4398207Z qualification/bsg-05/evaluation/intelligence-rubric.json: OK
+2026-12-16T18:19:37.4398849Z qualification/bsg-05/evaluation/score-generation.mjs: OK
+2026-12-16T18:19:37.4399421Z qualification/bsg-05/registers/mandatory-failures.json: OK
+2026-12-16T18:19:37.4399993Z qualification/bsg-07/commercial-revision/build.mjs: OK
+2026-12-16T18:19:37.4400628Z qualification/bsg-07/commercial-revision/campaign-sidecar.json: OK
+2026-12-16T18:19:37.4401261Z qualification/bsg-07/commercial-revision/offline-evidence.json: OK
+2026-12-16T18:19:37.4401917Z qualification/bsg-07/commercial-revision/revision.json: OK
+2026-12-16T18:19:37.4402467Z qualification/bsg-07/commercial/README.md: OK
+2026-12-16T18:19:37.4402999Z qualification/bsg-07/commercial/build-commercial-plan.mjs: OK
+2026-12-16T18:19:37.4403634Z qualification/bsg-07/commercial/commercial-sidecar.json: OK
+2026-12-16T18:19:37.4404177Z qualification/bsg-07/commercial/mapping.json: OK
+2026-12-16T18:19:37.4404800Z qualification/bsg-07/commercial/offline-evidence.json: OK
+2026-12-16T18:19:37.4405353Z qualification/bsg-07/commercial/prepare.mjs: OK
+2026-12-16T18:19:37.4405927Z qualification/bsg-07/commercial/prompt-amendment.md: OK
+2026-12-16T18:19:37.4406705Z qualification/bsg-07/commercial/semantic-acceptance.json: OK
+2026-12-16T18:19:37.4407644Z qualification/bsg-07/commercial/successor-requirements.md: OK
+2026-12-16T18:19:37.4408297Z qualification/bsg-07/iq06-executable/bindings.json: OK
+2026-12-16T18:19:37.4409215Z qualification/bsg-07/iq06-executable/commercial-tests.mjs: OK
+2026-12-16T18:19:37.4410160Z qualification/bsg-07/iq06-executable/execution-evidence.json: OK
+2026-12-16T18:19:37.4411003Z qualification/bsg-07/iq06-executable/first-request.json: OK
+2026-12-16T18:19:37.4411562Z qualification/bsg-07/iq06-executable/normalize.mjs: OK
+2026-12-16T18:19:37.4412313Z qualification/bsg-07/iq06-executable/normalized-campaign.json: OK
+2026-12-16T18:19:37.4413083Z qualification/iq-06/preparation/IQ-06-RC1-execution-package.zip: OK
+2026-12-16T18:19:37.4413676Z shared/assessment/v1/authority.mjs: OK
+2026-12-16T18:19:37.4414131Z shared/assessment/v1/contracts.mjs: OK
+2026-12-16T18:19:37.4414602Z shared/assessment/v1/contracts.test.mjs: OK
+2026-12-16T18:19:37.4415398Z shared/assessment/v1/deterministic.mjs: OK
+2026-12-16T18:19:37.4416097Z shared/assessment/v1/integration.json: OK
+2026-12-16T18:19:37.4416986Z shared/assessment/v1/intelligence.mjs: OK
+2026-12-16T18:19:37.4417727Z shared/assessment/v1/rc3.mjs: OK
+2026-12-16T18:19:37.4418298Z shared/assessment/v1/rc3.test.mjs: OK
+2026-12-16T18:19:37.4418931Z shared/assessment/v1/report.mjs: OK
+2026-12-16T18:19:37.4419613Z shared/intelligence/v0.1.2/README.md: OK
+2026-12-16T18:19:37.4420092Z shared/intelligence/v0.1.2/campaign.json: OK
+2026-12-16T18:19:37.4420633Z shared/intelligence/v0.1.2/mechanical-results.json: OK
+2026-12-16T18:19:37.4421162Z shared/intelligence/v0.1.2/output.schema.json: OK
+2026-12-16T18:19:37.4421649Z shared/intelligence/v0.1.2/prompt.md: OK
+2026-12-16T18:19:37.4422185Z shared/intelligence/v0.1.2/tests.mjs: OK
+2026-12-16T18:19:37.4422640Z shared/intelligence/v0.1.2/validate.mjs: OK
+2026-12-16T18:19:37.4423135Z shared/intelligence/v0.1.3/bindings.json: OK
+2026-12-16T18:19:37.4423656Z shared/intelligence/v0.1.3/mechanical-evidence.json: OK
+2026-12-16T18:19:37.4424191Z shared/intelligence/v0.1.3/output.schema.json: OK
+2026-12-16T18:19:37.4424702Z shared/intelligence/v0.1.3/prompt.md: OK
+2026-12-16T18:19:37.4425186Z shared/intelligence/v0.1.3/tests.mjs: OK
+2026-12-16T18:19:37.4425668Z shared/intelligence/v0.1.3/validate.mjs: OK
+2026-12-16T18:19:37.4426422Z src/3G6TKXp14Q9oTfWkFDmKAK.prototype/__mp-prototype-entry.tsx: OK
+2026-12-16T18:19:37.4427099Z src/3G6TKXp14Q9oTfWkFDmKAK.prototype/index.css: OK
+2026-12-16T18:19:37.4427676Z src/3G6TKXp14Q9oTfWkFDmKAK.prototype/index.tsx: OK
+2026-12-16T18:19:37.4428266Z src/3G6TKXp14Q9oTfWkFDmKAK.prototype/metadata.json: OK
+2026-12-16T18:19:37.4428944Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentIntelligence.tsx: OK
+2026-12-16T18:19:37.4429678Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentPage.tsx: OK
+2026-12-16T18:19:37.4430361Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentReportDownload.tsx: OK
+2026-12-16T18:19:37.4431075Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/BeforeAfter.tsx: OK
+2026-12-16T18:19:37.4431767Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/BusinessNeedsPage.tsx: OK
+2026-12-16T18:19:37.4432435Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Comparison.tsx: OK
+2026-12-16T18:19:37.4433067Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Contact.tsx: OK
+2026-12-16T18:19:37.4433622Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/FAQ.tsx: OK
+2026-12-16T18:19:37.4434222Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Footer.tsx: OK
+2026-12-16T18:19:37.4434851Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Founder.tsx: OK
+2026-12-16T18:19:37.4435452Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Header.tsx: OK
+2026-12-16T18:19:37.4436059Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Hero.tsx: OK
+2026-12-16T18:19:37.4436818Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/HowItWorks.tsx: OK
+2026-12-16T18:19:37.4437495Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/PrivacyPage.tsx: OK
+2026-12-16T18:19:37.4438111Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Problem.tsx: OK
+2026-12-16T18:19:37.4438785Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/ProcessPage.tsx: OK
+2026-12-16T18:19:37.4439473Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/PrototypeShowcase.tsx: OK
+2026-12-16T18:19:37.4440103Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Services.tsx: OK
+2026-12-16T18:19:37.4440765Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/SystemsVisual.tsx: OK
+2026-12-16T18:19:37.4441382Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/WhatWeDo.tsx: OK
+2026-12-16T18:19:37.4442035Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/WhoWeHelp.tsx: OK
+2026-12-16T18:19:37.4442647Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/WhyUs.tsx: OK
+2026-12-16T18:19:37.4443221Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessment.css: OK
+2026-12-16T18:19:37.4444026Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentLifecycle.mjs: OK
+2026-12-16T18:19:37.4444695Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentPdf.mjs: OK
+2026-12-16T18:19:37.4445496Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentReportPresentation.mjs: OK
+2026-12-16T18:19:37.4446233Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentTransport.mjs: OK
+2026-12-16T18:19:37.4447149Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/businessNeeds.ts: OK
+2026-12-16T18:19:37.4447792Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/content.ts: OK
+2026-12-16T18:19:37.4448451Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/leaves/FallingLeaves.tsx: OK
+2026-12-16T18:19:37.4449277Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/leaves/Leaf.tsx: OK
+2026-12-16T18:19:37.4449928Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/leaves/LeafCluster.tsx: OK
+2026-12-16T18:19:37.4450584Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/motion.tsx: OK
+2026-12-16T18:19:37.4451248Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/submitContact.ts: OK
+2026-12-16T18:19:37.4451827Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/ui.tsx: OK
+2026-12-16T18:19:37.4452433Z src/68tJ3eibMp2PzUkKstSa7g.frame/index.tsx: OK
+2026-12-16T18:19:37.4452865Z supabase/config.toml: OK
+2026-12-16T18:19:37.4453294Z supabase/functions-deploy-state.json: OK
+2026-12-16T18:19:37.4453911Z supabase/functions/generate-assessment-recommendations/index.ts: OK
+2026-12-16T18:19:37.4454603Z supabase/functions/generate-assessment-recommendations/service.mjs: OK
+2026-12-16T18:19:37.4455349Z supabase/migrations/20261120081124_create_contact_submissions.sql: OK
+2026-12-16T18:19:37.4456037Z supabase/migrations/20261215192317_create_assessment_infrastructure.sql: OK
+2026-12-16T18:19:37.4456852Z supabase/migrations/20261216000000_assessment_authority.sql: OK
+2026-12-16T18:19:37.4457475Z supabase/migrations/20261217000000_assessment_v013.sql: OK
+2026-12-16T18:19:37.4458006Z supabase/rollback/assessment_v013.sql: OK
+2026-12-16T18:19:37.4458424Z supabase/tests/RC3.md: OK
+2026-12-16T18:19:37.4458860Z supabase/tests/README.md: OK
+2026-12-16T18:19:37.4459261Z supabase/tests/authority.cjs: OK
+2026-12-16T18:19:37.4459687Z supabase/tests/closure.sh: OK
+2026-12-16T18:19:37.4460116Z supabase/tests/current.cjs: OK
+2026-12-16T18:19:37.4460604Z supabase/tests/current.test.mjs: OK
+2026-12-16T18:19:37.4461055Z supabase/tests/elapsed.mjs: OK
+2026-12-16T18:19:37.4461517Z supabase/tests/envelopes.test.mjs: OK
+2026-12-16T18:19:37.4461995Z supabase/tests/integration.cjs: OK
+2026-12-16T18:19:37.4462414Z supabase/tests/mixed.cjs: OK
+2026-12-16T18:19:37.4462840Z supabase/tests/rc3-results.txt: OK
+2026-12-16T18:19:37.4463244Z supabase/tests/rc3.sh: OK
+2026-12-16T18:19:37.4463694Z supabase/tests/service.test.mjs: OK
+2026-12-16T18:19:37.4464129Z vite.config.ts: OK
+2026-12-16T18:19:37.4464586Z docs/contracts/BSG-INTEGRATION-v0.1.0.md: OK
+2026-12-16T18:19:37.4465082Z docs/contracts/BSG-INTEGRATION-v0.1.1.md: OK
+2026-12-16T18:19:37.4465595Z docs/contracts/BSG-INTEGRATION-v0.1.2.md: OK
+2026-12-16T18:19:37.4466080Z docs/contracts/BSG-INTEGRATION-v0.1.3.md: OK
+2026-12-16T18:19:37.4466712Z iq06/README.md: OK
+2026-12-16T18:19:37.4467094Z iq06/approval.json: OK
+2026-12-16T18:19:37.4467460Z iq06/bindings.json: OK
+2026-12-16T18:19:37.4467824Z iq06/bridge.mjs: OK
+2026-12-16T18:19:37.4468184Z iq06/campaign-scoring.mjs: OK
+2026-12-16T18:19:37.4468628Z iq06/campaign-scoring.test.mjs: OK
+2026-12-16T18:19:37.4469080Z iq06/check.py: OK
+2026-12-16T18:19:37.4469443Z iq06/config.proposed.json: OK
+2026-12-16T18:19:37.4469867Z iq06/construction.test.mjs: OK
+2026-12-16T18:19:37.4470241Z iq06/evaluate.mjs: OK
+2026-12-16T18:19:37.4470606Z iq06/execute.py: OK
+2026-12-16T18:19:37.4470967Z iq06/gate.py: OK
+2026-12-16T18:19:37.4471395Z iq06/offline-preparation.json: OK
+2026-12-16T18:19:37.4471794Z iq06/offline.mjs: OK
+2026-12-16T18:19:37.4472148Z iq06/package.py: OK
+2026-12-16T18:19:37.4472521Z iq06/preparation.mjs: OK
+2026-12-16T18:19:37.4472913Z iq06/protected.yml: OK
+2026-12-16T18:19:37.4473251Z iq06/provenance.mjs: OK
+2026-12-16T18:19:37.4473780Z iq06/rc1.sha256: OK
+2026-12-16T18:19:37.4474133Z iq06/registration.yml: OK
+2026-12-16T18:19:37.4474546Z iq06/reproduce.sh: OK
+2026-12-16T18:19:37.4474899Z iq06/runner.mjs: OK
+2026-12-16T18:19:37.4475343Z package-lock.json: OK
+2026-12-16T18:19:37.4475719Z package.json: OK
+2026-12-16T18:19:37.4476526Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/README.md: OK
+2026-12-16T18:19:37.4477443Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/campaign-acceptance.json: OK
+2026-12-16T18:19:37.4478285Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/engineering-gates.json: OK
+2026-12-16T18:19:37.4479220Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/execution-security-review.json: OK
+2026-12-16T18:19:37.4480030Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/README.md: OK
+2026-12-16T18:19:37.4480838Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/contract-reconciliation.json: OK
+2026-12-16T18:19:37.4481643Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/delta-register.json: OK
+2026-12-16T18:19:37.4482391Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/execution-plan.json: OK
+2026-12-16T18:19:37.4483100Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/iq06-review.json: OK
+2026-12-16T18:19:37.4483912Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/predecessor-crosswalk.json: OK
+2026-12-16T18:19:37.4484724Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/README.md: OK
+2026-12-16T18:19:37.4485470Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/campaign-review.json: OK
+2026-12-16T18:19:37.4486402Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/engineering-readiness.json: OK
+2026-12-16T18:19:37.4487276Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/governance-decisions.json: OK
+2026-12-16T18:19:37.4488083Z qualification/bsg-05/continuation/evaluation/campaign-overlay.mjs: OK
+2026-12-16T18:19:37.4488779Z qualification/bsg-05/continuation/evaluation/campaign-scoring.mjs: OK
+2026-12-16T18:19:37.4489480Z qualification/bsg-05/continuation/evaluation/campaign-scoring.test.mjs: OK
+2026-12-16T18:19:37.4490178Z qualification/bsg-05/continuation/evaluation/independent-campaign.json: OK
+2026-12-16T18:19:37.4490808Z qualification/bsg-05/continuation/evaluation/rubric.json: OK
+2026-12-16T18:19:37.4491481Z qualification/bsg-05/continuation/evaluation/run-scoring.mjs: OK
+2026-12-16T18:19:37.4492152Z qualification/bsg-05/evaluation/evaluate-campaign.mjs: OK
+2026-12-16T18:19:37.4492761Z qualification/bsg-05/evaluation/intelligence-rubric.json: OK
+2026-12-16T18:19:37.4493345Z qualification/bsg-05/evaluation/score-generation.mjs: OK
+2026-12-16T18:19:37.4493913Z qualification/bsg-05/registers/mandatory-failures.json: OK
+2026-12-16T18:19:37.4494528Z qualification/bsg-07/commercial-revision/build.mjs: OK
+2026-12-16T18:19:37.4495195Z qualification/bsg-07/commercial-revision/campaign-sidecar.json: OK
+2026-12-16T18:19:37.4495859Z qualification/bsg-07/commercial-revision/offline-evidence.json: OK
+2026-12-16T18:19:37.4496652Z qualification/bsg-07/commercial-revision/revision.json: OK
+2026-12-16T18:19:37.4497193Z qualification/bsg-07/commercial/README.md: OK
+2026-12-16T18:19:37.4497804Z qualification/bsg-07/commercial/build-commercial-plan.mjs: OK
+2026-12-16T18:19:37.4498468Z qualification/bsg-07/commercial/commercial-sidecar.json: OK
+2026-12-16T18:19:37.4499031Z qualification/bsg-07/commercial/mapping.json: OK
+2026-12-16T18:19:37.4499583Z qualification/bsg-07/commercial/offline-evidence.json: OK
+2026-12-16T18:19:37.4500097Z qualification/bsg-07/commercial/prepare.mjs: OK
+2026-12-16T18:19:37.4500668Z qualification/bsg-07/commercial/prompt-amendment.md: OK
+2026-12-16T18:19:37.4501332Z qualification/bsg-07/commercial/semantic-acceptance.json: OK
+2026-12-16T18:19:37.4501949Z qualification/bsg-07/commercial/successor-requirements.md: OK
+2026-12-16T18:19:37.4502531Z qualification/bsg-07/iq06-executable/bindings.json: OK
+2026-12-16T18:19:37.4503198Z qualification/bsg-07/iq06-executable/commercial-tests.mjs: OK
+2026-12-16T18:19:37.4503865Z qualification/bsg-07/iq06-executable/execution-evidence.json: OK
+2026-12-16T18:19:37.4504514Z qualification/bsg-07/iq06-executable/first-request.json: OK
+2026-12-16T18:19:37.4505099Z qualification/bsg-07/iq06-executable/normalize.mjs: OK
+2026-12-16T18:19:37.4505700Z qualification/bsg-07/iq06-executable/normalized-campaign.json: OK
+2026-12-16T18:19:37.4506537Z qualification/iq-06/preparation/IQ-06-RC1-execution-package.zip: OK
+2026-12-16T18:19:37.4507169Z shared/assessment/v1/authority.mjs: OK
+2026-12-16T18:19:37.4507888Z shared/assessment/v1/contracts.mjs: OK
+2026-12-16T18:19:37.4508380Z shared/assessment/v1/contracts.test.mjs: OK
+2026-12-16T18:19:37.4508979Z shared/assessment/v1/deterministic.mjs: OK
+2026-12-16T18:19:37.4509455Z shared/assessment/v1/integration.json: OK
+2026-12-16T18:19:37.4509955Z shared/assessment/v1/intelligence.mjs: OK
+2026-12-16T18:19:37.4510444Z shared/assessment/v1/rc3.mjs: OK
+2026-12-16T18:19:37.4510906Z shared/assessment/v1/rc3.test.mjs: OK
+2026-12-16T18:19:37.4511351Z shared/assessment/v1/report.mjs: OK
+2026-12-16T18:19:37.4511807Z shared/intelligence/v0.1.2/README.md: OK
+2026-12-16T18:19:37.4512308Z shared/intelligence/v0.1.2/campaign.json: OK
+2026-12-16T18:19:37.4512873Z shared/intelligence/v0.1.2/mechanical-results.json: OK
+2026-12-16T18:19:37.4513449Z shared/intelligence/v0.1.2/output.schema.json: OK
+2026-12-16T18:19:37.4513932Z shared/intelligence/v0.1.2/prompt.md: OK
+2026-12-16T18:19:37.4514398Z shared/intelligence/v0.1.2/tests.mjs: OK
+2026-12-16T18:19:37.4514903Z shared/intelligence/v0.1.2/validate.mjs: OK
+2026-12-16T18:19:37.4515382Z shared/intelligence/v0.1.3/bindings.json: OK
+2026-12-16T18:19:37.4515969Z shared/intelligence/v0.1.3/mechanical-evidence.json: OK
+2026-12-16T18:19:37.4516720Z shared/intelligence/v0.1.3/output.schema.json: OK
+2026-12-16T18:19:37.4517231Z shared/intelligence/v0.1.3/prompt.md: OK
+2026-12-16T18:19:37.4517723Z shared/intelligence/v0.1.3/tests.mjs: OK
+2026-12-16T18:19:37.4518193Z shared/intelligence/v0.1.3/validate.mjs: OK
+2026-12-16T18:19:37.4518608Z supabase/config.toml: OK
+2026-12-16T18:19:37.4519090Z supabase/functions-deploy-state.json: OK
+2026-12-16T18:19:37.4519684Z supabase/functions/generate-assessment-recommendations/index.ts: OK
+2026-12-16T18:19:37.4520398Z supabase/functions/generate-assessment-recommendations/service.mjs: OK
+2026-12-16T18:19:37.4521062Z supabase/migrations/20261120081124_create_contact_submissions.sql: OK
+2026-12-16T18:19:37.4521730Z supabase/migrations/20261215192317_create_assessment_infrastructure.sql: OK
+2026-12-16T18:19:37.4522446Z supabase/migrations/20261216000000_assessment_authority.sql: OK
+2026-12-16T18:19:37.4523017Z supabase/migrations/20261217000000_assessment_v013.sql: OK
+2026-12-16T18:19:37.4523556Z supabase/rollback/assessment_v013.sql: OK
+2026-12-16T18:19:37.4523961Z supabase/tests/RC3.md: OK
+2026-12-16T18:19:37.4524345Z supabase/tests/README.md: OK
+2026-12-16T18:19:37.4524773Z supabase/tests/authority.cjs: OK
+2026-12-16T18:19:37.4525232Z supabase/tests/closure.sh: OK
+2026-12-16T18:19:37.4525673Z supabase/tests/current.cjs: OK
+2026-12-16T18:19:37.4526103Z supabase/tests/current.test.mjs: OK
+2026-12-16T18:19:37.4526747Z supabase/tests/elapsed.mjs: OK
+2026-12-16T18:19:37.4527223Z supabase/tests/envelopes.test.mjs: OK
+2026-12-16T18:19:37.4527673Z supabase/tests/integration.cjs: OK
+2026-12-16T18:19:37.4528126Z supabase/tests/mixed.cjs: OK
+2026-12-16T18:19:37.4528549Z supabase/tests/rc3-results.txt: OK
+2026-12-16T18:19:37.4528944Z supabase/tests/rc3.sh: OK
+2026-12-16T18:19:37.4529390Z supabase/tests/service.test.mjs: OK
+2026-12-16T18:19:37.4586866Z ##[group]Run set -euo pipefail
+2026-12-16T18:19:37.4587399Z [36;1mset -euo pipefail[0m
+2026-12-16T18:19:37.4587982Z [36;1mnpm install --prefix "$RUNNER_TEMP/denodeps" --no-audit --no-fund --no-save deno@2.9.9[0m
+2026-12-16T18:19:37.4588717Z [36;1mnpm install --prefix "$RUNNER_TEMP/dbdeps" --no-audit --no-fund --no-save pg@8.23.1[0m
+2026-12-16T18:19:37.4589482Z [36;1mnpm install --prefix "$RUNNER_TEMP/browserdeps" --no-audit --no-fund --no-save playwright-core@1.66.0 axe-core@4.14.1[0m
+2026-12-16T18:19:37.4590273Z [36;1mecho "$RUNNER_TEMP/denodeps/node_modules/.bin" >> "$GITHUB_PATH"[0m
+2026-12-16T18:19:37.4590962Z [36;1mecho "NODE_PATH=$RUNNER_TEMP/dbdeps/node_modules:$RUNNER_TEMP/browserdeps/node_modules" >> "$GITHUB_ENV"[0m
+2026-12-16T18:19:37.4591659Z [36;1mif ! test -x /usr/lib/postgresql/17/bin/initdb; then[0m
+2026-12-16T18:19:37.4592104Z [36;1m  sudo apt-get update[0m
+2026-12-16T18:19:37.4592483Z [36;1m  sudo apt-get install -y postgresql-17[0m
+2026-12-16T18:19:37.4593012Z [36;1mfi[0m
+2026-12-16T18:19:37.4593368Z [36;1mecho /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"[0m
+2026-12-16T18:19:37.4594028Z [36;1m/usr/lib/postgresql/17/bin/postgres --version[0m
+2026-12-16T18:19:37.4594629Z [36;1m"$RUNNER_TEMP/browserdeps/node_modules/.bin/playwright-core" install --with-deps chromium[0m
+2026-12-16T18:19:37.4595850Z [36;1mBROWSER=$(node -e "console.log(require('$RUNNER_TEMP/browserdeps/node_modules/playwright-core').chromium.executablePath())")[0m
+2026-12-16T18:19:37.4596788Z [36;1msudo ln -sf "$BROWSER" /usr/bin/chromium[0m
+2026-12-16T18:19:37.4597199Z [36;1m/usr/bin/chromium --version[0m
+2026-12-16T18:19:37.4597647Z [36;1mpython3 --version[0m
+2026-12-16T18:19:37.4598003Z [36;1mopenssl version[0m
+2026-12-16T18:19:37.4598351Z [36;1mpdftotext -v[0m
+2026-12-16T18:19:37.4629424Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T18:19:37.4629985Z env:
+2026-12-16T18:19:37.4630298Z   OPENAI_API_KEY: 
+2026-12-16T18:19:37.4630700Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T18:19:37.4631033Z ##[endgroup]
+2026-12-16T18:19:39.1725752Z 
+2026-12-16T18:19:39.1727037Z added 2 packages in 2s
+2026-12-16T18:19:39.1736009Z npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+2026-12-16T18:19:39.1737691Z npm warn install-scripts   deno@2.9.9 (postinstall: node ./install.cjs)
+2026-12-16T18:19:39.1738585Z npm warn install-scripts
+2026-12-16T18:19:39.1739707Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-12-16T18:19:39.8601364Z 
+2026-12-16T18:19:39.8602160Z added 14 packages in 610ms
+2026-12-16T18:19:40.8431263Z 
+2026-12-16T18:19:40.8432031Z added 2 packages in 925ms
+2026-12-16T18:19:40.9200477Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-16T18:19:40.9821206Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-16T18:19:40.9838060Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-16T18:19:40.9891508Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-16T18:19:41.0018648Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-16T18:19:41.0052046Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-16T18:19:41.0905029Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-16T18:19:41.0994306Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [899 kB]
+2026-12-16T18:19:41.1120526Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [977 kB]
+2026-12-16T18:19:41.1359034Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+2026-12-16T18:19:41.1442948Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+2026-12-16T18:19:41.1469278Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+2026-12-16T18:19:41.1572399Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+2026-12-16T18:19:41.1607766Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+2026-12-16T18:19:41.1718220Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+2026-12-16T18:19:41.1756747Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+2026-12-16T18:19:41.1764735Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+2026-12-16T18:19:41.1896824Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-16T18:19:41.2352394Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1313 kB]
+2026-12-16T18:19:41.2898635Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [260 kB]
+2026-12-16T18:19:41.2923144Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1291 kB]
+2026-12-16T18:19:41.2996525Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [274 kB]
+2026-12-16T18:19:41.3023512Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+2026-12-16T18:19:41.3135025Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+2026-12-16T18:19:41.3164302Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-16T18:19:41.3176735Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+2026-12-16T18:19:47.1355371Z Fetched 14.6 MB in 2s (9253 kB/s)
+2026-12-16T18:19:48.7364586Z Reading package lists...
+2026-12-16T18:19:48.9488241Z Reading package lists...
+2026-12-16T18:19:49.3161060Z Building dependency tree...
+2026-12-16T18:19:49.3168109Z Reading state information...
+2026-12-16T18:19:49.3375190Z E: Unable to locate package postgresql-17
+2026-12-16T18:19:49.3395942Z ##[error]Process completed with exit code 100.
+2026-12-16T18:19:49.3470858Z ##[group]Run set -euo pipefail
+2026-12-16T18:19:49.3471316Z [36;1mset -euo pipefail[0m
+2026-12-16T18:19:49.3471681Z [36;1mdir=$(mktemp -d)[0m
+2026-12-16T18:19:49.3472118Z [36;1munzip -q closure/IQ06-RC3.zip -d "$dir"[0m
+2026-12-16T18:19:49.3472590Z [36;1m(cd "$dir"; bash iq06/reproduce.sh) | tee "$RUNNER_TEMP/iq06.log"[0m
+2026-12-16T18:19:49.3473165Z [36;1mout=$(awk '/^Results in /{print $3}' "$RUNNER_TEMP/iq06.log")[0m
+2026-12-16T18:19:49.3473669Z [36;1mcmp closure/IQ06-RC3.zip "$out/IQ06-RC3.zip"[0m
+2026-12-16T18:19:49.3474103Z [36;1mmkdir -p "$RUNNER_TEMP/rc3-evidence"[0m
+2026-12-16T18:19:49.3474621Z [36;1mcp "$out/prepare.json" "$out/scores.json" "$RUNNER_TEMP/rc3-evidence/"[0m
+2026-12-16T18:19:49.3475113Z [36;1mecho EXACT_ARCHIVE_REPRODUCED[0m
+2026-12-16T18:19:49.3503927Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T18:19:49.3504432Z env:
+2026-12-16T18:19:49.3504743Z   OPENAI_API_KEY: 
+2026-12-16T18:19:49.3505253Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T18:19:49.3505785Z   NODE_PATH: /home/runner/work/_temp/dbdeps/node_modules:/home/runner/work/_temp/browserdeps/node_modules
+2026-12-16T18:19:49.3506560Z ##[endgroup]
+2026-12-16T18:19:49.3739400Z Results in /tmp/tmp.kXtIakuWNx
+2026-12-16T18:19:49.3769810Z v24.22.3
+2026-12-16T18:19:49.3786680Z Python 3.12.3
+2026-12-16T18:19:49.3809882Z OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+2026-12-16T18:19:49.3860838Z 116 /tmp/tmp.kXtIakuWNx/integrity.txt
+2026-12-16T18:19:49.5264039Z ✔ historical assignments and normalized comparisons (27.76207ms)
+2026-12-16T18:19:49.5267854Z ✔ reject extra (3.408043ms)
+2026-12-16T18:19:49.5274730Z ✔ reject duplicate (2.251212ms)
+2026-12-16T18:19:49.5275647Z ✔ reject nonsynthetic (0.505564ms)
+2026-12-16T18:19:49.5276492Z ✔ reject absent (2.516056ms)
+2026-12-16T18:19:49.5277159Z ✔ reject confound (10.297796ms)
+2026-12-16T18:19:49.5370665Z ℹ tests 6
+2026-12-16T18:19:49.5371374Z ℹ suites 0
+2026-12-16T18:19:49.5371895Z ℹ pass 6
+2026-12-16T18:19:49.5372357Z ℹ fail 0
+2026-12-16T18:19:49.5372789Z ℹ cancelled 0
+2026-12-16T18:19:49.5373263Z ℹ skipped 0
+2026-12-16T18:19:49.5373585Z ℹ todo 0
+2026-12-16T18:19:49.5373949Z ℹ duration_ms 116.543671
+2026-12-16T18:19:49.6178440Z 7/7 runner helper self-tests passed; no provider or pinned fixture execution.
+2026-12-16T18:19:49.9360043Z Pinned inputs verified; offline preparation complete. No provider calls.
+2026-12-16T18:19:50.4802138Z tests 67 passed
+2026-12-16T18:19:50.4804010Z preparation 12 passed
+2026-12-16T18:19:50.4804876Z comparisons 48 passed
+2026-12-16T18:19:50.4805695Z scoring 62 passed
+2026-12-16T18:19:50.4806729Z campaign 43b9b542d397157ba77486f683809d764d472f443fba7393b5b759e21d48ba7d
+2026-12-16T18:19:50.4807695Z first 015a360b692ceee8db1e70fafec64d04e2eb4d4a00e0f29938c4532a4c3e33e5
+2026-12-16T18:19:50.9010850Z Pinned inputs verified; offline preparation complete. No provider calls.
+2026-12-16T18:19:51.0101389Z test_deadlines (__main__.Checks.test_deadlines) ... ok
+2026-12-16T18:19:51.1708678Z test_denied (__main__.Checks.test_denied) ... ok
+2026-12-16T18:19:51.5819819Z test_first_cannot_qualify (__main__.Checks.test_first_cannot_qualify) ... ok
+2026-12-16T18:19:51.9538574Z test_first_only (__main__.Checks.test_first_only) ... ok
+2026-12-16T18:19:51.9543334Z test_guard (__main__.Checks.test_guard) ... ok
+2026-12-16T18:19:54.4619655Z test_holds (__main__.Checks.test_holds) ... ok
+2026-12-16T18:19:54.7105706Z test_integrity (__main__.Checks.test_integrity) ... ok
+2026-12-16T18:19:54.7631029Z test_release (__main__.Checks.test_release) ... ok
+2026-12-16T18:19:54.7634349Z test_scope (__main__.Checks.test_scope) ... ok
+2026-12-16T18:19:55.7011628Z test_sealed_receipt (__main__.Checks.test_sealed_receipt) ... ok
+2026-12-16T18:19:55.9518824Z test_timeout_consumes_reservation (__main__.Checks.test_timeout_consumes_reservation) ... ok
+2026-12-16T18:19:55.9520755Z 
+2026-12-16T18:19:55.9521321Z ----------------------------------------------------------------------
+2026-12-16T18:19:55.9522215Z Ran 11 tests in 5.377s
+2026-12-16T18:19:55.9522737Z 
+2026-12-16T18:19:55.9522870Z OK
+2026-12-16T18:19:55.9523535Z Encrypted receipt SHA256 fe32e96a5143f3604942d66d257c83433d867f8320be0146ca2698eda5b8c55a
+2026-12-16T18:19:56.0189281Z IQ06-RC3.zip: OK
+2026-12-16T18:19:56.0258405Z EXACT_ARCHIVE_REPRODUCED
+2026-12-16T18:19:56.0303314Z ##[group]Run npm ci --no-audit --no-fund
+2026-12-16T18:19:56.0303798Z [36;1mnpm ci --no-audit --no-fund[0m
+2026-12-16T18:19:56.0332862Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T18:19:56.0333317Z env:
+2026-12-16T18:19:56.0333656Z   OPENAI_API_KEY: 
+2026-12-16T18:19:56.0334019Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T18:19:56.0334546Z   NODE_PATH: /home/runner/work/_temp/dbdeps/node_modules:/home/runner/work/_temp/browserdeps/node_modules
+2026-12-16T18:19:56.0335128Z ##[endgroup]
+2026-12-16T18:20:00.0601844Z 
+2026-12-16T18:20:00.0602890Z added 68 packages in 4s
+2026-12-16T18:20:00.0869996Z ##[group]Run node "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/integrated/arithmetic.mjs" "$PWD"
+2026-12-16T18:20:00.0871463Z [36;1mnode "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/integrated/arithmetic.mjs" "$PWD"[0m
+2026-12-16T18:20:00.0872796Z [36;1mnode "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/integrated/ingress.mjs" "$PWD"[0m
+2026-12-16T18:20:00.0911467Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T18:20:00.0912087Z env:
+2026-12-16T18:20:00.0912644Z   OPENAI_API_KEY: 
+2026-12-16T18:20:00.0913157Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T18:20:00.0914108Z   NODE_PATH: /home/runner/work/_temp/dbdeps/node_modules:/home/runner/work/_temp/browserdeps/node_modules
+2026-12-16T18:20:00.0914977Z ##[endgroup]
+2026-12-16T18:20:00.3359020Z {"independentRationalAndInvariance":440,"legacyFingerprints":5}
+2026-12-16T18:20:00.4080360Z {"flag":false,"method":"POST","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4108459Z {"flag":false,"method":"POST","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4126532Z {"flag":false,"method":"POST","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4138232Z {"flag":false,"method":"GET","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4168391Z {"flag":false,"method":"GET","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4173335Z {"flag":false,"method":"GET","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4187352Z {"flag":false,"method":"OPTIONS","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4190656Z {"flag":false,"method":"OPTIONS","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4197508Z {"flag":false,"method":"OPTIONS","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4199516Z {"flag":null,"method":"POST","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4201642Z {"flag":null,"method":"POST","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4203808Z {"flag":null,"method":"POST","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4206206Z {"flag":null,"method":"GET","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4208502Z {"flag":null,"method":"GET","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4211234Z {"flag":null,"method":"GET","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4213538Z {"flag":null,"method":"OPTIONS","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4216254Z {"flag":null,"method":"OPTIONS","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4219074Z {"flag":null,"method":"OPTIONS","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4220898Z {"flag":0,"method":"POST","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4222817Z {"flag":0,"method":"POST","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4224745Z {"flag":0,"method":"POST","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4226623Z {"flag":0,"method":"GET","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4228505Z {"flag":0,"method":"GET","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4230404Z {"flag":0,"method":"GET","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4232418Z {"flag":0,"method":"OPTIONS","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4234297Z {"flag":0,"method":"OPTIONS","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4236237Z {"flag":0,"method":"OPTIONS","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4238236Z {"flag":1,"method":"POST","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4240425Z {"flag":1,"method":"POST","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4242413Z {"flag":1,"method":"POST","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4244186Z {"flag":1,"method":"GET","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4245990Z {"flag":1,"method":"GET","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4249617Z {"flag":1,"method":"GET","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4251471Z {"flag":1,"method":"OPTIONS","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4253443Z {"flag":1,"method":"OPTIONS","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4255390Z {"flag":1,"method":"OPTIONS","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4257466Z {"flag":"false","method":"POST","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4259390Z {"flag":"false","method":"POST","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4261554Z {"flag":"false","method":"POST","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4263482Z {"flag":"false","method":"GET","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4265338Z {"flag":"false","method":"GET","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4267443Z {"flag":"false","method":"GET","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4269411Z {"flag":"false","method":"OPTIONS","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4271432Z {"flag":"false","method":"OPTIONS","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4273643Z {"flag":"false","method":"OPTIONS","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4275604Z {"flag":"TRUE","method":"POST","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4277621Z {"flag":"TRUE","method":"POST","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4280480Z {"flag":"TRUE","method":"POST","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4282345Z {"flag":"TRUE","method":"GET","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4284211Z {"flag":"TRUE","method":"GET","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4286455Z {"flag":"TRUE","method":"GET","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4288368Z {"flag":"TRUE","method":"OPTIONS","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4290357Z {"flag":"TRUE","method":"OPTIONS","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4292403Z {"flag":"TRUE","method":"OPTIONS","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4294283Z {"flag":"true","method":"POST","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4296148Z {"flag":"true","method":"POST","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4298355Z {"flag":"true","method":"POST","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4300167Z {"flag":"true","method":"GET","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4302095Z {"flag":"true","method":"GET","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4304310Z {"flag":"true","method":"GET","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4306206Z {"flag":"true","method":"OPTIONS","origin":null,"status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4308492Z {"flag":"true","method":"OPTIONS","origin":"https://buildsetgrow.com","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4310556Z {"flag":"true","method":"OPTIONS","origin":"https://other.invalid","status":503,"noStore":true,"code":"SERVICE_UNAVAILABLE","bodyReads":0,"rpc":0,"provider":0,"pass":true}
+2026-12-16T18:20:00.4311819Z {"disabledIngressMatrix":63}
+2026-12-16T18:20:00.4390012Z ##[group]Run node docs/bsg-07/commercial-regression.mjs
+2026-12-16T18:20:00.4390805Z [36;1mnode docs/bsg-07/commercial-regression.mjs[0m
+2026-12-16T18:20:00.4391522Z [36;1mnode docs/bsg-07/report-integration.mjs[0m
+2026-12-16T18:20:00.4392177Z [36;1mnode docs/bsg-07/pdf-regression.mjs[0m
+2026-12-16T18:20:00.4430995Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T18:20:00.4431605Z env:
+2026-12-16T18:20:00.4431916Z   OPENAI_API_KEY: 
+2026-12-16T18:20:00.4432234Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T18:20:00.4432846Z   NODE_PATH: /home/runner/work/_temp/dbdeps/node_modules:/home/runner/work/_temp/browserdeps/node_modules
+2026-12-16T18:20:00.4433547Z ##[endgroup]
+2026-12-16T18:20:00.5224489Z {"checks":["COM-EXP-01 revenue labels","COM-EXP-02 trajectory labels","COM-EXP-03 omit both","COM-EXP-04 revenue only","COM-EXP-05 trajectory only","COM-EXP-06 distinct unknown and withheld","COM-EXP-07 blank omission","COM-EXP-11 different snapshot","COM-EXP-12 incorrect snapshot rejected","correct snapshot accepted","COM-EXP-13 sample isolation","COM-EXP-10 immutable recovery","COM-EXP-09 reset invalidates presentation","COM-EXP-18 unchanged calculations","COM-EXP-20 production denied"],"digests":["68de5c768c329b5730f15695e2bb667b388ac92862cf9fe9ee579663a3897529","fc53f5da38d837c41f11ee25a19daea3b764b74633f3a1f11eb261508f27db78"]}
+2026-12-16T18:20:00.6181933Z {"checks":["diagnostic state","sample state","unavailable state","zero recommendation personalized","stale prepared snapshot","incorrect response digest","missing current response","privacy exclusions","accent encoding","readable financial amount","conditional interval wording","control character rejected","invalid intelligence cannot export","wrong intelligence version cannot export","hostile prose remains PDF text","generated prose disclosure"]}
+2026-12-16T18:20:00.6933218Z {"checks":["Fictional sample","xref Fictional sample","Local deterministic assessment","xref Local deterministic assessment","Personalization unavailable","xref Personalization unavailable","Personalized assessment","xref Personalized assessment","pagination","literal escaping","unicode fallback","extra internal field rejected","local blob download"]}
+2026-12-16T18:20:00.7106084Z ##[group]Run npm run build
+2026-12-16T18:20:00.7106763Z [36;1mnpm run build[0m
+2026-12-16T18:20:00.7107392Z [36;1mnode docs/rc2/build.mjs > "$RUNNER_TEMP/fixture-path"[0m
+2026-12-16T18:20:00.7145333Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T18:20:00.7146010Z env:
+2026-12-16T18:20:00.7146551Z   OPENAI_API_KEY: 
+2026-12-16T18:20:00.7147110Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T18:20:00.7147930Z   NODE_PATH: /home/runner/work/_temp/dbdeps/node_modules:/home/runner/work/_temp/browserdeps/node_modules
+2026-12-16T18:20:00.7148799Z ##[endgroup]
+2026-12-16T18:20:00.8189346Z 
+2026-12-16T18:20:00.8190223Z > build
+2026-12-16T18:20:00.8191007Z > vite build
+2026-12-16T18:20:00.8191319Z 
+2026-12-16T18:20:01.1260399Z [36mvite v8.3.2 [32mbuilding client environment for production...[36m[39m
+2026-12-16T18:20:01.1397997Z transforming...
+2026-12-16T18:20:01.4936663Z ✓ 2137 modules transformed.
+2026-12-16T18:20:01.5488772Z rendering chunks...
+2026-12-16T18:20:01.6205050Z computing gzip size...
+2026-12-16T18:20:01.6288053Z dist/index.html                   0.76 kB │ gzip:   0.45 kB
+2026-12-16T18:20:01.6289187Z dist/assets/index-CYCq-Azc.css   62.90 kB │ gzip:  11.95 kB
+2026-12-16T18:20:01.6290364Z dist/assets/index-BCdrtMNX.js   492.71 kB │ gzip: 151.50 kB
+2026-12-16T18:20:01.6290790Z 
+2026-12-16T18:20:01.6316259Z [32m✓ built in 506ms[39m
+2026-12-16T18:20:02.8233805Z ##[group]Run mkdir -p "$RUNNER_TEMP/rc3-evidence"
+2026-12-16T18:20:02.8234326Z [36;1mmkdir -p "$RUNNER_TEMP/rc3-evidence"[0m
+2026-12-16T18:20:02.8234745Z [36;1mshopt -s nullglob[0m
+2026-12-16T18:20:02.8235175Z [36;1mfiles=("$RUNNER_TEMP/rc3-evidence/"*.pdf)[0m
+2026-12-16T18:20:02.8235615Z [36;1mtest "${#files[@]}" -gt 0[0m
+2026-12-16T18:20:02.8235984Z [36;1mfor f in "${files[@]}"; do[0m
+2026-12-16T18:20:02.8236528Z [36;1m  pdfinfo "$f"[0m
+2026-12-16T18:20:02.8236959Z [36;1m  pdftotext -layout "$f" "${f%.pdf}.txt"[0m
+2026-12-16T18:20:02.8237437Z [36;1m  pdftoppm -scale-to 1300 -png "$f" "${f%.pdf}-page"[0m
+2026-12-16T18:20:02.8237875Z [36;1m  sha256sum "$f"[0m
+2026-12-16T18:20:02.8238200Z [36;1mdone[0m
+2026-12-16T18:20:02.8266480Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T18:20:02.8267030Z env:
+2026-12-16T18:20:02.8267477Z   OPENAI_API_KEY: 
+2026-12-16T18:20:02.8267796Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T18:20:02.8268473Z   NODE_PATH: /home/runner/work/_temp/dbdeps/node_modules:/home/runner/work/_temp/browserdeps/node_modules
+2026-12-16T18:20:02.8269060Z ##[endgroup]
+2026-12-16T18:20:02.8338467Z ##[error]Process completed with exit code 1.
+2026-12-16T18:20:02.8415327Z ##[group]Run actions/upload-artifact@v4
+2026-12-16T18:20:02.8415711Z with:
+2026-12-16T18:20:02.8416105Z   name: rc3-independent-synthetic-evidence
+2026-12-16T18:20:02.8416924Z   path: /home/runner/work/_temp/rc3-evidence/
+2026-12-16T18:20:02.8417338Z   retention-days: 1
+2026-12-16T18:20:02.8417750Z   if-no-files-found: error
+2026-12-16T18:20:02.8418093Z   compression-level: 6
+2026-12-16T18:20:02.8418463Z   overwrite: false
+2026-12-16T18:20:02.8418788Z   include-hidden-files: false
+2026-12-16T18:20:02.8419135Z env:
+2026-12-16T18:20:02.8419619Z   OPENAI_API_KEY: 
+2026-12-16T18:20:02.8419941Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T18:20:02.8420510Z   NODE_PATH: /home/runner/work/_temp/dbdeps/node_modules:/home/runner/work/_temp/browserdeps/node_modules
+2026-12-16T18:20:02.8421073Z ##[endgroup]
+2026-12-16T18:20:03.0115652Z (node:4224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T18:20:03.0117205Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T18:20:03.0227717Z With the provided path, there will be 2 files uploaded
+2026-12-16T18:20:03.0228739Z Artifact name is valid!
+2026-12-16T18:20:03.0229416Z Root directory input is valid!
+2026-12-16T18:20:03.4068452Z Beginning upload of artifact content to blob storage
+2026-12-16T18:20:03.4277835Z (node:4224) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-16T18:20:03.7243125Z Uploaded bytes 6165
+2026-12-16T18:20:03.8012187Z Finished uploading artifact content to blob storage!
+2026-12-16T18:20:03.8013320Z SHA256 digest of uploaded artifact zip is 558983230872af9770c8aac0853df62b3ba2f3e637060c86958a2c96303bfc7b
+2026-12-16T18:20:03.8014048Z Finalizing artifact upload
+2026-12-16T18:20:04.1968665Z Artifact rc3-independent-synthetic-evidence.zip successfully finalized. Artifact ID 17032563431
+2026-12-16T18:20:04.1970806Z Artifact rc3-independent-synthetic-evidence has been successfully uploaded! Final size is 6165 bytes. Artifact ID is 17032563431
+2026-12-16T18:20:04.1972594Z Artifact download URL: https://github.com/jkkals-oss/buildsetgrow/actions/runs/49870311024/artifacts/17032563431
+2026-12-16T18:20:04.2315099Z Post job cleanup.
+2026-12-16T18:20:04.3213396Z [command]/usr/bin/git version
+2026-12-16T18:20:04.3254763Z git version 2.56.1
+2026-12-16T18:20:04.3291734Z Temporarily overriding HOME='/home/runner/work/_temp/2029eac1-2453-494b-a042-7c8624b890fe' before making global git config changes
+2026-12-16T18:20:04.3293741Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T18:20:04.3298165Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/buildsetgrow/buildsetgrow
+2026-12-16T18:20:04.3342042Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T18:20:04.3377775Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T18:20:04.3631423Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T18:20:04.3689040Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T18:20:04.3944491Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T18:20:04.3980378Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T18:20:04.4424417Z Cleaning up orphan processes
+2026-12-16T18:20:04.4754655Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

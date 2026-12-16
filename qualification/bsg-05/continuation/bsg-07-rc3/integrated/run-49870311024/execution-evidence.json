@@ -1,0 +1,177 @@
+{
+  "run": 49870311024,
+  "job": 153678446831,
+  "activation": "c77938e20041eb88511fc4e7bd0f3603b07e90ed",
+  "candidate": "45601d3c28dfdcca5a6df2055ab7853f7d84a346",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Exact candidate and all manifests",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Toolchain",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 5
+    },
+    {
+      "name": "IQ06 exact archive reproduction and synthetic broker",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Install locked application",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Corrective native and Deno",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 8
+    },
+    {
+      "name": "Independent arithmetic and emergency ingress",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Corrective mixed database and archived rollback",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 10
+    },
+    {
+      "name": "Inherited integrated native suites and timing",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 11
+    },
+    {
+      "name": "Experience native and report",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Production and fixture build",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    },
+    {
+      "name": "RC3 browser and actual exports",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 14
+    },
+    {
+      "name": "Render actual PDF evidence",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 15
+    },
+    {
+      "name": "Publish synthetic evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 31
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 32
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 33
+    }
+  ],
+  "artifact": {
+    "id": 17032563431,
+    "name": "rc3-independent-synthetic-evidence",
+    "size_in_bytes": 6165,
+    "url": "https://api.github.com/repos/jkkals-oss/buildsetgrow/actions/artifacts/17032563431",
+    "archive_download_url": "https://api.github.com/repos/jkkals-oss/buildsetgrow/actions/artifacts/17032563431/zip",
+    "expired": false,
+    "created_at": "2026-12-16T18:20:04Z",
+    "expires_at": "2026-12-17T18:20:03Z",
+    "updated_at": "2026-12-16T18:20:04Z",
+    "digest": "sha256:558983230872af9770c8aac0853df62b3ba2f3e637060c86958a2c96303bfc7b",
+    "workflow_run": {
+      "id": 49870311024,
+      "repository_id": 1464973889,
+      "head_repository_id": 1464973889,
+      "head_branch": "qualification/bsg-05-v012",
+      "head_sha": "c77938e20041eb88511fc4e7bd0f3603b07e90ed"
+    }
+  },
+  "passed": {
+    "identity": true,
+    "archive": true,
+    "mechanical": 67,
+    "preparation": 12,
+    "comparisons": 48,
+    "evaluator": 62,
+    "broker": 11,
+    "construction": 6,
+    "helpers": 7,
+    "arithmetic": 440,
+    "fingerprints": 5,
+    "ingress": 63,
+    "experience": 15,
+    "report": 16,
+    "pdfSerialization": 13,
+    "build": true
+  },
+  "findings": [
+    {
+      "id": "QUAL-INF-RC3-01",
+      "state": "closed_management_accepted"
+    },
+    {
+      "id": "QUAL-INF-RC3-02",
+      "state": "open",
+      "cause": "E: Unable to locate package postgresql-17",
+      "effect": "grouped dependency provisioning skipped Deno, database, browser; PDF rendering failed without documents",
+      "applicationDefectEstablished": false
+    }
+  ],
+  "limitations": [
+    "No browser download, rendered PDF, native backend or database execution",
+    "No actual semantic generation or managed runtime",
+    "No full individual security negative-test closure"
+  ]
+}
