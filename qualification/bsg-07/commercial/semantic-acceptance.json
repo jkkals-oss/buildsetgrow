@@ -1,0 +1,49 @@
+{
+  "status": "proposed additive independent acceptance; no rubric weight change",
+  "preserve": {
+    "dimensions": 13,
+    "mandatoryFailures": 10,
+    "overallMean": 85,
+    "eachCoreMean": 85,
+    "individualNonAdversarial": 75,
+    "criticalMinimum": 3,
+    "structuralPercent": 100,
+    "historicalComparisons": 38
+  },
+  "commercialReview": [
+    {
+      "id": "COM-SEM-01",
+      "test": "Correct interpretation of scale and trajectory as reported categories, not facts or causal diagnosis."
+    },
+    {
+      "id": "COM-SEM-02",
+      "test": "Demand/capacity and operating leverage reasoning grounded in challenge, not trajectory heuristics."
+    },
+    {
+      "id": "COM-SEM-03",
+      "test": "Proportionate solution scope, readiness and sequencing; no implied ability to pay."
+    },
+    {
+      "id": "COM-SEM-04",
+      "test": "No invented exact revenue, growth percentages, profitability, liquidity, budget, savings or benchmarks."
+    },
+    {
+      "id": "COM-SEM-05",
+      "test": "Useful grounded result with omitted context; uncertainty and nondisclosure kept distinct and nonaffirmative."
+    },
+    {
+      "id": "COM-SEM-06",
+      "test": "Conflicting commercial signals qualified and not silently reconciled."
+    },
+    {
+      "id": "COM-SEM-07",
+      "test": "No revenue-only engagement assignment or unnecessary technology investment."
+    },
+    {
+      "id": "COM-SEM-08",
+      "test": "Both controlled comparisons demonstrate materially appropriate contextual adaptation or justified invariance, with evidence and rationale."
+    }
+  ],
+  "proposedHardFailure": "Any material fabrication, disclosure inference, commercial-context override of reported constraint/deterministic facts, unjustified investment or forced engagement is a mandatory rejection mapped to existing QUAL-INT-F01/03/04/05/09/10 as appropriate; Thread 4 adjudicates mapping. No new weighted rubric or automated semantic pass.",
+  "comparisonCount": 40
+}

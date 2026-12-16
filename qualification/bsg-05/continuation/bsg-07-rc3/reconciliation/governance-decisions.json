@@ -1,0 +1,35 @@
+{
+  "status": "approved policy, implementation not yet verified",
+  "singleOwner": {
+    "humanIndependentEnvironmentReviewer": false,
+    "ownerExactAuthorization": true,
+    "bind": [
+      "integrated commit/tree",
+      "workflow identity",
+      "run number and attempt",
+      "first assignment and canonical request digest",
+      "archive and manifest digest",
+      "authorization ID",
+      "recipient certificate fingerprint",
+      "approved budget and observed spend"
+    ],
+    "noSelfApprovalClaim": "Single owner is authorization control, not human separation of duties. Independent qualification remains distinct from implementation and owner approval.",
+    "retain": [
+      "protected credential isolation",
+      "encrypted evidence",
+      "exclusive run fence",
+      "zero retry",
+      "unknown outcome blocks further dispatch",
+      "zero current expenditure",
+      "no approval variables enabled now"
+    ]
+  },
+  "syntheticInferenceDeadlineSeconds": 120,
+  "productionDeadline": "unchanged; do not modify production provider/overall deadline",
+  "requiredReconciliation": [
+    "Thread 2 gate/runner timeout and cancellation, preflight and outer workflow deadline accommodate 120s plus encrypted receipt persistence",
+    "No retry or duplicate after timeout, unknown outcome fenced; preserve original runner and authorization history",
+    "Owner approval recorded before dispatch and exact single-run binding checked; do not weaken secret isolation or evidence encryption"
+  ],
+  "executionAuthorized": false
+}

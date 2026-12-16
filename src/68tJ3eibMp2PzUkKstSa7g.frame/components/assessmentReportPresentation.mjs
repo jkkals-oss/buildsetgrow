@@ -1,8 +1,6 @@
 // Presentation mapping only. Report data and materiality arithmetic are owned by Thread 1.
 import {reportProjection} from '../../../shared/assessment/v1/report.mjs';
 import {canonicalJSON} from '../../../shared/assessment/v1/contracts.mjs';
-import {intelligenceInput} from '../../../shared/assessment/v1/rc3.mjs';
-import {validOutput} from './assessmentLifecycle.mjs';
 const num=v=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(v);
 const usd=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(v);
 // Outward rounding, with open/inclusive semantics explicitly identified as approximations.
@@ -19,7 +17,7 @@ export function makeReportPresentation({answers,results,fictional=false,view={},
  if(context&&canonicalJSON(prepared.request.answers)!==canonicalJSON(answers))throw Error('Superseded report snapshot');
  const response=!fictional&&view.intelligence==='complete'?context?.response??null:null;
  if(view.intelligence==='complete'&&!fictional&&!response)throw Error('Current personalized snapshot unavailable');
- const r=reportProjection({prepared,response,fictional,unavailable:['unavailable','disabled','rejected'].includes(view.intelligence),validator:x=>validOutput(x,intelligenceInput(prepared).evidence)});
+ const r=reportProjection({prepared,response,fictional,unavailable:['unavailable','disabled','rejected'].includes(view.intelligence)});
  const sections=[];
  const add=(heading,paragraphs)=>sections.push({heading,paragraphs:paragraphs.filter(x=>typeof x==='string'&&x.length)});
  add('Business context',[r.business.industry+' | '+r.business.size+' | '+r.business.priority,'Reported revenue: '+(r.business.commercial.annualRevenueLabel??'Not answered'),'Revenue trajectory: '+(r.business.commercial.revenueTrajectoryLabel??'Not answered'),materialityText(r.business.commercial.materiality)]);

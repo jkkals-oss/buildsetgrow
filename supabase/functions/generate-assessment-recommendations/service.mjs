@@ -1,26 +1,31 @@
 import {
   ContractError,
   parseStrictJSON,
-  prepare,
-  validateResponse,
-  version,
+  version as legacyVersion,
 } from "../../../shared/assessment/v1/contracts.mjs";
-import { intelligenceInput } from "../../../shared/assessment/v1/intelligence.mjs";
 import {
-  decodeProvider,
-  validate,
-} from "../../../shared/intelligence/v0.1.2/validate.mjs";
-import schema from "../../../shared/intelligence/v0.1.2/output.schema.json" with {
-  type: "json",
-};
+  intelligenceInput,
+  prepare,
+} from "../../../shared/assessment/v1/rc3.mjs";
+import {
+  binding,
+  validatedResponse,
+} from "../../../shared/assessment/v1/authority.mjs";
 
-const artifacts = {
-  promptBlob: "29752c21d96a513c3d3a13ac2babae79b8aac219",
-  schemaVersion: version,
-  schemaBlob: "79f6aeb40584c48d551a2d4af01c18be6e5cada8",
-  validatorVersion: version,
-  validatorBlob: "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95",
-};
+// Compare the exact UTF-8 Git blob before enabling a generation claim.
+async function verified(prompt, expected) {
+  if (!prompt) return false;
+  const encoder = new TextEncoder();
+  const size = encoder.encode(prompt).length;
+  const hash = await crypto.subtle.digest(
+    "SHA-1",
+    encoder.encode("blob " + size + "\0" + prompt),
+  );
+  return Array.from(
+    new Uint8Array(hash),
+    (b) => b.toString(16).padStart(2, "0"),
+  ).join("") === expected;
+}
 class Overflow extends Error {}
 // Never trust Content-Length. Cancel before decoding excess bytes.
 async function read(body, limit, signal) {
@@ -52,7 +57,7 @@ async function read(body, limit, signal) {
 export function database(url, key) {
   return async (p, deadline) => {
     const signal = AbortSignal.any([deadline, AbortSignal.timeout(5000)]);
-    const response = await fetch(new URL("/rest/v1/rpc/assessment_v012", url), {
+    const response = await fetch(new URL("/rest/v1/rpc/assessment_v013", url), {
       method: "POST",
       redirect: "error",
       signal,
@@ -101,6 +106,7 @@ function usage(u) {
 }
 
 async function generate(provider, prompt, input, claim, deadline) {
+  const { schema, decodeProvider } = binding(input.intelligenceVersion);
   const meta = {};
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), claim.timeout);
@@ -116,7 +122,9 @@ async function generate(provider, prompt, input, claim, deadline) {
       text: {
         format: {
           type: "json_schema",
-          name: "bsg03_v012",
+          name: input.intelligenceVersion === legacyVersion
+            ? "bsg03_v012"
+            : "bsg03_v013",
           strict: true,
           schema,
         },
@@ -187,10 +195,20 @@ async function pseudonym(identity, secret) {
 }
 
 export function service(
-  { rpc, provider, prompt, origins, secret = undefined, overallMs = 25000, ingress = true },
+  {
+    rpc,
+    provider,
+    prompt: legacyPrompt,
+    prompt013 = "",
+    origins,
+    secret = undefined,
+    overallMs = 25000,
+    ingress = true,
+  },
 ) {
   // Identity can only come from a separately verified transport, never request headers.
   return async (req, verifiedIdentity = undefined) => {
+    let version = legacyVersion;
     const started = performance.now();
     const controller = new AbortController();
     const deadline = controller.signal;
@@ -266,6 +284,11 @@ export function service(
           results,
           snapshotDigest: snapshot,
         } = prepared;
+        version = request.contractVersion;
+        const { artifacts } = binding(version);
+        const prompt = version === legacyVersion ? legacyPrompt : prompt013;
+        const configured = !!provider &&
+          await verified(prompt, artifacts.promptBlob);
         const input = intelligenceInput(prepared);
         const client = await pseudonym(verifiedIdentity, secret);
         check();
@@ -277,7 +300,8 @@ export function service(
           answers: request.answers,
           confirmed: request.highHoursConfirmed,
           results,
-          configured: !!(provider && prompt),
+          configured,
+          version,
           artifacts,
           client,
         }, deadline);
@@ -302,7 +326,7 @@ export function service(
             : failure === "INVALID_OUTPUT"
             ? "rejected"
             : "unavailable";
-          return validateResponse(
+          return validatedResponse(
             {
               contractVersion: version,
               assessmentVersion: "1",
@@ -318,14 +342,12 @@ export function service(
               failureCode: failure,
               retryAfterSeconds: active ? 2 : null,
             },
-            results,
-            snapshot,
-            (value) => validate(value, schema, input.evidence).length === 0,
+            prepared,
           );
         };
         if (row.claim) {
           if (
-            request.intent !== "submit" ||
+            !configured || request.intent !== "submit" ||
             project(row).generationStatus !== "generating"
           ) throw Error();
           check();
@@ -348,6 +370,7 @@ export function service(
           check();
           const saved = await rpc({
             op: "finish",
+            version,
             key,
             id: row.id,
             snapshot,

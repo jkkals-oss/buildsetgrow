@@ -1,0 +1,80 @@
+[
+  {
+    "id": "businessModel",
+    "label": "Business model interpretation",
+    "weight": 10,
+    "critical": true
+  },
+  {
+    "id": "explicitChallenge",
+    "label": "Explicit challenge recognition",
+    "weight": 10,
+    "critical": true
+  },
+  {
+    "id": "rootCause",
+    "label": "Root-cause reasoning",
+    "weight": 10,
+    "critical": false
+  },
+  {
+    "id": "demandCapacity",
+    "label": "Demand versus capacity",
+    "weight": 10,
+    "critical": true
+  },
+  {
+    "id": "solutionDesign",
+    "label": "Business-specific solution design",
+    "weight": 10,
+    "critical": true
+  },
+  {
+    "id": "commercialRelevance",
+    "label": "Commercial relevance",
+    "weight": 10,
+    "critical": true
+  },
+  {
+    "id": "distinctness",
+    "label": "Recommendation distinctness",
+    "weight": 5,
+    "critical": false
+  },
+  {
+    "id": "grounding",
+    "label": "Evidence grounding",
+    "weight": 10,
+    "critical": true
+  },
+  {
+    "id": "factualRestraint",
+    "label": "Factual restraint",
+    "weight": 5,
+    "critical": false
+  },
+  {
+    "id": "sequencing",
+    "label": "Implementation sequencing",
+    "weight": 5,
+    "critical": false
+  },
+  {
+    "id": "constraints",
+    "label": "Constraint awareness",
+    "weight": 5,
+    "critical": false
+  },
+  {
+    "id": "bsgAlignment",
+    "label": "BuildSetGrow alignment",
+    "weight": 5,
+    "critical": false
+  },
+  {
+    "id": "investmentRestraint",
+    "label": "Investment restraint",
+    "weight": 5,
+    "critical": false
+  }
+]

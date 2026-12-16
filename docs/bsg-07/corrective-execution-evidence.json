@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "8e32014e84af4efffc0af2a914a507609eadc979",
+  "scope": "Accepted historical execution readback; no new execution claimed in this closeout.",
+  "historical": {
+    "commit": "813ee482ca937c5404f8ec1a8f2960838c08e326",
+    "commercial": 15,
+    "pdf": 13
+  },
+  "corrective": {
+    "passed": 12,
+    "checks": [
+      "diagnostic state",
+      "sample state",
+      "unavailable state",
+      "zero recommendation personalized",
+      "stale prepared snapshot",
+      "incorrect response digest",
+      "missing current response",
+      "privacy exclusions",
+      "accent encoding",
+      "readable financial amount",
+      "conditional interval wording",
+      "control character rejected"
+    ],
+    "runtime": "Retrieved function bodies with imports removed, aliases reconciled; controlled TextEncoder/TextDecoder and SHA-256 shim verified with standard abc vector. No native module, browser, or visual execution."
+  },
+  "closeout": {
+    "browser": "Added commercial edit invalidation, invalid-option error/focus recovery, diagnostic and rejected-report downloads, all-request monitoring and PDF artifact capture. Unexecuted.",
+    "nativeAttempts": 0
+  }
+}

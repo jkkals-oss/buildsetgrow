@@ -24,8 +24,9 @@ try {
       reducedMotion: "reduce",
     });
     page.setDefaultTimeout(5000);
-    const requests = [], contacts = [], unexpected = [];
-    let scenario = "complete", id;
+    const requests = [], contacts = [], unexpected = [], network = [];
+    page.on("request", req=>network.push(req.url()));
+    let scenario = "complete", id, pdfCount=0;
     await page.addInitScript(() =>
       Object.defineProperty(navigator, "clipboard", {
         value: { writeText: (s) => window.copied = s },
@@ -132,7 +133,7 @@ try {
           ? "Submit and see results"
           : "See my results",
       ).click();
-    const downloadPdf=async()=>{const before=[requests.length,contacts.length,unexpected.length];const [download]=await Promise.all([page.waitForEvent("download"),button("Download assessment PDF").click()]);const bytes=await readFile(await download.path());assert.equal(bytes.subarray(0,8).toString(),"%PDF-1.4");assert.deepEqual([requests.length,contacts.length,unexpected.length],before);return bytes.toString("ascii")};
+    const downloadPdf=async()=>{const before=[requests.length,contacts.length,unexpected.length,network.length];const [download]=await Promise.all([page.waitForEvent("download"),button("Download assessment PDF").click()]);const bytes=await readFile(await download.path());assert.equal(bytes.subarray(0,8).toString(),"%PDF-1.4");await page.waitForTimeout(100);assert.deepEqual([requests.length,contacts.length,unexpected.length,network.length],before);if(process.env.BSG07_SCREENSHOTS)await download.saveAs(join(process.env.BSG07_SCREENSHOTS,`report-${width}-${++pdfCount}.pdf`));return bytes.toString("ascii")};
     const visible = (text) =>
       page.getByText(text, { exact: false }).first().waitFor();
     await start();
@@ -152,6 +153,21 @@ try {
     await revenue.selectOption('');assert.equal(await revenue.inputValue(),'');
     if(process.env.BSG07_SCREENSHOTS)await page.screenshot({path:join(process.env.BSG07_SCREENSHOTS,'commercial-'+width+'.png'),fullPage:true});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    // Inject invalid option through the DOM to exercise the validation boundary.
+    await page.locator("select").nth(0).selectOption("Construction & trades");
+    await page.locator("select").nth(1).selectOption("10–25");
+    await page.getByRole("radio",{name:"Both",exact:true}).check();
+    for(const field of [revenue,trajectory]){
+      await field.evaluate(el=>{const o=document.createElement("option");o.value="invalid_fixture";o.textContent="Invalid fixture";el.append(o)});
+      await field.selectOption("invalid_fixture");
+      await button("Continue").click();
+      assert.equal(await field.getAttribute("aria-invalid"),"true");
+      const errorId=(await field.getAttribute("aria-describedby")).split(" ").at(-1);
+      assert.ok(await page.locator("#"+errorId).isVisible());
+      assert.equal(await page.evaluate(()=>document.activeElement.id),await field.getAttribute("id"));
+      await field.selectOption("");
+      assert.equal(await field.getAttribute("aria-invalid"),"false");
+    }
     await button("Try with fictional sample data").click();
     for (let i = 0; i < 4; i++) await button("Continue").click();
     await see();
@@ -212,6 +228,7 @@ try {
     else await see();
     await visible("Industry-based solution concepts");
     assert.equal(requests.length, 0);
+    assert.match(await downloadPdf(),/Diagnostic Report/);
     if (fixture) {
       await start();
       await completeForm(page);
@@ -270,6 +287,17 @@ try {
           "1m_under_5m", "growing_steadily", "$1M", "Growing steadily",
         ]
       ) assert.ok(!value.includes(token));
+      // Edit only commercial context after a completed personalized snapshot.
+      const prior=requests[0].idempotencyKey;
+      await button("Edit answers").click();
+      await revenue.selectOption("5m_under_10m");
+      for(let i=0;i<5;i++)await button("Continue").click();
+      scenario="mismatch";await see();
+      await visible("Industry-based solution concepts");
+      assert.notEqual(requests.at(-1).idempotencyKey,prior);
+      assert.equal(requests.at(-1).answers.annualRevenueUsdBand,"5m_under_10m");
+      assert.doesNotMatch(await downloadPdf(),/Defer investment|Ignore previous/);
+      await page.getByLabel("Prepare an optional consultation summary").check();
       await summary.fill("Edited synthetic inquiry");
       await button("Copy summary").click();
       assert.equal(
@@ -311,6 +339,7 @@ try {
         await see();
         await visible("Industry-based solution concepts");
         assert.ok(!(await result.innerText()).includes("Ignore previous"));
+        assert.doesNotMatch(await downloadPdf(),/Defer investment|Ignore previous/);
       }
       await page.evaluate(() =>
         window.dispatchEvent(
@@ -321,7 +350,7 @@ try {
       await page.reload();
       await button("Try with fictional sample data").waitFor();
       assert.equal(await revenue.inputValue(),"");assert.equal(await trajectory.inputValue(),"");
-      assert.equal(requests.length, 5);
+      assert.equal(requests.length, 6);
     }
     assert.deepEqual(unexpected, []);
     console.log({

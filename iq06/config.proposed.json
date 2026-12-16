@@ -1,0 +1,14 @@
+{
+  "authorized":false,
+  "authorizationId":null,
+  "requestedModelId":"gpt-6.3-astra",
+  "allowedReturnedModelIds":["gpt-6.3-astra"],
+  "acceptAliasWithoutSnapshot":false,
+  "acceptRegistryOrderOnlyDifferences":false,
+  "reasoningEffort":"medium",
+  "maxOutputTokens":8192,
+  "providerTimeoutMs":120000,
+  "pricing":{"uncachedInputPerMillion":8,"cachedInputPerMillion":0.4,"outputPerMillion":40,"priceDate":"2026-12-15","tier":"standard-short"},
+  "estimatedSpendCheckpointUsd":25,
+  "firstGenerationReview":true
+}

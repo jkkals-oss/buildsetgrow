@@ -1,0 +1,34 @@
+{
+  "status": "prepared_not_authorized",
+  "candidate": null,
+  "runner": {
+    "standardPublicUbuntu": true,
+    "node": 24,
+    "deno": "2.9.9",
+    "timeoutMinutes": 25,
+    "logsOnly": true,
+    "incrementalUsd": 0,
+    "maxRuns": 1,
+    "automaticRetries": 0
+  },
+  "preconditions": [
+    "Management exact integrated commit/tree and separate activation authorization",
+    "Final frozen 0.1.3 contract, owner artifact IDs, independent fixture and expected outcomes, full tree and delta, verified standard public runner eligibility",
+    "Reconcile final COM-R01..05 and IQ-06 coverage; no live keys or managed URLs"
+  ],
+  "steps": [
+    "Strict Git commit/tree/type/mode/byte verification, ancestry, predecessor package and manifest identities; check diff and tool dependencies.",
+    "Node shared contract/version tests, independent rational interval and cross-product invariance oracle, strict invalid input/response tests.",
+    "Affected Deno typecheck/lint/mock provider, 63-case ingress and side effect counters, deadlines, zero egress.",
+    "Disposable PostgreSQL private Unix socket, populated v0.1.2 baseline then successor migration if applicable; mixed-version concurrency/rate/claim, denial, recovery, rollback and retention tests; no managed DB.",
+    "npm ci, production default disabled and fixture builds, credential heuristic scan; browser at 320/1024/1280, optional states, recovery, consultation, Axe and metric contrast.",
+    "Client PDF export synthetic states, snapshot correlation, parse actual PDF bytes/text/layout/accessibility, network counters, internal data exclusions; no live attachment or contact.",
+    "Successor package builder/checksums/extracted entry probes, exact ZIP recovery and SHA256 publication if authorized; preserve predecessor ZIP.",
+    "Emit individual case records and reconcile 112+40 controls, 15 historical findings and new findings; stop on failure, no retry."
+  ],
+  "gates": [
+    "IQ-06 live semantic/provider campaign separate authorization",
+    "IQ-07 managed runtime separate authorization",
+    "No full accessibility or PDF/UA claim without evidence"
+  ]
+}
