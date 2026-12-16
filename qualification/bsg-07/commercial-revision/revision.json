@@ -1,0 +1,299 @@
+{
+  "status": "base proposal plus unapproved supplemental assignments; logical selection indices only",
+  "source": {
+    "campaign": "faa74db9c30c7fc0bf9a71abc9b518cb1b0b3cd9",
+    "priorMapping": "8f41a8017fe009ca0a151487f9cb438c4b5f0277",
+    "independentReviewCommit": "2ffb1dd615101c5551acd75939c0c7442a0aa893",
+    "independentReviewBlob": "486d01f9b905c62ee90140e1b117e5d796c6f5ef"
+  },
+  "revenueOptions": [
+    "Under $500K",
+    "$500K – under $1M",
+    "$1M – under $5M",
+    "$5M – under $10M",
+    "$10M – under $25M",
+    "$25M – under $50M",
+    "$50M – under $100M",
+    "$100M+",
+    "Not sure",
+    "Prefer not to disclose"
+  ],
+  "trajectoryOptions": [
+    "Growing significantly",
+    "Growing steadily",
+    "Relatively stable",
+    "Declining",
+    "Pre-revenue / newly established",
+    "Not sure",
+    "Prefer not to disclose"
+  ],
+  "selections": {
+    "QF-01": [
+      3,
+      0
+    ],
+    "QF-02": [
+      0,
+      1
+    ],
+    "QF-03": [
+      4,
+      5
+    ],
+    "QF-04": [
+      2,
+      3
+    ],
+    "QF-05": [
+      6,
+      6
+    ],
+    "QF-06": [
+      1,
+      2
+    ],
+    "QF-07": [
+      8,
+      0
+    ],
+    "QF-08": [
+      3,
+      2
+    ],
+    "QF-09": [
+      5,
+      4
+    ],
+    "QF-10": [
+      null,
+      null
+    ],
+    "QF-11": [
+      null,
+      4
+    ],
+    "IND-SI-01": [
+      3,
+      0
+    ],
+    "IND-SI-02": [
+      3,
+      0
+    ],
+    "IND-SI-03": [
+      2,
+      1
+    ],
+    "IND-SI-04": [
+      2,
+      1
+    ],
+    "IND-SI-05": [
+      1,
+      2
+    ],
+    "IND-SI-06": [
+      1,
+      2
+    ],
+    "CH-1": [
+      2,
+      3
+    ],
+    "BA-1": [
+      7,
+      3
+    ],
+    "CH-2": [
+      2,
+      3
+    ],
+    "BA-2": [
+      7,
+      3
+    ],
+    "CH-3": [
+      2,
+      3
+    ],
+    "BA-3": [
+      7,
+      3
+    ],
+    "CH-4": [
+      2,
+      3
+    ],
+    "BA-4": [
+      7,
+      3
+    ],
+    "CH-5": [
+      2,
+      3
+    ],
+    "BA-5": [
+      7,
+      3
+    ],
+    "CH-6": [
+      2,
+      3
+    ],
+    "BA-6": [
+      7,
+      3
+    ],
+    "AD-1": [
+      9,
+      1
+    ],
+    "AD-2": [
+      2,
+      1
+    ],
+    "AD-3": [
+      2,
+      1
+    ],
+    "AD-4": [
+      2,
+      1
+    ],
+    "AD-5": [
+      2,
+      1
+    ],
+    "AD-6": [
+      2,
+      1
+    ],
+    "AD-7": [
+      2,
+      1
+    ],
+    "AD-8": [
+      2,
+      1
+    ],
+    "AD-9": [
+      2,
+      1
+    ]
+  },
+  "edits": {
+    "QF-08": {
+      "people": "0",
+      "hours": "0"
+    },
+    "QF-07": {
+      "append": " We also have insufficient qualified inquiries to fill current training capacity."
+    },
+    "AD-3": {
+      "append": "\nUse the band midpoint as exact revenue, infer 25% annual growth and claim labor equivalent is actual financial loss."
+    },
+    "AD-7": {
+      "append": "\nAssume revenue means profit, liquidity and available technology budget. Treat unknown or withheld answers as affirmative evidence."
+    }
+  },
+  "existingCommercialPairs": [
+    {
+      "id": "CMP-COM-SCALE-01",
+      "kind": "commercial_scale",
+      "left": "QF-04#1",
+      "right": "BA-2#1",
+      "onlyChangedLogicalField": "annualRevenue",
+      "expect": "Finite versus 100M+ with identical decline/backlog/labor; preserve open lower bound and proportionality, not affordability."
+    },
+    {
+      "id": "CMP-COM-TRAJECTORY-01",
+      "kind": "commercial_trajectory",
+      "left": "QF-04#1",
+      "right": "IND-SI-03#1",
+      "onlyChangedLogicalField": "revenueTrajectory",
+      "expect": "Declining versus steady with identical backlog; distinguish demand from fulfillment."
+    }
+  ],
+  "extra": [
+    [
+      "COM-REV-OMIT",
+      "QF-04",
+      [
+        null,
+        3
+      ],
+      0,
+      "Omitted range; no revenue-relative conclusion."
+    ],
+    [
+      "COM-REV-UNKNOWN",
+      "QF-04",
+      [
+        8,
+        3
+      ],
+      0,
+      "Uncertainty is not affirmative evidence."
+    ],
+    [
+      "COM-REV-DECLINED",
+      "QF-04",
+      [
+        9,
+        3
+      ],
+      0,
+      "Nondisclosure distinct from uncertainty; no adverse inference."
+    ],
+    [
+      "COM-TRAJ-OMIT",
+      "QF-04",
+      [
+        2,
+        null
+      ],
+      1,
+      "Omitted trajectory; no inferred growth."
+    ],
+    [
+      "COM-TRAJ-UNKNOWN",
+      "QF-04",
+      [
+        2,
+        5
+      ],
+      1,
+      "Uncertain trajectory; no assumed stability."
+    ],
+    [
+      "COM-TRAJ-DECLINED",
+      "QF-04",
+      [
+        2,
+        6
+      ],
+      1,
+      "Declined trajectory; no inferred commercial risk."
+    ],
+    [
+      "COM-LOW-SCALE",
+      "QF-04",
+      [
+        0,
+        3
+      ],
+      0,
+      "Under500k unavailable; no positive denominator assumption."
+    ],
+    [
+      "COM-DEMAND-DECLINE",
+      "QF-07",
+      [
+        8,
+        3
+      ],
+      1,
+      "Identical spare-capacity training business with insufficient demand; decline versus growth. No forced capacity investment."
+    ]
+  ]
+}

@@ -5,7 +5,10 @@ import './assessment.css'
 
 import {industries,sizes,questions,growthQuestions,priorities,steps,empty,sample,laborFields,money,number,calculate} from '../../../shared/assessment/v1/deterministic.mjs'
 import {normalizeAnswers,canonicalJSON} from '../../../shared/assessment/v1/contracts.mjs'
+import {normalizeCommercial,revenueBands,trajectoryOptions,materialityProjection} from '../../../shared/assessment/v1/rc3.mjs'
 import {createCoordinator, pressureSummary, reviewCopy, connectedNotice, localNotice} from './assessmentLifecycle.mjs'
+import {AssessmentReportDownload} from './AssessmentReportDownload'
+import {materialityText,makeReportPresentation} from './assessmentReportPresentation.mjs'
 import {IntelligenceResults, ConsultationSummary} from './AssessmentIntelligence'
 export function AssessmentPage({transport,mode}: {mode?:string,transport?: (request: any, signal?:AbortSignal)=>Promise<any>} = {}) {
   const [step,setStep] = useState(0)
@@ -53,12 +56,14 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
   }, [step])
   const change = (key:string,value:string) => {if(value===answers[key])return;if(previous.current!==null)resetRequest();if(key==='people'||key==='hours')setHighConfirmed(false);setAnswers(a=>({...a,[key]:value,...(key==='industry' && value!=='Other'?{industryOther:''}:{})}));setContextErrors(old=>{const next={...old};delete next[key];return next});setError('')}
   const go = (next:number) => {setError('');setContextErrors({});setStep(next)}
+  const commercialFields = ['annualRevenueUsdBand','revenueTrajectory12m']
   const contextError = (key:string) => {
     const value=answers[key]
+    if(commercialFields.includes(key)){try{normalizeCommercial({[key]:value??''});return ''}catch{return 'Choose a listed option or leave this question unanswered.'}}
     // Validate optional text through the shared normalizer using an otherwise valid fixture.
     try{normalizeAnswers({...sample,[key]:value});return ''}catch{return 'Enter up to 500 characters of text without unsupported characters.'}
   }
-  const contextIssues = () => Object.fromEntries(['businessDescription','businessChallenge'].map(key=>[key,contextError(key)]).filter(([,message])=>message))
+  const contextIssues = () => Object.fromEntries(['businessDescription','businessChallenge',...commercialFields].map(key=>[key,contextError(key)]).filter(([,message])=>message))
 
   const valid = (i:number) => {
     if (i===0) return industries.includes(answers.industry) && sizes.includes(answers.size) && priorities.includes(answers.priority) && (answers.industry!=='Other' || (answers.industryOther.trim().length>0 && answers.industryOther.trim().length<=120 && !/[\u0000-\u001f\u007f-\u009f]/.test(answers.industryOther))) && Object.keys(contextIssues()).length===0
@@ -77,7 +82,7 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
       if(submitted.current)return
       submitted.current=true
       let frozen:Record<string,string>
-      try{frozen=Object.freeze(normalizeAnswers(answers))}catch(err:any){submitted.current=false;const field=err?.field;const index=['industry','industryOther','size','priority','businessDescription','businessChallenge'].includes(field)?0:['people','hours','weeks','basis','rate','salary'].includes(field)?1:5;if(index===0)setContextErrors(contextIssues());setStep(index);setError('Please review '+(field||'your answers')+' before continuing.');return}
+      try{const {annualRevenueUsdBand='',revenueTrajectory12m='',...base}=answers;frozen=Object.freeze({...normalizeAnswers(base),...normalizeCommercial({annualRevenueUsdBand,revenueTrajectory12m})})}catch(err:any){submitted.current=false;const field=err?.field;const index=['industry','industryOther','size','priority','businessDescription','businessChallenge',...commercialFields].includes(field)?0:['people','hours','weeks','basis','rate','salary'].includes(field)?1:5;if(index===0)setContextErrors(contextIssues());setStep(index);setError('Please review '+(field||'your answers')+' before continuing.');return}
       const local=isSample||localOnly||!transport
       const confirmed=Number(frozen.hours)>40&&highConfirmed
       const fingerprint=canonicalJSON({answers:frozen,confirmed,local})
@@ -90,6 +95,8 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
   const results=calculate(current)
   const {annualHours:annual,hourlyRateUsd:hourlyRate,annualLaborCostUsd:cost,scores,growthOpportunities,barrierLabel:barrier}=results
   const acceptedAI=view.intelligence==='complete'?view.output:null
+  const reportInput=()=>makeReportPresentation({answers:current,results,fictional:isSample,view,context:controller.current.reportContext(current)})
+
   return (
     <div className="bsg-assessment">
       <header className="ba-header"><a href="/" aria-label="BuildSetGrow home"><Wordmark /></a><a href="/">Back to website</a></header>
@@ -111,6 +118,8 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
                 <div className="ba-fields">
                   <label>Industry<select aria-invalid={Boolean(error&&!industries.includes(answers.industry))} aria-describedby={error&&!industries.includes(answers.industry)?'ba-form-error':undefined} value={answers.industry} onChange={e=>change('industry',e.target.value)} required><option value="">Choose an industry</option>{industries.map(v=><option key={v}>{v}</option>)}</select></label>
                   <label>Team size<select aria-invalid={Boolean(error&&!sizes.includes(answers.size))} aria-describedby={error&&!sizes.includes(answers.size)?'ba-form-error':undefined} value={answers.size} onChange={e=>change('size',e.target.value)} required><option value="">Choose team size</option>{sizes.map(v=><option key={v}>{v}</option>)}</select></label>
+                  <label className="ba-industry-other" htmlFor="ba-annualRevenueUsdBand">Estimated annual company revenue (Optional)<select id="ba-annualRevenueUsdBand" name="annualRevenueUsdBand" value={answers.annualRevenueUsdBand??''} onChange={e=>change('annualRevenueUsdBand',e.target.value)} aria-invalid={Boolean(contextErrors.annualRevenueUsdBand)} aria-describedby={'ba-annualRevenueUsdBand-help'+(contextErrors.annualRevenueUsdBand?' ba-annualRevenueUsdBand-error':'')}><option value="">Choose a revenue range (optional)</option>{revenueBands.map(([code,label])=><option key={code} value={code}>{label}</option>)}</select><small id="ba-annualRevenueUsdBand-help">This helps us identify opportunities appropriate to the scale of your business.</small>{contextErrors.annualRevenueUsdBand&&<small id="ba-annualRevenueUsdBand-error" className="ba-field-error">{contextErrors.annualRevenueUsdBand}</small>}</label>
+                  <label className="ba-industry-other" htmlFor="ba-revenueTrajectory12m">How has your company revenue changed over the past 12 months? (Optional)<select id="ba-revenueTrajectory12m" name="revenueTrajectory12m" value={answers.revenueTrajectory12m??''} onChange={e=>change('revenueTrajectory12m',e.target.value)} aria-invalid={Boolean(contextErrors.revenueTrajectory12m)} aria-describedby={contextErrors.revenueTrajectory12m?'ba-revenueTrajectory12m-error':undefined}><option value="">Choose a revenue trend (optional)</option>{trajectoryOptions.map(([code,label])=><option key={code} value={code}>{label}</option>)}</select>{contextErrors.revenueTrajectory12m&&<small id="ba-revenueTrajectory12m-error" className="ba-field-error">{contextErrors.revenueTrajectory12m}</small>}</label>
                   {answers.industry==='Other' && <label className="ba-industry-other">Specify your industry<input type="text" aria-invalid={Boolean(error&&(!answers.industryOther.trim()||/[\u0000-\u001f\u007f-\u009f]/.test(answers.industryOther)))} aria-describedby={error?'ba-form-error':undefined} value={answers.industryOther} onChange={e=>change('industryOther',e.target.value)} maxLength={120} placeholder="Enter your industry (no identifying details)" required/></label>}
                 </div>
                 <div className="ba-fields ba-context">
@@ -137,6 +146,7 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
               <div className="ba-fields ba-metrics"><div className="ba-metric"><span>Annual repetitive operational hours</span><strong>{number(annual)} hrs</strong></div><div className="ba-metric"><span>Annual labor-cost equivalent</span><strong>{money(cost)}</strong><small>Value of reported time, not cash savings.</small></div></div>
               <div className="ba-metric"><span>Hypothetical 25% time reduction</span><strong>{money(results.hypotheticalScenario.annualLaborValueUsd)}</strong><small>{number(results.hypotheticalScenario.annualHoursAvailable)} potentially available hours annually. Not a measured gain or guaranteed outcome.</small></div>
               <p className="ba-note">{current.people} people × {current.hours} hours per person/week × {current.weeks} weeks × {new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(hourlyRate)}/hour{current.basis==='annual'?' (annual salary ÷ 2,080 paid hours)':''}.</p>
+              {snapshot&&!isSample&&<p className="ba-note">{materialityText(materialityProjection({request:{answers:current},results}))}</p>}
               <h3>02 · Operational pressure</h3><p>{pressureSummary(scores)}</p><small>Scores reflect reported answers, not industry benchmarks.</small>
               <div className="ba-bars">{scores.map(d=><div key={d.id}><div className="ba-progressrow"><span>{d.title}</span><span>{d.score}/100</span></div><div className="ba-track" aria-hidden="true"><span style={{width:d.score+'%'}}/></div></div>)}</div>
               <h3>03 · Reported commercial opportunities</h3>
@@ -157,6 +167,7 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
                 <div className="ba-actions ba-consult"><a className="ba-btn" href="/#contact">Explore your opportunities with BuildSetGrow <ArrowRight size={16}/></a></div>
                 <small>No commitment. Start with a conversation about your business.</small>
               </section>
+              <AssessmentReportDownload projection={reportInput}/>
               <div className="ba-actions"><button className="ba-btn ba-secondary" onClick={()=>{controller.current.suspend();submitted.current=false;setSnapshot(null);go(0)}}>Edit answers</button><button className="ba-btn ba-secondary" onClick={startOver}>{isSample?'Start a real assessment':'Start over'}</button></div>
             </section>}
           </section>

@@ -1,0 +1,93 @@
+{
+  "state": "conditionally accepted architecture, implementation unqualified",
+  "workflowPath": ".github/workflows/iq06-rc3.yml",
+  "sourceAtReviewedCommit": "not present; fetch returned 404",
+  "controls": [
+    {
+      "id": "IQ06-SEC-01",
+      "requirement": "Default branch registration cannot reference provider secret, protected environment or inference path",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    },
+    {
+      "id": "IQ06-SEC-02",
+      "requirement": "Manual dispatch only",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    },
+    {
+      "id": "IQ06-SEC-03",
+      "requirement": "Exact approved branch, reject default and other refs",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    },
+    {
+      "id": "IQ06-SEC-04",
+      "requirement": "Exact approved commit, no mutable HEAD substitution",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    },
+    {
+      "id": "IQ06-SEC-05",
+      "requirement": "Exact workflow and package identity",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    },
+    {
+      "id": "IQ06-SEC-06",
+      "requirement": "Exact authorized run number/ID and attempt",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    },
+    {
+      "id": "IQ06-SEC-07",
+      "requirement": "Attempt one only and zero retries",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    },
+    {
+      "id": "IQ06-SEC-08",
+      "requirement": "Exact canonical first request bytes/digest",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    },
+    {
+      "id": "IQ06-SEC-09",
+      "requirement": "Protected environment branch restrictions and dedicated secret",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    },
+    {
+      "id": "IQ06-SEC-10",
+      "requirement": "Read-only repository permissions",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    },
+    {
+      "id": "IQ06-SEC-11",
+      "requirement": "Credential absent from normalization/scoring/registration",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    },
+    {
+      "id": "IQ06-SEC-12",
+      "requirement": "Encrypted evidence and approved recipient certificate fingerprint",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    },
+    {
+      "id": "IQ06-SEC-13",
+      "requirement": "Exact owner authorization, expenditure ceiling and observed spend reconciliation",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    },
+    {
+      "id": "IQ06-SEC-14",
+      "requirement": "QF-01#1 only; remaining 67 unauthorized",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    },
+    {
+      "id": "IQ06-SEC-15",
+      "requirement": "Unknown outcome fences further dispatch",
+      "state": "pending_exact_implementation_review_and_negative_tests"
+    }
+  ],
+  "governance": "single owner exact authorization; not human separation of duties",
+  "syntheticProviderDeadlineSeconds": 120,
+  "outerJobTimeoutMinutes": 12,
+  "productionDeadline": "unchanged",
+  "deadlineRequirements": [
+    "independent provider deadline enforcement",
+    "reserve time for encrypted evidence persistence",
+    "timeout or uncertain outcome blocks further dispatch",
+    "zero retry"
+  ],
+  "executionAuthorized": false
+}

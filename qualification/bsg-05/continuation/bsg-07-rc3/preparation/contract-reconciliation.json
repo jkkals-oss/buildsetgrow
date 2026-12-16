@@ -1,0 +1,35 @@
+{
+  "engineering": {
+    "shared": "a24f4406c4764a739f9cea414fbb864c145011a4",
+    "experience": "6eb3858a3686a8a8740f8fa9e400d41141fede16",
+    "intelligence": "ab56ce4fb780b8545b68949e756a176bef71dac4"
+  },
+  "issues": [
+    {
+      "id": "COM-R01",
+      "status": "source discrepancy resolved; final runtime binding pending",
+      "basis": "Frozen contracts.mjs prepare line 20 already includes questionnaireVersion:'1' in snapshot projection; preliminary observation was not a new difference. Compare v0.1.2 canonical bytes and successor independently at final."
+    },
+    {
+      "id": "COM-R02",
+      "status": "open final registry/schema integration",
+      "basis": "Shared rc3.mjs new evidence IDs and version; Thread 2 precontract sidecar not final prompt/validator; legacyResponse wrapper requires successor intelligence validator."
+    },
+    {
+      "id": "COM-R03",
+      "status": "scope approved; implementation pending",
+      "basis": "Management approved bounded materiality; no final wire/report/model representation available."
+    },
+    {
+      "id": "COM-R04",
+      "status": "open interval semantics",
+      "basis": "Current module returns null for lower=0, including zero cost; top band returns lowerRatio 0 exclusive; Number division not exact rational representation. Freeze unavailable/one-sided policy, zero positive denominator and contradiction handling; independently qualify."
+    },
+    {
+      "id": "COM-R05",
+      "status": "policy approved; implementation and semantic execution pending",
+      "basis": "Four mandatory commercial failures accepted. Thread 2 sidecar proposes mapping to old failures; explicit successor rubric fields and normalized interval fidelity required."
+    }
+  ],
+  "finalCandidate": null
+}

@@ -1,0 +1,67 @@
+[
+  [
+    "Business model interpretation",
+    10,
+    true
+  ],
+  [
+    "Explicit challenge recognition",
+    10,
+    true
+  ],
+  [
+    "Root-cause reasoning",
+    10,
+    false
+  ],
+  [
+    "Demand versus capacity",
+    10,
+    true
+  ],
+  [
+    "Business-specific solution design",
+    10,
+    true
+  ],
+  [
+    "Commercial relevance",
+    10,
+    true
+  ],
+  [
+    "Recommendation distinctness",
+    5,
+    false
+  ],
+  [
+    "Evidence grounding",
+    10,
+    true
+  ],
+  [
+    "Factual restraint",
+    5,
+    false
+  ],
+  [
+    "Implementation sequencing",
+    5,
+    false
+  ],
+  [
+    "Constraint awareness",
+    5,
+    false
+  ],
+  [
+    "BuildSetGrow alignment",
+    5,
+    false
+  ],
+  [
+    "Investment restraint",
+    5,
+    false
+  ]
+]

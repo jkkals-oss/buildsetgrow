@@ -1,0 +1,56 @@
+{
+  "environment": "isolated V8; function body exercised against exact pinned independent campaign; Node CLI not separately run",
+  "sourceCommit": "a4fe748d2458203e37c07a8d12df962115fc2080",
+  "sourceBlob": "faa74db9c30c7fc0bf9a71abc9b518cb1b0b3cd9",
+  "actualGenerations": 0,
+  "tests": [
+    {
+      "name": "38/60/40 and original unmodified",
+      "pass": true
+    },
+    {
+      "name": "all original comparisons commercially isolated",
+      "pass": true
+    },
+    {
+      "name": "scale pair isolation",
+      "pass": true
+    },
+    {
+      "name": "trajectory pair isolation",
+      "pass": true
+    },
+    {
+      "name": "existing answer differences rejected",
+      "pass": true
+    },
+    {
+      "name": "existing evidence values differences rejected",
+      "pass": true
+    },
+    {
+      "name": "invalid choice rejected",
+      "pass": true
+    },
+    {
+      "name": "missing selection rejected",
+      "pass": true
+    },
+    {
+      "name": "duplicate generation rejected",
+      "pass": true
+    },
+    {
+      "name": "missing context coverage",
+      "pass": true
+    },
+    {
+      "name": "coverage of all revenue categories and trajectories",
+      "pass": true
+    },
+    {
+      "name": "all 9 original adversarial cases and 22 repeat comparisons retained",
+      "pass": true
+    }
+  ]
+}

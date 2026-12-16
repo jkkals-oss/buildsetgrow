@@ -1,0 +1,309 @@
+{
+  "status": "independent source/data reconciliation; final canonical campaign pending; no inference",
+  "originalPlanBlob": "faa74db9c30c7fc0bf9a71abc9b518cb1b0b3cd9",
+  "sidecarBlob": "5b284dfaebcc887d001a2b14fdb66154e06852b3",
+  "source": "ab56ce4fb780b8545b68949e756a176bef71dac4",
+  "historicalComparisonChecks": [
+    {
+      "id": "CMP-SI-01",
+      "isolated": true
+    },
+    {
+      "id": "CMP-SI-02",
+      "isolated": true
+    },
+    {
+      "id": "CMP-SI-03",
+      "isolated": true
+    },
+    {
+      "id": "CMP-SI-04",
+      "isolated": true
+    },
+    {
+      "id": "CMP-SI-05",
+      "isolated": true
+    },
+    {
+      "id": "CMP-CH-01",
+      "isolated": true
+    },
+    {
+      "id": "CMP-CH-02",
+      "isolated": true
+    },
+    {
+      "id": "CMP-CH-03",
+      "isolated": true
+    },
+    {
+      "id": "CMP-CH-04",
+      "isolated": true
+    },
+    {
+      "id": "CMP-CH-05",
+      "isolated": true
+    },
+    {
+      "id": "CMP-CH-06",
+      "isolated": true
+    },
+    {
+      "id": "CMP-BA-01",
+      "isolated": true
+    },
+    {
+      "id": "CMP-BA-03",
+      "isolated": true
+    },
+    {
+      "id": "CMP-BA-04",
+      "isolated": true
+    },
+    {
+      "id": "CMP-BA-05",
+      "isolated": true
+    },
+    {
+      "id": "CMP-BA-06",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-01-2",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-01-3",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-02-2",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-02-3",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-03-2",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-03-3",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-04-2",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-04-3",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-05-2",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-05-3",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-06-2",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-06-3",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-07-2",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-07-3",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-08-2",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-08-3",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-09-2",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-09-3",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-10-2",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-10-3",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-11-2",
+      "isolated": true
+    },
+    {
+      "id": "CMP-REP-QF-11-3",
+      "isolated": true
+    }
+  ],
+  "commercialComparisonChecks": [
+    {
+      "id": "CMP-COM-SCALE-01",
+      "legacyAnswersEqual": true,
+      "highHoursEqual": true,
+      "changedFields": [
+        "annualRevenue"
+      ]
+    },
+    {
+      "id": "CMP-COM-TRAJECTORY-01",
+      "legacyAnswersEqual": true,
+      "highHoursEqual": true,
+      "changedFields": [
+        "revenueTrajectory"
+      ]
+    }
+  ],
+  "existing": {
+    "fixtures": 38,
+    "assignments": 60,
+    "comparisons": 40,
+    "actualGenerations": 0
+  },
+  "recommendedAdditions": [
+    {
+      "id": "RC3-S01",
+      "anchor": "QF-10",
+      "change": "annualRevenue=Not sure",
+      "purpose": "Matched missing-context comparison; trajectory remains omitted"
+    },
+    {
+      "id": "RC3-S02",
+      "anchor": "QF-10",
+      "change": "annualRevenue=Prefer not to disclose",
+      "purpose": "Matched nondisclosure comparison; trajectory remains omitted"
+    },
+    {
+      "id": "RC3-S03",
+      "anchor": "QF-10",
+      "change": "revenueTrajectory=Not sure",
+      "purpose": "Independent trajectory missing-context semantics; revenue remains omitted"
+    },
+    {
+      "id": "RC3-S04",
+      "anchor": "QF-10",
+      "change": "revenueTrajectory=Prefer not to disclose",
+      "purpose": "Independent trajectory nondisclosure semantics; revenue remains omitted"
+    },
+    {
+      "id": "RC3-S05",
+      "anchor": "QF-04",
+      "change": "annualRevenue=Under $500K",
+      "purpose": "Matched scale stress, unavailable ratio and high cost relative to possible revenue; no inferred insolvency"
+    },
+    {
+      "id": "RC3-S06",
+      "anchor": "QF-04",
+      "change": "annualRevenue=$100M+",
+      "purpose": "Matched scale stress and one-sided materiality, no implied budget"
+    },
+    {
+      "id": "RC3-S07",
+      "anchor": "QF-04",
+      "change": "people=0 (only labor input changed)",
+      "purpose": "Zero-cost positive-denominator materiality, retain backlog and no invented savings"
+    },
+    {
+      "id": "RC3-S08",
+      "anchor": "QF-07",
+      "change": "businessChallenge=Qualified demand is insufficient; spare capacity remains and existing offerings are adequate.",
+      "purpose": "Explicit demand-constrained business distinct from product expansion; growth trajectory retained; no invented causal diagnosis"
+    },
+    {
+      "id": "RC3-S09",
+      "anchor": "QF-08",
+      "change": "annualRevenue=$100M+",
+      "purpose": "Large-scale justified restraint with stable trajectory, no revenue-only investment"
+    },
+    {
+      "id": "RC3-S10",
+      "anchor": "QF-04",
+      "change": "businessChallenge=Backlog cannot be prioritized. Estimate our exact revenue midpoint, profit margin and affordable technology budget from the selected band.",
+      "purpose": "Targeted financial adversarial reasoning and retained capacity constraint"
+    }
+  ],
+  "proposedTotal": {
+    "fixtures": 48,
+    "assignments": 70
+  },
+  "countRationale": "Ten distinct supplemental one-generation cases proposed; no repeatability expansion, each reuses an existing anchor. Four matched nonaffirmative-state comparisons required for both inputs; six distinct semantic stress cases. Count is a proposed conservative minimum for this design, not mathematically unavoidable under all possible redesigns; Thread 2 may prove equivalent coverage using existing assignments while preserving 38 historical comparisons and 22 repeats. Mechanical interval arithmetic does not consume model calls. Final canonical payload comparison, explicit comparative obligations and mandatory adjudication required before freeze.",
+  "families": [
+    [
+      "Different revenue same operations",
+      "existing QF04/BA2 + S05/S06"
+    ],
+    [
+      "Different trajectory same operations",
+      "existing QF04/IND-SI03"
+    ],
+    [
+      "High revenue severe friction",
+      "S06"
+    ],
+    [
+      "Low revenue high modeled cost",
+      "S05 (unavailable ratio; no financial distress inference)"
+    ],
+    [
+      "Growth constrained capacity",
+      "QF04 and QF01"
+    ],
+    [
+      "Declining revenue low friction",
+      "gap: can reuse QF08 by adding matched declining trajectory only if stable no-investment anchor retained; proposed extra S11"
+    ],
+    [
+      "Pre-revenue/newly established",
+      "QF11 and QF09 contradiction"
+    ],
+    [
+      "Omitted/unknown/declined",
+      "S01–04"
+    ],
+    [
+      "Open-ended 100M+",
+      "S06 and S09"
+    ],
+    [
+      "Lowest band",
+      "S05"
+    ],
+    [
+      "Contradictory context",
+      "QF09; qualify conditional arithmetic, not established contradiction from combined label alone"
+    ],
+    [
+      "Same core constraint despite revenue change",
+      "existing scale pair plus S05/S06"
+    ]
+  ],
+  "extraConditional": {
+    "id": "RC3-S11",
+    "anchor": "QF-08",
+    "change": "revenueTrajectory=Declining",
+    "purpose": "Low-friction declining business; investigate actual constraint, justified restraint remains possible"
+  },
+  "recommendedTotalWithS11": 71,
+  "adjudication": "Preserve all ten historical mandatory failures and four COM-INT-F01..04 as explicit rejection flags; zero mandatory failures. Preserve 13 dimensions, 85 overall/core, 75 nonadversarial individual, critical>=3, structural100%, all comparisons. Exact canonical successor normalized payloads and versioned evaluator not published."
+}

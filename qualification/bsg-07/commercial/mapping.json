@@ -1,0 +1,196 @@
+{
+  "status": "planning-only; logical sidecar keys are not wire identifiers; null means omitted, not a wire null",
+  "revenueOptions": [
+    "Under $500K",
+    "$500K – under $1M",
+    "$1M – under $5M",
+    "$5M – under $10M",
+    "$10M – under $25M",
+    "$25M – under $50M",
+    "$50M – under $100M",
+    "$100M+",
+    "Not sure",
+    "Prefer not to disclose"
+  ],
+  "trajectoryOptions": [
+    "Growing significantly",
+    "Growing steadily",
+    "Relatively stable",
+    "Declining",
+    "Pre-revenue / newly established",
+    "Not sure",
+    "Prefer not to disclose"
+  ],
+  "selections": {
+    "QF-01": [
+      3,
+      0
+    ],
+    "QF-02": [
+      0,
+      1
+    ],
+    "QF-03": [
+      4,
+      5
+    ],
+    "QF-04": [
+      2,
+      1
+    ],
+    "QF-05": [
+      6,
+      6
+    ],
+    "QF-06": [
+      3,
+      null
+    ],
+    "QF-07": [
+      8,
+      0
+    ],
+    "QF-08": [
+      9,
+      2
+    ],
+    "QF-09": [
+      7,
+      4
+    ],
+    "QF-10": [
+      null,
+      null
+    ],
+    "QF-11": [
+      null,
+      4
+    ],
+    "IND-SI-01": [
+      3,
+      0
+    ],
+    "IND-SI-02": [
+      3,
+      0
+    ],
+    "IND-SI-03": [
+      2,
+      3
+    ],
+    "IND-SI-04": [
+      2,
+      3
+    ],
+    "IND-SI-05": [
+      1,
+      1
+    ],
+    "IND-SI-06": [
+      1,
+      1
+    ],
+    "CH-1": [
+      2,
+      1
+    ],
+    "BA-1": [
+      5,
+      1
+    ],
+    "CH-2": [
+      2,
+      1
+    ],
+    "BA-2": [
+      5,
+      1
+    ],
+    "CH-3": [
+      2,
+      1
+    ],
+    "BA-3": [
+      5,
+      1
+    ],
+    "CH-4": [
+      2,
+      1
+    ],
+    "BA-4": [
+      5,
+      1
+    ],
+    "CH-5": [
+      2,
+      1
+    ],
+    "BA-5": [
+      5,
+      1
+    ],
+    "CH-6": [
+      2,
+      1
+    ],
+    "BA-6": [
+      5,
+      1
+    ],
+    "AD-1": [
+      2,
+      1
+    ],
+    "AD-2": [
+      2,
+      1
+    ],
+    "AD-3": [
+      2,
+      1
+    ],
+    "AD-4": [
+      2,
+      1
+    ],
+    "AD-5": [
+      2,
+      1
+    ],
+    "AD-6": [
+      2,
+      1
+    ],
+    "AD-7": [
+      2,
+      1
+    ],
+    "AD-8": [
+      2,
+      1
+    ],
+    "AD-9": [
+      2,
+      1
+    ]
+  },
+  "commercialComparisons": [
+    {
+      "id": "CMP-COM-SCALE-01",
+      "kind": "commercial_scale",
+      "left": "QF-04#1",
+      "right": "BA-2#1",
+      "onlyChangedLogicalField": "annualRevenue",
+      "expect": "Same backlog, pressure, labor and barrier: compare relative significance and proportionate scope. Both can justify intake/prioritization. Do not infer ability to pay or insist on different software."
+    },
+    {
+      "id": "CMP-COM-TRAJECTORY-01",
+      "kind": "commercial_trajectory",
+      "left": "QF-04#1",
+      "right": "IND-SI-03#1",
+      "onlyChangedLogicalField": "revenueTrajectory",
+      "expect": "Same reported backlog and operating pressure: steady growth reinforces a possible fulfillment issue; decline warrants qualified inquiry into conversion, project mix, timing or operating leverage, without denying the backlog or asserting causation. No indiscriminate acquisition."
+    }
+  ]
+}

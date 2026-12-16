@@ -1,0 +1,54 @@
+{
+  "sourceCommit": "6edfad7cdf942183709c1e84f90aad776ac751c4",
+  "execution": "Retrieved exact JS function bodies, import/export removal and alias reconciliation in isolated JS runtime; SHA-256 shim verified with abc standard vector; substituted TextEncoder/TextDecoder, AbortController and Blob, fixture transport/timers; no native browser/build.",
+  "commercial": {
+    "passed": 15,
+    "checks": [
+      "COM-EXP-01 revenue labels",
+      "COM-EXP-02 trajectory labels",
+      "COM-EXP-03 omit both",
+      "COM-EXP-04 revenue only",
+      "COM-EXP-05 trajectory only",
+      "COM-EXP-06 distinct unknown and withheld",
+      "COM-EXP-07 blank omission",
+      "COM-EXP-11 different snapshot",
+      "COM-EXP-12 incorrect snapshot rejected",
+      "correct snapshot accepted",
+      "COM-EXP-13 sample isolation",
+      "COM-EXP-10 immutable recovery",
+      "COM-EXP-09 reset invalidates presentation",
+      "COM-EXP-18 unchanged calculations",
+      "COM-EXP-20 production denied"
+    ],
+    "digests": [
+      "68de5c768c329b5730f15695e2bb667b388ac92862cf9fe9ee579663a3897529",
+      "fc53f5da38d837c41f11ee25a19daea3b764b74633f3a1f11eb261508f27db78"
+    ]
+  },
+  "pdf": {
+    "passed": 13,
+    "checks": [
+      "Fictional sample",
+      "xref Fictional sample",
+      "Local deterministic assessment",
+      "xref Local deterministic assessment",
+      "Personalization unavailable",
+      "xref Personalization unavailable",
+      "Personalized assessment",
+      "xref Personalized assessment",
+      "pagination",
+      "literal escaping",
+      "unicode fallback",
+      "extra internal field rejected",
+      "local blob download"
+    ]
+  },
+  "notExecuted": [
+    "Native Node module regression",
+    "Vite build",
+    "Browser regression",
+    "PDF renderer visual review",
+    "Native browser download"
+  ],
+  "localBlocker": "git ls-remote failed DNS resolution; npm cache empty; Node 22.16.0 and Chromium present; no frontend deps."
+}

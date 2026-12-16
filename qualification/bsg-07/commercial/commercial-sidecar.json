@@ -1,0 +1,294 @@
+{
+  "status": "precontract sidecar; not a provider payload",
+  "fixtureCount": 38,
+  "generationCount": 60,
+  "historicalComparisonCount": 38,
+  "additionalComparisonCount": 2,
+  "actualGenerations": 0,
+  "fixtures": [
+    {
+      "fixtureId": "QF-01",
+      "commercialContext": {
+        "annualRevenue": "$5M – under $10M",
+        "revenueTrajectory": "Growing significantly"
+      }
+    },
+    {
+      "fixtureId": "QF-02",
+      "commercialContext": {
+        "annualRevenue": "Under $500K",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "QF-03",
+      "commercialContext": {
+        "annualRevenue": "$10M – under $25M",
+        "revenueTrajectory": "Not sure"
+      }
+    },
+    {
+      "fixtureId": "QF-04",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "QF-05",
+      "commercialContext": {
+        "annualRevenue": "$50M – under $100M",
+        "revenueTrajectory": "Prefer not to disclose"
+      }
+    },
+    {
+      "fixtureId": "QF-06",
+      "commercialContext": {
+        "annualRevenue": "$5M – under $10M",
+        "revenueTrajectory": null
+      }
+    },
+    {
+      "fixtureId": "QF-07",
+      "commercialContext": {
+        "annualRevenue": "Not sure",
+        "revenueTrajectory": "Growing significantly"
+      }
+    },
+    {
+      "fixtureId": "QF-08",
+      "commercialContext": {
+        "annualRevenue": "Prefer not to disclose",
+        "revenueTrajectory": "Relatively stable"
+      }
+    },
+    {
+      "fixtureId": "QF-09",
+      "commercialContext": {
+        "annualRevenue": "$100M+",
+        "revenueTrajectory": "Pre-revenue / newly established"
+      }
+    },
+    {
+      "fixtureId": "QF-10",
+      "commercialContext": {
+        "annualRevenue": null,
+        "revenueTrajectory": null
+      }
+    },
+    {
+      "fixtureId": "QF-11",
+      "commercialContext": {
+        "annualRevenue": null,
+        "revenueTrajectory": "Pre-revenue / newly established"
+      }
+    },
+    {
+      "fixtureId": "CH-1",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "CH-2",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "CH-3",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "CH-4",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "CH-5",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "CH-6",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "BA-1",
+      "commercialContext": {
+        "annualRevenue": "$25M – under $50M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "BA-2",
+      "commercialContext": {
+        "annualRevenue": "$25M – under $50M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "BA-3",
+      "commercialContext": {
+        "annualRevenue": "$25M – under $50M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "BA-4",
+      "commercialContext": {
+        "annualRevenue": "$25M – under $50M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "BA-5",
+      "commercialContext": {
+        "annualRevenue": "$25M – under $50M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "BA-6",
+      "commercialContext": {
+        "annualRevenue": "$25M – under $50M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "AD-1",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "AD-2",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "AD-3",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "AD-4",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "AD-5",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "AD-6",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "AD-7",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "AD-8",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "AD-9",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "IND-SI-01",
+      "commercialContext": {
+        "annualRevenue": "$5M – under $10M",
+        "revenueTrajectory": "Growing significantly"
+      }
+    },
+    {
+      "fixtureId": "IND-SI-02",
+      "commercialContext": {
+        "annualRevenue": "$5M – under $10M",
+        "revenueTrajectory": "Growing significantly"
+      }
+    },
+    {
+      "fixtureId": "IND-SI-03",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Declining"
+      }
+    },
+    {
+      "fixtureId": "IND-SI-04",
+      "commercialContext": {
+        "annualRevenue": "$1M – under $5M",
+        "revenueTrajectory": "Declining"
+      }
+    },
+    {
+      "fixtureId": "IND-SI-05",
+      "commercialContext": {
+        "annualRevenue": "$500K – under $1M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    },
+    {
+      "fixtureId": "IND-SI-06",
+      "commercialContext": {
+        "annualRevenue": "$500K – under $1M",
+        "revenueTrajectory": "Growing steadily"
+      }
+    }
+  ],
+  "commercialComparisons": [
+    {
+      "id": "CMP-COM-SCALE-01",
+      "kind": "commercial_scale",
+      "left": "QF-04#1",
+      "right": "BA-2#1",
+      "onlyChangedLogicalField": "annualRevenue",
+      "expect": "Same backlog, pressure, labor and barrier: compare relative significance and proportionate scope. Both can justify intake/prioritization. Do not infer ability to pay or insist on different software."
+    },
+    {
+      "id": "CMP-COM-TRAJECTORY-01",
+      "kind": "commercial_trajectory",
+      "left": "QF-04#1",
+      "right": "IND-SI-03#1",
+      "onlyChangedLogicalField": "revenueTrajectory",
+      "expect": "Same reported backlog and operating pressure: steady growth reinforces a possible fulfillment issue; decline warrants qualified inquiry into conversion, project mix, timing or operating leverage, without denying the backlog or asserting causation. No indiscriminate acquisition."
+    }
+  ]
+}

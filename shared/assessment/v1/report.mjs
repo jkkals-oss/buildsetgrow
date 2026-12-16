@@ -1,10 +1,9 @@
 import {sha256} from '@noble/hashes/sha2.js';
 import {bytesToHex} from '@noble/hashes/utils.js';
-import {version,normalizeRequest,intelligenceInput} from './rc3.mjs';
-import {validate} from '../../intelligence/v0.1.3/validate.mjs';
-import schema from '../../intelligence/v0.1.3/output.schema.json' with {type:'json'};
+import {version,normalizeRequest} from './rc3.mjs';
+import {validatedResponse} from './authority.mjs';
 // Pure allowlisted export projection; no I/O, no rendering or transport.
-import {materialityProjection,revenueBands,trajectoryOptions,commercialState,validateResponse} from './rc3.mjs';
+import {materialityProjection,revenueBands,trajectoryOptions,commercialState} from './rc3.mjs';
 import {calculate} from './deterministic.mjs';
 import {normalizeAnswers,canonicalJSON,ContractError} from './contracts.mjs';
 import {normalizeCommercial} from './rc3.mjs';
@@ -17,14 +16,13 @@ export function reportProjection({prepared,response=null,fictional=false,unavail
  const r=calculate(a);
  if(canonicalJSON(r)!==canonicalJSON(prepared.results))throw new ContractError('INVALID_RESPONSE');
  if(fictional&&response!==null)throw new ContractError('INVALID_RESPONSE');
- if(prepared.request.contractVersion!==version)throw new ContractError('INVALID_REQUEST');
+ if(![version,'0.1.2'].includes(prepared.request.contractVersion)|| (prepared.request.contractVersion==='0.1.2' && (annualRevenueUsdBand!==undefined||revenueTrajectory12m!==undefined)))throw new ContractError('INVALID_REQUEST');
  if(response!==null){
   const {intent,idempotencyKey,...immutable}=normalizeRequest(prepared.request);
   const snapshot=canonicalJSON({...immutable,questionnaireVersion:'1',results:r});
   const expected=bytesToHex(sha256(new TextEncoder().encode(snapshot)));
   if(expected!==prepared.snapshotDigest)throw new ContractError('INVALID_RESPONSE');
-  const evidence=intelligenceInput({request:normalizeRequest(prepared.request),results:r}).evidence;
-  validateResponse(response,prepared,value=>validate(value,schema,evidence).length===0);
+  validatedResponse(response,{...prepared,request:normalizeRequest(prepared.request),results:r});
  }
  const ai=!fictional&&response?.generationStatus==='complete'?response.intelligence:null;
  const state=fictional?'sample':ai?'personalized':unavailable||response?.generationStatus==='failed'?'unavailable':'diagnostic';

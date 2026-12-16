@@ -1,0 +1,53 @@
+{
+  "sources": {
+    "shared": {
+      "commit": "8d742bd3509084ce2c126ac8f91d8f46679be5b5",
+      "blob": "b9cdb0dc25c9690f4d18f776fa53227485bf9c3d"
+    },
+    "experience": {
+      "commit": "813ee482ca937c5404f8ec1a8f2960838c08e326",
+      "pdf": "6bfca88c1e21a5be6c28dafc4f0682ade739ddbb",
+      "sharedDependency": "04fc494f86684828470f99613e8766a50d996471"
+    },
+    "intelligence": {
+      "commit": "ab56ce4fb780b8545b68949e756a176bef71dac4",
+      "sidecar": "5b284dfaebcc887d001a2b14fdb66154e06852b3"
+    }
+  },
+  "issues": [
+    [
+      "COM-R01",
+      "source resolved, native cross-version digest still required"
+    ],
+    [
+      "COM-R02",
+      "new state and ratio evidence registry, final schema/prompt/validator and backend binding absent; experience pins older shared module"
+    ],
+    [
+      "COM-R03",
+      "approved materiality; current source emits available/conditional/unavailable, conditional ratio not affirmative; final contract and projection needed"
+    ],
+    [
+      "COM-R04",
+      "under500k unavailable as approved; current Number arithmetic not exact proof, combined trajectory conditional; independent rational oracle and rounding/label contract pending"
+    ],
+    [
+      "COM-R05",
+      "approved four mandatory failures; final successor evaluator and semantic campaign pending"
+    ]
+  ],
+  "newSourceReview": [
+    "Experience PDF serializer and download component present but not mounted; final projection, actual download and PDF visual inspection pending; not tagged PDF.",
+    "Thread 1 normalizeCommercial regex source appears double escaped; exact native valid-code and control character tests required before acceptance; source observation only.",
+    "No integrated backend/migration publication in inspected Thread 1 branch; mixed-version authority remains unqualified."
+  ],
+  "remaining": [
+    "Exact accepted integrated RC3 commit/tree, frozen 0.1.3 contract and source manifests",
+    "Reconciled shared/backend/experience/intelligence identities; final versioned schema, prompt, validator and projection",
+    "Final PDF integration, report state and current snapshot mapping, actual PDF bytes, zero network, internal exclusions and rendered accessibility",
+    "Final campaign normalized payloads, explicit comparison obligations and scorer/runner adaptation; approved count and separate live authorization",
+    "Single-owner authorization/120s synthetic deadline implementation, isolated credentials and encrypted evidence tests",
+    "One separately authorized bounded mock-only hosted run: independent arithmetic, mixed-version PG rate/concurrency, emergency ingress, browser/PDF and extracted package",
+    "Managed IQ07 and IQ06 live gates remain separate"
+  ]
+}

@@ -1,0 +1,16 @@
+export function build(plan,spec){
+const ck=(p,m)=>{if(!p)throw Error(m)},copy=x=>JSON.parse(JSON.stringify(x)),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ck(plan.fixtures.length===38&&plan.generations.length===60&&plan.comparisons.length===38,"historical counts");
+const fs=plan.fixtures.map(f=>{const a=copy(f.answers),e=spec.edits[f.id]||{};for(const [k,v] of Object.entries(e)){if(k==="append")a.businessChallenge+=v;else{ck(Object.hasOwn(a,k),"legacy field");a[k]=v;}}ck(a.businessChallenge.length<=500,"challenge length");return{id:f.id,group:f.group,synthetic:true,answers:a,highHoursConfirmed:f.highHoursConfirmed,commercialSelection:copy(spec.selections[f.id]),expect:f.expect}});
+const by=id=>fs.find(f=>f.id===id.split("#")[0]);function sel(f){ck(Array.isArray(f.commercialSelection)&&f.commercialSelection.length===2,"selection");f.commercialSelection.forEach((x,i)=>ck(x===null||Number.isInteger(x)&&x>=0&&x<(i?spec.trajectoryOptions:spec.revenueOptions).length,"choice"))}fs.forEach(sel);
+for(const p of plan.comparisons){const a=by(p.left),b=by(p.right);ck(a&&b&&eq(a.commercialSelection,b.commercialSelection),"historical commercial confound "+p.id);ck(Object.keys(a.answers).filter(k=>a.answers[k]!==b.answers[k]).every(k=>p.allowedChangedAnswerFields.includes(k)),"legacy confound "+p.id)}
+const pairs=copy(spec.existingCommercialPairs),checkPair=p=>{const a=by(p.left),b=by(p.right);ck(a&&b&&eq(a.answers,b.answers)&&a.highHoursConfirmed===b.highHoursConfirmed,"noncommercial confound "+p.id);ck(eq([0,1].filter(i=>a.commercialSelection[i]!==b.commercialSelection[i]),[p.onlyChangedLogicalField==="annualRevenue"?0:1]),"axis "+p.id)};pairs.forEach(checkPair);
+const base=copy(fs);
+for(const [id,anchor,selection,axis,expect] of spec.extra){ck(!by(id)&&by(anchor),"extra identity");const f=copy(by(anchor));f.id=id;f.group="commercial_supplement_proposed";f.commercialSelection=selection;f.expect=expect;fs.push(f);sel(f);const p={id:"CMP-"+id,kind:"commercial_supplement_proposed",left:anchor+"#1",right:id+"#1",onlyChangedLogicalField:axis?"revenueTrajectory":"annualRevenue",expect};checkPair(p);pairs.push(p)}
+for(const i of [0,1]){const group=fs.filter(f=>f.id==="QF-04"||f.id.startsWith(i?"COM-TRAJ-":"COM-REV-"));ck(group.length===4&&[null,i?5:8,i?6:9].every(v=>group.some(f=>f.commercialSelection[i]===v)),"privacy states")}
+for(const i of [0,1]){const v=new Set(fs.map(f=>f.commercialSelection[i]));ck(v.has(null)&&Array.from({length:(i?spec.trajectoryOptions:spec.revenueOptions).length},(_,n)=>n).every(n=>v.has(n)),"vocabulary")}
+ck(by("QF-08").answers.people==="0"&&by("QF-08").answers.hours==="0","zero labor");
+ck(by("QF-06").commercialSelection[1]===2&&by("CH-1").commercialSelection[1]===3,"stable and decline");
+ck(new Set(fs.map(x=>x.id)).size===fs.length,"unique fixtures");
+return{status:"raw successor inputs; normalize only through authoritative RC3 module; no dispatch authority",base:{fixtures:base,generations:plan.generations,comparisons:[...plan.comparisons,...pairs.slice(0,2)]},supplement:{approvalRequired:true,fixtures:fs.slice(38),generations:spec.extra.map(x=>({id:x[0]+"#1",fixtureId:x[0],group:"commercial_supplement_proposed",ordinal:1})),comparisons:pairs.slice(2)},actualGenerations:0}
+}

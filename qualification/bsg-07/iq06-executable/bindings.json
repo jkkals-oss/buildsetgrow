@@ -1,0 +1,27 @@
+{
+  "sharedCommit": "920dc53dc83f66557952b4aac8365419adb544e4",
+  "intelligenceCommit": "7b8ff7bc5de10b916eda66c0ba9ed0e9916ca1aa",
+  "qualificationCommit": "a4fe748d2458203e37c07a8d12df962115fc2080",
+  "normalizer": "2c0f31084c50e6c4fa38fe37726959f64bc16470",
+  "prompt": "54e913dbec0b11b13f51fa0c03415e7e4047f3b2",
+  "schema": "bff251acd86a5f29101cd51b93d13c5464b004e5",
+  "validator": "838ddbacc6b718d3efb17e7789de37ef82e7967e",
+  "sidecar": "e2e51982f3d2289660d900407b9b13445318976f",
+  "source": {
+    "schema": "bff251acd86a5f29101cd51b93d13c5464b004e5",
+    "prompt": "54e913dbec0b11b13f51fa0c03415e7e4047f3b2",
+    "validator": "838ddbacc6b718d3efb17e7789de37ef82e7967e"
+  },
+  "campaign": {
+    "fixtures": 46,
+    "generations": 68,
+    "comparisons": 48
+  },
+  "model": "gpt-6.3-astra",
+  "reasoning": "medium",
+  "maxOutputTokens": 8192,
+  "providerPreflightMs": 10000,
+  "providerTimeoutMs": 120000,
+  "observedSpendCheckpointUsd": 25,
+  "authorized": false
+}
