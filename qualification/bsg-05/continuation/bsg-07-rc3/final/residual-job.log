@@ -1,0 +1,1121 @@
+﻿2026-12-16T19:03:35.6943437Z Current runner version: '2.338.2'
+2026-12-16T19:03:35.6969426Z ##[group]Runner Image Provisioner
+2026-12-16T19:03:35.6970389Z Hosted Compute Agent
+2026-12-16T19:03:35.6971266Z Version: 20261111.635
+2026-12-16T19:03:35.6971919Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T19:03:35.6972768Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T19:03:35.6973466Z Worker ID: {1ab935cb-538d-453d-a1d1-235eb53efc8b}
+2026-12-16T19:03:35.6974546Z Region: westus
+2026-12-16T19:03:35.6975228Z Cloud: Azure
+2026-12-16T19:03:35.6975824Z ##[endgroup]
+2026-12-16T19:03:35.6977557Z ##[group]Operating System
+2026-12-16T19:03:35.6978230Z Ubuntu
+2026-12-16T19:03:35.6978747Z 24.04.5
+2026-12-16T19:03:35.6979344Z LTS
+2026-12-16T19:03:35.6979869Z ##[endgroup]
+2026-12-16T19:03:35.6980722Z ##[group]Runner Image
+2026-12-16T19:03:35.6981384Z Image: ubuntu-24.04
+2026-12-16T19:03:35.6981963Z Version: 20261129.29.1
+2026-12-16T19:03:35.6983314Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-16T19:03:35.6984924Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-16T19:03:35.6985913Z ##[endgroup]
+2026-12-16T19:03:35.6987089Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T19:03:35.6989007Z Contents: read
+2026-12-16T19:03:35.6989672Z Metadata: read
+2026-12-16T19:03:35.6990393Z ##[endgroup]
+2026-12-16T19:03:35.6993211Z Secret source: Actions
+2026-12-16T19:03:35.6994251Z Cache mode: write
+2026-12-16T19:03:35.6994971Z Prepare workflow directory
+2026-12-16T19:03:35.7444577Z Prepare all required actions
+2026-12-16T19:03:35.7516796Z Getting action download info
+2026-12-16T19:03:36.2607136Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-16T19:03:36.4419705Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-16T19:03:36.5646555Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-16T19:03:36.8179198Z Complete job name: qualify
+2026-12-16T19:03:36.9114127Z ##[group]Run actions/checkout@v4
+2026-12-16T19:03:36.9115032Z with:
+2026-12-16T19:03:36.9115468Z   fetch-depth: 0
+2026-12-16T19:03:36.9115958Z   persist-credentials: false
+2026-12-16T19:03:36.9116603Z   repository: jkkals-oss/buildsetgrow
+2026-12-16T19:03:36.9120349Z   token: ***
+2026-12-16T19:03:36.9120959Z   ssh-strict: true
+2026-12-16T19:03:36.9121419Z   ssh-user: git
+2026-12-16T19:03:36.9121847Z   clean: true
+2026-12-16T19:03:36.9122302Z   sparse-checkout-cone-mode: true
+2026-12-16T19:03:36.9122841Z   fetch-tags: false
+2026-12-16T19:03:36.9123301Z   show-progress: true
+2026-12-16T19:03:36.9123759Z   lfs: false
+2026-12-16T19:03:36.9124185Z   submodules: false
+2026-12-16T19:03:36.9124652Z   set-safe-directory: true
+2026-12-16T19:03:36.9125185Z   allow-unsafe-pr-checkout: false
+2026-12-16T19:03:36.9126006Z env:
+2026-12-16T19:03:36.9126449Z   OPENAI_API_KEY: 
+2026-12-16T19:03:36.9126924Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T19:03:36.9127417Z ##[endgroup]
+2026-12-16T19:03:37.2073937Z Syncing repository: jkkals-oss/buildsetgrow
+2026-12-16T19:03:37.2076602Z ##[group]Getting Git version info
+2026-12-16T19:03:37.2077825Z Working directory is '/home/runner/work/buildsetgrow/buildsetgrow'
+2026-12-16T19:03:37.2079589Z [command]/usr/bin/git version
+2026-12-16T19:03:37.2146626Z git version 2.56.1
+2026-12-16T19:03:37.2170612Z ##[endgroup]
+2026-12-16T19:03:37.2187376Z Temporarily overriding HOME='/home/runner/work/_temp/4b012633-3924-468f-86e7-d06655af8ed9' before making global git config changes
+2026-12-16T19:03:37.2189765Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T19:03:37.2193596Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/buildsetgrow/buildsetgrow
+2026-12-16T19:03:37.2253402Z Deleting the contents of '/home/runner/work/buildsetgrow/buildsetgrow'
+2026-12-16T19:03:37.2257628Z ##[group]Initializing the repository
+2026-12-16T19:03:37.2262278Z [command]/usr/bin/git init /home/runner/work/buildsetgrow/buildsetgrow
+2026-12-16T19:03:37.2402866Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T19:03:37.2404823Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T19:03:37.2406561Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T19:03:37.2408077Z hint: call:
+2026-12-16T19:03:37.2408906Z hint:
+2026-12-16T19:03:37.2409839Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T19:03:37.2411097Z hint:
+2026-12-16T19:03:37.2412121Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T19:03:37.2413830Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T19:03:37.2415137Z hint:
+2026-12-16T19:03:37.2415872Z hint: 	git branch -m <name>
+2026-12-16T19:03:37.2416805Z hint:
+2026-12-16T19:03:37.2417982Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T19:03:37.2429810Z Initialized empty Git repository in /home/runner/work/buildsetgrow/buildsetgrow/.git/
+2026-12-16T19:03:37.2449077Z [command]/usr/bin/git remote add origin https://github.com/jkkals-oss/buildsetgrow
+2026-12-16T19:03:37.2513219Z ##[endgroup]
+2026-12-16T19:03:37.2515064Z ##[group]Disabling automatic garbage collection
+2026-12-16T19:03:37.2518230Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T19:03:37.2571836Z ##[endgroup]
+2026-12-16T19:03:37.2572935Z ##[group]Setting up auth
+2026-12-16T19:03:37.2583392Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T19:03:37.2628655Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T19:03:37.3118382Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T19:03:37.3175648Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T19:03:37.3433620Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T19:03:37.3482087Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T19:03:37.3736796Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T19:03:37.3789549Z ##[endgroup]
+2026-12-16T19:03:37.3791150Z ##[group]Fetching the repository
+2026-12-16T19:03:37.3804303Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-16T19:03:38.0889704Z From https://github.com/jkkals-oss/buildsetgrow
+2026-12-16T19:03:38.0891365Z  * [new branch]      agent-the-existing-contact-form-e4b2 -> origin/agent-the-existing-contact-form-e4b2
+2026-12-16T19:03:38.0892333Z  * [new branch]      assessment-buildsetgrow-solutions -> origin/assessment-buildsetgrow-solutions
+2026-12-16T19:03:38.0893263Z  * [new branch]      assessment-context-and-recommendations -> origin/assessment-context-and-recommendations
+2026-12-16T19:03:38.0894202Z  * [new branch]      assessment-growth-opportunities -> origin/assessment-growth-opportunities
+2026-12-16T19:03:38.0895042Z  * [new branch]      assessment-homepage-alignment -> origin/assessment-homepage-alignment
+2026-12-16T19:03:38.0895872Z  * [new branch]      assessment-industry-refinements -> origin/assessment-industry-refinements
+2026-12-16T19:03:38.0896735Z  * [new branch]      bsg-03/intelligence-contract-v0.1.1 -> origin/bsg-03/intelligence-contract-v0.1.1
+2026-12-16T19:03:38.0897513Z  * [new branch]      bsg-03/intelligence-v0.1.2 -> origin/bsg-03/intelligence-v0.1.2
+2026-12-16T19:03:38.0898284Z  * [new branch]      bsg-03/iq-06-package-transfer -> origin/bsg-03/iq-06-package-transfer
+2026-12-16T19:03:38.0899458Z  * [new branch]      bsg-06/rc2-production-transport -> origin/bsg-06/rc2-production-transport
+2026-12-16T19:03:38.0900301Z  * [new branch]      business-needs-positioning -> origin/business-needs-positioning
+2026-12-16T19:03:38.0901322Z  * [new branch]      engineering/bsg-02-contract -> origin/engineering/bsg-02-contract
+2026-12-16T19:03:38.0902376Z  * [new branch]      engineering/bsg-02-implementation -> origin/engineering/bsg-02-implementation
+2026-12-16T19:03:38.0903394Z  * [new branch]      engineering/bsg-04-experience -> origin/engineering/bsg-04-experience
+2026-12-16T19:03:38.0904301Z  * [new branch]      engineering/bsg-06-integrated-release -> origin/engineering/bsg-06-integrated-release
+2026-12-16T19:03:38.0905250Z  * [new branch]      engineering/bsg-07-experience -> origin/engineering/bsg-07-experience
+2026-12-16T19:03:38.0906092Z  * [new branch]      engineering/bsg-07-rc3 -> origin/engineering/bsg-07-rc3
+2026-12-16T19:03:38.0906893Z  * [new branch]      engineering/bsg-07-rc3-authority -> origin/engineering/bsg-07-rc3-authority
+2026-12-16T19:03:38.0907717Z  * [new branch]      engineering/bsg-07-rc3-evidence -> origin/engineering/bsg-07-rc3-evidence
+2026-12-16T19:03:38.0908529Z  * [new branch]      engineering/rc2.1-ingress-error -> origin/engineering/rc2.1-ingress-error
+2026-12-16T19:03:38.0909334Z  * [new branch]      engineering/rc3-delivery -> origin/engineering/rc3-delivery
+2026-12-16T19:03:38.0910288Z  * [new branch]      engineering/rc3-iq06-native -> origin/engineering/rc3-iq06-native
+2026-12-16T19:03:38.0911444Z  * [new branch]      engineering/rc3-report-boundary -> origin/engineering/rc3-report-boundary
+2026-12-16T19:03:38.0912444Z  * [new branch]      engineering/rc3-supplement -> origin/engineering/rc3-supplement
+2026-12-16T19:03:38.0913321Z  * [new branch]      fix/assessment-app-route -> origin/fix/assessment-app-route
+2026-12-16T19:03:38.0914215Z  * [new branch]      fix/assessment-cta-spacing -> origin/fix/assessment-cta-spacing
+2026-12-16T19:03:38.0915367Z  * [new branch]      fix/assessment-section-spacing -> origin/fix/assessment-section-spacing
+2026-12-16T19:03:38.0916205Z  * [new branch]      main                   -> origin/main
+2026-12-16T19:03:38.0917426Z  * [new branch]      preparation/bsg-07-commercial-intelligence -> origin/preparation/bsg-07-commercial-intelligence
+2026-12-16T19:03:38.0918612Z  * [new branch]      preparation/bsg-07-commercial-revision -> origin/preparation/bsg-07-commercial-revision
+2026-12-16T19:03:38.0919620Z  * [new branch]      preparation/iq-06-activation -> origin/preparation/iq-06-activation
+2026-12-16T19:03:38.0920688Z  * [new branch]      preparation/iq-06-hosted -> origin/preparation/iq-06-hosted
+2026-12-16T19:03:38.0921633Z  * [new branch]      preparation/iq-07-managed-runtime -> origin/preparation/iq-07-managed-runtime
+2026-12-16T19:03:38.0922590Z  * [new branch]      preparation/iq-07b-bolt-pg17 -> origin/preparation/iq-07b-bolt-pg17
+2026-12-16T19:03:38.0923471Z  * [new branch]      preparation/iq-07b-rc2 -> origin/preparation/iq-07b-rc2
+2026-12-16T19:03:38.0924416Z  * [new branch]      prototype/business-growth-assessment -> origin/prototype/business-growth-assessment
+2026-12-16T19:03:38.0925390Z  * [new branch]      qualification/bsg-05-v012 -> origin/qualification/bsg-05-v012
+2026-12-16T19:03:38.0926341Z  * [new branch]      refactor/consolidate-growth-audience -> origin/refactor/consolidate-growth-audience
+2026-12-16T19:03:38.0927301Z  * [new tag]         bolt/default-social-meta-tags -> bolt/default-social-meta-tags
+2026-12-16T19:03:38.0929015Z [command]/usr/bin/git branch --list --remote origin/qualification/bsg-05-v012
+2026-12-16T19:03:38.0959161Z   origin/qualification/bsg-05-v012
+2026-12-16T19:03:38.0972212Z [command]/usr/bin/git rev-parse refs/remotes/origin/qualification/bsg-05-v012
+2026-12-16T19:03:38.1022097Z ed8f88fca71d94f8691546200ede8e6f44460bc5
+2026-12-16T19:03:38.1026122Z ##[endgroup]
+2026-12-16T19:03:38.1027650Z ##[group]Determining the checkout info
+2026-12-16T19:03:38.1029623Z ##[endgroup]
+2026-12-16T19:03:38.1033711Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T19:03:38.1106016Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T19:03:38.1149392Z ##[group]Checking out the ref
+2026-12-16T19:03:38.1153851Z [command]/usr/bin/git checkout --progress --force -B qualification/bsg-05-v012 refs/remotes/origin/qualification/bsg-05-v012
+2026-12-16T19:03:38.1382702Z Switched to a new branch 'qualification/bsg-05-v012'
+2026-12-16T19:03:38.1387697Z branch 'qualification/bsg-05-v012' set up to track 'origin/qualification/bsg-05-v012'.
+2026-12-16T19:03:38.1396234Z ##[endgroup]
+2026-12-16T19:03:38.1452705Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T19:03:38.1489090Z ed8f88fca71d94f8691546200ede8e6f44460bc5
+2026-12-16T19:03:38.1499451Z ##[group]Removing auth
+2026-12-16T19:03:38.1503645Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T19:03:38.1545135Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T19:03:38.1794777Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T19:03:38.1837231Z http.https://github.com/.extraheader
+2026-12-16T19:03:38.1925719Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T19:03:38.2140135Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T19:03:38.2144091Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T19:03:38.2187866Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T19:03:38.2427245Z ##[endgroup]
+2026-12-16T19:03:38.2719473Z ##[warning]Unexpected input(s) 'package-manager-cache', valid inputs are ['always-auth', 'node-version', 'node-version-file', 'architecture', 'check-latest', 'registry-url', 'scope', 'token', 'cache', 'cache-dependency-path', 'mirror', 'mirror-token']
+2026-12-16T19:03:38.2737418Z ##[group]Run actions/setup-node@v4
+2026-12-16T19:03:38.2737925Z with:
+2026-12-16T19:03:38.2738353Z   node-version: 24.22.3
+2026-12-16T19:03:38.2738842Z   package-manager-cache: false
+2026-12-16T19:03:38.2739410Z   always-auth: false
+2026-12-16T19:03:38.2739847Z   check-latest: false
+2026-12-16T19:03:38.2743227Z   token: ***
+2026-12-16T19:03:38.2743642Z env:
+2026-12-16T19:03:38.2744020Z   OPENAI_API_KEY: 
+2026-12-16T19:03:38.2744428Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T19:03:38.2744843Z ##[endgroup]
+2026-12-16T19:03:38.4634852Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-16T19:03:38.4641303Z (node:2441) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T19:03:38.4643598Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T19:03:38.4645605Z ##[group]Environment details
+2026-12-16T19:03:41.3927721Z node: v24.22.3
+2026-12-16T19:03:41.3928336Z npm: 11.19.1
+2026-12-16T19:03:41.3942038Z yarn: 1.22.22
+2026-12-16T19:03:41.3962947Z ##[endgroup]
+2026-12-16T19:03:41.4110023Z ##[group]Run set -euo pipefail
+2026-12-16T19:03:41.4110692Z [36;1mset -euo pipefail[0m
+2026-12-16T19:03:41.4111295Z [36;1mgit fetch --no-tags origin 45601d3c28dfdcca5a6df2055ab7853f7d84a346 11fbf982b7e2a4e3e346c299267af3c5d95b30e0[0m
+2026-12-16T19:03:41.4112087Z [36;1mgit worktree add --detach "$RUNNER_TEMP/rc3" 45601d3c28dfdcca5a6df2055ab7853f7d84a346[0m
+2026-12-16T19:03:41.4112782Z [36;1mnode qualification/bsg-05/continuation/bsg-07-rc3/integrated/verify.mjs "$RUNNER_TEMP/rc3"[0m
+2026-12-16T19:03:41.4113316Z [36;1mcd "$RUNNER_TEMP/rc3"[0m
+2026-12-16T19:03:41.4115022Z [36;1mprintf '%s  %s\n' f8643c0a04a25026dc60e64ecf833f90a4dbfba5231633193492961005a1c3d4 closure/SHA256SUMS c321efbd84c655a5643df72633490edd59b899c6bf56c36e7346afcbb992a513 iq06/SOURCES.sha256 015a360b692ceee8db1e70fafec64d04e2eb4d4a00e0f29938c4532a4c3e33e5 qualification/bsg-07/iq06-executable/first-request.json 95cea5e8264f52e4fed3631bb69aef897161d1bc21e16971b80822440052126a closure/IQ06-RC3.zip | sha256sum -c -[0m
+2026-12-16T19:03:41.4117004Z [36;1msha256sum --strict -c closure/SHA256SUMS[0m
+2026-12-16T19:03:41.4117389Z [36;1msha256sum --strict -c iq06/SOURCES.sha256[0m
+2026-12-16T19:03:41.4215492Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T19:03:41.4215941Z env:
+2026-12-16T19:03:41.4216205Z   OPENAI_API_KEY: 
+2026-12-16T19:03:41.4216467Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T19:03:41.4216731Z ##[endgroup]
+2026-12-16T19:03:41.4368803Z From https://github.com/jkkals-oss/buildsetgrow
+2026-12-16T19:03:41.4369627Z  * branch            45601d3c28dfdcca5a6df2055ab7853f7d84a346 -> FETCH_HEAD
+2026-12-16T19:03:41.4370293Z  * branch            11fbf982b7e2a4e3e346c299267af3c5d95b30e0 -> FETCH_HEAD
+2026-12-16T19:03:41.4385749Z Preparing worktree (detached HEAD 45601d3)
+2026-12-16T19:03:41.4973766Z HEAD is now at 45601d3 Correct RC3 error version selection and legacy provenance enforcement; verify stale reports and archived rollback
+2026-12-16T19:03:42.3106647Z {"commit":"45601d3c28dfdcca5a6df2055ab7853f7d84a346","tree":"ec4c3ae27f2ad750db8f4a505ab01601d8f096b3","blobs":286,"trees":54,"ancestors":0}
+2026-12-16T19:03:42.3184073Z closure/SHA256SUMS: OK
+2026-12-16T19:03:42.3184752Z iq06/SOURCES.sha256: OK
+2026-12-16T19:03:42.3186038Z qualification/bsg-07/iq06-executable/first-request.json: OK
+2026-12-16T19:03:42.3196556Z closure/IQ06-RC3.zip: OK
+2026-12-16T19:03:42.3212920Z .bolt/memory.md: OK
+2026-12-16T19:03:42.3213400Z .gitignore: OK
+2026-12-16T19:03:42.3213868Z README.md: OK
+2026-12-16T19:03:42.3225769Z closure/IQ06-RC3.zip: OK
+2026-12-16T19:03:42.3226419Z closure/IQ06-RC3.zip.sha256: OK
+2026-12-16T19:03:42.3226942Z closure/README.md: OK
+2026-12-16T19:03:42.3227450Z closure/deno.log: OK
+2026-12-16T19:03:42.3227885Z closure/files.tsv: OK
+2026-12-16T19:03:42.3228298Z closure/native.log: OK
+2026-12-16T19:03:42.3228719Z closure/node.log: OK
+2026-12-16T19:03:42.3229172Z closure/postgres.log: OK
+2026-12-16T19:03:42.3229733Z docs/bsg-04/execution-evidence.json: OK
+2026-12-16T19:03:42.3230661Z docs/bsg-04/qual-exp-evidence.json: OK
+2026-12-16T19:03:42.3231430Z docs/bsg-04/qual-exp-regression.mjs: OK
+2026-12-16T19:03:42.3232045Z docs/bsg-06/README.md: OK
+2026-12-16T19:03:42.3232724Z docs/bsg-06/after/desktop-connected-recovered.png: OK
+2026-12-16T19:03:42.3233567Z docs/bsg-06/after/desktop-connected.json: OK
+2026-12-16T19:03:42.3234626Z docs/bsg-06/after/desktop-default-assessment.png: OK
+2026-12-16T19:03:42.3235644Z docs/bsg-06/after/desktop-default-results.png: OK
+2026-12-16T19:03:42.3236566Z docs/bsg-06/after/desktop-default.json: OK
+2026-12-16T19:03:42.3237368Z docs/bsg-06/after/desktop-sidebar.png: OK
+2026-12-16T19:03:42.3238281Z docs/bsg-06/after/mobile-connected-recovered.png: OK
+2026-12-16T19:03:42.3239229Z docs/bsg-06/after/mobile-connected.json: OK
+2026-12-16T19:03:42.3240171Z docs/bsg-06/after/mobile-default-assessment.png: OK
+2026-12-16T19:03:42.3242772Z docs/bsg-06/after/mobile-default-results.png: OK
+2026-12-16T19:03:42.3243715Z docs/bsg-06/after/mobile-default.json: OK
+2026-12-16T19:03:42.3244982Z docs/bsg-06/before/desktop-before-assessment.png: OK
+2026-12-16T19:03:42.3247789Z docs/bsg-06/before/desktop-before-results.png: OK
+2026-12-16T19:03:42.3248816Z docs/bsg-06/before/desktop-before.json: OK
+2026-12-16T19:03:42.3249724Z docs/bsg-06/before/desktop-sidebar.png: OK
+2026-12-16T19:03:42.3250896Z docs/bsg-06/before/mobile-before-assessment.png: OK
+2026-12-16T19:03:42.3252559Z docs/bsg-06/before/mobile-before-results.png: OK
+2026-12-16T19:03:42.3253470Z docs/bsg-06/before/mobile-before.json: OK
+2026-12-16T19:03:42.3254329Z docs/bsg-06/browser.mjs: OK
+2026-12-16T19:03:42.3255094Z docs/bsg-06/compare.mjs: OK
+2026-12-16T19:03:42.3256203Z docs/bsg-06/connected.mjs: OK
+2026-12-16T19:03:42.3256927Z docs/bsg-06/form.mjs: OK
+2026-12-16T19:03:42.3257587Z docs/bsg-06/harness.mjs: OK
+2026-12-16T19:03:42.3258392Z docs/bsg-06/reference/arithmetic.mjs: OK
+2026-12-16T19:03:42.3259227Z docs/bsg-06/reference/baseline.txt: OK
+2026-12-16T19:03:42.3260041Z docs/bsg-06/reference/pressure.mjs: OK
+2026-12-16T19:03:42.3261094Z docs/bsg-06/reference/synthetic.json: OK
+2026-12-16T19:03:42.3261817Z docs/bsg-06/reference/vectors.mjs: OK
+2026-12-16T19:03:42.3262382Z docs/bsg-07/README.md: OK
+2026-12-16T19:03:42.3262886Z docs/bsg-07/browser.mjs: OK
+2026-12-16T19:03:42.3263553Z docs/bsg-07/commercial-regression.mjs: OK
+2026-12-16T19:03:42.3264346Z docs/bsg-07/corrective-execution-evidence.json: OK
+2026-12-16T19:03:42.3265130Z docs/bsg-07/corrective-handoff.md: OK
+2026-12-16T19:03:42.3265775Z docs/bsg-07/execution-evidence.json: OK
+2026-12-16T19:03:42.3266426Z docs/bsg-07/pdf-regression.mjs: OK
+2026-12-16T19:03:42.3267048Z docs/bsg-07/report-fixtures.mjs: OK
+2026-12-16T19:03:42.3267695Z docs/bsg-07/report-integration.mjs: OK
+2026-12-16T19:03:42.3268369Z docs/contracts/BSG-INTEGRATION-v0.1.0.md: OK
+2026-12-16T19:03:42.3269065Z docs/contracts/BSG-INTEGRATION-v0.1.1.md: OK
+2026-12-16T19:03:42.3269751Z docs/contracts/BSG-INTEGRATION-v0.1.2.md: OK
+2026-12-16T19:03:42.3270651Z docs/contracts/BSG-INTEGRATION-v0.1.3.md: OK
+2026-12-16T19:03:42.3271280Z docs/iq-07/01-inspect.sql: OK
+2026-12-16T19:03:42.3271782Z docs/iq-07/02-history.sql: OK
+2026-12-16T19:03:42.3272259Z docs/iq-07/03-check.sql: OK
+2026-12-16T19:03:42.3272717Z docs/iq-07/04-monitor.sql: OK
+2026-12-16T19:03:42.3273210Z docs/iq-07/05-disable.sql: OK
+2026-12-16T19:03:42.3273737Z docs/iq-07/README.md: OK
+2026-12-16T19:03:42.3274170Z docs/iq-07/SHA256SUMS: OK
+2026-12-16T19:03:42.3274695Z docs/iq-07/bolt-rc2.1/README.md: OK
+2026-12-16T19:03:42.3275256Z docs/iq-07/bolt-rc2.1/entry.mjs: OK
+2026-12-16T19:03:42.3275830Z docs/iq-07/bolt-rc2.1/pack.py: OK
+2026-12-16T19:03:42.3276421Z docs/iq-07/bolt-rc2/10-before.sql: OK
+2026-12-16T19:03:42.3277041Z docs/iq-07/bolt-rc2/15-contact.sql: OK
+2026-12-16T19:03:42.3277640Z docs/iq-07/bolt-rc2/20-after.sql: OK
+2026-12-16T19:03:42.3278245Z docs/iq-07/bolt-rc2/30-capability.sql: OK
+2026-12-16T19:03:42.3278850Z docs/iq-07/bolt-rc2/31-schedule.sql: OK
+2026-12-16T19:03:42.3279416Z docs/iq-07/bolt-rc2/32-watch.sql: OK
+2026-12-16T19:03:42.3280006Z docs/iq-07/bolt-rc2/33-unschedule.sql: OK
+2026-12-16T19:03:42.3280829Z docs/iq-07/bolt-rc2/34-remove.sql: OK
+2026-12-16T19:03:42.3281447Z docs/iq-07/bolt-rc2/IQ-07B-RC2.zip: OK
+2026-12-16T19:03:42.3282093Z docs/iq-07/bolt-rc2/IQ-07B-RC2.zip.sha256: OK
+2026-12-16T19:03:42.3282724Z docs/iq-07/bolt-rc2/README.md: OK
+2026-12-16T19:03:42.3283269Z docs/iq-07/bolt-rc2/entry.mjs: OK
+2026-12-16T19:03:42.3283809Z docs/iq-07/bolt-rc2/local.cjs: OK
+2026-12-16T19:03:42.3284342Z docs/iq-07/bolt-rc2/local.sh: OK
+2026-12-16T19:03:42.3284892Z docs/iq-07/bolt-rc2/pack.py: OK
+2026-12-16T19:03:42.3285514Z docs/iq-07/bolt-rc2/results.txt: OK
+2026-12-16T19:03:42.3286083Z docs/iq-07/bolt-rc2/verify.sh: OK
+2026-12-16T19:03:42.3286624Z docs/iq-07/bolt/10-before.sql: OK
+2026-12-16T19:03:42.3287161Z docs/iq-07/bolt/20-after.sql: OK
+2026-12-16T19:03:42.3287722Z docs/iq-07/bolt/30-capability.sql: OK
+2026-12-16T19:03:42.3288311Z docs/iq-07/bolt/31-schedule.sql: OK
+2026-12-16T19:03:42.3288916Z docs/iq-07/bolt/32-watch.sql: OK
+2026-12-16T19:03:42.3289712Z docs/iq-07/bolt/33-unschedule.sql: OK
+2026-12-16T19:03:42.3290306Z docs/iq-07/bolt/34-remove.sql: OK
+2026-12-16T19:03:42.3291110Z docs/iq-07/bolt/IQ-07B-RC1.zip: OK
+2026-12-16T19:03:42.3291716Z docs/iq-07/bolt/IQ-07B-RC1.zip.sha256: OK
+2026-12-16T19:03:42.3292288Z docs/iq-07/bolt/README.md: OK
+2026-12-16T19:03:42.3292779Z docs/iq-07/bolt/local.cjs: OK
+2026-12-16T19:03:42.3293271Z docs/iq-07/bolt/local.sh: OK
+2026-12-16T19:03:42.3293748Z docs/iq-07/bolt/pack.py: OK
+2026-12-16T19:03:42.3294249Z docs/iq-07/bolt/results.txt: OK
+2026-12-16T19:03:42.3294754Z docs/iq-07/gates.md: OK
+2026-12-16T19:03:42.3295297Z docs/iq-07/rehearse.cjs: OK
+2026-12-16T19:03:42.3296160Z docs/iq-07/smoke.mjs: OK
+2026-12-16T19:03:42.3296558Z docs/iq-07/verify.sh: OK
+2026-12-16T19:03:42.3296939Z docs/rc2/README.md: OK
+2026-12-16T19:03:42.3297317Z docs/rc2/SHA256SUMS: OK
+2026-12-16T19:03:42.3297756Z docs/rc2/browser.mjs: OK
+2026-12-16T19:03:42.3298263Z docs/rc2/build.mjs: OK
+2026-12-16T19:03:42.3298735Z docs/rc2/inventory.txt: OK
+2026-12-16T19:03:42.3299252Z docs/rc2/native.test.mjs: OK
+2026-12-16T19:03:42.3299745Z docs/rc2/scan.mjs: OK
+2026-12-16T19:03:42.3300188Z docs/rc3/README.md: OK
+2026-12-16T19:03:42.3300810Z index.html: OK
+2026-12-16T19:03:42.3301215Z iq06/README.md: OK
+2026-12-16T19:03:42.3301646Z iq06/SOURCES.sha256: OK
+2026-12-16T19:03:42.3302089Z iq06/approval.json: OK
+2026-12-16T19:03:42.3302519Z iq06/bindings.json: OK
+2026-12-16T19:03:42.3302946Z iq06/bridge.mjs: OK
+2026-12-16T19:03:42.3303393Z iq06/campaign-scoring.mjs: OK
+2026-12-16T19:03:42.3303960Z iq06/campaign-scoring.test.mjs: OK
+2026-12-16T19:03:42.3304472Z iq06/check.py: OK
+2026-12-16T19:03:42.3304982Z iq06/config.proposed.json: OK
+2026-12-16T19:03:42.3305545Z iq06/construction.test.mjs: OK
+2026-12-16T19:03:42.3306030Z iq06/evaluate.mjs: OK
+2026-12-16T19:03:42.3306448Z iq06/execute.py: OK
+2026-12-16T19:03:42.3306834Z iq06/gate.py: OK
+2026-12-16T19:03:42.3307334Z iq06/offline-preparation.json: OK
+2026-12-16T19:03:42.3307847Z iq06/offline.mjs: OK
+2026-12-16T19:03:42.3308283Z iq06/package.py: OK
+2026-12-16T19:03:42.3308731Z iq06/preparation.mjs: OK
+2026-12-16T19:03:42.3309198Z iq06/protected.yml: OK
+2026-12-16T19:03:42.3309652Z iq06/provenance.mjs: OK
+2026-12-16T19:03:42.3310075Z iq06/rc1.sha256: OK
+2026-12-16T19:03:42.3310710Z iq06/registration.yml: OK
+2026-12-16T19:03:42.3311177Z iq06/reproduce.sh: OK
+2026-12-16T19:03:42.3311587Z iq06/runner.mjs: OK
+2026-12-16T19:03:42.3312016Z milestone/IQ06-RC3.zip: OK
+2026-12-16T19:03:42.3312552Z milestone/IQ06-RC3.zip.sha256: OK
+2026-12-16T19:03:42.3313050Z milestone/README.md: OK
+2026-12-16T19:03:42.3313486Z milestone/SHA256SUMS: OK
+2026-12-16T19:03:42.3314017Z milestone/evidence/integrity.txt: OK
+2026-12-16T19:03:42.3314600Z milestone/evidence/native.log: OK
+2026-12-16T19:03:42.3315172Z milestone/evidence/prepare.json: OK
+2026-12-16T19:03:42.3315749Z milestone/evidence/scores.json: OK
+2026-12-16T19:03:42.3316302Z milestone/source-delta.tsv: OK
+2026-12-16T19:03:42.3316763Z netlify.toml: OK
+2026-12-16T19:03:42.3317181Z package-lock.json: OK
+2026-12-16T19:03:42.3317574Z package.json: OK
+2026-12-16T19:03:42.3317978Z public/_redirects: OK
+2026-12-16T19:03:42.3318407Z public/favicon.svg: OK
+2026-12-16T19:03:42.3318916Z public/fonts/inter-LICENSE.txt: OK
+2026-12-16T19:03:42.3319653Z public/fonts/inter-latin-ext-wght-normal.woff2: OK
+2026-12-16T19:03:42.3320737Z public/fonts/inter-latin-wght-normal.woff2: OK
+2026-12-16T19:03:42.3321520Z public/fonts/newsreader-LICENSE.txt: OK
+2026-12-16T19:03:42.3322399Z public/fonts/newsreader-latin-ext-standard-italic.woff2: OK
+2026-12-16T19:03:42.3323417Z public/fonts/newsreader-latin-ext-standard-normal.woff2: OK
+2026-12-16T19:03:42.3324392Z public/fonts/newsreader-latin-standard-italic.woff2: OK
+2026-12-16T19:03:42.3325325Z public/fonts/newsreader-latin-standard-normal.woff2: OK
+2026-12-16T19:03:42.3325992Z public/jas.png: OK
+2026-12-16T19:03:42.3326810Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/README.md: OK
+2026-12-16T19:03:42.3328404Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/campaign-acceptance.json: OK
+2026-12-16T19:03:42.3329870Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/engineering-gates.json: OK
+2026-12-16T19:03:42.3331758Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/execution-security-review.json: OK
+2026-12-16T19:03:42.3333121Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/README.md: OK
+2026-12-16T19:03:42.3334399Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/contract-reconciliation.json: OK
+2026-12-16T19:03:42.3335727Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/delta-register.json: OK
+2026-12-16T19:03:42.3337228Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/execution-plan.json: OK
+2026-12-16T19:03:42.3338450Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/iq06-review.json: OK
+2026-12-16T19:03:42.3339751Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/predecessor-crosswalk.json: OK
+2026-12-16T19:03:42.3341196Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/README.md: OK
+2026-12-16T19:03:42.3342426Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/campaign-review.json: OK
+2026-12-16T19:03:42.3343775Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/engineering-readiness.json: OK
+2026-12-16T19:03:42.3345205Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/governance-decisions.json: OK
+2026-12-16T19:03:42.3346447Z qualification/bsg-05/continuation/evaluation/campaign-overlay.mjs: OK
+2026-12-16T19:03:42.3347552Z qualification/bsg-05/continuation/evaluation/campaign-scoring.mjs: OK
+2026-12-16T19:03:42.3348763Z qualification/bsg-05/continuation/evaluation/campaign-scoring.test.mjs: OK
+2026-12-16T19:03:42.3350041Z qualification/bsg-05/continuation/evaluation/independent-campaign.json: OK
+2026-12-16T19:03:42.3351389Z qualification/bsg-05/continuation/evaluation/rubric.json: OK
+2026-12-16T19:03:42.3352378Z qualification/bsg-05/continuation/evaluation/run-scoring.mjs: OK
+2026-12-16T19:03:42.3353348Z qualification/bsg-05/evaluation/evaluate-campaign.mjs: OK
+2026-12-16T19:03:42.3354290Z qualification/bsg-05/evaluation/intelligence-rubric.json: OK
+2026-12-16T19:03:42.3355216Z qualification/bsg-05/evaluation/score-generation.mjs: OK
+2026-12-16T19:03:42.3356149Z qualification/bsg-05/registers/mandatory-failures.json: OK
+2026-12-16T19:03:42.3357069Z qualification/bsg-07/commercial-revision/build.mjs: OK
+2026-12-16T19:03:42.3358048Z qualification/bsg-07/commercial-revision/campaign-sidecar.json: OK
+2026-12-16T19:03:42.3359123Z qualification/bsg-07/commercial-revision/offline-evidence.json: OK
+2026-12-16T19:03:42.3360127Z qualification/bsg-07/commercial-revision/revision.json: OK
+2026-12-16T19:03:42.3361191Z qualification/bsg-07/commercial/README.md: OK
+2026-12-16T19:03:42.3362074Z qualification/bsg-07/commercial/build-commercial-plan.mjs: OK
+2026-12-16T19:03:42.3363042Z qualification/bsg-07/commercial/commercial-sidecar.json: OK
+2026-12-16T19:03:42.3363902Z qualification/bsg-07/commercial/mapping.json: OK
+2026-12-16T19:03:42.3364792Z qualification/bsg-07/commercial/offline-evidence.json: OK
+2026-12-16T19:03:42.3365642Z qualification/bsg-07/commercial/prepare.mjs: OK
+2026-12-16T19:03:42.3366479Z qualification/bsg-07/commercial/prompt-amendment.md: OK
+2026-12-16T19:03:42.3367398Z qualification/bsg-07/commercial/semantic-acceptance.json: OK
+2026-12-16T19:03:42.3368359Z qualification/bsg-07/commercial/successor-requirements.md: OK
+2026-12-16T19:03:42.3369254Z qualification/bsg-07/iq06-executable/bindings.json: OK
+2026-12-16T19:03:42.3370175Z qualification/bsg-07/iq06-executable/commercial-tests.mjs: OK
+2026-12-16T19:03:42.3371421Z qualification/bsg-07/iq06-executable/execution-evidence.json: OK
+2026-12-16T19:03:42.3372395Z qualification/bsg-07/iq06-executable/first-request.json: OK
+2026-12-16T19:03:42.3373283Z qualification/bsg-07/iq06-executable/normalize.mjs: OK
+2026-12-16T19:03:42.3374336Z qualification/bsg-07/iq06-executable/normalized-campaign.json: OK
+2026-12-16T19:03:42.3375655Z qualification/iq-06/preparation/IQ-06-RC1-execution-package.zip: OK
+2026-12-16T19:03:42.3376597Z shared/assessment/v1/authority.mjs: OK
+2026-12-16T19:03:42.3377268Z shared/assessment/v1/contracts.mjs: OK
+2026-12-16T19:03:42.3377967Z shared/assessment/v1/contracts.test.mjs: OK
+2026-12-16T19:03:42.3378675Z shared/assessment/v1/deterministic.mjs: OK
+2026-12-16T19:03:42.3379343Z shared/assessment/v1/integration.json: OK
+2026-12-16T19:03:42.3380018Z shared/assessment/v1/intelligence.mjs: OK
+2026-12-16T19:03:42.3380849Z shared/assessment/v1/rc3.mjs: OK
+2026-12-16T19:03:42.3381441Z shared/assessment/v1/rc3.test.mjs: OK
+2026-12-16T19:03:42.3382048Z shared/assessment/v1/report.mjs: OK
+2026-12-16T19:03:42.3382944Z shared/intelligence/v0.1.2/README.md: OK
+2026-12-16T19:03:42.3383633Z shared/intelligence/v0.1.2/campaign.json: OK
+2026-12-16T19:03:42.3384437Z shared/intelligence/v0.1.2/mechanical-results.json: OK
+2026-12-16T19:03:42.3385353Z shared/intelligence/v0.1.2/output.schema.json: OK
+2026-12-16T19:03:42.3386109Z shared/intelligence/v0.1.2/prompt.md: OK
+2026-12-16T19:03:42.3386792Z shared/intelligence/v0.1.2/tests.mjs: OK
+2026-12-16T19:03:42.3387448Z shared/intelligence/v0.1.2/validate.mjs: OK
+2026-12-16T19:03:42.3388147Z shared/intelligence/v0.1.3/bindings.json: OK
+2026-12-16T19:03:42.3388926Z shared/intelligence/v0.1.3/mechanical-evidence.json: OK
+2026-12-16T19:03:42.3389731Z shared/intelligence/v0.1.3/output.schema.json: OK
+2026-12-16T19:03:42.3390639Z shared/intelligence/v0.1.3/prompt.md: OK
+2026-12-16T19:03:42.3391316Z shared/intelligence/v0.1.3/tests.mjs: OK
+2026-12-16T19:03:42.3392026Z shared/intelligence/v0.1.3/validate.mjs: OK
+2026-12-16T19:03:42.3392940Z src/3G6TKXp14Q9oTfWkFDmKAK.prototype/__mp-prototype-entry.tsx: OK
+2026-12-16T19:03:42.3393912Z src/3G6TKXp14Q9oTfWkFDmKAK.prototype/index.css: OK
+2026-12-16T19:03:42.3394733Z src/3G6TKXp14Q9oTfWkFDmKAK.prototype/index.tsx: OK
+2026-12-16T19:03:42.3395587Z src/3G6TKXp14Q9oTfWkFDmKAK.prototype/metadata.json: OK
+2026-12-16T19:03:42.3396680Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentIntelligence.tsx: OK
+2026-12-16T19:03:42.3397849Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentPage.tsx: OK
+2026-12-16T19:03:42.3399034Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentReportDownload.tsx: OK
+2026-12-16T19:03:42.3400160Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/BeforeAfter.tsx: OK
+2026-12-16T19:03:42.3401518Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/BusinessNeedsPage.tsx: OK
+2026-12-16T19:03:42.3402588Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Comparison.tsx: OK
+2026-12-16T19:03:42.3403553Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Contact.tsx: OK
+2026-12-16T19:03:42.3404439Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/FAQ.tsx: OK
+2026-12-16T19:03:42.3405351Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Footer.tsx: OK
+2026-12-16T19:03:42.3406282Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Founder.tsx: OK
+2026-12-16T19:03:42.3407252Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Header.tsx: OK
+2026-12-16T19:03:42.3408191Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Hero.tsx: OK
+2026-12-16T19:03:42.3409178Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/HowItWorks.tsx: OK
+2026-12-16T19:03:42.3410225Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/PrivacyPage.tsx: OK
+2026-12-16T19:03:42.3411439Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Problem.tsx: OK
+2026-12-16T19:03:42.3412464Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/ProcessPage.tsx: OK
+2026-12-16T19:03:42.3413571Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/PrototypeShowcase.tsx: OK
+2026-12-16T19:03:42.3414610Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/Services.tsx: OK
+2026-12-16T19:03:42.3415638Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/SystemsVisual.tsx: OK
+2026-12-16T19:03:42.3416665Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/WhatWeDo.tsx: OK
+2026-12-16T19:03:42.3417607Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/WhoWeHelp.tsx: OK
+2026-12-16T19:03:42.3418544Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/WhyUs.tsx: OK
+2026-12-16T19:03:42.3419495Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessment.css: OK
+2026-12-16T19:03:42.3421131Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentLifecycle.mjs: OK
+2026-12-16T19:03:42.3422253Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentPdf.mjs: OK
+2026-12-16T19:03:42.3423483Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentReportPresentation.mjs: OK
+2026-12-16T19:03:42.3424812Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentTransport.mjs: OK
+2026-12-16T19:03:42.3425896Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/businessNeeds.ts: OK
+2026-12-16T19:03:42.3426842Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/content.ts: OK
+2026-12-16T19:03:42.3427874Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/leaves/FallingLeaves.tsx: OK
+2026-12-16T19:03:42.3429180Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/leaves/Leaf.tsx: OK
+2026-12-16T19:03:42.3430285Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/leaves/LeafCluster.tsx: OK
+2026-12-16T19:03:42.3431578Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/motion.tsx: OK
+2026-12-16T19:03:42.3432573Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/submitContact.ts: OK
+2026-12-16T19:03:42.3433524Z src/68tJ3eibMp2PzUkKstSa7g.frame/components/ui.tsx: OK
+2026-12-16T19:03:42.3434321Z src/68tJ3eibMp2PzUkKstSa7g.frame/index.tsx: OK
+2026-12-16T19:03:42.3434955Z supabase/config.toml: OK
+2026-12-16T19:03:42.3435544Z supabase/functions-deploy-state.json: OK
+2026-12-16T19:03:42.3436462Z supabase/functions/generate-assessment-recommendations/index.ts: OK
+2026-12-16T19:03:42.3437593Z supabase/functions/generate-assessment-recommendations/service.mjs: OK
+2026-12-16T19:03:42.3438694Z supabase/migrations/20261120081124_create_contact_submissions.sql: OK
+2026-12-16T19:03:42.3439800Z supabase/migrations/20261215192317_create_assessment_infrastructure.sql: OK
+2026-12-16T19:03:42.3441096Z supabase/migrations/20261216000000_assessment_authority.sql: OK
+2026-12-16T19:03:42.3442010Z supabase/migrations/20261217000000_assessment_v013.sql: OK
+2026-12-16T19:03:42.3442800Z supabase/rollback/assessment_v013.sql: OK
+2026-12-16T19:03:42.3443379Z supabase/tests/RC3.md: OK
+2026-12-16T19:03:42.3443890Z supabase/tests/README.md: OK
+2026-12-16T19:03:42.3444497Z supabase/tests/authority.cjs: OK
+2026-12-16T19:03:42.3445034Z supabase/tests/closure.sh: OK
+2026-12-16T19:03:42.3445570Z supabase/tests/current.cjs: OK
+2026-12-16T19:03:42.3446127Z supabase/tests/current.test.mjs: OK
+2026-12-16T19:03:42.3446719Z supabase/tests/elapsed.mjs: OK
+2026-12-16T19:03:42.3447289Z supabase/tests/envelopes.test.mjs: OK
+2026-12-16T19:03:42.3447887Z supabase/tests/integration.cjs: OK
+2026-12-16T19:03:42.3448407Z supabase/tests/mixed.cjs: OK
+2026-12-16T19:03:42.3448955Z supabase/tests/rc3-results.txt: OK
+2026-12-16T19:03:42.3449474Z supabase/tests/rc3.sh: OK
+2026-12-16T19:03:42.3450029Z supabase/tests/service.test.mjs: OK
+2026-12-16T19:03:42.3450758Z vite.config.ts: OK
+2026-12-16T19:03:42.3451318Z docs/contracts/BSG-INTEGRATION-v0.1.0.md: OK
+2026-12-16T19:03:42.3452057Z docs/contracts/BSG-INTEGRATION-v0.1.1.md: OK
+2026-12-16T19:03:42.3452780Z docs/contracts/BSG-INTEGRATION-v0.1.2.md: OK
+2026-12-16T19:03:42.3453617Z docs/contracts/BSG-INTEGRATION-v0.1.3.md: OK
+2026-12-16T19:03:42.3454244Z iq06/README.md: OK
+2026-12-16T19:03:42.3454687Z iq06/approval.json: OK
+2026-12-16T19:03:42.3455158Z iq06/bindings.json: OK
+2026-12-16T19:03:42.3455614Z iq06/bridge.mjs: OK
+2026-12-16T19:03:42.3456078Z iq06/campaign-scoring.mjs: OK
+2026-12-16T19:03:42.3456687Z iq06/campaign-scoring.test.mjs: OK
+2026-12-16T19:03:42.3457213Z iq06/check.py: OK
+2026-12-16T19:03:42.3457653Z iq06/config.proposed.json: OK
+2026-12-16T19:03:42.3458192Z iq06/construction.test.mjs: OK
+2026-12-16T19:03:42.3458679Z iq06/evaluate.mjs: OK
+2026-12-16T19:03:42.3459098Z iq06/execute.py: OK
+2026-12-16T19:03:42.3459484Z iq06/gate.py: OK
+2026-12-16T19:03:42.3459981Z iq06/offline-preparation.json: OK
+2026-12-16T19:03:42.3460711Z iq06/offline.mjs: OK
+2026-12-16T19:03:42.3461144Z iq06/package.py: OK
+2026-12-16T19:03:42.3461583Z iq06/preparation.mjs: OK
+2026-12-16T19:03:42.3462039Z iq06/protected.yml: OK
+2026-12-16T19:03:42.3462478Z iq06/provenance.mjs: OK
+2026-12-16T19:03:42.3463236Z iq06/rc1.sha256: OK
+2026-12-16T19:03:42.3463723Z iq06/registration.yml: OK
+2026-12-16T19:03:42.3464199Z iq06/reproduce.sh: OK
+2026-12-16T19:03:42.3464634Z iq06/runner.mjs: OK
+2026-12-16T19:03:42.3465055Z package-lock.json: OK
+2026-12-16T19:03:42.3465470Z package.json: OK
+2026-12-16T19:03:42.3466296Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/README.md: OK
+2026-12-16T19:03:42.3467708Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/campaign-acceptance.json: OK
+2026-12-16T19:03:42.3469164Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/engineering-gates.json: OK
+2026-12-16T19:03:42.3471301Z qualification/bsg-05/continuation/bsg-07-rc3/final-preparation/execution-security-review.json: OK
+2026-12-16T19:03:42.3472675Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/README.md: OK
+2026-12-16T19:03:42.3473971Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/contract-reconciliation.json: OK
+2026-12-16T19:03:42.3475365Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/delta-register.json: OK
+2026-12-16T19:03:42.3476682Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/execution-plan.json: OK
+2026-12-16T19:03:42.3477937Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/iq06-review.json: OK
+2026-12-16T19:03:42.3479251Z qualification/bsg-05/continuation/bsg-07-rc3/preparation/predecessor-crosswalk.json: OK
+2026-12-16T19:03:42.3480827Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/README.md: OK
+2026-12-16T19:03:42.3482142Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/campaign-review.json: OK
+2026-12-16T19:03:42.3483572Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/engineering-readiness.json: OK
+2026-12-16T19:03:42.3485079Z qualification/bsg-05/continuation/bsg-07-rc3/reconciliation/governance-decisions.json: OK
+2026-12-16T19:03:42.3486471Z qualification/bsg-05/continuation/evaluation/campaign-overlay.mjs: OK
+2026-12-16T19:03:42.3487602Z qualification/bsg-05/continuation/evaluation/campaign-scoring.mjs: OK
+2026-12-16T19:03:42.3488759Z qualification/bsg-05/continuation/evaluation/campaign-scoring.test.mjs: OK
+2026-12-16T19:03:42.3489999Z qualification/bsg-05/continuation/evaluation/independent-campaign.json: OK
+2026-12-16T19:03:42.3491347Z qualification/bsg-05/continuation/evaluation/rubric.json: OK
+2026-12-16T19:03:42.3492366Z qualification/bsg-05/continuation/evaluation/run-scoring.mjs: OK
+2026-12-16T19:03:42.3493369Z qualification/bsg-05/evaluation/evaluate-campaign.mjs: OK
+2026-12-16T19:03:42.3494362Z qualification/bsg-05/evaluation/intelligence-rubric.json: OK
+2026-12-16T19:03:42.3495321Z qualification/bsg-05/evaluation/score-generation.mjs: OK
+2026-12-16T19:03:42.3496243Z qualification/bsg-05/registers/mandatory-failures.json: OK
+2026-12-16T19:03:42.3497122Z qualification/bsg-07/commercial-revision/build.mjs: OK
+2026-12-16T19:03:42.3498078Z qualification/bsg-07/commercial-revision/campaign-sidecar.json: OK
+2026-12-16T19:03:42.3499160Z qualification/bsg-07/commercial-revision/offline-evidence.json: OK
+2026-12-16T19:03:42.3500205Z qualification/bsg-07/commercial-revision/revision.json: OK
+2026-12-16T19:03:42.3501383Z qualification/bsg-07/commercial/README.md: OK
+2026-12-16T19:03:42.3502274Z qualification/bsg-07/commercial/build-commercial-plan.mjs: OK
+2026-12-16T19:03:42.3503247Z qualification/bsg-07/commercial/commercial-sidecar.json: OK
+2026-12-16T19:03:42.3504131Z qualification/bsg-07/commercial/mapping.json: OK
+2026-12-16T19:03:42.3505013Z qualification/bsg-07/commercial/offline-evidence.json: OK
+2026-12-16T19:03:42.3505850Z qualification/bsg-07/commercial/prepare.mjs: OK
+2026-12-16T19:03:42.3506704Z qualification/bsg-07/commercial/prompt-amendment.md: OK
+2026-12-16T19:03:42.3507676Z qualification/bsg-07/commercial/semantic-acceptance.json: OK
+2026-12-16T19:03:42.3508650Z qualification/bsg-07/commercial/successor-requirements.md: OK
+2026-12-16T19:03:42.3509617Z qualification/bsg-07/iq06-executable/bindings.json: OK
+2026-12-16T19:03:42.3511140Z qualification/bsg-07/iq06-executable/commercial-tests.mjs: OK
+2026-12-16T19:03:42.3512197Z qualification/bsg-07/iq06-executable/execution-evidence.json: OK
+2026-12-16T19:03:42.3513157Z qualification/bsg-07/iq06-executable/first-request.json: OK
+2026-12-16T19:03:42.3514029Z qualification/bsg-07/iq06-executable/normalize.mjs: OK
+2026-12-16T19:03:42.3514986Z qualification/bsg-07/iq06-executable/normalized-campaign.json: OK
+2026-12-16T19:03:42.3516030Z qualification/iq-06/preparation/IQ-06-RC1-execution-package.zip: OK
+2026-12-16T19:03:42.3516957Z shared/assessment/v1/authority.mjs: OK
+2026-12-16T19:03:42.3541026Z shared/assessment/v1/contracts.mjs: OK
+2026-12-16T19:03:42.3541747Z shared/assessment/v1/contracts.test.mjs: OK
+2026-12-16T19:03:42.3542824Z shared/assessment/v1/deterministic.mjs: OK
+2026-12-16T19:03:42.3543502Z shared/assessment/v1/integration.json: OK
+2026-12-16T19:03:42.3544106Z shared/assessment/v1/intelligence.mjs: OK
+2026-12-16T19:03:42.3544707Z shared/assessment/v1/rc3.mjs: OK
+2026-12-16T19:03:42.3545316Z shared/assessment/v1/rc3.test.mjs: OK
+2026-12-16T19:03:42.3545943Z shared/assessment/v1/report.mjs: OK
+2026-12-16T19:03:42.3546553Z shared/intelligence/v0.1.2/README.md: OK
+2026-12-16T19:03:42.3547220Z shared/intelligence/v0.1.2/campaign.json: OK
+2026-12-16T19:03:42.3548018Z shared/intelligence/v0.1.2/mechanical-results.json: OK
+2026-12-16T19:03:42.3548853Z shared/intelligence/v0.1.2/output.schema.json: OK
+2026-12-16T19:03:42.3549609Z shared/intelligence/v0.1.2/prompt.md: OK
+2026-12-16T19:03:42.3550285Z shared/intelligence/v0.1.2/tests.mjs: OK
+2026-12-16T19:03:42.3551203Z shared/intelligence/v0.1.2/validate.mjs: OK
+2026-12-16T19:03:42.3551926Z shared/intelligence/v0.1.3/bindings.json: OK
+2026-12-16T19:03:42.3552741Z shared/intelligence/v0.1.3/mechanical-evidence.json: OK
+2026-12-16T19:03:42.3553564Z shared/intelligence/v0.1.3/output.schema.json: OK
+2026-12-16T19:03:42.3554272Z shared/intelligence/v0.1.3/prompt.md: OK
+2026-12-16T19:03:42.3554926Z shared/intelligence/v0.1.3/tests.mjs: OK
+2026-12-16T19:03:42.3555585Z shared/intelligence/v0.1.3/validate.mjs: OK
+2026-12-16T19:03:42.3556167Z supabase/config.toml: OK
+2026-12-16T19:03:42.3556724Z supabase/functions-deploy-state.json: OK
+2026-12-16T19:03:42.3557606Z supabase/functions/generate-assessment-recommendations/index.ts: OK
+2026-12-16T19:03:42.3558730Z supabase/functions/generate-assessment-recommendations/service.mjs: OK
+2026-12-16T19:03:42.3559808Z supabase/migrations/20261120081124_create_contact_submissions.sql: OK
+2026-12-16T19:03:42.3561105Z supabase/migrations/20261215192317_create_assessment_infrastructure.sql: OK
+2026-12-16T19:03:42.3562140Z supabase/migrations/20261216000000_assessment_authority.sql: OK
+2026-12-16T19:03:42.3563058Z supabase/migrations/20261217000000_assessment_v013.sql: OK
+2026-12-16T19:03:42.3563801Z supabase/rollback/assessment_v013.sql: OK
+2026-12-16T19:03:42.3564338Z supabase/tests/RC3.md: OK
+2026-12-16T19:03:42.3564797Z supabase/tests/README.md: OK
+2026-12-16T19:03:42.3565331Z supabase/tests/authority.cjs: OK
+2026-12-16T19:03:42.3565853Z supabase/tests/closure.sh: OK
+2026-12-16T19:03:42.3566376Z supabase/tests/current.cjs: OK
+2026-12-16T19:03:42.3566931Z supabase/tests/current.test.mjs: OK
+2026-12-16T19:03:42.3567513Z supabase/tests/elapsed.mjs: OK
+2026-12-16T19:03:42.3568071Z supabase/tests/envelopes.test.mjs: OK
+2026-12-16T19:03:42.3568697Z supabase/tests/integration.cjs: OK
+2026-12-16T19:03:42.3569267Z supabase/tests/mixed.cjs: OK
+2026-12-16T19:03:42.3569864Z supabase/tests/rc3-results.txt: OK
+2026-12-16T19:03:42.3570773Z supabase/tests/rc3.sh: OK
+2026-12-16T19:03:42.3571443Z supabase/tests/service.test.mjs: OK
+2026-12-16T19:03:42.3619535Z ##[group]Run set -euo pipefail
+2026-12-16T19:03:42.3619917Z [36;1mset -euo pipefail[0m
+2026-12-16T19:03:42.3620340Z [36;1mnpm install --prefix "$RUNNER_TEMP/dbdeps" --no-audit --no-fund --no-save pg@8.23.1[0m
+2026-12-16T19:03:42.3621065Z [36;1mif ! test -x /usr/lib/postgresql/17/bin/initdb; then[0m
+2026-12-16T19:03:42.3621465Z [36;1m  sudo install -d /usr/share/postgresql-common/pgdg[0m
+2026-12-16T19:03:42.3622128Z [36;1m  curl --fail --silent --show-error --location https://www.postgresql.org/media/keys/ACCC4CF8.asc -o "$RUNNER_TEMP/pgdg.asc"[0m
+2026-12-16T19:03:42.3622994Z [36;1m  gpg --batch --show-keys --with-colons "$RUNNER_TEMP/pgdg.asc" | grep -F  B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8[0m
+2026-12-16T19:03:42.3623769Z [36;1m  sudo install -m 0644 "$RUNNER_TEMP/pgdg.asc" /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc[0m
+2026-12-16T19:03:42.3624843Z [36;1m  echo 'deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main' | sudo tee /etc/apt/sources.list.d/bsg-pgdg.list[0m
+2026-12-16T19:03:42.3625830Z [36;1m  sudo apt-get update[0m
+2026-12-16T19:03:42.3626093Z [36;1m  apt-cache policy postgresql-17[0m
+2026-12-16T19:03:42.3626522Z [36;1m  exact=$(apt-cache madison postgresql-17 | awk '$3 ~ /^17\.12-/ {print $3;exit}')[0m
+2026-12-16T19:03:42.3626947Z [36;1m  if test -n "$exact"; then[0m
+2026-12-16T19:03:42.3627260Z [36;1m    sudo apt-get install -y "postgresql-17=$exact"[0m
+2026-12-16T19:03:42.3627568Z [36;1m  else[0m
+2026-12-16T19:03:42.3627800Z [36;1m    sudo apt-get install -y postgresql-17[0m
+2026-12-16T19:03:42.3628080Z [36;1m  fi[0m
+2026-12-16T19:03:42.3628261Z [36;1mfi[0m
+2026-12-16T19:03:42.3628632Z [36;1mfor binary in postgres initdb pg_ctl; do test -x "/usr/lib/postgresql/17/bin/$binary"; done[0m
+2026-12-16T19:03:42.3629124Z [36;1m/usr/lib/postgresql/17/bin/postgres --version[0m
+2026-12-16T19:03:42.3629489Z [36;1mecho /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"[0m
+2026-12-16T19:03:42.3673783Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T19:03:42.3674128Z env:
+2026-12-16T19:03:42.3674312Z   OPENAI_API_KEY: 
+2026-12-16T19:03:42.3674522Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T19:03:42.3674732Z ##[endgroup]
+2026-12-16T19:03:44.5261325Z 
+2026-12-16T19:03:44.5261997Z added 14 packages in 2s
+2026-12-16T19:03:45.1717700Z gpg: directory '/home/runner/.gnupg' created
+2026-12-16T19:03:45.1719625Z gpg: keybox '/home/runner/.gnupg/pubring.kbx' created
+2026-12-16T19:03:45.1746389Z gpg: /home/runner/.gnupg/trustdb.gpg: trustdb created
+2026-12-16T19:03:45.1751747Z fpr:::::::::B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8:
+2026-12-16T19:03:45.1945523Z deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main
+2026-12-16T19:03:45.2751903Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-16T19:03:45.2985978Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-16T19:03:45.3088558Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-16T19:03:45.3090828Z Get:7 https://apt.postgresql.org/pub/repos/apt noble-pgdg InRelease [189 kB]
+2026-12-16T19:03:45.3116662Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-16T19:03:45.3151710Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-16T19:03:45.3171546Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-16T19:03:45.3879537Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-16T19:03:45.4012261Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [977 kB]
+2026-12-16T19:03:45.4153949Z Get:10 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [899 kB]
+2026-12-16T19:03:45.5265419Z Get:11 https://apt.postgresql.org/pub/repos/apt noble-pgdg/main amd64 Packages [1312 kB]
+2026-12-16T19:03:45.5676372Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+2026-12-16T19:03:45.5753253Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+2026-12-16T19:03:45.5792515Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+2026-12-16T19:03:45.5868411Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+2026-12-16T19:03:45.5889095Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+2026-12-16T19:03:45.6003236Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+2026-12-16T19:03:45.6029111Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+2026-12-16T19:03:45.6052521Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+2026-12-16T19:03:45.6299194Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-16T19:03:45.6854792Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1313 kB]
+2026-12-16T19:03:45.7358500Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [260 kB]
+2026-12-16T19:03:45.7376451Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1291 kB]
+2026-12-16T19:03:45.7442390Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [274 kB]
+2026-12-16T19:03:45.7481674Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+2026-12-16T19:03:45.7554037Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+2026-12-16T19:03:45.7579249Z Get:27 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-16T19:03:45.7587632Z Get:28 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+2026-12-16T19:03:51.1346377Z Fetched 16.1 MB in 2s (9785 kB/s)
+2026-12-16T19:03:52.8697085Z Reading package lists...
+2026-12-16T19:03:52.9174047Z postgresql-17:
+2026-12-16T19:03:52.9174498Z   Installed: (none)
+2026-12-16T19:03:52.9174954Z   Candidate: 17.12-1.pgdg24.04+1
+2026-12-16T19:03:52.9175446Z   Version table:
+2026-12-16T19:03:52.9175834Z      17.12-1.pgdg24.04+1 500
+2026-12-16T19:03:52.9176649Z         500 https://apt.postgresql.org/pub/repos/apt noble-pgdg/main amd64 Packages
+2026-12-16T19:03:52.9177431Z      17.11-1.pgdg24.04+2 500
+2026-12-16T19:03:52.9178049Z         500 https://apt.postgresql.org/pub/repos/apt noble-pgdg/main amd64 Packages
+2026-12-16T19:03:52.9178553Z      17.10-1.pgdg24.04+1 500
+2026-12-16T19:03:52.9182030Z         500 https://apt.postgresql.org/pub/repos/apt noble-pgdg/main amd64 Packages
+2026-12-16T19:03:52.9552679Z Reading package lists...
+2026-12-16T19:03:53.2925217Z Building dependency tree...
+2026-12-16T19:03:53.2932434Z Reading state information...
+2026-12-16T19:03:53.5111098Z The following additional packages will be installed:
+2026-12-16T19:03:53.5111931Z   postgresql-client-17
+2026-12-16T19:03:53.5118509Z Suggested packages:
+2026-12-16T19:03:53.5118935Z   postgresql-doc-17
+2026-12-16T19:03:53.5346244Z The following NEW packages will be installed:
+2026-12-16T19:03:53.5347316Z   postgresql-17 postgresql-client-17
+2026-12-16T19:03:53.6117553Z 0 upgraded, 2 newly installed, 0 to remove and 200 not upgraded.
+2026-12-16T19:03:53.6118183Z Need to get 19.1 MB of archives.
+2026-12-16T19:03:53.6118847Z After this operation, 70.8 MB of additional disk space will be used.
+2026-12-16T19:03:53.6119962Z Get:1 https://apt.postgresql.org/pub/repos/apt noble-pgdg/main amd64 postgresql-client-17 amd64 17.12-1.pgdg24.04+1 [2051 kB]
+2026-12-16T19:03:53.6395173Z Get:2 https://apt.postgresql.org/pub/repos/apt noble-pgdg/main amd64 postgresql-17 amd64 17.12-1.pgdg24.04+1 [17.1 MB]
+2026-12-16T19:03:53.9959565Z Preconfiguring packages ...
+2026-12-16T19:03:54.0513112Z Fetched 19.1 MB in 0s (94.7 MB/s)
+2026-12-16T19:03:54.0742703Z Selecting previously unselected package postgresql-client-17.
+2026-12-16T19:03:54.1058189Z (Reading database ... 
+2026-12-16T19:03:54.1058588Z (Reading database ... 5%
+2026-12-16T19:03:54.1058864Z (Reading database ... 10%
+2026-12-16T19:03:54.1059129Z (Reading database ... 15%
+2026-12-16T19:03:54.1059564Z (Reading database ... 20%
+2026-12-16T19:03:54.1060020Z (Reading database ... 25%
+2026-12-16T19:03:54.1060672Z (Reading database ... 30%
+2026-12-16T19:03:54.1060964Z (Reading database ... 35%
+2026-12-16T19:03:54.1061806Z (Reading database ... 40%
+2026-12-16T19:03:54.1062241Z (Reading database ... 45%
+2026-12-16T19:03:54.1062651Z (Reading database ... 50%
+2026-12-16T19:03:54.1112246Z (Reading database ... 55%
+2026-12-16T19:03:54.2818221Z (Reading database ... 60%
+2026-12-16T19:03:54.3825309Z (Reading database ... 65%
+2026-12-16T19:03:54.5456931Z (Reading database ... 70%
+2026-12-16T19:03:54.7869232Z (Reading database ... 75%
+2026-12-16T19:03:54.9301703Z (Reading database ... 80%
+2026-12-16T19:03:55.1352068Z (Reading database ... 85%
+2026-12-16T19:03:55.3754025Z (Reading database ... 90%
+2026-12-16T19:03:55.5503953Z (Reading database ... 95%
+2026-12-16T19:03:55.5504423Z (Reading database ... 100%
+2026-12-16T19:03:55.5505078Z (Reading database ... 217194 files and directories currently installed.)
+2026-12-16T19:03:55.5551784Z Preparing to unpack .../postgresql-client-17_17.12-1.pgdg24.04+1_amd64.deb ...
+2026-12-16T19:03:55.5578445Z Unpacking postgresql-client-17 (17.12-1.pgdg24.04+1) ...
+2026-12-16T19:03:55.7723395Z Selecting previously unselected package postgresql-17.
+2026-12-16T19:03:55.7863586Z Preparing to unpack .../postgresql-17_17.12-1.pgdg24.04+1_amd64.deb ...
+2026-12-16T19:03:55.7902208Z Unpacking postgresql-17 (17.12-1.pgdg24.04+1) ...
+2026-12-16T19:03:56.6443837Z Setting up postgresql-client-17 (17.12-1.pgdg24.04+1) ...
+2026-12-16T19:03:57.0530911Z update-alternatives: using /usr/share/postgresql/17/man/man1/psql.1.gz to provide /usr/share/man/man1/psql.1.gz (psql.1.gz) in auto mode
+2026-12-16T19:03:57.1257987Z Setting up postgresql-17 (17.12-1.pgdg24.04+1) ...
+2026-12-16T19:03:58.0030591Z Processing triggers for postgresql-common (297.pgdg24.04+1) ...
+2026-12-16T19:03:58.1230390Z Building PostgreSQL dictionaries from installed myspell/hunspell packages...
+2026-12-16T19:03:58.1332573Z   en_us
+2026-12-16T19:03:58.1635558Z Removing obsolete dictionary files:
+2026-12-16T19:03:58.8850286Z 
+2026-12-16T19:03:58.8851295Z Running kernel seems to be up-to-date.
+2026-12-16T19:03:58.8851855Z 
+2026-12-16T19:03:58.8852234Z No services need to be restarted.
+2026-12-16T19:03:58.8852546Z 
+2026-12-16T19:03:58.8852781Z No containers need to be restarted.
+2026-12-16T19:03:58.8853077Z 
+2026-12-16T19:03:58.8853379Z No user sessions are running outdated binaries.
+2026-12-16T19:03:58.8853733Z 
+2026-12-16T19:03:58.8854231Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-16T19:04:00.1850194Z postgres (PostgreSQL) 17.12 (Ubuntu 17.12-1.pgdg24.04+1)
+2026-12-16T19:04:00.1896912Z ##[group]Run set -euo pipefail
+2026-12-16T19:04:00.1897246Z [36;1mset -euo pipefail[0m
+2026-12-16T19:04:00.1897773Z [36;1mnpm install --prefix "$RUNNER_TEMP/browserdeps" --no-audit --no-fund --no-save playwright-core@1.66.0 axe-core@4.14.1[0m
+2026-12-16T19:04:00.1898547Z [36;1m"$RUNNER_TEMP/browserdeps/node_modules/.bin/playwright-core" install --with-deps chromium[0m
+2026-12-16T19:04:00.1899338Z [36;1mBROWSER=$(node -e "console.log(require('$RUNNER_TEMP/browserdeps/node_modules/playwright-core').chromium.executablePath())")[0m
+2026-12-16T19:04:00.1899921Z [36;1mtest -x "$BROWSER"[0m
+2026-12-16T19:04:00.1900196Z [36;1msudo ln -sf "$BROWSER" /usr/bin/chromium[0m
+2026-12-16T19:04:00.1900739Z [36;1m/usr/bin/chromium --version[0m
+2026-12-16T19:04:00.1901262Z [36;1mnode -e "console.log(require('$RUNNER_TEMP/browserdeps/node_modules/axe-core').version)"[0m
+2026-12-16T19:04:00.1943597Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T19:04:00.1943967Z env:
+2026-12-16T19:04:00.1944149Z   OPENAI_API_KEY: 
+2026-12-16T19:04:00.1944360Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T19:04:00.1944576Z ##[endgroup]
+2026-12-16T19:04:01.2260695Z 
+2026-12-16T19:04:01.2261509Z added 2 packages in 969ms
+2026-12-16T19:04:01.6335948Z Installing dependencies...
+2026-12-16T19:04:01.6405701Z Switching to root user to install dependencies...
+2026-12-16T19:04:01.7130215Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-16T19:04:01.7429021Z Hit:3 https://apt.postgresql.org/pub/repos/apt noble-pgdg InRelease
+2026-12-16T19:04:01.7437958Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-16T19:04:01.7439343Z Hit:7 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease
+2026-12-16T19:04:01.7453186Z Hit:4 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-16T19:04:01.7456051Z Hit:5 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-16T19:04:01.7459368Z Hit:6 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-16T19:04:03.9151803Z Reading package lists...
+2026-12-16T19:04:03.9519462Z Reading package lists...
+2026-12-16T19:04:04.2999971Z Building dependency tree...
+2026-12-16T19:04:04.3008050Z Reading state information...
+2026-12-16T19:04:04.4737799Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-16T19:04:04.4738820Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-16T19:04:04.4739469Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-16T19:04:04.4740055Z libatk1.0-0t64 set to manually installed.
+2026-12-16T19:04:04.4741145Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-16T19:04:04.4741774Z libatspi2.0-0t64 set to manually installed.
+2026-12-16T19:04:04.4742347Z libcairo2 is already the newest version (1.18.0-3build1).
+2026-12-16T19:04:04.4742877Z libcairo2 set to manually installed.
+2026-12-16T19:04:04.4743492Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+2026-12-16T19:04:04.4744012Z libdrm2 set to manually installed.
+2026-12-16T19:04:04.4744683Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+2026-12-16T19:04:04.4745361Z libgbm1 set to manually installed.
+2026-12-16T19:04:04.4745872Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+2026-12-16T19:04:04.4746388Z libglib2.0-0t64 set to manually installed.
+2026-12-16T19:04:04.4746893Z libnspr4 is already the newest version (2:4.35-1.1build1).
+2026-12-16T19:04:04.4747350Z libnspr4 set to manually installed.
+2026-12-16T19:04:04.4747812Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+2026-12-16T19:04:04.4748258Z libnss3 set to manually installed.
+2026-12-16T19:04:04.4748722Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+2026-12-16T19:04:04.4749172Z libx11-6 set to manually installed.
+2026-12-16T19:04:04.4749616Z libxcb1 is already the newest version (1.15-1ubuntu2).
+2026-12-16T19:04:04.4750046Z libxcb1 set to manually installed.
+2026-12-16T19:04:04.4751327Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+2026-12-16T19:04:04.4751881Z libxcomposite1 set to manually installed.
+2026-12-16T19:04:04.4752575Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+2026-12-16T19:04:04.4753176Z libxdamage1 set to manually installed.
+2026-12-16T19:04:04.4753669Z libxext6 is already the newest version (2:1.3.4-1build2).
+2026-12-16T19:04:04.4754067Z libxext6 set to manually installed.
+2026-12-16T19:04:04.4754460Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+2026-12-16T19:04:04.4754840Z libxfixes3 set to manually installed.
+2026-12-16T19:04:04.4755232Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+2026-12-16T19:04:04.4755619Z libxkbcommon0 set to manually installed.
+2026-12-16T19:04:04.4756018Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+2026-12-16T19:04:04.4756382Z libxrandr2 set to manually installed.
+2026-12-16T19:04:04.4756760Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+2026-12-16T19:04:04.4757295Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+2026-12-16T19:04:04.4757858Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+2026-12-16T19:04:04.4758271Z libfontconfig1 set to manually installed.
+2026-12-16T19:04:04.4758712Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+2026-12-16T19:04:04.4759136Z libfreetype6 set to manually installed.
+2026-12-16T19:04:04.4759545Z fonts-liberation is already the newest version (1:2.1.5-3).
+2026-12-16T19:04:04.4759947Z fonts-liberation set to manually installed.
+2026-12-16T19:04:04.4760332Z The following additional packages will be installed:
+2026-12-16T19:04:04.4761170Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-16T19:04:04.4761747Z   dbus-user-session libasound2-data libpangocairo-1.0-0 libpangoft2-1.0-0
+2026-12-16T19:04:04.4762169Z   xfonts-encodings xfonts-utils
+2026-12-16T19:04:04.4762444Z Suggested packages:
+2026-12-16T19:04:04.4762729Z   alsa-utils libasound2-plugins cups-common
+2026-12-16T19:04:04.4763042Z Recommended packages:
+2026-12-16T19:04:04.4763646Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+2026-12-16T19:04:04.5120709Z The following NEW packages will be installed:
+2026-12-16T19:04:04.5121488Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-16T19:04:04.5130134Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-16T19:04:04.5130911Z   xfonts-utils
+2026-12-16T19:04:04.5135537Z The following packages will be upgraded:
+2026-12-16T19:04:04.5136594Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-16T19:04:04.5139861Z   dbus-user-session libasound2-data libasound2t64 libcups2t64 libdbus-1-3
+2026-12-16T19:04:04.5145135Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+2026-12-16T19:04:04.5352522Z 13 upgraded, 9 newly installed, 0 to remove and 187 not upgraded.
+2026-12-16T19:04:04.5353164Z Need to get 22.7 MB of archives.
+2026-12-16T19:04:04.5354100Z After this operation, 79.6 MB of additional disk space will be used.
+2026-12-16T19:04:04.5355342Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-16T19:04:04.5528112Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+2026-12-16T19:04:04.6809690Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+2026-12-16T19:04:04.6850139Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+2026-12-16T19:04:04.6897286Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-user-session amd64 1.14.10-4ubuntu4.2 [9968 B]
+2026-12-16T19:04:04.6909232Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-daemon amd64 1.14.10-4ubuntu4.2 [118 kB]
+2026-12-16T19:04:04.6945871Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-bin amd64 1.14.10-4ubuntu4.2 [39.3 kB]
+2026-12-16T19:04:04.6960815Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus amd64 1.14.10-4ubuntu4.2 [24.3 kB]
+2026-12-16T19:04:04.6972304Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdbus-1-3 amd64 1.14.10-4ubuntu4.2 [211 kB]
+2026-12-16T19:04:04.7031176Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+2026-12-16T19:04:04.9520341Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+2026-12-16T19:04:04.9553913Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+2026-12-16T19:04:05.0180079Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+2026-12-16T19:04:05.2083781Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+2026-12-16T19:04:05.2196503Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+2026-12-16T19:04:05.2208765Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 libcups2t64 amd64 2.4.7-1.2ubuntu7.17 [275 kB]
+2026-12-16T19:04:05.2289048Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 libpangocairo-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [28.8 kB]
+2026-12-16T19:04:05.2301997Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 libpangoft2-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [42.6 kB]
+2026-12-16T19:04:05.2318089Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]
+2026-12-16T19:04:05.2801369Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+2026-12-16T19:04:05.2965981Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+2026-12-16T19:04:05.2987805Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+2026-12-16T19:04:05.3088312Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+2026-12-16T19:04:05.5924445Z Fetched 22.7 MB in 1s (28.5 MB/s)
+2026-12-16T19:04:05.6147828Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-16T19:04:05.6199839Z (Reading database ... 
+2026-12-16T19:04:05.6200398Z (Reading database ... 5%
+2026-12-16T19:04:05.6201229Z (Reading database ... 10%
+2026-12-16T19:04:05.6201698Z (Reading database ... 15%
+2026-12-16T19:04:05.6202185Z (Reading database ... 20%
+2026-12-16T19:04:05.6202628Z (Reading database ... 25%
+2026-12-16T19:04:05.6203062Z (Reading database ... 30%
+2026-12-16T19:04:05.6203528Z (Reading database ... 35%
+2026-12-16T19:04:05.6203943Z (Reading database ... 40%
+2026-12-16T19:04:05.6204383Z (Reading database ... 45%
+2026-12-16T19:04:05.6204850Z (Reading database ... 50%
+2026-12-16T19:04:05.6217884Z (Reading database ... 55%
+2026-12-16T19:04:05.6258907Z (Reading database ... 60%
+2026-12-16T19:04:05.6286842Z (Reading database ... 65%
+2026-12-16T19:04:05.6315799Z (Reading database ... 70%
+2026-12-16T19:04:05.6334023Z (Reading database ... 75%
+2026-12-16T19:04:05.6492299Z (Reading database ... 80%
+2026-12-16T19:04:05.6647359Z (Reading database ... 85%
+2026-12-16T19:04:05.6735224Z (Reading database ... 90%
+2026-12-16T19:04:05.7020650Z (Reading database ... 95%
+2026-12-16T19:04:05.7021288Z (Reading database ... 100%
+2026-12-16T19:04:05.7022226Z (Reading database ... 219293 files and directories currently installed.)
+2026-12-16T19:04:05.7065391Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+2026-12-16T19:04:05.7157905Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-16T19:04:05.9698778Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+2026-12-16T19:04:05.9732366Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-16T19:04:06.0195349Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+2026-12-16T19:04:06.0221587Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-16T19:04:06.0652917Z Preparing to unpack .../03-dbus-user-session_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-16T19:04:06.0680878Z Unpacking dbus-user-session (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-16T19:04:06.1113459Z Preparing to unpack .../04-dbus-daemon_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-16T19:04:06.1139805Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-16T19:04:06.1678119Z Preparing to unpack .../05-dbus-bin_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-16T19:04:06.1699932Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-16T19:04:06.2153077Z Preparing to unpack .../06-dbus_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-16T19:04:06.2242299Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-16T19:04:06.2726067Z Preparing to unpack .../07-libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-16T19:04:06.2760182Z Unpacking libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-16T19:04:06.3032198Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-16T19:04:06.3177286Z Preparing to unpack .../08-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+2026-12-16T19:04:06.3186357Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-16T19:04:06.4105603Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-16T19:04:06.4249450Z Preparing to unpack .../09-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+2026-12-16T19:04:06.4260045Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-16T19:04:06.4517688Z Selecting previously unselected package fonts-unifont.
+2026-12-16T19:04:06.4664914Z Preparing to unpack .../10-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+2026-12-16T19:04:06.4674722Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+2026-12-16T19:04:06.5932470Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-16T19:04:06.6080690Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+2026-12-16T19:04:06.6205741Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-16T19:04:07.1275866Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+2026-12-16T19:04:07.1352072Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-16T19:04:07.1938341Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+2026-12-16T19:04:07.1961490Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-16T19:04:07.2786654Z Preparing to unpack .../14-libcups2t64_2.4.7-1.2ubuntu7.17_amd64.deb ...
+2026-12-16T19:04:07.2811441Z Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) over (2.4.7-1.2ubuntu7.14) ...
+2026-12-16T19:04:07.3310397Z Preparing to unpack .../15-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+2026-12-16T19:04:07.3337331Z Unpacking libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+2026-12-16T19:04:07.3863600Z Preparing to unpack .../16-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+2026-12-16T19:04:07.3939208Z Unpacking libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+2026-12-16T19:04:07.4413928Z Preparing to unpack .../17-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+2026-12-16T19:04:07.4489592Z Unpacking libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+2026-12-16T19:04:07.4779715Z Selecting previously unselected package xfonts-encodings.
+2026-12-16T19:04:07.4925698Z Preparing to unpack .../18-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+2026-12-16T19:04:07.4936138Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-16T19:04:07.5285233Z Selecting previously unselected package xfonts-utils.
+2026-12-16T19:04:07.5431882Z Preparing to unpack .../19-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+2026-12-16T19:04:07.5441131Z Unpacking xfonts-utils (1:7.7+6build3) ...
+2026-12-16T19:04:07.5946935Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-16T19:04:07.6092225Z Preparing to unpack .../20-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+2026-12-16T19:04:07.6101907Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-16T19:04:07.6488626Z Selecting previously unselected package xfonts-scalable.
+2026-12-16T19:04:07.6632244Z Preparing to unpack .../21-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+2026-12-16T19:04:07.6640833Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-16T19:04:07.7175709Z Setting up libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+2026-12-16T19:04:07.7201709Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-16T19:04:07.7323748Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-16T19:04:07.7350079Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+2026-12-16T19:04:07.7371133Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+2026-12-16T19:04:07.7393770Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-16T19:04:07.7415747Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+2026-12-16T19:04:07.7437453Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-16T19:04:07.7458643Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-16T19:04:07.7529505Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-16T19:04:07.7546595Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+2026-12-16T19:04:07.7569484Z Setting up libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+2026-12-16T19:04:07.7591383Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+2026-12-16T19:04:07.8273402Z Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) ...
+2026-12-16T19:04:07.8298239Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+2026-12-16T19:04:07.8319077Z Setting up libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+2026-12-16T19:04:07.8340969Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+2026-12-16T19:04:07.8364953Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+2026-12-16T19:04:07.8465613Z Setting up xfonts-utils (1:7.7+6build3) ...
+2026-12-16T19:04:07.8511403Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+2026-12-16T19:04:07.8545171Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+2026-12-16T19:04:07.8756939Z A reboot is required to replace the running dbus-daemon.
+2026-12-16T19:04:07.8757565Z Please reboot the system when convenient.
+2026-12-16T19:04:08.1608617Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-16T19:04:08.2022956Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-16T19:04:08.2408238Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-16T19:04:08.2733277Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-16T19:04:08.2829967Z Not building database; man-db/auto-update is not 'true'.
+2026-12-16T19:04:08.2846206Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+2026-12-16T19:04:08.9806201Z 
+2026-12-16T19:04:08.9806987Z Running kernel seems to be up-to-date.
+2026-12-16T19:04:08.9807469Z 
+2026-12-16T19:04:08.9807665Z Restarting services...
+2026-12-16T19:04:08.9971506Z 
+2026-12-16T19:04:08.9972194Z Service restarts being deferred:
+2026-12-16T19:04:09.0008334Z  /etc/needrestart/restart.d/dbus.service
+2026-12-16T19:04:09.0009010Z  systemctl restart networkd-dispatcher.service
+2026-12-16T19:04:09.0009407Z 
+2026-12-16T19:04:09.0009671Z No containers need to be restarted.
+2026-12-16T19:04:09.0009990Z 
+2026-12-16T19:04:09.0010298Z No user sessions are running outdated binaries.
+2026-12-16T19:04:09.0010827Z 
+2026-12-16T19:04:09.0011332Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-16T19:04:10.3218900Z Downloading Chrome for Testing 160.0.8195.19 (playwright chromium v1259) from https://cdn.playwright.dev/builds/cft/160.0.8195.19/linux64/chrome-linux64.zip
+2026-12-16T19:04:10.7534243Z |                                                                                |   0% of 206.2 MiB
+2026-12-16T19:04:10.9692652Z |■■■■■■■■                                                                        |  10% of 206.2 MiB
+2026-12-16T19:04:11.1307319Z |■■■■■■■■■■■■■■■■                                                                |  20% of 206.2 MiB
+2026-12-16T19:04:11.2489042Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 206.2 MiB
+2026-12-16T19:04:11.3666259Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 206.2 MiB
+2026-12-16T19:04:11.5795198Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 206.2 MiB
+2026-12-16T19:04:11.7232785Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 206.2 MiB
+2026-12-16T19:04:11.8663522Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 206.2 MiB
+2026-12-16T19:04:11.9974423Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 206.2 MiB
+2026-12-16T19:04:12.1223933Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 206.2 MiB
+2026-12-16T19:04:12.2482378Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 206.2 MiB
+2026-12-16T19:04:15.4391454Z Chrome for Testing 160.0.8195.19 (playwright chromium v1259) downloaded to /home/runner/.cache/ms-playwright/chromium-1259
+2026-12-16T19:04:15.4395987Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+2026-12-16T19:04:15.8084266Z |                                                                                |   0% of 2.2 MiB
+2026-12-16T19:04:15.8127504Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+2026-12-16T19:04:15.8159628Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+2026-12-16T19:04:15.8189424Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+2026-12-16T19:04:15.8212711Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+2026-12-16T19:04:15.8235908Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+2026-12-16T19:04:15.8257079Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+2026-12-16T19:04:15.8302057Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+2026-12-16T19:04:15.8305593Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+2026-12-16T19:04:15.8332884Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+2026-12-16T19:04:15.8344677Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+2026-12-16T19:04:15.8963781Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+2026-12-16T19:04:15.8966982Z Downloading Chrome Headless Shell 160.0.8195.19 (playwright chromium-headless-shell v1259) from https://cdn.playwright.dev/builds/cft/160.0.8195.19/linux64/chrome-headless-shell-linux64.zip
+2026-12-16T19:04:16.3753293Z |                                                                                |   0% of 131.1 MiB
+2026-12-16T19:04:16.5931609Z |■■■■■■■■                                                                        |  10% of 131.1 MiB
+2026-12-16T19:04:16.6832612Z |■■■■■■■■■■■■■■■■                                                                |  20% of 131.1 MiB
+2026-12-16T19:04:16.7572243Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 131.1 MiB
+2026-12-16T19:04:16.8060379Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 131.1 MiB
+2026-12-16T19:04:16.8643769Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 131.1 MiB
+2026-12-16T19:04:16.9076097Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 131.1 MiB
+2026-12-16T19:04:16.9511943Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 131.1 MiB
+2026-12-16T19:04:17.0239845Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 131.1 MiB
+2026-12-16T19:04:17.0741150Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 131.1 MiB
+2026-12-16T19:04:17.1259607Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 131.1 MiB
+2026-12-16T19:04:19.3930096Z Chrome Headless Shell 160.0.8195.19 (playwright chromium-headless-shell v1259) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1259
+2026-12-16T19:04:19.9267416Z Google Chrome for Testing 160.0.8195.19 
+2026-12-16T19:04:20.0184950Z 4.14.1
+2026-12-16T19:04:20.0301070Z ##[group]Run npm ci --no-audit --no-fund
+2026-12-16T19:04:20.0301442Z [36;1mnpm ci --no-audit --no-fund[0m
+2026-12-16T19:04:20.0344567Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T19:04:20.0344915Z env:
+2026-12-16T19:04:20.0345103Z   OPENAI_API_KEY: 
+2026-12-16T19:04:20.0345314Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T19:04:20.0345529Z ##[endgroup]
+2026-12-16T19:04:24.6296518Z 
+2026-12-16T19:04:24.6297125Z added 68 packages in 5s
+2026-12-16T19:04:24.6651622Z ##[group]Run set -euo pipefail
+2026-12-16T19:04:24.6651969Z [36;1mset -euo pipefail[0m
+2026-12-16T19:04:24.6652287Z [36;1mexport NODE_PATH="$RUNNER_TEMP/dbdeps/node_modules"[0m
+2026-12-16T19:04:24.6652658Z [36;1msocket=$(mktemp -d /tmp/bsgXXXXXXXX)[0m
+2026-12-16T19:04:24.6653053Z [36;1minitdb -D "$socket/data" -A trust --locale=C -E UTF8 >/dev/null[0m
+2026-12-16T19:04:24.6653524Z [36;1mpg_ctl -D "$socket/data" -l "$socket/log" -o "-k $socket -h ''" start[0m
+2026-12-16T19:04:24.6654023Z [36;1mtrap 'pg_ctl -D "$socket/data" -m fast stop; rm -rf -- "$socket"' EXIT[0m
+2026-12-16T19:04:24.6654701Z [36;1mnode "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/integrated/residual/contention.cjs" "$socket"[0m
+2026-12-16T19:04:24.6699264Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T19:04:24.6699607Z env:
+2026-12-16T19:04:24.6699795Z   OPENAI_API_KEY: 
+2026-12-16T19:04:24.6699999Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T19:04:24.6700243Z ##[endgroup]
+2026-12-16T19:04:25.4591732Z waiting for server to start.... done
+2026-12-16T19:04:25.4592499Z server started
+2026-12-16T19:04:25.5954993Z {"case":"same-capability-cross-version","sessions":8,"claims":1,"conflicts":4,"usage":1,"pass":true}
+2026-12-16T19:04:25.6176690Z {"case":"shared-active-limit","sessions":8,"claims":3,"limited":5,"pass":true}
+2026-12-16T19:04:25.6317542Z {"case":"shared-global-new-rate","sessions":8,"claims":2,"limited":6,"pass":true}
+2026-12-16T19:04:25.6457187Z {"case":"shared-client-new-rate","sessions":8,"claims":2,"limited":6,"pass":true}
+2026-12-16T19:04:25.6614137Z {"case":"shared-global-replay-rate","sessions":8,"recovered":2,"limited":6,"pass":true}
+2026-12-16T19:04:25.6673455Z {"case":"shared-client-replay-rate","sessions":8,"recovered":2,"limited":6,"pass":true}
+2026-12-16T19:04:25.7828701Z waiting for server to shut down.... done
+2026-12-16T19:04:25.7829226Z server stopped
+2026-12-16T19:04:25.8654387Z ##[group]Run npm run build
+2026-12-16T19:04:25.8654901Z [36;1mnpm run build[0m
+2026-12-16T19:04:25.8655475Z [36;1mnode docs/rc2/build.mjs > "$RUNNER_TEMP/fixture-path"[0m
+2026-12-16T19:04:25.8703318Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T19:04:25.8703665Z env:
+2026-12-16T19:04:25.8703854Z   OPENAI_API_KEY: 
+2026-12-16T19:04:25.8704059Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T19:04:25.8704278Z ##[endgroup]
+2026-12-16T19:04:25.9818984Z 
+2026-12-16T19:04:25.9819410Z > build
+2026-12-16T19:04:25.9819697Z > vite build
+2026-12-16T19:04:25.9819864Z 
+2026-12-16T19:04:26.2779960Z [36mvite v8.3.2 [32mbuilding client environment for production...[36m[39m
+2026-12-16T19:04:26.2895315Z transforming...
+2026-12-16T19:04:26.6006865Z ✓ 2137 modules transformed.
+2026-12-16T19:04:26.6452720Z rendering chunks...
+2026-12-16T19:04:26.7113600Z computing gzip size...
+2026-12-16T19:04:26.7187628Z dist/index.html                   0.76 kB │ gzip:   0.45 kB
+2026-12-16T19:04:26.7188451Z dist/assets/index-CYCq-Azc.css   62.90 kB │ gzip:  11.95 kB
+2026-12-16T19:04:26.7189127Z dist/assets/index-BCdrtMNX.js   492.71 kB │ gzip: 151.50 kB
+2026-12-16T19:04:26.7189445Z 
+2026-12-16T19:04:26.7214877Z [32m✓ built in 442ms[39m
+2026-12-16T19:04:27.8838267Z ##[group]Run export NODE_PATH="$RUNNER_TEMP/browserdeps/node_modules"
+2026-12-16T19:04:27.8838791Z [36;1mexport NODE_PATH="$RUNNER_TEMP/browserdeps/node_modules"[0m
+2026-12-16T19:04:27.8839183Z [36;1mexport EVIDENCE="$RUNNER_TEMP/rc3-residual"[0m
+2026-12-16T19:04:27.8839500Z [36;1mmkdir -p "$EVIDENCE"[0m
+2026-12-16T19:04:27.8840134Z [36;1mnode "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/integrated/residual/browser.mjs" "$(cat "$RUNNER_TEMP/fixture-path")"[0m
+2026-12-16T19:04:27.8883747Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T19:04:27.8884090Z env:
+2026-12-16T19:04:27.8884272Z   OPENAI_API_KEY: 
+2026-12-16T19:04:27.8884496Z   IQ06_OPENAI_API_KEY: 
+2026-12-16T19:04:27.8884712Z ##[endgroup]
+2026-12-16T19:04:29.9803455Z {"case":"delayed-edit","delivery":"fulfilled","pass":true}
+2026-12-16T19:04:30.9548017Z {"case":"delayed-reset","delivery":"fulfilled","pass":true}
+2026-12-16T19:04:31.8394477Z {"case":"metric-contrast","text":"Value of reported time, not cash savings.","chain":[{"tag":"SMALL","color":"rgb(183, 177, 169)","background":"rgba(0, 0, 0, 0)","image":"none","opacity":"1","filter":"none","mixBlendMode":"normal"},{"tag":"DIV","color":"rgb(183, 177, 169)","background":"rgb(16, 24, 32)","image":"none","opacity":"1","filter":"none","mixBlendMode":"normal"},{"tag":"DIV","color":"rgb(244, 240, 233)","background":"rgba(0, 0, 0, 0)","image":"none","opacity":"1","filter":"none","mixBlendMode":"normal"},{"tag":"SECTION","color":"rgb(244, 240, 233)","background":"rgba(0, 0, 0, 0)","image":"none","opacity":"1","filter":"none","mixBlendMode":"normal"},{"tag":"SECTION","color":"rgb(244, 240, 233)","background":"rgb(25, 35, 43)","image":"none","opacity":"1","filter":"none","mixBlendMode":"normal"},{"tag":"DIV","color":"rgb(244, 240, 233)","background":"rgba(0, 0, 0, 0)","image":"none","opacity":"1","filter":"none","mixBlendMode":"normal"},{"tag":"MAIN","color":"rgb(244, 240, 233)","background":"rgba(0, 0, 0, 0)","image":"none","opacity":"1","filter":"none","mixBlendMode":"normal"},{"tag":"DIV","color":"rgb(244, 240, 233)","background":"rgb(16, 24, 32)","image":"none","opacity":"1","filter":"none","mixBlendMode":"normal"},{"tag":"DIV","color":"rgb(244, 240, 233)","background":"rgba(0, 0, 0, 0)","image":"none","opacity":"1","filter":"none","mixBlendMode":"normal"},{"tag":"BODY","color":"rgb(244, 240, 233)","background":"rgb(16, 24, 32)","image":"none","opacity":"1","filter":"none","mixBlendMode":"normal"},{"tag":"HTML","color":"rgb(0, 0, 0)","background":"rgba(0, 0, 0, 0)","image":"none","opacity":"1","filter":"none","mixBlendMode":"normal"}],"rect":{"x":389,"y":424.296875,"width":217.8125,"height":39.59375},"fontSize":"12px","fontWeight":"400","fg":[183,177,169],"bg":[16,24,32],"ratio":8.414887757148549,"threshold":4.5,"pass":true}
+2026-12-16T19:04:31.9029016Z node:internal/modules/run_main:107
+2026-12-16T19:04:31.9029746Z     triggerUncaughtException(
+2026-12-16T19:04:31.9030172Z     ^
+2026-12-16T19:04:31.9030370Z 
+2026-12-16T19:04:31.9031157Z AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+2026-12-16T19:04:31.9031613Z + actual - expected
+2026-12-16T19:04:31.9031752Z 
+2026-12-16T19:04:31.9031835Z + [
+2026-12-16T19:04:31.9032028Z +   '/favicon.svg',
+2026-12-16T19:04:31.9032238Z +   '/favicon.svg',
+2026-12-16T19:04:31.9032443Z +   '/favicon.svg'
+2026-12-16T19:04:31.9032636Z + ]
+2026-12-16T19:04:31.9033122Z - []
+2026-12-16T19:04:31.9033247Z 
+2026-12-16T19:04:31.9033808Z     at file:///home/runner/work/buildsetgrow/buildsetgrow/qualification/bsg-05/continuation/bsg-07-rc3/integrated/residual/browser.mjs:1:5299 {
+2026-12-16T19:04:31.9034463Z   generatedMessage: true,
+2026-12-16T19:04:31.9034705Z   code: 'ERR_ASSERTION',
+2026-12-16T19:04:31.9035044Z   actual: [ '/favicon.svg', '/favicon.svg', '/favicon.svg' ],
+2026-12-16T19:04:31.9035368Z   expected: [],
+2026-12-16T19:04:31.9035613Z   operator: 'deepStrictEqual',
+2026-12-16T19:04:31.9035849Z   diff: 'simple'
+2026-12-16T19:04:31.9036053Z }
+2026-12-16T19:04:31.9036159Z 
+2026-12-16T19:04:31.9036499Z Node.js v24.22.3
+2026-12-16T19:04:31.9174814Z ##[error]Process completed with exit code 1.
+2026-12-16T19:04:31.9315220Z Post job cleanup.
+2026-12-16T19:04:32.0259540Z [command]/usr/bin/git version
+2026-12-16T19:04:32.0310942Z git version 2.56.1
+2026-12-16T19:04:32.0356548Z Temporarily overriding HOME='/home/runner/work/_temp/13751672-4867-4743-9f04-a02d005110aa' before making global git config changes
+2026-12-16T19:04:32.0358389Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T19:04:32.0363460Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/buildsetgrow/buildsetgrow
+2026-12-16T19:04:32.0411524Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T19:04:32.0453634Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T19:04:32.0745389Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T19:04:32.0808504Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T19:04:32.1102354Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T19:04:32.1148921Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T19:04:32.1591899Z Cleaning up orphan processes
+2026-12-16T19:04:32.2004049Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

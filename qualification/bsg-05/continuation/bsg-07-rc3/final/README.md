@@ -1,0 +1,2 @@
+# RC3 final independent evidence closure — HOLD
+Candidate 45601d3c28dfdcca5a6df2055ab7853f7d84a346. All 152 controls preserved with bounded dispositions. Residual job failed final favicon allowlist assertion; nine preceding targeted records accepted by Management. No new application defect established. Prior dedicated PDF export zero-network evidence preserved. No further execution authorized. Visual archive identity preserved; original binary supplied separately, not embedded in Git. No live inference or managed activation.

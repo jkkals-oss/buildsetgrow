@@ -1,0 +1,347 @@
+{
+  "historical": [
+    {
+      "id": "QUAL-EXP-01",
+      "status": "corrective component evidence accepted by Management",
+      "observation": "Initial digest format accepted without independent expected snapshot binding.",
+      "next": "Reproduce original regression against successor; additionally test initial and recovery correlation using complete canonical snapshots.",
+      "historicalStatus": "High; release-blocking; Management accepted",
+      "currentEvidence": "Candidate.1 original failure preserved; candidate.2 isolated 12/12; candidate.3 hosted independent 13/13 and developer 10/10. No integrated release acceptance.",
+      "priorStatus": "corrective component evidence accepted by Management",
+      "rc1Status": "corrective pass independently reproduced",
+      "rc1Evidence": "13/13 independent and 10/10 lifecycle, connected mismatch rejected",
+      "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+      "run": 49657779063,
+      "rc2Disposition": "reproduced corrective correlation 13/13 and browser mismatch",
+      "rc21Disposition": "carry applicable RC2 disposition; unchanged dependency and behavior",
+      "rc21Evidence": null,
+      "rc3Disposition": "current snapshot corrective cases pass including delayed edit/reset"
+    },
+    {
+      "id": "QUAL-EXP-02",
+      "status": "partially qualified",
+      "observation": "Optional context fields lack equivalent explicit error associations.",
+      "next": "Browser and accessibility checks outstanding.",
+      "historicalStatus": "Observation",
+      "currentEvidence": "Both viewports passed description aria-invalid, describedby and focus assertions before final network gate; challenge field and manual accessibility remain open.",
+      "priorStatus": "partially qualified",
+      "rc1Status": "corrective scope passed; broader accessibility open",
+      "rc1Evidence": "Both fields, keyboard, alerts, focus; 4 Axe zero violations, 2 desktop incomplete; default contrast 7.50:1 no sibling overlap; no screen reader proof",
+      "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+      "run": 49657779063,
+      "rc2Disposition": "historical RC1 correction; RC2 accessibility outstanding",
+      "rc21Disposition": "successor corrective scope passed; six incomplete 1024 metric contrast determinations and broader accessibility remain open",
+      "rc21Evidence": "79/79 emitted checks; 14 Axe scans, 0 violations, 6 incomplete metric contrast; sidebar 7.50:1 is not proof of metric target contrast",
+      "rc3Disposition": "local error/focus and measured target contrast accepted; AT remains"
+    },
+    {
+      "id": "QUAL-EXP-03",
+      "status": "source correction verified; integrated binding pending",
+      "observation": "Temporary UI-side evidence registry projection.",
+      "next": "Bind corrected authoritative shared dependency.",
+      "historicalStatus": "Observation",
+      "currentEvidence": "Shared registry used in corrected lifecycle; candidate.3 exact dependencies verified.",
+      "priorStatus": "source correction verified; integrated binding pending",
+      "rc1Status": "integrated shared registry binding verified",
+      "rc1Evidence": "Exact unchanged registry and native shared/connected execution",
+      "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+      "run": 49657779063,
+      "rc2Disposition": "unchanged shared registry and rerun mechanics",
+      "rc21Disposition": "carry applicable RC2 disposition; unchanged dependency and behavior",
+      "rc21Evidence": null,
+      "rc3Disposition": "authoritative shared binding native pass"
+    },
+    {
+      "id": "QUAL-EXP-04",
+      "status": "open production transport distinction",
+      "observation": "Injected transports labeled controlled fixtures.",
+      "next": "Production transport distinction outstanding.",
+      "historicalStatus": "Observation",
+      "currentEvidence": "Local sample browser journey only; connected transport injection outstanding.",
+      "priorStatus": "open production transport distinction",
+      "rc1Status": "fixture/default distinction passed; production gated",
+      "rc1Evidence": "Default no submit; 4 intercepted fixture requests per viewport, no external",
+      "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+      "run": 49657779063,
+      "rc2Disposition": "RC2 default/fixture/endpoint gates passed; production binding gated",
+      "rc21Disposition": "carry applicable RC2 disposition; unchanged dependency and behavior",
+      "rc21Evidence": null,
+      "rc3Disposition": "local fixture/default pass; managed endpoint gated"
+    },
+    {
+      "id": "QUAL-EXP-05",
+      "status": "partial browser evidence",
+      "observation": "Consultation summary excludes optional free text, Other description and generated recommendations by default.",
+      "next": "Browser clipboard, navigation and network isolation outstanding.",
+      "historicalStatus": "Positive source observation",
+      "currentEvidence": "Optional summary and consultation navigation exercised; clipboard and no-send proof outstanding.",
+      "priorStatus": "partial browser evidence",
+      "rc1Status": "partial; tested consultation separation passed",
+      "rc1Evidence": "Blank contact textarea, structured summary and no unapproved transmissions; clipboard/full exclusions pending",
+      "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+      "run": 49657779063,
+      "rc2Disposition": "RC2 explicit clipboard and separate mocked inquiry passed",
+      "rc21Disposition": "carry applicable RC2 disposition; unchanged dependency and behavior",
+      "rc21Evidence": null,
+      "rc3Disposition": "summary exclusion and explicit handoff pass"
+    },
+    {
+      "id": "QUAL-EXP-06",
+      "status": "source observation only",
+      "observation": "Generated recommendations rendered through React text expressions.",
+      "next": "Actual browser injection checks outstanding.",
+      "historicalStatus": "Positive source observation",
+      "currentEvidence": "No adversarial browser rendering executed.",
+      "priorStatus": "source observation only",
+      "rc1Status": "open adversarial rendering",
+      "rc1Evidence": "Invalid output fallback tested; actual HTML/script/unsafe link browser case not run",
+      "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+      "run": 49657779063,
+      "rc2Disposition": "RC2 hostile markup inert rendering passed within tested case",
+      "rc21Disposition": "carry applicable RC2 disposition; unchanged dependency and behavior",
+      "rc21Evidence": null,
+      "rc3Disposition": "hostile inert text pass; semantic sensitivity remains"
+    },
+    {
+      "id": "QUAL-EXP-07",
+      "status": "partial native controller evidence; backend authority pending",
+      "observation": "Recovery changes intent and retains capability.",
+      "next": "Backend read-only recovery authority outstanding.",
+      "historicalStatus": "Preliminary isolated pass",
+      "currentEvidence": "Recovery intent, capability and correlation reproduced natively; SQL read-only authority not tested in hosted run.",
+      "priorStatus": "partial native controller evidence; backend authority pending",
+      "rc1Status": "local corrective authority passed",
+      "rc1Evidence": "Native replay and recovery plus connected same immutable request without regeneration",
+      "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+      "run": 49657779063,
+      "rc2Disposition": "RC2 manual capability recovery and native authority rerun passed",
+      "rc21Disposition": "carry applicable RC2 disposition; unchanged dependency and behavior",
+      "rc21Evidence": null,
+      "rc3Disposition": "native immutable recovery pass"
+    },
+    {
+      "id": "QUAL-EXP-08",
+      "status": "open",
+      "observed": "8 intercepted non-local requests in each viewport; final assertion external.length===0 failed",
+      "sourceDependencies": [
+        {
+          "path": "src/3G6TKXp14Q9oTfWkFDmKAK.prototype/index.css",
+          "blob": "07f9c2570a9ed63fd15375bcbdd81090ea310ca3",
+          "origin": "https://fonts.googleapis.com"
+        },
+        {
+          "path": "src/68tJ3eibMp2PzUkKstSa7g.frame/components/Founder.tsx",
+          "blob": "0524d3c7aa89d7959854071d8771853859112c66",
+          "origin": "https://cdn.magicpatterns.com"
+        }
+      ],
+      "limitation": "Historical array not logged; exact eight events cannot be attributed; no transmission established.",
+      "recommendations": [
+        "Instrument per-request route, sanitized origin/path, method, resource type, phase, block disposition; never log query values or bodies.",
+        "Separate static external resource policy from assessment and consultation data transmission assertions; preserve zero external egress by default.",
+        "Review self-hosting external assets subject to owner approval and licensing; do not weaken network restriction to pass.",
+        "Assert every journey behavior independently; preserve evidence on failures; add both context field errors and manual desktop contrast inspection.",
+        "Use explicitly injected mocked transport for connected-state browser tests; no live services."
+      ],
+      "classification": "external-request attribution; harness evidence gap and application resource dependency review",
+      "managementDisposition": "open; not evidence of assessment-data disclosure",
+      "priorStatus": "open",
+      "rc1Status": "corrected RC1 network isolation passed; historical attribution limited",
+      "rc1Evidence": "Zero external attempts in four journeys; developer before attribution not independently rerun; historical exact eight remain unknown",
+      "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+      "run": 49657779063,
+      "rc2Disposition": "RC2 no unexpected requests; contact request deliberately intercepted; historical exact eight unknown",
+      "rc21Disposition": "carry applicable RC2 disposition; unchanged dependency and behavior",
+      "rc21Evidence": null,
+      "rc3Disposition": "historical attribution limit retained; dedicated RC3 export zero-network pass; residual favicon harness discrepancy separate"
+    },
+    {
+      "id": "QUAL-BE-01",
+      "classification": "source-inspection finding; Medium",
+      "observation": "No single end-to-end invocation deadline identified; individual request, provider and database fences exist.",
+      "next": "Measure cumulative controlled delays and terminal fencing; verify overall bound.",
+      "status": "open",
+      "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+      "independentRuntimeReproduced": false,
+      "priorStatus": "open",
+      "rc1Status": "local corrective passed",
+      "rc1Evidence": "16 Deno cases including five shared-clock cases; cumulative 25001ms generic503",
+      "run": 49657779063,
+      "rc2Disposition": "RC2 cumulative deadline 25002ms passed",
+      "rc21Disposition": "carry applicable RC2 disposition; unchanged dependency and behavior",
+      "rc21Evidence": null,
+      "rc3Disposition": "local cumulative 25002 ms/503; historical 110 ms failures retained"
+    },
+    {
+      "id": "QUAL-BE-02",
+      "classification": "source-inspection finding; Medium",
+      "observation": "Legacy contract row returns RECOVERY_UNAVAILABLE for submit as well as recover.",
+      "next": "Reconcile exact public error disposition; prove no legacy content or unauthorized regeneration.",
+      "status": "open",
+      "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+      "independentRuntimeReproduced": false,
+      "priorStatus": "open",
+      "rc1Status": "local corrective passed",
+      "rc1Evidence": "Native legacy submit409 and recover404 exact envelopes",
+      "run": 49657779063,
+      "rc2Disposition": "RC2 native legacy tests passed",
+      "rc21Disposition": "carry applicable RC2 disposition; unchanged dependency and behavior",
+      "rc21Evidence": null,
+      "rc3Disposition": "native legacy envelope corrective pass"
+    },
+    {
+      "id": "QUAL-BE-03",
+      "classification": "managed-runtime gate",
+      "observation": "Entry point supplies no verified client identity or HMAC secret; global limits remain.",
+      "next": "Verify gateway identity or document approved global-only operation; never trust caller headers.",
+      "status": "open",
+      "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+      "independentRuntimeReproduced": false,
+      "priorStatus": "open",
+      "rc1Status": "managed runtime gate open",
+      "rc1Evidence": "Native client replay test not gateway identity",
+      "run": 49657779063,
+      "rc2Disposition": "managed gate open",
+      "rc21Disposition": "managed gateway gate remains open",
+      "rc21Evidence": null,
+      "rc3Disposition": "managed gateway identity open"
+    },
+    {
+      "id": "QUAL-BE-04",
+      "classification": "managed-runtime gate",
+      "observation": "Cleanup RPC exists; scheduler not installed.",
+      "next": "Verify authorized scheduler/operator, deletion cadence and evidence; provider/backup retention separately.",
+      "status": "open",
+      "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+      "independentRuntimeReproduced": false,
+      "priorStatus": "open",
+      "rc1Status": "managed runtime gate open",
+      "rc1Evidence": "Native retention sweep passed; scheduler/backup pending",
+      "run": 49657779063,
+      "rc2Disposition": "managed gate open; native cleanup rerun",
+      "rc21Disposition": "managed retention gate remains open",
+      "rc21Evidence": null,
+      "rc3Disposition": "managed scheduler/provider backup retention open"
+    },
+    {
+      "id": "QUAL-BE-05",
+      "classification": "qualification coverage gap",
+      "observation": "Developer concurrent authority suite uses owner connection; separate integration uses service role.",
+      "next": "Run distinct concurrent service-role connections; actual denied anon/authenticated operations.",
+      "status": "open",
+      "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+      "independentRuntimeReproduced": false,
+      "priorStatus": "open",
+      "rc1Status": "local corrective passed",
+      "rc1Evidence": "16 service-role calls one claim; 28 actual denied operations; managed privileges pending",
+      "run": 49657779063,
+      "rc2Disposition": "RC2 authority rerun passed",
+      "rc21Disposition": "carry applicable RC2 disposition; unchanged dependency and behavior",
+      "rc21Evidence": null,
+      "rc3Disposition": "local service-role denial and six mixed-version races pass; managed grants open"
+    },
+    {
+      "id": "QUAL-CAMP-01",
+      "classification": "qualification design defect; Medium",
+      "status": "original failure preserved; independent overlay available; live evaluation not authorized",
+      "observation": "Original same-industry design confounded structured answers and lacked automotive/construction comparisons.",
+      "evidence": "Hosted 2/4 design checks; independent overlay and 32/32 scoring tests preserved.",
+      "priorStatus": "original failure preserved; independent overlay available; live evaluation not authorized",
+      "rc1Status": "historical failures preserved; IQ-06 gated",
+      "rc1Evidence": "No live campaign; original two failures remain",
+      "candidate": "04e916315413fded861d7229f67dd02cd4feeba1",
+      "run": 49657779063,
+      "rc2Disposition": "historical failures preserved; semantic gate open",
+      "rc21Disposition": "historical failures preserved; IQ-06 gated",
+      "rc21Evidence": null,
+      "rc3Disposition": "frozen 68-generation design accepted; actual semantic gate open"
+    },
+    {
+      "id": "QUAL-BE-06",
+      "classification": "unapproved public response-contract deviation; local release-critical",
+      "candidate": "b81269d1db2b478e485da52dda8bd3120a71d5f8",
+      "run": 49663905543,
+      "job": 152969648029,
+      "contractBlob": "6276ba54102413576bb9a658eb5532140ad25342",
+      "contractLine": 50,
+      "serviceBlob": "de6cc630f3b2493c3629a0f21d010930f3160f0b",
+      "serviceLine": 217,
+      "expected": {
+        "contractVersion": "0.1.2",
+        "error": {
+          "code": "SERVICE_UNAVAILABLE"
+        }
+      },
+      "actual": {
+        "contractVersion": "0.1.2",
+        "error": {
+          "code": "INGRESS_DISABLED"
+        }
+      },
+      "firstCase": {
+        "method": "POST",
+        "origin": null,
+        "status503": "passed",
+        "noStore": "passed",
+        "exactEnvelope": "failed"
+      },
+      "remainingCases": 8,
+      "finalCounters": "not reached: body pulls, RPC, provider",
+      "frontend": "Both 503 codes generic persistence unknown/intelligence unavailable; no distinct consumer behavior.",
+      "recommendation": "Change only public ingress-denial code to SERVICE_UNAVAILABLE; retain no-store 503 and early gate. Alternatively explicit Management contract successor approval and reconciliation. Do not weaken probe. Rerun only when authorized, include all nine cases and zero side effects per case plus successor accessibility.",
+      "status": "open",
+      "rc21Disposition": "recommend corrective closure in executed local and extracted scope; original RC2 failure retained",
+      "rc21Evidence": "63/63 exact denial cases, zero per-case body reads/RPC/provider; native 7/7 and Deno 16/16; extracted 24/24 zero egress",
+      "rc3Disposition": "Management closed local/extracted scope; 63 RC3 probes pass"
+    }
+  ],
+  "successor": [
+    {
+      "id": "COM-ENG-01",
+      "state": "recommend native corrective closure",
+      "evidence": "corrected blob 2c0f31084c50e6c4fa38fe37726959f64bc16470; 67 controls, normalization and native execution passed"
+    },
+    {
+      "id": "BE-ARCH-01",
+      "state": "executed local corrective scope accepted"
+    },
+    {
+      "id": "BE-ARCH-02",
+      "state": "executed native envelope/provenance scope accepted"
+    },
+    {
+      "id": "BE-ARCH-03",
+      "state": "executed disposable rollback and mixed-version scope accepted"
+    },
+    {
+      "id": "QUAL-INF-RC3-01",
+      "state": "Management closed",
+      "run": 49869100189
+    },
+    {
+      "id": "QUAL-INF-RC3-02",
+      "state": "Management closed",
+      "run": 49870311024
+    },
+    {
+      "id": "QUAL-HAR-RC3-01",
+      "state": "preserved harness discrepancy, no application defect established",
+      "run": 49879528923,
+      "evidence": {
+        "actual": [
+          "/favicon.svg",
+          "/favicon.svg",
+          "/favicon.svg"
+        ],
+        "expected": [],
+        "classification": "complete journey static-resource classification, not PDF export specific",
+        "artifactUpload": "skipped after browser assertion failed"
+      },
+      "disposition": "no application correction or rerun authorized; prior dedicated zero-network PDF evidence retained"
+    },
+    {
+      "id": "RC3-TIMING",
+      "state": "historical 110 ms scheduling failures preserved; supplemental 110–112 ms and cumulative 25002 ms/503 passed; no universal timing claim"
+    }
+  ]
+}

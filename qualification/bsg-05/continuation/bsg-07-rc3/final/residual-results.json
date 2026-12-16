@@ -1,0 +1,204 @@
+{
+  "run": 49879528923,
+  "job": 153711077836,
+  "activation": "ed8f88fca71d94f8691546200ede8e6f44460bc5",
+  "conclusion": "failure",
+  "passedRecords": [
+    {
+      "case": "same-capability-cross-version",
+      "sessions": 8,
+      "claims": 1,
+      "conflicts": 4,
+      "usage": 1,
+      "pass": true
+    },
+    {
+      "case": "shared-active-limit",
+      "sessions": 8,
+      "claims": 3,
+      "limited": 5,
+      "pass": true
+    },
+    {
+      "case": "shared-global-new-rate",
+      "sessions": 8,
+      "claims": 2,
+      "limited": 6,
+      "pass": true
+    },
+    {
+      "case": "shared-client-new-rate",
+      "sessions": 8,
+      "claims": 2,
+      "limited": 6,
+      "pass": true
+    },
+    {
+      "case": "shared-global-replay-rate",
+      "sessions": 8,
+      "recovered": 2,
+      "limited": 6,
+      "pass": true
+    },
+    {
+      "case": "shared-client-replay-rate",
+      "sessions": 8,
+      "recovered": 2,
+      "limited": 6,
+      "pass": true
+    },
+    {
+      "case": "delayed-edit",
+      "delivery": "fulfilled",
+      "pass": true
+    },
+    {
+      "case": "delayed-reset",
+      "delivery": "fulfilled",
+      "pass": true
+    },
+    {
+      "case": "metric-contrast",
+      "text": "Value of reported time, not cash savings.",
+      "chain": [
+        {
+          "tag": "SMALL",
+          "color": "rgb(183, 177, 169)",
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "opacity": "1",
+          "filter": "none",
+          "mixBlendMode": "normal"
+        },
+        {
+          "tag": "DIV",
+          "color": "rgb(183, 177, 169)",
+          "background": "rgb(16, 24, 32)",
+          "image": "none",
+          "opacity": "1",
+          "filter": "none",
+          "mixBlendMode": "normal"
+        },
+        {
+          "tag": "DIV",
+          "color": "rgb(244, 240, 233)",
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "opacity": "1",
+          "filter": "none",
+          "mixBlendMode": "normal"
+        },
+        {
+          "tag": "SECTION",
+          "color": "rgb(244, 240, 233)",
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "opacity": "1",
+          "filter": "none",
+          "mixBlendMode": "normal"
+        },
+        {
+          "tag": "SECTION",
+          "color": "rgb(244, 240, 233)",
+          "background": "rgb(25, 35, 43)",
+          "image": "none",
+          "opacity": "1",
+          "filter": "none",
+          "mixBlendMode": "normal"
+        },
+        {
+          "tag": "DIV",
+          "color": "rgb(244, 240, 233)",
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "opacity": "1",
+          "filter": "none",
+          "mixBlendMode": "normal"
+        },
+        {
+          "tag": "MAIN",
+          "color": "rgb(244, 240, 233)",
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "opacity": "1",
+          "filter": "none",
+          "mixBlendMode": "normal"
+        },
+        {
+          "tag": "DIV",
+          "color": "rgb(244, 240, 233)",
+          "background": "rgb(16, 24, 32)",
+          "image": "none",
+          "opacity": "1",
+          "filter": "none",
+          "mixBlendMode": "normal"
+        },
+        {
+          "tag": "DIV",
+          "color": "rgb(244, 240, 233)",
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "opacity": "1",
+          "filter": "none",
+          "mixBlendMode": "normal"
+        },
+        {
+          "tag": "BODY",
+          "color": "rgb(244, 240, 233)",
+          "background": "rgb(16, 24, 32)",
+          "image": "none",
+          "opacity": "1",
+          "filter": "none",
+          "mixBlendMode": "normal"
+        },
+        {
+          "tag": "HTML",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "image": "none",
+          "opacity": "1",
+          "filter": "none",
+          "mixBlendMode": "normal"
+        }
+      ],
+      "rect": {
+        "x": 389,
+        "y": 424.296875,
+        "width": 217.8125,
+        "height": 39.59375
+      },
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "fg": [
+        183,
+        177,
+        169
+      ],
+      "bg": [
+        16,
+        24,
+        32
+      ],
+      "ratio": 8.414887757148549,
+      "threshold": 4.5,
+      "pass": true
+    }
+  ],
+  "failedAssertion": {
+    "actual": [
+      "/favicon.svg",
+      "/favicon.svg",
+      "/favicon.svg"
+    ],
+    "expected": []
+  },
+  "previousVisualArchive": {
+    "id": 17033164138,
+    "sha256": "22ca6b5748d596dbd3b284a3750f1058e7923d01d9dc98b23780cd880db9fe0a",
+    "bytes": 13358957,
+    "files": 143,
+    "distinctPDFs": 5
+  },
+  "previousLog": "../integrated/residual/prior-supplemental.log",
+  "previousPartialLog": "../integrated/run-49870311024/job.log"
+}

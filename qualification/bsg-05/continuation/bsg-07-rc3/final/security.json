@@ -1,0 +1,92 @@
+[
+  {
+    "id": "IQ06-SEC-01",
+    "status": "partial",
+    "evidence": "registration source/local restrictions; actual default branch not installed",
+    "liveActivationQualified": false
+  },
+  {
+    "id": "IQ06-SEC-02",
+    "status": "partial",
+    "evidence": "synthetic manual dispatch policy; actual live trigger not installed",
+    "liveActivationQualified": false
+  },
+  {
+    "id": "IQ06-SEC-03",
+    "status": "partial",
+    "evidence": "synthetic exact branch policy; environment branch restriction unverified",
+    "liveActivationQualified": false
+  },
+  {
+    "id": "IQ06-SEC-04",
+    "status": "partial",
+    "evidence": "synthetic commit binding; live dispatch identity unverified",
+    "liveActivationQualified": false
+  },
+  {
+    "id": "IQ06-SEC-05",
+    "status": "partial",
+    "evidence": "local archive and digest substitution checks; live workflow identity gated",
+    "liveActivationQualified": false
+  },
+  {
+    "id": "IQ06-SEC-06",
+    "status": "partial",
+    "evidence": "synthetic run/attempt checks; external ledger not verified",
+    "liveActivationQualified": false
+  },
+  {
+    "id": "IQ06-SEC-07",
+    "status": "partial",
+    "evidence": "local no retry/consumed reservation; cross-run ledger gated",
+    "liveActivationQualified": false
+  },
+  {
+    "id": "IQ06-SEC-08",
+    "status": "pass_tested_scope",
+    "evidence": "canonical first request and substitution rejection in synthetic broker",
+    "liveActivationQualified": false
+  },
+  {
+    "id": "IQ06-SEC-09",
+    "status": "unexecuted",
+    "evidence": "actual protected environment restrictions not verified",
+    "liveActivationQualified": false
+  },
+  {
+    "id": "IQ06-SEC-10",
+    "status": "partial",
+    "evidence": "source checks and read-only qualification runner; protected live runtime unverified",
+    "liveActivationQualified": false
+  },
+  {
+    "id": "IQ06-SEC-11",
+    "status": "partial",
+    "evidence": "synthetic isolation; actual key custody not verified",
+    "liveActivationQualified": false
+  },
+  {
+    "id": "IQ06-SEC-12",
+    "status": "partial",
+    "evidence": "local CMS encryption/decryption/tamper rejection; recipient custody gated",
+    "liveActivationQualified": false
+  },
+  {
+    "id": "IQ06-SEC-13",
+    "status": "partial",
+    "evidence": "synthetic owner/budget policy; external ledger and actual spend unverified",
+    "liveActivationQualified": false
+  },
+  {
+    "id": "IQ06-SEC-14",
+    "status": "pass_tested_scope",
+    "evidence": "first assignment only and duplicate rejection in local broker",
+    "liveActivationQualified": false
+  },
+  {
+    "id": "IQ06-SEC-15",
+    "status": "partial",
+    "evidence": "mock timeout and reservation consumption; external durable uncertain-outcome fence gated",
+    "liveActivationQualified": false
+  }
+]
