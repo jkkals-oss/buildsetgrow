@@ -1,0 +1,51 @@
+name: IQ-06 credential-free timing probe
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: iq06-timing-probe
+  cancel-in-progress: false
+
+jobs:
+  timing:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'jkkals-oss/buildsetgrow' &&
+      github.actor == 'jkkals-oss' &&
+      github.triggering_actor == 'jkkals-oss' &&
+      github.ref == 'refs/heads/qualification/iq06-timing-probe' &&
+      github.run_attempt == '1' &&
+      vars.IQ06_PROBE_APPROVED_RUN == format('{0}', github.run_number)
+    environment: iq06-timing-probe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+
+    steps:
+      - name: Verify exact execution identifiers
+        shell: bash
+        env:
+          EXPECTED_RUN: ${{ vars.IQ06_PROBE_APPROVED_RUN }}
+          EXPECTED_RUN_ID: ${{ vars.IQ06_PROBE_APPROVED_RUN_ID }}
+          EXPECTED_MARKER: ${{ vars.IQ06_PROBE_RELEASE_MARKER }}
+        run: |
+          set -euo pipefail
+
+          test "$GITHUB_RUN_ATTEMPT" = "1"
+          test "$GITHUB_RUN_NUMBER" = "$EXPECTED_RUN"
+          test "$GITHUB_RUN_ID" = "$EXPECTED_RUN_ID"
+
+          test "$EXPECTED_MARKER" = \
+            "RELEASE-$GITHUB_RUN_ID"
+
+          printf '%s\n' \
+            "PASS: exact run-number binding" \
+            "PASS: exact run-ID binding" \
+            "PASS: first-attempt binding" \
+            "PASS: post-dispatch release marker"
+
+          printf 'Run number: %s\n' "$GITHUB_RUN_NUMBER"
+          printf 'Run ID: %s\n' "$GITHUB_RUN_ID"
+          printf 'Attempt: %s\n' "$GITHUB_RUN_ATTEMPT"
