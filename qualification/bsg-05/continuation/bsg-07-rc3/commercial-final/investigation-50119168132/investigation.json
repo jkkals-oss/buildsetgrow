@@ -1,0 +1,361 @@
+{
+  "candidate": "2476235f0d47b9528985005dce0044468665a7d2",
+  "run": 50119168132,
+  "job": 154536417998,
+  "activation": "511664ee302b0ec14fe19484ed7c13035b4787dc",
+  "conclusion": "failure",
+  "classification": "qualification fixture rate-window isolation defect; source-determined, returned error object not logged",
+  "sources": {
+    "docs/rc3/final/db.mjs": "53f77bb6abdc1fe93d3834899da48fc7514f3d74",
+    "supabase/migrations/20261219000000_ranges_and_budget.sql": "9348eb528c99eca431ef3841dd7afc0e3210f931",
+    "supabase/migrations/20261220000000_personalization_eligibility.sql": "9e21952d9ab90bc37dc6b6a55d9ee5a50a6d8820",
+    "supabase/functions/generate-assessment-recommendations/service.mjs": "1b72d413954093a8b1a208cb38771cd6273597a0",
+    "supabase/migrations/20261217000000_assessment_v013.sql": "b034bb686ae8fceefe1893604fae88757627eead"
+  },
+  "rateLedger": [
+    {
+      "line": 44,
+      "reason": "historical submit",
+      "fresh": 1,
+      "replay": 0,
+      "cumulativeFresh": 1,
+      "cumulativeReplay": 0
+    },
+    {
+      "line": 46,
+      "reason": "historical recovery",
+      "fresh": 0,
+      "replay": 1,
+      "cumulativeFresh": 1,
+      "cumulativeReplay": 1
+    },
+    {
+      "line": 47,
+      "reason": "fresh historical version rejection",
+      "fresh": 1,
+      "replay": 0,
+      "cumulativeFresh": 2,
+      "cumulativeReplay": 1
+    },
+    {
+      "line": 62,
+      "reason": "missing tariff",
+      "fresh": 1,
+      "replay": 0,
+      "cumulativeFresh": 3,
+      "cumulativeReplay": 1
+    },
+    {
+      "line": 66,
+      "reason": "expired tariff",
+      "fresh": 1,
+      "replay": 0,
+      "cumulativeFresh": 4,
+      "cumulativeReplay": 1
+    },
+    {
+      "line": 68,
+      "reason": "wrong model",
+      "fresh": 1,
+      "replay": 0,
+      "cumulativeFresh": 5,
+      "cumulativeReplay": 1
+    },
+    {
+      "line": 76,
+      "reason": "ineligible direct submissions",
+      "fresh": 6,
+      "replay": 0,
+      "cumulativeFresh": 11,
+      "cumulativeReplay": 1
+    },
+    {
+      "line": 80,
+      "reason": "ineligible direct recoveries",
+      "fresh": 0,
+      "replay": 6,
+      "cumulativeFresh": 11,
+      "cumulativeReplay": 7
+    },
+    {
+      "line": 81,
+      "reason": "ineligible direct replays",
+      "fresh": 0,
+      "replay": 6,
+      "cumulativeFresh": 11,
+      "cumulativeReplay": 13
+    },
+    {
+      "line": 86,
+      "reason": "distinct concurrent submissions",
+      "fresh": 6,
+      "replay": 0,
+      "cumulativeFresh": 17,
+      "cumulativeReplay": 13
+    },
+    {
+      "line": 90,
+      "reason": "duplicate claim replay",
+      "fresh": 0,
+      "replay": 1,
+      "cumulativeFresh": 17,
+      "cumulativeReplay": 14
+    },
+    {
+      "line": 97,
+      "reason": "unresolved hold rollover",
+      "fresh": 1,
+      "replay": 0,
+      "cumulativeFresh": 18,
+      "cumulativeReplay": 14
+    },
+    {
+      "line": 105,
+      "reason": "timeout hold",
+      "fresh": 1,
+      "replay": 0,
+      "cumulativeFresh": 19,
+      "cumulativeReplay": 14
+    },
+    {
+      "line": 107,
+      "reason": "detached hold",
+      "fresh": 1,
+      "replay": 0,
+      "cumulativeFresh": 20,
+      "cumulativeReplay": 14
+    },
+    {
+      "line": 168,
+      "reason": "ineligible edge submissions",
+      "fresh": 4,
+      "replay": 0,
+      "cumulativeFresh": 24,
+      "cumulativeReplay": 14
+    },
+    {
+      "line": 174,
+      "reason": "edge recoveries",
+      "fresh": 0,
+      "replay": 4,
+      "cumulativeFresh": 24,
+      "cumulativeReplay": 18
+    },
+    {
+      "line": 175,
+      "reason": "edge replays",
+      "fresh": 0,
+      "replay": 4,
+      "cumulativeFresh": 24,
+      "cumulativeReplay": 22
+    },
+    {
+      "line": 181,
+      "reason": "same capability concurrent duplicate",
+      "fresh": 1,
+      "replay": 1,
+      "cumulativeFresh": 25,
+      "cumulativeReplay": 23
+    },
+    {
+      "line": 188,
+      "reason": "second settled generation",
+      "fresh": 1,
+      "replay": 0,
+      "cumulativeFresh": 26,
+      "cumulativeReplay": 23
+    },
+    {
+      "line": 189,
+      "reason": "daily denial",
+      "fresh": 1,
+      "replay": 0,
+      "cumulativeFresh": 27,
+      "cumulativeReplay": 23
+    },
+    {
+      "line": 197,
+      "reason": "finish time attribution",
+      "fresh": 1,
+      "replay": 0,
+      "cumulativeFresh": 28,
+      "cumulativeReplay": 23
+    },
+    {
+      "line": 208,
+      "reason": "prior-day monthly contention",
+      "fresh": 1,
+      "replay": 0,
+      "cumulativeFresh": 29,
+      "cumulativeReplay": 23
+    },
+    {
+      "line": 212,
+      "reason": "monthly limit 0.98",
+      "fresh": 1,
+      "replay": 0,
+      "cumulativeFresh": 30,
+      "cumulativeReplay": 23
+    }
+  ],
+  "final": {
+    "fresh": 30,
+    "replay": 23,
+    "globalNew": 30,
+    "globalReplay": 120,
+    "expectedError": {
+      "error": "RATE_LIMITED"
+    },
+    "observedClaim": "undefined",
+    "durationEvidence": "server started 17:54:08.757Z; assertion failed 17:54:09.083Z"
+  },
+  "financial": {
+    "settledRows": 12,
+    "actualCost": "9.525280",
+    "dailyAfterPriorMonth": "0",
+    "monthlyAfterPriorMonth": "0",
+    "unresolved": 0,
+    "nextReserve": "0.983040",
+    "active": 0,
+    "tariff": "astra-standard-v1",
+    "description": "Grow specialty grapes and distribute them to wineries."
+  },
+  "accepted": [
+    "3 eligibility tests",
+    "five ranges and 15 invalid values, materiality and historical compatibility",
+    "seven commercial fixtures",
+    "30 integrated experience assertions",
+    "six direct ineligible cases",
+    "four edge ineligible cases",
+    "historical recovery, provenance, pricing, concurrency, duplicate, timeout, rollover, erasure",
+    "prior-day monthly contention"
+  ],
+  "correction": "Qualification-only: assert final original denial equals RATE_LIMITED, then age only disposable assessment_rate_events by 61 seconds in a separate transaction before calling final fresh eligible assessment; assert no current rate events and keep original assert.ok(open.claim) and unknown-cost denial. No application modification, no run authorized.",
+  "artifact": {
+    "id": 17145313391,
+    "bytes": 46275,
+    "sha256": "90abba0d47d2e92f6876810b4e2ed94426d93dab3cc38010ce9673f8b292e672",
+    "files": [
+      "evidence/SOURCE.sha256",
+      "evidence/postgres-version.txt",
+      "evidence/SOURCE.git.tsv",
+      "evidence/qualification.log"
+    ],
+    "binaryPreservedSeparately": true
+  },
+  "jobMetadata": {
+    "jobs": [
+      {
+        "id": 154536417998,
+        "name": "qualify",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 50119168132,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Verify exact checkout and runner archive",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Deno provisioning",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "PostgreSQL 17 provisioning",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Browser provisioning",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "PDF tools",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Execute configuration-corrected accepted qualification runner",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 9
+          },
+          {
+            "name": "Publish actual synthetic qualification evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 19
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          }
+        ]
+      }
+    ]
+  },
+  "artifactMetadata": {
+    "artifacts": [
+      {
+        "id": 17145313391,
+        "name": "rc3-commercial-2476235-results",
+        "size_in_bytes": 46275,
+        "url": "https://api.github.com/repos/jkkals-oss/buildsetgrow/actions/artifacts/17145313391",
+        "archive_download_url": "https://api.github.com/repos/jkkals-oss/buildsetgrow/actions/artifacts/17145313391/zip",
+        "expired": false,
+        "created_at": "2026-12-17T17:54:10Z",
+        "expires_at": "2026-12-18T17:54:09Z",
+        "updated_at": "2026-12-17T17:54:10Z",
+        "digest": "sha256:90abba0d47d2e92f6876810b4e2ed94426d93dab3cc38010ce9673f8b292e672",
+        "workflow_run": {
+          "id": 50119168132,
+          "repository_id": 1464973889,
+          "head_repository_id": 1464973889,
+          "head_branch": "qualification/bsg-05-v012",
+          "head_sha": "511664ee302b0ec14fe19484ed7c13035b4787dc"
+        }
+      }
+    ]
+  }
+}
