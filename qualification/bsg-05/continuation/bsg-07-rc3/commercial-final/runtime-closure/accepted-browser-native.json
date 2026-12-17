@@ -1,0 +1,32 @@
+{
+  "acceptedPredecessor": "2476235f0d47b9528985005dce0044468665a7d2",
+  "predecessorTree": "f6a04ca2d2c0a44f0e7ddf7a1b5cc7732e3d2e3c",
+  "candidate": "87817ede55c11fd6b13f3499459251fe06a9bd59",
+  "tree": "5cc17167c454f23e32a9619e068774ac1ab0edf4",
+  "generatedReconciliationBlob": "bbe7200ae43318d789d2215d6359fa6b0306047e",
+  "previousNative": {
+    "run": 50129510795,
+    "job": 154572713630,
+    "artifact": 17151262996
+  },
+  "previousBrowser": {
+    "run": 50132342912,
+    "job": 154582768293,
+    "artifact": 17152795935,
+    "sha256": "25e7086c2ee30e38ef22403ebaa2ab3c18b58f77fba1b2be393093cb7ba4c88e",
+    "bytes": 3903226,
+    "files": 69
+  },
+  "accepted": [
+    "native eligibility, financial ranges, commercial interpretation, 30 experience assertions",
+    "disposable PostgreSQL 17.12, rate-window, prior-month release, unknown-cost hold, migration prerequisites, grants and historical preservation",
+    "production build, all 5 browser modes and 3 viewports, 15 PDF financial and privacy checks",
+    "connected destination binding, repeated runtime generation and Deno checks"
+  ],
+  "outstanding": [
+    "exact regenerated reference comparison",
+    "hard-closed and connected generated runtime behavioral probes",
+    "fresh release ZIP"
+  ],
+  "noNewDatabaseOrBrowserExecution": true
+}

@@ -12,7 +12,7 @@ jobs:
   qualify:
     if: >-
       github.run_attempt == 1 &&
-      github.event.head_commit.message == 'BSG-05: execute commercial browser and packaging closure'
+      github.event.head_commit.message == 'BSG-05: execute final generated runtime reconciliation and packaging'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -36,6 +36,8 @@ jobs:
           set -euo pipefail
           git fetch --no-tags origin 2476235f0d47b9528985005dce0044468665a7d2 baa12e440c0db1f6520e1fcd562bc5f759f54b21
           test "$(git rev-parse 2476235f0d47b9528985005dce0044468665a7d2^{tree})" = f6a04ca2d2c0a44f0e7ddf7a1b5cc7732e3d2e3c
+          git fetch --no-tags origin 87817ede55c11fd6b13f3499459251fe06a9bd59
+          test "$(git rev-parse 87817ede55c11fd6b13f3499459251fe06a9bd59^{tree})" = 5cc17167c454f23e32a9619e068774ac1ab0edf4
           mkdir "$RUNNER_TEMP/rc3-kit"
           cat qualification/bsg-05/continuation/bsg-07-rc3/commercial-final/runner-0{1,2,3,4,5,6}.b64 | base64 -d > "$RUNNER_TEMP/rc3-kit/runner.zip"
           cd "$RUNNER_TEMP/rc3-kit"
@@ -71,54 +73,10 @@ jobs:
           fi
           ./node_modules/.bin/deno --version
           echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
-      - name: PostgreSQL 17 provisioning
-        id: pg
-        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+      - name: Execute focused runtime reconciliation and packaging
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.deno.outcome == 'success' }}
         run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/dbdeps" --no-audit --no-fund --no-save pg@8.23.1
-          if ! test -x /usr/lib/postgresql/17/bin/initdb; then
-            sudo install -d /usr/share/postgresql-common/pgdg
-            curl --fail --silent --show-error --location https://www.postgresql.org/media/keys/ACCC4CF8.asc -o "$RUNNER_TEMP/pgdg.asc"
-            gpg --batch --show-keys --with-colons "$RUNNER_TEMP/pgdg.asc" | grep -F  B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8
-            sudo install -m 0644 "$RUNNER_TEMP/pgdg.asc" /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
-            echo 'deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main' | sudo tee /etc/apt/sources.list.d/bsg-pgdg.list
-            sudo apt-get update
-            apt-cache policy postgresql-17
-            exact=$(apt-cache madison postgresql-17 | awk '$3 ~ /^17\.12-/ {print $3;exit}')
-            if test -n "$exact"; then
-              sudo apt-get install -y "postgresql-17=$exact"
-            else
-              sudo apt-get install -y postgresql-17
-            fi
-          fi
-          for binary in postgres initdb pg_ctl; do test -x "/usr/lib/postgresql/17/bin/$binary"; done
-          /usr/lib/postgresql/17/bin/postgres --version
-          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
-      - name: Browser provisioning
-        id: browser
-        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
-        run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/browserdeps" --no-audit --no-fund --no-save playwright-core@1.66.0 axe-core@4.14.1
-          "$RUNNER_TEMP/browserdeps/node_modules/.bin/playwright-core" install --with-deps chromium
-          BROWSER=$(node -e "console.log(require('$RUNNER_TEMP/browserdeps/node_modules/playwright-core').chromium.executablePath())")
-          test -x "$BROWSER"
-          sudo ln -sf "$BROWSER" /usr/bin/chromium
-          /usr/bin/chromium --version
-          node -e "console.log(require('$RUNNER_TEMP/browserdeps/node_modules/axe-core').version)"
-      - name: PDF tools
-        id: pdf
-        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
-        run: |
-          if ! command -v pdftoppm || ! command -v pdftotext || ! command -v pdfinfo; then
-            sudo apt-get update && sudo apt-get install -y poppler-utils
-          fi
-          pdftotext -v
-      - name: Execute residual browser and packaging runner
-        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.pg.outcome == 'success' && steps.deno.outcome == 'success' && steps.browser.outcome == 'success' && steps.pdf.outcome == 'success' }}
-        run: |
-          bash "$RUNNER_TEMP/rc3-kit/rc3-commercial-qualification-kit/run.sh" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/rc3-commercial-results"
+          bash "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/commercial-final/runtime-closure/run.sh" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/rc3-commercial-results" "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/commercial-final/runtime-closure" "$RUNNER_TEMP/rc3-kit/rc3-commercial-qualification-kit"
       - name: Publish actual synthetic qualification evidence
         if: ${{ always() && steps.identity.outcome == 'success' }}
         uses: actions/upload-artifact@v4
