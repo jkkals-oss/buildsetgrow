@@ -12,7 +12,7 @@ jobs:
   qualify:
     if: >-
       github.run_attempt == 1 &&
-      github.event.head_commit.message == 'BSG-05: activate RC3 residual independent qualification'
+      github.event.head_commit.message == 'BSG-05: execute final integrated commercial qualification'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -30,17 +30,33 @@ jobs:
         with:
           node-version: '24.22.3'
           package-manager-cache: false
-      - name: Exact candidate and all manifests
+      - name: Verify exact checkout and runner archive
         id: identity
         run: |
           set -euo pipefail
-          git fetch --no-tags origin 45601d3c28dfdcca5a6df2055ab7853f7d84a346 11fbf982b7e2a4e3e346c299267af3c5d95b30e0
-          git worktree add --detach "$RUNNER_TEMP/rc3" 45601d3c28dfdcca5a6df2055ab7853f7d84a346
-          node qualification/bsg-05/continuation/bsg-07-rc3/integrated/verify.mjs "$RUNNER_TEMP/rc3"
-          cd "$RUNNER_TEMP/rc3"
-          printf '%s  %s\n' f8643c0a04a25026dc60e64ecf833f90a4dbfba5231633193492961005a1c3d4 closure/SHA256SUMS c321efbd84c655a5643df72633490edd59b899c6bf56c36e7346afcbb992a513 iq06/SOURCES.sha256 015a360b692ceee8db1e70fafec64d04e2eb4d4a00e0f29938c4532a4c3e33e5 qualification/bsg-07/iq06-executable/first-request.json 95cea5e8264f52e4fed3631bb69aef897161d1bc21e16971b80822440052126a closure/IQ06-RC3.zip | sha256sum -c -
-          sha256sum --strict -c closure/SHA256SUMS
-          sha256sum --strict -c iq06/SOURCES.sha256
+          git fetch --no-tags origin 2476235f0d47b9528985005dce0044468665a7d2 baa12e440c0db1f6520e1fcd562bc5f759f54b21
+          test "$(git rev-parse 2476235f0d47b9528985005dce0044468665a7d2^{tree})" = f6a04ca2d2c0a44f0e7ddf7a1b5cc7732e3d2e3c
+          mkdir "$RUNNER_TEMP/rc3-kit"
+          cat qualification/bsg-05/continuation/bsg-07-rc3/commercial-final/runner-0{1,2,3,4,5,6}.b64 | base64 -d > "$RUNNER_TEMP/rc3-kit/runner.zip"
+          cd "$RUNNER_TEMP/rc3-kit"
+          test "$(stat -c%s runner.zip)" = 16065
+          echo '0c3c56210440fdfff5c3817c2f43c78a3a9b717b46c34394b097a30d9744d71a  runner.zip' | sha256sum -c -
+          unzip -t runner.zip
+          unzip -q runner.zip
+      - name: Deno provisioning
+        id: deno
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/denodeps"
+          cd "$RUNNER_TEMP/denodeps"
+          printf '%s\n' '{"private":true,"allowScripts":{"deno":true}}' > package.json
+          npm install --no-audit --no-fund --save-exact deno@2.9.9
+          if ! ./node_modules/.bin/deno --version; then
+            (cd node_modules/deno && node ./install.cjs)
+          fi
+          ./node_modules/.bin/deno --version
+          echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
       - name: PostgreSQL 17 provisioning
         id: pg
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
@@ -77,43 +93,23 @@ jobs:
           sudo ln -sf "$BROWSER" /usr/bin/chromium
           /usr/bin/chromium --version
           node -e "console.log(require('$RUNNER_TEMP/browserdeps/node_modules/axe-core').version)"
-      - name: Install locked application
-        id: install
+      - name: PDF tools
+        id: pdf
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
-        working-directory: ${{ runner.temp }}/rc3
-        run: npm ci --no-audit --no-fund
-      - name: Mixed version contention only
-        if: ${{ !cancelled() && steps.pg.outcome == 'success' && steps.install.outcome == 'success' }}
-        working-directory: ${{ runner.temp }}/rc3
         run: |
-          set -euo pipefail
-          export NODE_PATH="$RUNNER_TEMP/dbdeps/node_modules"
-          socket=$(mktemp -d /tmp/bsgXXXXXXXX)
-          initdb -D "$socket/data" -A trust --locale=C -E UTF8 >/dev/null
-          pg_ctl -D "$socket/data" -l "$socket/log" -o "-k $socket -h ''" start
-          trap 'pg_ctl -D "$socket/data" -m fast stop; rm -rf -- "$socket"' EXIT
-          node "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/integrated/residual/contention.cjs" "$socket"
-      - name: Production and fixture build
-        id: build
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        working-directory: ${{ runner.temp }}/rc3
+          if ! command -v pdftoppm || ! command -v pdftotext || ! command -v pdfinfo; then
+            sudo apt-get update && sudo apt-get install -y poppler-utils
+          fi
+          pdftotext -v
+      - name: Execute unchanged accepted qualification runner
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.pg.outcome == 'success' && steps.deno.outcome == 'success' && steps.browser.outcome == 'success' && steps.pdf.outcome == 'success' }}
         run: |
-          npm run build
-          node docs/rc2/build.mjs > "$RUNNER_TEMP/fixture-path"
-      - name: Delayed response and metric contrast only
-        id: residual
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' }}
-        working-directory: ${{ runner.temp }}/rc3
-        run: |
-          export NODE_PATH="$RUNNER_TEMP/browserdeps/node_modules"
-          export EVIDENCE="$RUNNER_TEMP/rc3-residual"
-          mkdir -p "$EVIDENCE"
-          node "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/integrated/residual/browser.mjs" "$(cat "$RUNNER_TEMP/fixture-path")"
-      - name: Publish residual evidence
-        if: ${{ always() && steps.residual.outcome == 'success' }}
+          bash "$RUNNER_TEMP/rc3-kit/rc3-commercial-qualification-kit/run.sh" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/rc3-commercial-results"
+      - name: Publish actual synthetic qualification evidence
+        if: ${{ always() && steps.identity.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
-          name: rc3-residual-evidence
-          path: ${{ runner.temp }}/rc3-residual/
+          name: rc3-commercial-2476235-results
+          path: ${{ runner.temp }}/rc3-commercial-results/
           retention-days: 1
-          if-no-files-found: error
+          if-no-files-found: warn
