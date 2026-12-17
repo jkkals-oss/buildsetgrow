@@ -25,9 +25,20 @@ export function normalizeRequest(raw) {
   const v = prior.normalizeRequest({
     ...raw,
     contractVersion: prior.version,
-    answers: { ...raw.answers, hours: String(lower) },
+    answers: {
+      ...raw.answers,
+      businessDescription: Object.hasOwn(raw.answers, "businessDescription")
+        ? raw.answers.businessDescription
+        : "",
+      hours: String(lower),
+    },
   });
   return { ...v, contractVersion: version, answers: { ...v.answers, hours } };
+}
+// Presence gate only. Call with canonical answers; no semantic scoring.
+export function personalizationEligible(answers) {
+  return typeof answers?.businessDescription === "string" &&
+    answers.businessDescription.trim().length > 0;
 }
 export function calculate(a) {
   const hours = band(a.hours);

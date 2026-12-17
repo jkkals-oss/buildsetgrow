@@ -1,3 +1,5 @@
+import { growthQuestions } from "../../../shared/assessment/v1/deterministic.mjs";
+import {hasBusinessDescription,missingDescriptionNotice,observationHeading,observationNotice,commercialObservations,explorationHeading,explorationNotice,explorationTitles,approachHeading,approachNotice} from "./assessmentCommercialPresentation.mjs";
 import { band } from "../../../shared/assessment/v1/ranges.mjs";
 // Presentation mapping only. Report data and materiality arithmetic are owned by Thread 1.
 import { reportProjection } from "../../../shared/assessment/v1/report.mjs";
@@ -120,26 +122,21 @@ export function makeReportPresentation({
     "Operational pressure",
     x.scores.map((s) => s.title + ": " + s.score + "/100"),
   );
-  add("Commercial opportunities", [
-    ...x.growthOpportunities.map((g) =>
-      [g.title, g.detail].filter(Boolean).join(" — "),
-    ),
-    "Reported growth barrier: " + x.barrierLabel,
-  ]);
-  for (const s of r.recommendations) add(s.title, [s.detail, s.reason]);
-  add("Implementation sequence", [x.implementationApproach]);
+  add(observationHeading, [observationNotice,...commercialObservations(answers,growthQuestions),"Reported growth barrier: " + x.barrierLabel]);
+  add(explorationHeading, [explorationNotice,...explorationTitles(r.recommendations)]);
+  add(approachHeading, [approachNotice]);
   add("Methodology", [r.methodology]);
   add("Next steps with BuildSetGrow", [consultation]);
   return {
     title: results.weeklyHoursPerPerson
       ? "Business growth assessment"
       : r.label,
-    stateLabel: r.state === "sample" ? "Fictional sample" : r.guidanceLabel,
+    stateLabel: r.state === "sample" ? "Fictional sample" : "Calculated assessment — not personalized",
     stateNotice:
       "Exported findings may contain commercially sensitive information. Review before sharing. " +
-      (r.state === "diagnostic"
-        ? "Personalized analysis not included in this report."
-        : ""),
+      (!fictional&&!hasBusinessDescription(answers)
+        ? missingDescriptionNotice
+        : r.state === "diagnostic" ? "Personalized analysis not included in this report." : r.state === "unavailable" ? "Personalized recommendations are unavailable." : ""),
     sections,
   };
 }

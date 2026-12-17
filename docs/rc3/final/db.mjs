@@ -39,10 +39,10 @@ try {
   await sql(
     "create role anon;create role authenticated;create role service_role",
   );
-  for (const file of process.argv.slice(3, -1)) await sql(read(file, "utf8"));
+  for (const file of process.argv.slice(3, -2)) await sql(read(file, "utf8"));
   const old = await make(legacy);
   const saved = await call(old);
-  await sql(read(process.argv.at(-1), "utf8"));
+  for (const file of process.argv.slice(-2)) await sql(read(file, "utf8"));
   assert.deepEqual(await call({ ...old, op: "recover" }), saved);
   assert.equal((await call(await make(legacy))).error, "IDEMPOTENCY_CONFLICT");
   await assert.rejects(
@@ -67,6 +67,21 @@ try {
   await set("tariff_until=now()+interval '1 day',model='unknown'");
   await deny();
   await set("model='gpt-6.3-astra'");
+  // Presence denial must occur even when the service-role caller declares configured.
+  const usageBefore = await sql("select count(*) as n from assessment_ai_usage");
+  for (const description of [undefined, "", " \t\r\n", "\u00a0\u2000\u2028\ufeff", null, 42]) {
+    const fresh = await make();
+    if (description === undefined) delete fresh.answers.businessDescription;
+    else fresh.answers.businessDescription = description;
+    const denied = await call(fresh);
+    assert.equal(denied.failure, "AI_UNCONFIGURED");
+    assert.equal(denied.claim, null);
+    assert.deepEqual(denied.results, fresh.results);
+    assert.deepEqual(await call({...fresh, op:"recover"}), denied);
+    assert.deepEqual(await call(fresh), denied);
+  }
+  assert.deepEqual(await sql("select count(*) as n from assessment_ai_usage"), usageBefore);
+  console.log("Direct configured RPC: six ineligible descriptions, recovery and replay; zero reservations");
   const race = await Promise.all(Array.from({ length: 6 }, () => make()));
   const rows = await Promise.all(race.map(call));
   assert.equal(rows.filter((r) => r.claim).length, 1);
@@ -145,6 +160,23 @@ try {
       )
     ).json();
   const record = () => ({ ...fixture, idempotencyKey: newCapability() });
+  for (const description of [undefined, "", " \t\r\n", "\u00a0\u2000\u2028\ufeff"]) {
+    const raw = record();
+    raw.answers = {...raw.answers, businessDescription:description};
+    if(description===undefined) delete raw.answers.businessDescription;
+    const expected = await prepare(raw);
+    const denied = await send(raw);
+    assert.equal(denied.mode,"deterministic");
+    assert.equal(denied.failureCode,"AI_UNCONFIGURED");
+    assert.equal(denied.intelligence,null);
+    assert.deepEqual(denied.results,expected.results);
+    assert.equal(denied.snapshotDigest,expected.snapshotDigest);
+    assert.deepEqual(await send({...raw,intent:"recover"}),denied);
+    assert.deepEqual(await send(raw),denied);
+  }
+  assert.equal(calls,0);
+  assert.equal((await usage()).length,0);
+  console.log("Edge missing and blank descriptions: deterministic fallback, no dispatch or reservation");
   const same = record();
   const duplicates = await Promise.all([send(same), send(same)]);
   assert.ok(

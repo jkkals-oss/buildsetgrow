@@ -7,4 +7,4 @@ sock=$(mktemp -d /tmp/dbXXXXXXXX)
 initdb -D "$sock/data" -A trust --locale=C -E UTF8 >/dev/null
 pg_ctl -D "$sock/data" -l "$sock/log" -o "-k $sock -h ''" start
 trap 'pg_ctl -D "$sock/data" stop' EXIT
-node docs/rc3/final/db.mjs "$sock" supabase/migrations/*{infrastructure,authority,v013,binding,budget}.sql
+node docs/rc3/final/db.mjs "$sock" supabase/migrations/*{infrastructure,authority,v013,binding,budget,eligibility}.sql
