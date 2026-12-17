@@ -11,3 +11,7 @@ dist/
 /docs/bsg-07/qf01-execution-evidence.json
 /qualification/bsg-07/iq06-executable/qf01-*
 *.cms
+/docs/rc3/recovery/*-evidence*.zip
+**/response.bin
+**/receipt.json
+**/claim.json
