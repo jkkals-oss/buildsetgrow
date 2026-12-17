@@ -6,6 +6,7 @@ import {
 import {
   version as currentVersion,
   intelligenceInput,
+  personalizationEligible,
   prepare,
 } from "../../../shared/assessment/v1/ranges.mjs";
 import {
@@ -337,6 +338,7 @@ export function service({
               : prompt013;
         const configured =
           version === currentVersion &&
+          personalizationEligible(request.answers) &&
           !!provider &&
           (await verified(prompt, artifacts.promptBlob));
         const input = intelligenceInput(prepared);

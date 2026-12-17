@@ -557,9 +557,16 @@ function normalizeRequest2(raw) {
   const v = normalizeRequest({
     ...raw,
     contractVersion: version2,
-    answers: { ...raw.answers, hours: String(lower) }
+    answers: {
+      ...raw.answers,
+      businessDescription: Object.hasOwn(raw.answers, "businessDescription") ? raw.answers.businessDescription : "",
+      hours: String(lower)
+    }
   });
   return { ...v, contractVersion: version3, answers: { ...v.answers, hours } };
+}
+function personalizationEligible(answers) {
+  return typeof answers?.businessDescription === "string" && answers.businessDescription.trim().length > 0;
 }
 function calculate2(a) {
   const hours = band(a.hours);
@@ -1952,7 +1959,7 @@ var integration_default = {
     "shared/intelligence/v0.1.4/prompt.md": "5e6f7cfeb3b0b92d41e607061b807848c1add717",
     "shared/intelligence/v0.1.4/validate.mjs": "62a22a13cb2c1779179148bd01fde814f805e596",
     "shared/intelligence/v0.1.4/output.schema.json": "6a02dc5d206a96b0baf26df99be99cb55e690aed",
-    "shared/assessment/v1/ranges.mjs": "f3fa21c25e0c17fc1de7dffa23ea27862c455f8d",
+    "shared/assessment/v1/ranges.mjs": "84b0cb88aafeeed5f1da28045abdb459d9399291",
     "shared/assessment/v1/authority.mjs": "dcb89df6031861bc626dc3d275b61a4088e90e83",
     "docs/contracts/BSG-INTEGRATION-v0.1.4.md": "891c73aad5890d3784d1dbe5f2239984d260095e"
   },
@@ -2942,7 +2949,7 @@ function service({
         } = prepared;
         const { artifacts } = binding(version4);
         const prompt2 = version4 === version ? legacyPrompt : version4 === version3 ? prompt014 : prompt013;
-        const configured = version4 === version3 && !!provider && await verified(prompt2, artifacts.promptBlob);
+        const configured = version4 === version3 && personalizationEligible(request.answers) && !!provider && await verified(prompt2, artifacts.promptBlob);
         const input = intelligenceInput3(prepared);
         const client = await pseudonym(verifiedIdentity, secret);
         check();
