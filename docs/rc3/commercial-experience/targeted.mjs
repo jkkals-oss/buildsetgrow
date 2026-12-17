@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fixture,reply} from '../final/fixture.mjs';
-import {calculate} from '../../../shared/assessment/v1/ranges.mjs';
-import {descriptionQuestion,descriptionPlaceholder,descriptionHelp,hasBusinessDescription,useLocalAssessment,commercialObservations,explorationTitles,explorationNotice,observationNotice,missingDescriptionNotice,observationHeading,explorationHeading} from '../../../src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentCommercialPresentation.mjs';
+import {calculate,personalizationEligible} from '../../../shared/assessment/v1/ranges.mjs';
+import {descriptionQuestion,descriptionPlaceholder,descriptionHelp,useLocalAssessment,observationText,considerationText,explorationNotice,observationNotice,missingDescriptionNotice,observationHeading,explorationHeading} from '../../../src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentCommercialPresentation.mjs';
 import {createCoordinator,classify} from '../../../src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentLifecycle.mjs';
-import {makeReportPresentation} from '../../../src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentReportPresentation.mjs';
+import {makeReportPresentation,currentReportProjection} from '../../../src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentReportPresentation.mjs';
 import {buildAssessmentPdf} from '../../../src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentPdf.mjs';
 import {prepare} from '../../../shared/assessment/v1/ranges.mjs';
 const checks=[];const check=(name,v)=>{assert.ok(v,name);checks.push(name)};
@@ -26,14 +26,19 @@ for(const a of [{businessDescription:''},{businessDescription:'  '},{businessCha
  c.reset();c.submit(a,false,false);c.recover();
  check('coordinator no submit or recover '+JSON.stringify(a),calls===0&&states.at(-1).intelligence==='not_requested'&&states.at(-1).persistence==='not_stored');
 }
-check('raw observation not inferred',commercialObservations({customerData:'2',growthBarrier:'0'},[{key:'customerData',label:'Customer data?',options:['Yes','Some','No']},{key:'growthBarrier',label:'Barrier',options:['Technology']}]).join('')==='Customer data? — No');
-check('legacy reason suppressed',JSON.stringify(explorationTitles([{title:'Example',detail:'BUY NOW',reason:'NEED'}]))==='["Example"]');
+check('shared eligibility',!personalizationEligible({})&&!personalizationEligible({businessDescription:' \u00a0 '})&&personalizationEligible({businessDescription:'Build cars'}));
 check('conditional copy',explorationNotice.includes('does not establish a business need'));
 const source=name=>readFileSync(new URL('../../../src/68tJ3eibMp2PzUkKstSa7g.frame/components/'+name,import.meta.url),'utf8');
-check('website and PDF shared helpers',source('assessmentReportPresentation.mjs').includes('commercialObservations(answers,growthQuestions)')&&source('AssessmentPage.tsx').includes('commercialObservations(current,growthQuestions)')&&source('AssessmentIntelligence.tsx').includes('explorationNotice')&&source('assessmentReportPresentation.mjs').includes('explorationNotice'));
-const answers={...fixture.answers,industry:'Automotive & repair',businessDescription:'',businessChallenge:'',customerData:'2'};
+check('website and PDF shared projection',source('AssessmentPage.tsx').includes('currentReportProjection(')&&source('assessmentReportPresentation.mjs').includes('currentReportProjection(')&&!source('AssessmentIntelligence.tsx').includes('results.solutions'));
+const answers={...fixture.answers,industry:'Automotive & repair',businessDescription:'',businessChallenge:'',growthBarrier:'1',revenueTrajectory12m:'growing_significantly',product:'2',customerData:'2',customerExperience:'2',revenueChannels:'2'};
 const results=calculate(answers);
+const projection=currentReportProjection({answers,results});
+check('capacity first',projection.diagnostics.conditionalConsiderations[0].id==='capacity');
+check('no unsupported commercial investment',!projection.diagnostics.conditionalConsiderations.some(c=>['customerInsight','product','experience','channels'].includes(c.id))&&projection.recommendations.length===0);
+check('observations match authoritative projection',observationText(projection.diagnostics).length===4);
 const diagnostic=makeReportPresentation({answers,results});
+check('conditional details match shared projection',considerationText(projection.diagnostics).every(c=>diagnostic.sections.some(s=>s.heading===explorationHeading&&s.paragraphs.includes(c.detail))));
+check('conditional approach matches',diagnostic.sections.some(s=>s.paragraphs.includes(projection.diagnostics.implementationApproach)));
 check('PDF omission explanation',diagnostic.stateNotice.includes(missingDescriptionNotice));
 check('PDF reported and conditional sections',diagnostic.sections.some(s=>s.heading===observationHeading&&s.paragraphs.includes(observationNotice))&&diagnostic.sections.some(s=>s.heading===explorationHeading&&s.paragraphs.includes(explorationNotice)));
 check('PDF legacy prescriptive detail absent',results.solutions.every(s=>!diagnostic.sections.some(t=>t.paragraphs.includes(s.detail)||t.paragraphs.includes(s.reason))));

@@ -8,7 +8,7 @@ import { join } from "node:path";
 const omission = process.argv[3] === "omission" || process.argv[3] === "whitespace" || process.argv[3] === "challenge-only";
 const local = process.argv[3] === "local";
 const out = process.argv[2],
-  a = {...assessment.answers,industry:"Automotive & repair",businessDescription:omission?(process.argv[3]==="whitespace"?"   ":""):"We manufacture custom race cars for professional racing teams and private collectors.",businessChallenge:process.argv[3]==="challenge-only"?"Improve scheduling":""};
+  a = {...assessment.answers,industry:"Automotive & repair",growthBarrier:"1",revenueTrajectory12m:"growing_significantly",product:"2",customerData:"2",customerExperience:"2",revenueChannels:"2",businessDescription:omission?(process.argv[3]==="whitespace"?"   ":""):"We manufacture custom race cars for professional racing teams and private collectors.",businessChallenge:process.argv[3]==="challenge-only"?"Improve scheduling":""};
 const config = {
   logLevel: "error",
   build: { outDir: mkdtempSync("/tmp/bsg-fixture-") },
@@ -38,7 +38,7 @@ try {
     let release,
       calls = 0;
     const hold = new Promise((r) => (release = r));
-    page.on("pageerror", (e) => console.error(e.message));
+    const errors=[];page.on("pageerror", e=>errors.push(e.message));
     await page.route("**/*", async (route) => {
       const url = new URL(route.request().url());
       if (url.origin !== origin) return route.abort();
@@ -99,7 +99,7 @@ try {
       ]);
       await file.saveAs(join(out, name + ".pdf"));
       const bytes=readFileSync(join(out,name+".pdf"));assert.equal(bytes.subarray(0,8).toString(),"%PDF-1.4");
-      if(omission){const t=bytes.toString("ascii");assert.match(t,/Reported commercial observations/);assert.match(t,/Possible areas to explore/);assert.match(t,/\$257,920/);assert.match(t,/\$332,800/);assert.match(t,/did not provide a business description/);}
+      if(omission){const t=bytes.toString("ascii");assert.match(t,/Reported commercial observations/);assert.match(t,/Areas worth investigating/);assert.match(t,/\$257,920/);assert.match(t,/\$332,800/);assert.match(t,/did not provide a business description/);}
     };
     const shot = async (name, loc) => {
       await loc.evaluate((el) =>
@@ -115,10 +115,11 @@ try {
     const top = page.locator('[aria-label="Assessment results"]');
     if (local || omission) {
       await page.getByRole("heading",{name:/Reported commercial observations/}).waitFor();
-      await page.getByRole("heading",{name:/Possible areas to explore/}).waitFor();
+      await page.getByRole("heading",{name:/Areas worth investigating/}).waitFor();
       if(omission)await page.getByText(/not requested because you did not provide a business description/).waitFor();
       for(const term of ["6,448–8,320","$257,920.00–$332,800.00"])assert.ok((await top.innerText()).includes(term),term);
-      assert.doesNotMatch(await top.innerText(),/Suggested implementation approach|Addresses:|Reported commercial opportunities/);
+      assert.doesNotMatch(await top.innerText(),/Suggested implementation approach|Addresses:|Reported commercial opportunities|Customer and sales intelligence/);
+      await page.getByRole("heading",{name:"Capacity and delivery",exact:true}).waitFor();
       await shot("Results", top);
       await download("Assessment-" + width);
       assert.equal(calls, 0);
@@ -127,7 +128,7 @@ try {
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       );
-      await page.close();
+      assert.deepEqual(errors,[]);await page.close();
       console.log(width, "local-only PDF, no submissions");
       continue;
     }
@@ -154,12 +155,12 @@ try {
         .waitFor();
       await download("Fallback");
       assert.equal(calls, 1);
-      await page.close();
+      assert.deepEqual(errors,[]);await page.close();
       console.log("Failure retained deterministic download, no retry");
       continue;
     }
     await page.getByText(/personalized recommendations are ready/).waitFor();
-    assert.equal(await page.getByRole("heading",{name:/Possible areas to explore/}).count(),0);
+    assert.equal(await page.getByRole("heading",{name:/Areas worth investigating/}).count(),0);
     await shot("Assessment", top);
     const details = top.locator("details").first();
     assert.equal(await details.getAttribute("open"), null);
@@ -176,7 +177,7 @@ try {
     );
     if (width === 1400) await download("Commercial-assessment");
     assert.equal(calls, 1);
-    await page.close();
+    assert.deepEqual(errors,[]);await page.close();
     console.log(width, "pending, upgrade, detail, no overflow, one submission");
   }
 } finally {
