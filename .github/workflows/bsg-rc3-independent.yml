@@ -12,7 +12,7 @@ jobs:
   qualify:
     if: >-
       github.run_attempt == 1 &&
-      github.event.head_commit.message == 'BSG-05: execute commercial qualification npm config correction'
+      github.event.head_commit.message == 'BSG-05: execute commercial qualification rate-window isolation'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -46,7 +46,11 @@ jobs:
           test "$(stat -c%s runner-cfg1.zip)" = 33876
           echo '65f27b14d18320afa4e63b1f0e9cdc678d17d1663a9f0615bac6fc2030f37d72  runner-cfg1.zip' | sha256sum -c -
           unzip -t runner-cfg1.zip
-          unzip -q runner-cfg1.zip
+          python3 "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/commercial-final/make-cfg2.py" runner-cfg1.zip runner-cfg2.zip "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/commercial-final/rate-window-adapter.py"
+          test "$(stat -c%s runner-cfg2.zip)" = 37882
+          echo 'e0f1f0cdf7ddf635d4e6b77943f448f14a2d3f1f832e3bfc78b77213278f8cef  runner-cfg2.zip' | sha256sum -c -
+          unzip -t runner-cfg2.zip
+          unzip -q runner-cfg2.zip
           bash -n rc3-commercial-qualification-kit/run.sh
       - name: Deno provisioning
         id: deno
@@ -106,7 +110,7 @@ jobs:
             sudo apt-get update && sudo apt-get install -y poppler-utils
           fi
           pdftotext -v
-      - name: Execute configuration-corrected accepted qualification runner
+      - name: Execute rate-window-isolated qualification runner
         if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.pg.outcome == 'success' && steps.deno.outcome == 'success' && steps.browser.outcome == 'success' && steps.pdf.outcome == 'success' }}
         run: |
           bash "$RUNNER_TEMP/rc3-kit/rc3-commercial-qualification-kit/run.sh" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/rc3-commercial-results"

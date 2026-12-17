@@ -1,0 +1,15 @@
+{
+  "candidate": "2476235f0d47b9528985005dce0044468665a7d2",
+  "cfg1": "65f27b14d18320afa4e63b1f0e9cdc678d17d1663a9f0615bac6fc2030f37d72",
+  "cfg2": {
+    "sha256": "e0f1f0cdf7ddf635d4e6b77943f448f14a2d3f1f832e3bfc78b77213278f8cef",
+    "bytes": 37882,
+    "files": 12
+  },
+  "changes": {
+    "run.sh": "1f9f927e21581fbe600fc438ba8201ae1708fde2903161ea9016a4f121a583e8",
+    "rate-window-adapter.py": "43dfc84904f1ec966ef478fbb2fa631f4e0007e52a451f380fd4a3b03678f2c6"
+  },
+  "scope": "Temporary untracked sibling fixture in verified detached checkout, removed in finally; original tracked db.mjs untouched; final packaging tracked diff gate retained. No new provider requests.",
+  "preflight": "Local archive and Python compilation, bash syntax checked. Hosted reconstruction exact hash gate."
+}
