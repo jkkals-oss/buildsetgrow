@@ -7,7 +7,9 @@ cd "$(dirname "$0")/../.."
 OUT=${1:-$(mktemp -d)}
 TEMP=$(mktemp)
 trap 'rm -f "$TEMP"' EXIT
-export OUT TEMP
+PROFILE=${2:-closed}
+case "$PROFILE" in closed|connected) ;; *) exit 2 ;; esac
+export OUT TEMP PROFILE
 mkdir -p "$OUT"
 
 node docs/rc3/commercial/check.mjs
@@ -43,10 +45,10 @@ src = src.replace(re12, () => lit(p12)).replace(re13, () => lit(p13));
 
 const ingress = 'Deno.env.get("ASSESSMENT_INGRESS_ENABLED") === "true"';
 if (!src.includes(ingress)) throw Error("unknown ingress configuration");
-src = src.replace(ingress, 'false');
+if (process.env.PROFILE === 'closed') src = src.replace(ingress, 'false');
 if (/Deno\.readTextFile|GATE_ANSWERS_SHA|privateHandle|^import\s/m.test(src)) throw Error("non-standalone or gated entry");
 for (const prompt of [p12,p13]) if (!src.includes(lit(prompt))) throw Error("prompt bytes");
 fs.writeFileSync(process.env.OUT+'/runtime.mjs', src);
 fs.writeFileSync(process.env.OUT+'/index.ts', 'import "./runtime.mjs";\n');
-console.log('Closed-ingress bundle:', process.env.OUT+'/index.ts');
+console.log(process.env.PROFILE+' bundle:', process.env.OUT+'/index.ts');
 EOF
