@@ -1,0 +1,23 @@
+{
+  "candidate": "2476235f0d47b9528985005dce0044468665a7d2",
+  "tree": "f6a04ca2d2c0a44f0e7ddf7a1b5cc7732e3d2e3c",
+  "run": 50129510795,
+  "job": 154572713630,
+  "activation": "5b7b66c07245964a73056a42f735f93418e21621",
+  "databaseAccepted": true,
+  "accepted": [
+    "native eligibility, ranges, historical compatibility, seven commercial fixtures, 30 experience assertions",
+    "six direct ineligible and four Edge ineligible cases",
+    "RATE_LIMITED direct confirmation, prior-month release, unknown-cost settlement/denial",
+    "ordered migration preconditions, historical reservation preservation, RPC grants, unauthorized-role denials",
+    "production build"
+  ],
+  "failure": "browser raw PDF byte search for omission sentence split across text instructions; Management classified harness only",
+  "artifact": {
+    "id": 17151262996,
+    "bytes": 327534,
+    "sha256": "9340df31f88cbd5f87c98bee6f3d6d546c65acdd592a854b1eab6a6a1fd7cb1d"
+  },
+  "log": "run-50129510795.log",
+  "scope": "Prior accepted results, not newly executed; fresh production build required for package."
+}
