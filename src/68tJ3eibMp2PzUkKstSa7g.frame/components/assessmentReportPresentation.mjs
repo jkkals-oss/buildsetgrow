@@ -1,6 +1,5 @@
-import { growthQuestions } from "../../../shared/assessment/v1/deterministic.mjs";
-import {hasBusinessDescription,missingDescriptionNotice,observationHeading,observationNotice,commercialObservations,explorationHeading,explorationNotice,explorationTitles,approachHeading,approachNotice} from "./assessmentCommercialPresentation.mjs";
-import { band } from "../../../shared/assessment/v1/ranges.mjs";
+import {missingDescriptionNotice,observationHeading,observationNotice,observationText,reportedFindingText,explorationHeading,explorationNotice,considerationText,approachHeading,approachNotice} from "./assessmentCommercialPresentation.mjs";
+import { band, personalizationEligible } from "../../../shared/assessment/v1/ranges.mjs";
 // Presentation mapping only. Report data and materiality arithmetic are owned by Thread 1.
 import { reportProjection } from "../../../shared/assessment/v1/report.mjs";
 import { canonicalJSON } from "../../../shared/assessment/v1/contracts.mjs";
@@ -39,7 +38,7 @@ export function materialityText(m) {
       : "")
   );
 }
-export function makeReportPresentation({
+export function currentReportProjection({
   answers,
   results,
   fictional = false,
@@ -65,7 +64,7 @@ export function makeReportPresentation({
       : null;
   if (view.intelligence === "complete" && !fictional && !response)
     throw Error("Current personalized snapshot unavailable");
-  const r = reportProjection({
+  return reportProjection({
     prepared,
     response,
     fictional,
@@ -73,6 +72,10 @@ export function makeReportPresentation({
       view.intelligence,
     ),
   });
+}
+export function makeReportPresentation({answers,results,fictional=false,view={},context=null}) {
+  const r=currentReportProjection({answers,results,fictional,view,context});
+  const response=context?.response;
   const sections = [];
   const add = (heading, paragraphs) =>
     sections.push({
@@ -102,6 +105,7 @@ export function makeReportPresentation({
     materialityText(r.business.commercial.materiality),
   ]);
   const x = r.diagnostics;
+  add("Reported business findings",["Reported information and modeled estimates, not a verified business diagnosis.",...reportedFindingText(x,{exporting:true})]);
   add("Financial findings", [
     (results.weeklyHoursPerPerson
       ? "Weekly hours per person: " +
@@ -122,9 +126,9 @@ export function makeReportPresentation({
     "Operational pressure",
     x.scores.map((s) => s.title + ": " + s.score + "/100"),
   );
-  add(observationHeading, [observationNotice,...commercialObservations(answers,growthQuestions),"Reported growth barrier: " + x.barrierLabel]);
-  add(explorationHeading, [explorationNotice,...explorationTitles(r.recommendations)]);
-  add(approachHeading, [approachNotice]);
+  add(observationHeading, [observationNotice,...observationText(x),"Reported growth barrier: " + x.barrierLabel]);
+  add(explorationHeading, [explorationNotice,...considerationText(x).flatMap(c=>[c.title,c.detail])]);
+  add(approachHeading, [x.implementationApproach,approachNotice]);
   add("Methodology", [r.methodology]);
   add("Next steps with BuildSetGrow", [consultation]);
   return {
@@ -134,7 +138,7 @@ export function makeReportPresentation({
     stateLabel: r.state === "sample" ? "Fictional sample" : "Calculated assessment — not personalized",
     stateNotice:
       "Exported findings may contain commercially sensitive information. Review before sharing. " +
-      (!fictional&&!hasBusinessDescription(answers)
+      (!fictional&&!personalizationEligible(answers)
         ? missingDescriptionNotice
         : r.state === "diagnostic" ? "Personalized analysis not included in this report." : r.state === "unavailable" ? "Personalized recommendations are unavailable." : ""),
     sections,

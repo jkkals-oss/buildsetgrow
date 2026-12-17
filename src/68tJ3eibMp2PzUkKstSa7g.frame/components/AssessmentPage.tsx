@@ -4,14 +4,14 @@ import { Wordmark } from './ui'
 import './assessment.css'
 
 import {industries,sizes,questions,growthQuestions,priorities,steps,empty,sample,laborFields} from '../../../shared/assessment/v1/deterministic.mjs'
-import {calculate,materialityProjection,band,bands,version} from '../../../shared/assessment/v1/ranges.mjs'
+import {calculate,materialityProjection,band,bands,version,personalizationEligible} from '../../../shared/assessment/v1/ranges.mjs'
 import {num as number,usd as money} from './assessmentReportPresentation.mjs'
 import {normalizeAnswers,canonicalJSON} from '../../../shared/assessment/v1/contracts.mjs'
 import {normalizeCommercial,revenueBands,trajectoryOptions} from '../../../shared/assessment/v1/rc3.mjs'
 import {createCoordinator, pressureSummary, reviewCopy, connectedNotice, localNotice} from './assessmentLifecycle.mjs'
 import {AssessmentReportDownload} from './AssessmentReportDownload'
-import {materialityText,makeReportPresentation} from './assessmentReportPresentation.mjs'
-import {descriptionQuestion,descriptionPlaceholder,descriptionHelp,hasBusinessDescription,useLocalAssessment,observationHeading,observationNotice,commercialObservations} from './assessmentCommercialPresentation.mjs'
+import {materialityText,makeReportPresentation,currentReportProjection} from './assessmentReportPresentation.mjs'
+import {descriptionQuestion,descriptionPlaceholder,descriptionHelp,useLocalAssessment,observationHeading,observationNotice,observationText,reportedFindingText} from './assessmentCommercialPresentation.mjs'
 import {IntelligenceResults, ConsultationSummary} from './AssessmentIntelligence'
 export function AssessmentPage({transport,mode}: {mode?:string,transport?: (request: any, signal?:AbortSignal)=>Promise<any>} = {}) {
   const [step,setStep] = useState(0)
@@ -96,10 +96,11 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
   }
   const current=snapshot||answers
   const results=calculate(snapshot?current:{...current,hours:'none'})
-  const {annualHours:annual,hourlyRateUsd:hourlyRate,annualLaborCostUsd:cost,scores,growthOpportunities,barrierLabel:barrier}=results
+  const {annualHours:annual,hourlyRateUsd:hourlyRate,annualLaborCostUsd:cost,scores,barrierLabel:barrier}=results
   const acceptedAI=view.intelligence==='complete'?view.output:null
   const reportInput=()=>makeReportPresentation({answers:current,results,fictional:isSample,view,context:controller.current.reportContext(current)})
 
+  const diagnostic=snapshot&&!acceptedAI?currentReportProjection({answers:current,results,fictional:isSample,view,context:controller.current.reportContext(current)}).diagnostics:null
   const personal=acceptedAI&&snapshot?reportInput().sections:null
   const detailIndex=personal?.findIndex((section:any)=>section.heading==='Supporting analysis')
   const renderSection=({heading,paragraphs}:any)=><article className="ba-metric ba-personal" key={heading}><h3>{heading}</h3>{paragraphs.map((text:string,i:number)=><p key={i}>{text}</p>)}</article>
@@ -142,7 +143,7 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
               {step>=2 && (step===5?growthQuestions:questions.slice((step-2)*2,(step-1)*2)).map(q=><fieldset key={q.key}><legend>{q.label}</legend><div className="ba-choices">{q.options.map((v,i)=><label key={v} className={'ba-choice'+(answers[q.key]===String(i)?' ba-selected':'')}><input type="radio" name={q.key} required aria-invalid={Boolean(error&&!q.options.some((_,j)=>answers[q.key]===String(j)))} aria-describedby={error&&!q.options.some((_,j)=>answers[q.key]===String(j))?'ba-form-error':undefined} value={i} checked={answers[q.key]===String(i)} onChange={e=>change(q.key,e.target.value)}/><span>{v}</span></label>)}</div></fieldset>)}
               {step===5&&<div className="ba-disclosure" aria-label="Assessment privacy"><h3>Before viewing results</h3><p>{useLocalAssessment(answers,{fictional:isSample,transportAvailable:Boolean(transport)})?localNotice:mode==='production'?connectedNotice:reviewCopy}</p><p><a href="/privacy">Privacy Policy</a></p></div>}
               {error&&<p id="ba-form-error" role="alert" tabIndex={-1} className="ba-error">{error}</p>}
-              <div className="ba-actions">{step>0&&<button className="ba-btn ba-secondary" type="button" onClick={()=>go(step-1)}>Back</button>}<button className="ba-btn" type="submit">{step===steps.length-1?(mode==='production'&&!useLocalAssessment(answers,{fictional:isSample,transportAvailable:Boolean(transport)})?'Submit and see results':'See my results'):'Continue'} <ArrowRight size={16}/></button>{step===5&&transport&&!isSample&&hasBusinessDescription(answers)&&<button type="button" className="ba-btn ba-secondary" onClick={e=>submit(e,true)}>View results without submitting</button>}</div>
+              <div className="ba-actions">{step>0&&<button className="ba-btn ba-secondary" type="button" onClick={()=>go(step-1)}>Back</button>}<button className="ba-btn" type="submit">{step===steps.length-1?(mode==='production'&&!useLocalAssessment(answers,{fictional:isSample,transportAvailable:Boolean(transport)})?'Submit and see results':'See my results'):'Continue'} <ArrowRight size={16}/></button>{step===5&&transport&&!isSample&&personalizationEligible(answers)&&<button type="button" className="ba-btn ba-secondary" onClick={e=>submit(e,true)}>View results without submitting</button>}</div>
             </form> : <section aria-label="Assessment results">
               <p className="ba-kicker">Your assessment{isSample?' · Sample data':''}</p><h2 ref={heading} tabIndex={-1}>{personal?'Business assessment':'Your business assessment'}</h2>
               <p className="ba-note">Your stated priority: {current.priority==='Both'?'Reduce operating costs and grow revenue':current.priority}</p>
@@ -154,6 +155,8 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
                 <details className="ba-support"><summary className="ba-btn ba-secondary">View supporting analysis, workflows and assumptions</summary>{personal.slice(detailIndex,-1).map(renderSection)}</details>
                 {renderSection(personal.at(-1))}
               </section>:<>
+              <h3>Reported business findings</h3>{diagnostic&&reportedFindingText(diagnostic).map((text:string,index:number)=><p key={index}>{text}</p>)}
+              <p className="ba-note">Reported information and modeled estimates, not a verified business diagnosis.</p>
               <h3>01 · Financial findings</h3>
               <div className="ba-fields ba-metrics ba-ranges"><div className="ba-metric"><span>Annual repetitive operational hours</span><strong>{number(annual)} hrs</strong></div><div className="ba-metric"><span>Annual labor-cost equivalent</span><strong>{money(cost)}</strong><small>Value of reported time, not cash savings.</small></div></div>
               <div className="ba-metric"><span>Hypothetical 25% time reduction</span><strong>{money(results.hypotheticalScenario.annualLaborValueUsd)}</strong><small>{number(results.hypotheticalScenario.annualHoursAvailable)} potentially available hours annually. Not a measured gain or guaranteed outcome.</small></div>
@@ -162,10 +165,10 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
               <h3>02 · Operational pressure</h3><p>{pressureSummary(scores)}</p><small>Scores reflect reported answers, not industry benchmarks.</small>
               <div className="ba-bars">{scores.map(d=><div key={d.id}><div className="ba-progressrow"><span>{d.title}</span><span>{d.score}/100</span></div><div className="ba-track" aria-hidden="true"><span style={{width:d.score+'%'}}/></div></div>)}</div>
               <h3>03 · {observationHeading}</h3><p className="ba-note">{observationNotice}</p><p>Reported revenue: {revenueBands.find(([code])=>code===current.annualRevenueUsdBand)?.[1]??'Not answered'} · Revenue trajectory: {trajectoryOptions.find(([code])=>code===current.revenueTrajectory12m)?.[1]??'Not answered'}</p>
-              <ul>{commercialObservations(current,growthQuestions).map((text:string)=><li key={text}>{text}</li>)}</ul>
+              <ul>{observationText(diagnostic).map((text:string)=><li key={text}>{text}</li>)}</ul>
               <p className="ba-note">Reported growth barrier: {barrier}</p>
               <section className="ba-solutions" aria-label="Conditional areas to explore">
-                <IntelligenceResults descriptionMissing={!isSample&&!hasBusinessDescription(current)} view={view} output={acceptedAI} results={results} industry={current.industry} fixture={mode==='fixture'} onRecover={()=>controller.current.recover()}/>
+                <IntelligenceResults descriptionMissing={!isSample&&!personalizationEligible(current)} view={view} output={acceptedAI} diagnostics={diagnostic} fixture={mode==='fixture'} onRecover={()=>controller.current.recover()}/>
                 <p className="ba-note">These are possible starting points, not prescribed investments or guaranteed outcomes.</p>
               </section></>}
               <section className="ba-solutions">
