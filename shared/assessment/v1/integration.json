@@ -10,13 +10,13 @@
     "shared/assessment/v1/contracts.mjs": "ac0b0f608602d345289c28c7d46553aa913986c9",
     "shared/assessment/v1/intelligence.mjs": "07b77b58a42ae5d4afa9942a6f15202fc13a88a9",
     "shared/assessment/v1/deterministic.mjs": "2e4297305d2c4c8e8a19f437f365833761062761",
-    "docs/contracts/BSG-INTEGRATION-v0.1.3.md": "8701a7c093df0751cf14590ddf29ef6eac8f5de3",
+    "docs/contracts/BSG-INTEGRATION-v0.1.3.md": "823a8eef1362b2dc06a96c582caae7a2679e51c7",
     "shared/intelligence/v0.1.2/output.schema.json": "79f6aeb40584c48d551a2d4af01c18be6e5cada8",
     "shared/intelligence/v0.1.2/prompt.md": "29752c21d96a513c3d3a13ac2babae79b8aac219",
     "shared/intelligence/v0.1.2/validate.mjs": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95",
     "shared/intelligence/v0.1.3/output.schema.json": "bff251acd86a5f29101cd51b93d13c5464b004e5",
-    "shared/intelligence/v0.1.3/prompt.md": "54e913dbec0b11b13f51fa0c03415e7e4047f3b2",
-    "shared/intelligence/v0.1.3/validate.mjs": "838ddbacc6b718d3efb17e7789de37ef82e7967e"
+    "shared/intelligence/v0.1.3/prompt.md": "b4399ded548a129cbe29f71918a42d94ebefc5d8",
+    "shared/intelligence/v0.1.3/validate.mjs": "a858480143328d9f2f5b2e8294df5143bcfc7954"
   },
   "runtime": {
     "0.1.2": {
@@ -30,8 +30,8 @@
       "schemaVersion": "0.1.3",
       "validatorVersion": "0.1.3",
       "schemaBlob": "bff251acd86a5f29101cd51b93d13c5464b004e5",
-      "promptBlob": "54e913dbec0b11b13f51fa0c03415e7e4047f3b2",
-      "validatorBlob": "838ddbacc6b718d3efb17e7789de37ef82e7967e"
+      "promptBlob": "b4399ded548a129cbe29f71918a42d94ebefc5d8",
+      "validatorBlob": "a858480143328d9f2f5b2e8294df5143bcfc7954"
     }
   }
 }

@@ -20,7 +20,7 @@ try{
  return {persistence:'stored',requestId:accepted.requestId,digest:accepted.snapshotDigest,intelligence:accepted.intelligenceStatus,...(accepted.intelligenceStatus==='complete'?{output:accepted.intelligence,acceptedResponse:structuredClone(accepted)}:{})};
 }catch{return {persistence:'unknown',intelligence:'rejected'}}
 }
-export function createCoordinator({transport,notify,windowMs=30000,pollMs=2000,now=()=>Date.now(),makeCapability=newCapability,schedule=setTimeout,cancel=clearTimeout}){
+export function createCoordinator({transport,notify,windowMs=160000,pollMs=2000,now=()=>Date.now(),makeCapability=newCapability,schedule=setTimeout,cancel=clearTimeout}){
  let revision=0,operation=0,request=null,prepared=null,busy=false,timer=null,expiry=null,deadline=0,abort=null,state={persistence:'not_stored',intelligence:'not_requested'},nextRecovery=0;
  const publish=v=>{state=v;notify(v)};
  const clear=()=>{if(timer!==null)cancel(timer);if(expiry!==null)cancel(expiry);timer=null;expiry=null};

@@ -10,8 +10,8 @@ trap 'rm -f "$TEMP"' EXIT
 export OUT TEMP
 mkdir -p "$OUT"
 
-node iq06/provenance.mjs
-npx --yes esbuild@0.25.12 supabase/functions/generate-assessment-recommendations/index.ts --bundle --platform=neutral --format=esm \
+node docs/rc3/commercial/check.mjs
+npx --yes esbuild@0.25.12 supabase/functions/generate-assessment-recommendations/source.ts --bundle --platform=neutral --format=esm \
   --outfile="$TEMP" >/dev/null
 
 
@@ -27,7 +27,7 @@ const p12 = read('shared/intelligence/v0.1.2/prompt.md');
 const p13 = read('shared/intelligence/v0.1.3/prompt.md');
 const expected = {
   v012: '29752c21d96a513c3d3a13ac2babae79b8aac219',
-  v013: '54e913dbec0b11b13f51fa0c03415e7e4047f3b2',
+  v013: 'b4399ded548a129cbe29f71918a42d94ebefc5d8',
 };
 if (blob(p12) !== expected.v012) throw new Error('v0.1.2 prompt digest mismatch');
 if (blob(p13) !== expected.v013) throw new Error('v0.1.3 prompt digest mismatch');

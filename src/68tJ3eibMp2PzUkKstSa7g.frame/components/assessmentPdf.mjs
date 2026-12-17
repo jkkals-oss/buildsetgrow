@@ -10,7 +10,7 @@ function glyph(c){const n=c.codePointAt(0);return n>=32&&n<=126||n>=160&&n<=255?
 function printable(s){return Array.from(display(s),c=>c==='\n'||glyph(c)!==undefined?c:'[U+'+c.codePointAt(0).toString(16).toUpperCase()+']').join('')}
 function literal(s){return '('+Array.from(s,c=>{const n=glyph(c);if(n===undefined)throw Error('Unexpected glyph');return n===40||n===41||n===92||n>126?'\\'+n.toString(8).padStart(3,'0'):String.fromCharCode(n)}).join('')+')'}
 // Conservative width envelope for standard Type 1 fonts, including wide Latin glyphs.
-function width(s,size){return Array.from(s,c=>c==='W'||c==='M'||c==='Æ'||c==='Œ'||c==='@'?size: c===' '?size*.32:/[ilI.,:;!|']/u.test(c)?size*.32:size*.76).reduce((a,b)=>a+b,0)}
+function width(s,size){return Array.from(s,c=>c==='W'||c==='M'||c==='Æ'||c==='Œ'||c==='@'?size: c===' '?size*.32:/[ilI.,:;!|']/u.test(c)?size*.32:/[mw]/.test(c)?size*.9:/[a-z0-9]/.test(c)?size*.62:size*.76).reduce((a,b)=>a+b,0)}
 function wrap(s,size,max){const lines=[];for(const paragraph of printable(s).split('\n')){let line='';for(const word of paragraph.split(/ +/)){if(!word)continue;const next=line?line+' '+word:word;if(width(next,size)<=max){line=next;continue}if(line){lines.push(line);line=''}for(const c of word){if(line&&width(line+c,size)>max){lines.push(line);line=''}line+=c}}lines.push(line)}return lines}
 function onlyKeys(v,keys){return v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>keys.includes(k))}
 export function buildAssessmentPdf(projection){
@@ -26,7 +26,11 @@ export function buildAssessmentPdf(projection){
  function block(s,size,leading,font,color,after=8){for(const line of wrap(s,size,W-2*M)){room(leading);text(line,M,y,size,font,color);y-=leading}y-=after}
  function heading(s){const lines=wrap(s,15,W-2*M);room(Math.min(lines.length,3)*20+30);block(s,15,20,'F2',palette.ink,5)}
  start();block(projection.title,25,31,'F3',palette.ink,12);block(projection.stateLabel,11,16,'F2',palette.accent,3);block(projection.stateNotice,11,16,'F1',palette.muted,15);
- for(const section of projection.sections){heading(section.heading);for(const p of section.paragraphs)block(p,11,16,'F1',palette.ink,7);y-=7}
+ for(const section of projection.sections){if(section.heading.startsWith('Priority 1 · ')&&y<350)start();heading(section.heading);for(const p of section.paragraphs){
+  const overview=projection.title==='Business assessment'&&pages.length===1&&!section.heading.startsWith('Priority ');
+  if(overview)block(p,10.5,14,'F1',palette.ink,5);
+  else block(p,11,16,'F1',palette.ink,7);
+ }y-=7}
  const count=pages.length;pages.forEach((p,i)=>{commands=p;rule(46);text('BuildSetGrow  |  Indicative assessment, not a guarantee',M,30,8,'F1',palette.muted);text(String(i+1)+' / '+count,W-M-54,30,8,'F1',palette.muted)});
  const objects=['<< /Type /Catalog /Pages 2 0 R /Lang (en-US) >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>'];
  const kids=[];for(const p of pages){const pageId=objects.length+1,streamId=pageId+1,stream=p.join('\n')+'\n';kids.push(pageId+' 0 R');objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents '+streamId+' 0 R >>','<< /Length '+encoder.encode(stream).length+' >>\nstream\n'+stream+'endstream')}

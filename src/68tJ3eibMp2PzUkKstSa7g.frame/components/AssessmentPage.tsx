@@ -97,6 +97,9 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
   const acceptedAI=view.intelligence==='complete'?view.output:null
   const reportInput=()=>makeReportPresentation({answers:current,results,fictional:isSample,view,context:controller.current.reportContext(current)})
 
+  const personal=acceptedAI&&snapshot?reportInput().sections:null
+  const detailIndex=personal?.findIndex((section:any)=>section.heading==='Supporting analysis')
+  const renderSection=({heading,paragraphs}:any)=><article className="ba-metric ba-personal" key={heading}><h3>{heading}</h3>{paragraphs.map((text:string,i:number)=><p key={i}>{text}</p>)}</article>
   return (
     <div className="bsg-assessment">
       <header className="ba-header"><a href="/" aria-label="BuildSetGrow home"><Wordmark /></a><a href="/">Back to website</a></header>
@@ -139,9 +142,16 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
               {error&&<p id="ba-form-error" role="alert" tabIndex={-1} className="ba-error">{error}</p>}
               <div className="ba-actions">{step>0&&<button className="ba-btn ba-secondary" type="button" onClick={()=>go(step-1)}>Back</button>}<button className="ba-btn" type="submit">{step===steps.length-1?(mode==='production'&&!isSample?'Submit and see results':'See my results'):'Continue'} <ArrowRight size={16}/></button>{step===5&&transport&&!isSample&&<button type="button" className="ba-btn ba-secondary" onClick={e=>submit(e,true)}>View results without submitting</button>}</div>
             </form> : <section aria-label="Assessment results">
-              <p className="ba-kicker">Your assessment{isSample?' · Sample data':''}</p><h2 ref={heading} tabIndex={-1}>Where to focus first.</h2>
-              <p className="ba-note">Your stated priority: {current.priority}</p>
+              <p className="ba-kicker">Your assessment{isSample?' · Sample data':''}</p><h2 ref={heading} tabIndex={-1}>{personal?'Business assessment':'Where to focus first.'}</h2>
+              <p className="ba-note">Your stated priority: {current.priority==='Both'?'Reduce operating costs and grow revenue':current.priority}</p>
               <p role="status" aria-live="polite" className="ba-note">{isSample?'Fictional sample · not submitted':view.persistence==='stored'?(mode==='fixture'?'Fixture reports assessment saved (no real storage)':'Assessment saved'):view.persistence==='pending'?'Saving assessment…':view.persistence==='unknown'?'Assessment storage could not be confirmed':'Assessment not submitted or stored by this experience.'}</p>
+              {['pending','generating'].includes(view.intelligence)&&<p role="status" className="ba-note">Your assessment is ready to download. We’re preparing personalized recommendations. Keep this page open for up to three minutes. <a href="#ba-report-heading"><u>Download current results</u></a></p>}
+              {personal?<section className="ba-solutions" aria-label="Personalized recommendations">
+                <p role="status">Your personalized recommendations are ready. Review the AI analysis and verify assumptions before investing.</p>
+                {personal.slice(0,detailIndex).map(renderSection)}
+                <details className="ba-support"><summary className="ba-btn ba-secondary">View supporting analysis, workflows and assumptions</summary>{personal.slice(detailIndex,-1).map(renderSection)}</details>
+                {renderSection(personal.at(-1))}
+              </section>:<>
               <h3>01 · Financial findings</h3>
               <div className="ba-fields ba-metrics"><div className="ba-metric"><span>Annual repetitive operational hours</span><strong>{number(annual)} hrs</strong></div><div className="ba-metric"><span>Annual labor-cost equivalent</span><strong>{money(cost)}</strong><small>Value of reported time, not cash savings.</small></div></div>
               <div className="ba-metric"><span>Hypothetical 25% time reduction</span><strong>{money(results.hypotheticalScenario.annualLaborValueUsd)}</strong><small>{number(results.hypotheticalScenario.annualHoursAvailable)} potentially available hours annually. Not a measured gain or guaranteed outcome.</small></div>
@@ -155,7 +165,9 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
               <section className="ba-solutions" aria-label="Business recommendations">
                 <IntelligenceResults view={view} output={acceptedAI} results={results} industry={current.industry} fixture={mode==='fixture'} onRecover={()=>controller.current.recover()}/>
                 <p className="ba-note">These are possible starting points, not prescribed investments or guaranteed outcomes.</p>
-                <h3>07 · How BuildSetGrow can help</h3>
+              </section></>}
+              <section className="ba-solutions">
+                {!personal&&<><h3>07 · How BuildSetGrow can help</h3>
 
                 <p className="ba-intro">Choose how much support you need, from designing and building a solution to embedding it in your operations and evolving it as you grow.</p>
                 <div className="ba-engagements">
@@ -163,7 +175,7 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
                   <article className="ba-metric"><h4>Set</h4><p>Build, launch and embed the solution into your everyday operations.</p></article>
                   <article className="ba-metric"><h4>Grow</h4><p>Continuously evolve your technology and products as your business grows.</p></article>
                 </div>
-                {!isSample&&<ConsultationSummary answers={current} results={results}/>}
+                </>}{!isSample&&<ConsultationSummary answers={current} results={results}/>}
                 <div className="ba-actions ba-consult"><a className="ba-btn" href="/#contact">Explore your opportunities with BuildSetGrow <ArrowRight size={16}/></a></div>
                 <small>No commitment. Start with a conversation about your business.</small>
               </section>

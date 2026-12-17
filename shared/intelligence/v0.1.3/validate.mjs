@@ -22,7 +22,7 @@ function validateInherited(o,schema,evidence){
  if(s.type==="string"){if(typeof x!=="string"){bad(p,"string required");return;}total+=x.length;if(!x.trim()||/[\uD800-\uDFFF]/u.test(x))bad(p,"blank or unpaired surrogate");if(s.enum&&!s.enum.includes(x))bad(p,"enum");if(idKeys.has(key)&&(!/^[A-Za-z0-9_.-]{1,64}$/.test(x)))bad(p,"identifier");const max=stringLimits[pair]??stringLimits[key];if(max!==undefined&&x.length>max)bad(p,"string bound");return;}
  bad(p,"unsupported schema");
  };
- walk(o,schema,"$");if(total>18000)bad("$","aggregate string bound");if(errors.length)return errors;if(bytes(JSON.stringify(o))>65536)bad("$","serialized bound");
+ walk(o,schema,"$");if(total>18500)bad("$","aggregate string bound");if(errors.length)return errors;if(bytes(JSON.stringify(o))>65536)bad("$","serialized bound");
  const registry=new Map();for(const e of evidence){if(registry.has(e.id))bad("registry","duplicate");registry.set(e.id,e);}
  const unique=(xs,p)=>{if(new Set(xs).size!==xs.length)bad(p,"duplicate");};
  const refs=(xs,p,required=false)=>{unique(xs,p);if(required&&!xs.length)bad(p,"evidence required");for(const x of xs)if(!registry.has(x))bad(p,"unknown evidence");};
