@@ -3,9 +3,11 @@ import { ArrowRight } from 'lucide-react'
 import { Wordmark } from './ui'
 import './assessment.css'
 
-import {industries,sizes,questions,growthQuestions,priorities,steps,empty,sample,laborFields,money,number,calculate} from '../../../shared/assessment/v1/deterministic.mjs'
+import {industries,sizes,questions,growthQuestions,priorities,steps,empty,sample,laborFields} from '../../../shared/assessment/v1/deterministic.mjs'
+import {calculate,materialityProjection,band,bands,version} from '../../../shared/assessment/v1/ranges.mjs'
+import {num as number,usd as money} from './assessmentReportPresentation.mjs'
 import {normalizeAnswers,canonicalJSON} from '../../../shared/assessment/v1/contracts.mjs'
-import {normalizeCommercial,revenueBands,trajectoryOptions,materialityProjection} from '../../../shared/assessment/v1/rc3.mjs'
+import {normalizeCommercial,revenueBands,trajectoryOptions} from '../../../shared/assessment/v1/rc3.mjs'
 import {createCoordinator, pressureSummary, reviewCopy, connectedNotice, localNotice} from './assessmentLifecycle.mjs'
 import {AssessmentReportDownload} from './AssessmentReportDownload'
 import {materialityText,makeReportPresentation} from './assessmentReportPresentation.mjs'
@@ -16,7 +18,6 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
   const [error,setError] = useState('')
   const [contextErrors,setContextErrors]=useState<Record<string,string>>({})
   const [isSample,setIsSample] = useState(false)
-  const [highConfirmed,setHighConfirmed] = useState(false)
   const [view,setView] = useState<any>({persistence:'not_stored',intelligence:'not_requested'})
   const controller = useRef<any>(null)
   if (!controller.current) controller.current = createCoordinator({transport, notify:setView})
@@ -24,13 +25,14 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
   const [snapshot,setSnapshot] = useState<any>(null)
   const previous=useRef<any>(null)
   const resetRequest = () => {controller.current.reset();submitted.current=false;setSnapshot(null);previous.current=null}
-  const startOver = () => {resetRequest();setAnswers({...empty});setIsSample(false);setHighConfirmed(false);go(0)}
-  useEffect(()=>{const c=controller.current;const reset=()=>{c.reset();submitted.current=false;setSnapshot(null);previous.current=null;setAnswers({...empty});setIsSample(false);setHighConfirmed(false);setStep(0)};const restore=(event:PageTransitionEvent)=>{if(event.persisted)reset()};window.addEventListener('pageshow',restore);return ()=>{window.removeEventListener('pageshow',restore);c.reset(false)}},[])
+  const startOver = () => {resetRequest();setAnswers({...empty});setIsSample(false);go(0)}
+  useEffect(()=>{const c=controller.current;const reset=()=>{c.reset();submitted.current=false;setSnapshot(null);previous.current=null;setAnswers({...empty});setIsSample(false);setStep(0)};const restore=(event:PageTransitionEvent)=>{if(event.persisted)reset()};window.addEventListener('pageshow',restore);return ()=>{window.removeEventListener('pageshow',restore);c.reset(false)}},[])
   const formRef=useRef<HTMLFormElement>(null)
   useEffect(()=>{if(error) (formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')||formRef.current?.querySelector<HTMLElement>(':invalid')||formRef.current?.querySelector<HTMLElement>('#ba-form-error'))?.focus()},[error,contextErrors])
 
   const activeLaborFields = [...laborFields.slice(0,2), answers.basis==='annual'?{key:'salary',label:'Average annual salary ($)',min:0,max:10000000,step:0.01}:{key:'rate',label:'Average hourly labor cost ($)',min:0,max:1000,step:0.01},laborFields[2]]
   const laborError = (f:typeof activeLaborFields[number]) => {
+    if(f.key==='hours')return bands.some(([code])=>code===answers.hours)?'':'Choose a weekly hours range.'
     const raw=answers[f.key].trim(), n=Number(raw)
     if (!/^[0-9]+(?:\.[0-9]+)?$/.test(raw) || !Number.isFinite(n)) return `Enter ${f.label.toLowerCase()}.`
     if (n<f.min || n>f.max) return `${f.label}: enter a value from ${f.min} to ${f.max}.`
@@ -54,7 +56,7 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
     heading.current?.focus({preventScroll:true})
     heading.current?.scrollIntoView({block:'nearest'})
   }, [step])
-  const change = (key:string,value:string) => {if(value===answers[key])return;if(previous.current!==null)resetRequest();if(key==='people'||key==='hours')setHighConfirmed(false);setAnswers(a=>({...a,[key]:value,...(key==='industry' && value!=='Other'?{industryOther:''}:{})}));setContextErrors(old=>{const next={...old};delete next[key];return next});setError('')}
+  const change = (key:string,value:string) => {if(value===answers[key])return;if(previous.current!==null)resetRequest();setAnswers(a=>({...a,[key]:value,...(key==='industry' && value!=='Other'?{industryOther:''}:{})}));setContextErrors(old=>{const next={...old};delete next[key];return next});setError('')}
   const go = (next:number) => {setError('');setContextErrors({});setStep(next)}
   const commercialFields = ['annualRevenueUsdBand','revenueTrajectory12m']
   const contextError = (key:string) => {
@@ -67,7 +69,7 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
 
   const valid = (i:number) => {
     if (i===0) return industries.includes(answers.industry) && sizes.includes(answers.size) && priorities.includes(answers.priority) && (answers.industry!=='Other' || (answers.industryOther.trim().length>0 && answers.industryOther.trim().length<=120 && !/[\u0000-\u001f\u007f-\u009f]/.test(answers.industryOther))) && Object.keys(contextIssues()).length===0
-    if (i===1) return activeLaborFields.every(f=>!laborError(f)) && (Number(answers.hours)<=40 || highConfirmed)
+    if (i===1) return activeLaborFields.every(f=>!laborError(f))
     if (i===5) return growthQuestions.every(q=>q.options.some((_,j)=>answers[q.key]===String(j)))
     return questions.slice((i-2)*2,(i-1)*2).every(q=>['0','1','2','3'].includes(answers[q.key]))
   }
@@ -82,9 +84,9 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
       if(submitted.current)return
       submitted.current=true
       let frozen:Record<string,string>
-      try{const {annualRevenueUsdBand='',revenueTrajectory12m='',...base}=answers;frozen=Object.freeze({...normalizeAnswers(base),...normalizeCommercial({annualRevenueUsdBand,revenueTrajectory12m})})}catch(err:any){submitted.current=false;const field=err?.field;const index=['industry','industryOther','size','priority','businessDescription','businessChallenge',...commercialFields].includes(field)?0:['people','hours','weeks','basis','rate','salary'].includes(field)?1:5;if(index===0)setContextErrors(contextIssues());setStep(index);setError('Please review '+(field||'your answers')+' before continuing.');return}
+      try{const {annualRevenueUsdBand='',revenueTrajectory12m='',...base}=answers;frozen=Object.freeze({...normalizeAnswers({...base,hours:String(band(base.hours).lower)}),hours:base.hours,...normalizeCommercial({annualRevenueUsdBand,revenueTrajectory12m})})}catch(err:any){submitted.current=false;const field=err?.field;const index=['industry','industryOther','size','priority','businessDescription','businessChallenge',...commercialFields].includes(field)?0:['people','hours','weeks','basis','rate','salary'].includes(field)?1:5;if(index===0)setContextErrors(contextIssues());setStep(index);setError('Please review '+(field||'your answers')+' before continuing.');return}
       const local=isSample||localOnly||!transport
-      const confirmed=Number(frozen.hours)>40&&highConfirmed
+      const confirmed=false
       const fingerprint=canonicalJSON({answers:frozen,confirmed,local})
       setSnapshot(frozen)
       if(previous.current!==fingerprint){controller.current.reset();previous.current=fingerprint;controller.current.submit(frozen,confirmed,local)}
@@ -92,7 +94,7 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
     go(step+1)
   }
   const current=snapshot||answers
-  const results=calculate(current)
+  const results=calculate(snapshot?current:{...current,hours:'none'})
   const {annualHours:annual,hourlyRateUsd:hourlyRate,annualLaborCostUsd:cost,scores,growthOpportunities,barrierLabel:barrier}=results
   const acceptedAI=view.intelligence==='complete'?view.output:null
   const reportInput=()=>makeReportPresentation({answers:current,results,fictional:isSample,view,context:controller.current.reportContext(current)})
@@ -130,12 +132,11 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
                   <label className="ba-industry-other">What is one challenge or opportunity you would like to address? (Optional)<textarea id="ba-businessChallenge" aria-invalid={Boolean(contextErrors.businessChallenge)} aria-describedby={'ba-businessChallenge-help'+(contextErrors.businessChallenge?' ba-businessChallenge-error':'')} rows={3} maxLength={500} value={answers.businessChallenge} onChange={e=>change('businessChallenge',e.target.value)} placeholder="e.g. We want to offer buyers an online ordering experience."/><small id="ba-businessChallenge-help">Do not enter confidential or identifying details.</small>{contextErrors.businessChallenge&&<small id="ba-businessChallenge-error" className="ba-field-error">{contextErrors.businessChallenge}</small>}</label>
                 </div>
                 <fieldset className="ba-priority"><legend>What is your primary business priority?</legend><div className="ba-choices">{priorities.map(v=><label key={v} className={'ba-choice'+(answers.priority===v?' ba-selected':'')}><input type="radio" name="priority" required aria-invalid={Boolean(error&&!priorities.includes(answers.priority))} aria-describedby={error&&!priorities.includes(answers.priority)?'ba-form-error':undefined} checked={answers.priority===v} onChange={()=>change('priority',v)}/><span>{v}</span></label>)}</div></fieldset>
-                <button className="ba-link" type="button" onClick={()=>{resetRequest();setHighConfirmed(false);setAnswers({...sample});setIsSample(true);go(1)}}>Try with fictional sample data</button>
+                <button className="ba-link" type="button" onClick={()=>{resetRequest();setAnswers({...sample,hours:'h1_10'});setIsSample(true);go(1)}}>Try with fictional sample data</button>
               </>}
-              {step===1 && <div className="ba-fields">{activeLaborFields.map((f,i)=><React.Fragment key={f.key}>{i===2&&<label className="ba-industry-other">How do you estimate employee costs?<select value={answers.basis} onChange={e=>change('basis',e.target.value)}><option value="annual">Annual salary</option><option value="hourly">Hourly cost</option></select></label>}<label>{f.label}<input type="number" min={f.min} max={f.max} step={f.step} value={answers[f.key]} required aria-invalid={Boolean(error&&laborError(f))} aria-describedby={error&&laborError(f)?`labor-error-${f.key}`:undefined} onChange={e=>change(f.key,e.target.value)}/>{f.key==='people'&&<small>People performing repetitive or manual operational tasks.</small>}{f.key==='hours'&&<small>Enter average hours for one person, not the combined hours for your team.</small>}{f.key==='salary'&&<small>Per person; converted using 2,080 paid hours per year.</small>}{f.key==='rate'&&<small>Include benefits and overhead if known.</small>}{f.key==='weeks'&&<small>1–52 weeks per year.</small>}{error&&laborError(f)&&<small id={`labor-error-${f.key}`} className="ba-field-error">{laborError(f)}</small>}</label></React.Fragment>)}</div>}
+              {step===1 && <div className="ba-fields">{activeLaborFields.map((f,i)=><React.Fragment key={f.key}>{i===2&&<label className="ba-industry-other">How do you estimate employee costs?<select value={answers.basis} onChange={e=>change('basis',e.target.value)}><option value="annual">Annual salary</option><option value="hourly">Hourly cost</option></select></label>}<label>{f.key==='hours'?<>How many hours per week does each person spend on repetitive operational work?<select id="ba-hours" required value={answers.hours} aria-invalid={Boolean(error&&laborError(f))} onChange={e=>change('hours',e.target.value)}><option value="">Select a range</option>{bands.map(([code,lo,hi])=><option key={code} value={code}>{hi===0?'None — 0 hours':lo+'–'+hi+' hours'}</option>)}</select><small>Estimate the average time spent on repetitive tasks per person, not total working hours across your team.</small></>:<>{f.label}<input type="number"  min={f.min} max={f.max} step={f.step} value={answers[f.key]} required aria-invalid={Boolean(error&&laborError(f))} aria-describedby={error&&laborError(f)?`labor-error-${f.key}`:undefined} onChange={e=>change(f.key,e.target.value)}/></>}{f.key==='people'&&<small>People performing repetitive or manual operational tasks.</small>}{f.key==='salary'&&<small>Per person; converted using 2,080 paid hours per year.</small>}{f.key==='rate'&&<small>Include benefits and overhead if known.</small>}{f.key==='weeks'&&<small>1–52 weeks per year.</small>}{error&&laborError(f)&&<small id={`labor-error-${f.key}`} className="ba-field-error">{laborError(f)}</small>}</label></React.Fragment>)}</div>}
               {step===1 && <>
-                {answers.people!==''&&answers.hours!==''&&activeLaborFields.slice(0,2).every(f=>!laborError(f))&&<p className="ba-note">Estimated combined team hours per week: <strong>{number(calculate(answers).weeklyTeamHours)}</strong> ({answers.people} people × {answers.hours} hours each).</p>}
-                {Number(answers.hours)>40&&<fieldset className="ba-confirm"><legend>Confirm your weekly hours estimate</legend><p id="high-hours-help" role="status">You entered more than 40 repetitive hours per person per week. Check that this is not the combined team total.</p><label className="ba-choice"><input type="checkbox" checked={highConfirmed} aria-describedby="high-hours-help" aria-invalid={Boolean(error&&!highConfirmed)} onChange={e=>{if(previous.current!==null)resetRequest();setHighConfirmed(e.target.checked);setError('')}}/>I confirm these are average repetitive hours per person per week.</label></fieldset>}
+                {answers.people!==''&&answers.hours!==''&&activeLaborFields.slice(0,2).every(f=>!laborError(f))&&<p className="ba-note">Estimated combined team hours per week: <strong>{number(calculate(answers).weeklyTeamHours)}</strong> ({answers.people} people × {number(band(answers.hours))} hours each).</p>}
               </>}
               {step>=2 && (step===5?growthQuestions:questions.slice((step-2)*2,(step-1)*2)).map(q=><fieldset key={q.key}><legend>{q.label}</legend><div className="ba-choices">{q.options.map((v,i)=><label key={v} className={'ba-choice'+(answers[q.key]===String(i)?' ba-selected':'')}><input type="radio" name={q.key} required aria-invalid={Boolean(error&&!q.options.some((_,j)=>answers[q.key]===String(j)))} aria-describedby={error&&!q.options.some((_,j)=>answers[q.key]===String(j))?'ba-form-error':undefined} value={i} checked={answers[q.key]===String(i)} onChange={e=>change(q.key,e.target.value)}/><span>{v}</span></label>)}</div></fieldset>)}
               {step===5&&<div className="ba-disclosure" aria-label="Assessment privacy"><h3>Before viewing results</h3><p>{isSample||!transport?localNotice:mode==='production'?connectedNotice:reviewCopy}</p><p><a href="/privacy">Privacy Policy</a></p></div>}
@@ -153,10 +154,10 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
                 {renderSection(personal.at(-1))}
               </section>:<>
               <h3>01 · Financial findings</h3>
-              <div className="ba-fields ba-metrics"><div className="ba-metric"><span>Annual repetitive operational hours</span><strong>{number(annual)} hrs</strong></div><div className="ba-metric"><span>Annual labor-cost equivalent</span><strong>{money(cost)}</strong><small>Value of reported time, not cash savings.</small></div></div>
+              <div className="ba-fields ba-metrics ba-ranges"><div className="ba-metric"><span>Annual repetitive operational hours</span><strong>{number(annual)} hrs</strong></div><div className="ba-metric"><span>Annual labor-cost equivalent</span><strong>{money(cost)}</strong><small>Value of reported time, not cash savings.</small></div></div>
               <div className="ba-metric"><span>Hypothetical 25% time reduction</span><strong>{money(results.hypotheticalScenario.annualLaborValueUsd)}</strong><small>{number(results.hypotheticalScenario.annualHoursAvailable)} potentially available hours annually. Not a measured gain or guaranteed outcome.</small></div>
-              <p className="ba-note">{current.people} people × {current.hours} hours per person/week × {current.weeks} weeks × {new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(hourlyRate)}/hour{current.basis==='annual'?' (annual salary ÷ 2,080 paid hours)':''}.</p>
-              {snapshot&&!isSample&&<p className="ba-note">{materialityText(materialityProjection({request:{answers:current},results}))}</p>}
+              <p className="ba-note">{current.people} people × {number(band(current.hours))} hours per person/week × {current.weeks} weeks × {new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(hourlyRate)}/hour{current.basis==='annual'?' (annual salary ÷ 2,080 paid hours)':''}.</p>
+              {snapshot&&!isSample&&<p className="ba-note">{materialityText(materialityProjection({request:{contractVersion:version,answers:current},results}))}</p>}
               <h3>02 · Operational pressure</h3><p>{pressureSummary(scores)}</p><small>Scores reflect reported answers, not industry benchmarks.</small>
               <div className="ba-bars">{scores.map(d=><div key={d.id}><div className="ba-progressrow"><span>{d.title}</span><span>{d.score}/100</span></div><div className="ba-track" aria-hidden="true"><span style={{width:d.score+'%'}}/></div></div>)}</div>
               <h3>03 · Reported commercial opportunities</h3>

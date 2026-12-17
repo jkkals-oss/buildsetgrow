@@ -1,5 +1,5 @@
 // Run with Deno read permission for the generated connected runtime only.
-import assessment from "../../../bolt/assessment.json" with { type: "json" };
+import { fixture as assessment } from "../final/fixture.mjs";
 const origin = "https://buildsetgrow.com";
 const check = (ok, msg) => {
   if (!ok) throw Error(msg);

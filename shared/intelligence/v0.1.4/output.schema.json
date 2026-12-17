@@ -1,0 +1,420 @@
+{
+  "type": "object",
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "enum": [
+        "0.1.4"
+      ]
+    },
+    "diagnosis": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "primaryConstraint": {
+          "type": "string",
+          "enum": [
+            "demand",
+            "fulfillment",
+            "decision",
+            "systems",
+            "commercial_capability",
+            "mixed",
+            "none_identified",
+            "unclear"
+          ]
+        },
+        "constraintEvidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dimension": {
+                "type": "string",
+                "enum": [
+                  "business_model",
+                  "customer_segments",
+                  "demand",
+                  "fulfillment",
+                  "operational_complexity",
+                  "decision_bottlenecks",
+                  "systems_fragmentation",
+                  "commercial_opportunity",
+                  "implementation_constraint"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "reported",
+                  "deterministic",
+                  "hypothesis",
+                  "unknown",
+                  "conflicting"
+                ]
+              },
+              "statement": {
+                "type": "string"
+              },
+              "evidenceRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "dimension",
+              "status",
+              "statement",
+              "evidenceRefs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string"
+              },
+              "whyItMatters": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "question",
+              "whyItMatters"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "evidenceRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "implication": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "description",
+              "evidenceRefs",
+              "implication"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "primaryConstraint",
+        "constraintEvidenceRefs",
+        "findings",
+        "unknowns",
+        "conflicts"
+      ],
+      "additionalProperties": false
+    },
+    "disposition": {
+      "type": "string",
+      "enum": [
+        "recommendations_identified",
+        "conditional_opportunities",
+        "no_immediate_investment"
+      ]
+    },
+    "solutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "primaryFamily": {
+            "type": "string",
+            "enum": [
+              "connected_operations",
+              "intelligent_workflow",
+              "decision_intelligence",
+              "recommendation_intelligence",
+              "business_intelligence",
+              "customer_experience",
+              "digital_product"
+            ]
+          },
+          "supportingFamilies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connected_operations",
+                "intelligent_workflow",
+                "decision_intelligence",
+                "recommendation_intelligence",
+                "business_intelligence",
+                "customer_experience",
+                "digital_product"
+              ]
+            }
+          },
+          "findingIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "problem": {
+            "type": "string"
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "workflow": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "actor": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "actor",
+                "action",
+                "outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "mechanism": {
+                  "type": "string",
+                  "enum": [
+                    "capacity_recovery",
+                    "project_customer_mix",
+                    "commercial_yield",
+                    "retention",
+                    "fulfillment_reliability",
+                    "recurring_revenue",
+                    "new_products_services",
+                    "customer_acquisition_conversion",
+                    "cost_avoidance",
+                    "decision_quality_risk_reduction"
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "mechanism",
+                "explanation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "implementation": {
+            "type": "string",
+            "enum": [
+              "configure_existing",
+              "integrate_existing",
+              "targeted_extension",
+              "new_product",
+              "evaluate_first"
+            ]
+          },
+          "existingTechnologyConsideration": {
+            "type": "string"
+          },
+          "readiness": {
+            "type": "string",
+            "enum": [
+              "explore",
+              "conditional",
+              "defer"
+            ]
+          },
+          "priorityRationale": {
+            "type": "string"
+          },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "dependsOn": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "statement": {
+                  "type": "string"
+                },
+                "consequenceIfFalse": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "statement",
+                "consequenceIfFalse"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "unlocks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "primaryFamily",
+          "supportingFamilies",
+          "findingIds",
+          "problem",
+          "capabilities",
+          "workflow",
+          "value",
+          "implementation",
+          "existingTechnologyConsideration",
+          "readiness",
+          "priorityRationale",
+          "prerequisites",
+          "dependsOn",
+          "assumptions",
+          "unlocks"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sequence": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "orderedSolutionIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "initialFocus": {
+              "type": "string"
+            },
+            "growthBarrierResponse": {
+              "type": "string"
+            },
+            "expansionConditions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "orderedSolutionIds",
+            "initialFocus",
+            "growthBarrierResponse",
+            "expansionConditions"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "restraintRationale": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "contractVersion",
+    "diagnosis",
+    "disposition",
+    "solutions",
+    "sequence",
+    "restraintRationale"
+  ],
+  "additionalProperties": false
+}

@@ -6,7 +6,7 @@
   "historicalBindingsOnly": "23c175008fe29fd6d7076b3350e0aef18c7d7c87",
   "files": {
     "shared/assessment/v1/rc3.mjs": "2c0f31084c50e6c4fa38fe37726959f64bc16470",
-    "shared/assessment/v1/report.mjs": "1c3982be4a3d4aa485399d0a1ffced6aa12bd748",
+    "shared/assessment/v1/report.mjs": "0c8e0ca5ed8d7b69d201974da9e9bc0698994de9",
     "shared/assessment/v1/contracts.mjs": "ac0b0f608602d345289c28c7d46553aa913986c9",
     "shared/assessment/v1/intelligence.mjs": "07b77b58a42ae5d4afa9942a6f15202fc13a88a9",
     "shared/assessment/v1/deterministic.mjs": "2e4297305d2c4c8e8a19f437f365833761062761",
@@ -16,7 +16,13 @@
     "shared/intelligence/v0.1.2/validate.mjs": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95",
     "shared/intelligence/v0.1.3/output.schema.json": "bff251acd86a5f29101cd51b93d13c5464b004e5",
     "shared/intelligence/v0.1.3/prompt.md": "b4399ded548a129cbe29f71918a42d94ebefc5d8",
-    "shared/intelligence/v0.1.3/validate.mjs": "a858480143328d9f2f5b2e8294df5143bcfc7954"
+    "shared/intelligence/v0.1.3/validate.mjs": "a858480143328d9f2f5b2e8294df5143bcfc7954",
+    "shared/intelligence/v0.1.4/prompt.md": "5e6f7cfeb3b0b92d41e607061b807848c1add717",
+    "shared/intelligence/v0.1.4/validate.mjs": "62a22a13cb2c1779179148bd01fde814f805e596",
+    "shared/intelligence/v0.1.4/output.schema.json": "6a02dc5d206a96b0baf26df99be99cb55e690aed",
+    "shared/assessment/v1/ranges.mjs": "f3fa21c25e0c17fc1de7dffa23ea27862c455f8d",
+    "shared/assessment/v1/authority.mjs": "dcb89df6031861bc626dc3d275b61a4088e90e83",
+    "docs/contracts/BSG-INTEGRATION-v0.1.4.md": "891c73aad5890d3784d1dbe5f2239984d260095e"
   },
   "runtime": {
     "0.1.2": {
@@ -32,6 +38,13 @@
       "schemaBlob": "bff251acd86a5f29101cd51b93d13c5464b004e5",
       "promptBlob": "b4399ded548a129cbe29f71918a42d94ebefc5d8",
       "validatorBlob": "a858480143328d9f2f5b2e8294df5143bcfc7954"
+    },
+    "0.1.4": {
+      "schemaVersion": "0.1.4",
+      "validatorVersion": "0.1.4",
+      "schemaBlob": "6a02dc5d206a96b0baf26df99be99cb55e690aed",
+      "promptBlob": "5e6f7cfeb3b0b92d41e607061b807848c1add717",
+      "validatorBlob": "62a22a13cb2c1779179148bd01fde814f805e596"
     }
   }
 }

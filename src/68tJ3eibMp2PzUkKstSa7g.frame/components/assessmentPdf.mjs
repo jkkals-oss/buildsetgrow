@@ -26,9 +26,11 @@ export function buildAssessmentPdf(projection){
  function block(s,size,leading,font,color,after=8){for(const line of wrap(s,size,W-2*M)){room(leading);text(line,M,y,size,font,color);y-=leading}y-=after}
  function heading(s){const lines=wrap(s,15,W-2*M);room(Math.min(lines.length,3)*20+30);block(s,15,20,'F2',palette.ink,5)}
  start();block(projection.title,25,31,'F3',palette.ink,12);block(projection.stateLabel,11,16,'F2',palette.accent,3);block(projection.stateNotice,11,16,'F1',palette.muted,15);
- for(const section of projection.sections){if(section.heading.startsWith('Priority 1 · ')&&y<350)start();heading(section.heading);for(const p of section.paragraphs){
-  const overview=projection.title==='Business assessment'&&pages.length===1&&!section.heading.startsWith('Priority ');
-  if(overview)block(p,10.5,14,'F1',palette.ink,5);
+ for(const section of projection.sections){if((section.heading.startsWith('Priority 1 · ')&&y<350))start();heading(section.heading);for(const p of section.paragraphs){
+  const overview=projection.title==='Business growth assessment'||projection.title==='Business assessment'&&pages.length===1&&!section.heading.startsWith('Priority ');
+  if(/^Financial (findings|opportunity)$/.test(section.heading)&&(/annual repetitive|annual labor-cost|hypothetical 25%|people ×/i.test(p))&&!p.includes('reported revenue')){
+   const lines=wrap(p,13,W-2*M);room(lines.length*17+6);block(p,13,17,'F2',palette.accent,6)
+  }else if(overview)block(p,10.5,14,'F1',palette.ink,5);
   else block(p,11,16,'F1',palette.ink,7);
  }y-=7}
  const count=pages.length;pages.forEach((p,i)=>{commands=p;rule(46);text('BuildSetGrow  |  Indicative assessment, not a guarantee',M,30,8,'F1',palette.muted);text(String(i+1)+' / '+count,W-M-54,30,8,'F1',palette.muted)});

@@ -16,7 +16,7 @@ export function delayedMock(ms) {
       );
     });
     const text = JSON.stringify({
-      contractVersion: "0.1.3",
+      contractVersion: "0.1.4",
       diagnosis: {
         summary: "Synthetic timing check only.",
         primaryConstraint: "none_identified",

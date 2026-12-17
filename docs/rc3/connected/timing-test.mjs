@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { delayedMock } from "./delay.mjs";
 import { service } from "../../../supabase/functions/generate-assessment-recommendations/service.mjs";
-import fixture from "../../../bolt/assessment.json" with { type: "json" };
+import { fixture } from "../final/fixture.mjs";
 globalThis.fetch = () => assert.fail("offline only");
 const ms = Number(process.argv[2] || 80000);
 const mock = delayedMock(ms);
@@ -38,7 +38,9 @@ const rpc = async (p) => {
         timeout: 120000,
         tokens: 8192,
         attempt: row.attempt,
-        model: "mock",
+        model: "gpt-6.3-astra",
+        tariff: "astra-standard-v1",
+        lifetime: 135000,
         effort: "medium",
       },
     };
@@ -48,7 +50,7 @@ const rpc = async (p) => {
 const handler = service({
   rpc,
   overallMs: 140000,
-  prompt013: readFileSync("shared/intelligence/v0.1.3/prompt.md", "utf8"),
+  prompt014: readFileSync("shared/intelligence/v0.1.4/prompt.md", "utf8"),
   provider: (...args) => {
     calls++;
     return mock(...args);

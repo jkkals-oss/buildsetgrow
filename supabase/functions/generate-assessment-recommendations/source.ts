@@ -20,6 +20,9 @@ const handle = service({
   rpc: database(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY")),
   provider: apiKey ? responses(apiKey) : undefined,
   prompt,
+  prompt014: await Deno.readTextFile(
+    new URL("../../../shared/intelligence/v0.1.4/prompt.md", import.meta.url),
+  ).catch(() => ""),
   prompt013: await Deno.readTextFile(
     new URL("../../../shared/intelligence/v0.1.3/prompt.md", import.meta.url),
   ).catch(() => ""),

@@ -7,7 +7,7 @@ import {
   version as currentVersion,
   intelligenceInput,
   prepare,
-} from "../../../shared/assessment/v1/rc3.mjs";
+} from "../../../shared/assessment/v1/ranges.mjs";
 import {
   binding,
   validatedResponse,
@@ -22,10 +22,11 @@ async function verified(prompt, expected) {
     "SHA-1",
     encoder.encode("blob " + size + "\0" + prompt),
   );
-  return Array.from(
-    new Uint8Array(hash),
-    (b) => b.toString(16).padStart(2, "0"),
-  ).join("") === expected;
+  return (
+    Array.from(new Uint8Array(hash), (b) =>
+      b.toString(16).padStart(2, "0"),
+    ).join("") === expected
+  );
 }
 class Overflow extends Error {}
 // Never trust Content-Length. Cancel before decoding excess bytes.
@@ -73,9 +74,7 @@ export function database(url, key) {
       void response.body?.cancel();
       throw Error();
     }
-    return parseStrictJSON(
-      await read(response.body, 262144, signal),
-    );
+    return parseStrictJSON(await read(response.body, 262144, signal));
   };
 }
 
@@ -99,8 +98,9 @@ function usage(u) {
   const count = (x) => Number.isInteger(x) && x >= 0 && x <= 2147483647;
   const reasoning = u?.output_tokens_details?.reasoning_tokens;
   if (
-    count(u?.input_tokens) && count(u.output_tokens) &&
-    (reasoning == null || count(reasoning) && reasoning <= u.output_tokens)
+    count(u?.input_tokens) &&
+    count(u.output_tokens) &&
+    (reasoning == null || (count(reasoning) && reasoning <= u.output_tokens))
   ) {
     return { input: u.input_tokens, output: u.output_tokens, reasoning };
   }
@@ -118,23 +118,35 @@ async function generate(provider, prompt, input, claim, deadline) {
       instructions: prompt,
       input: JSON.stringify(input),
       store: false,
+      service_tier: "default",
       reasoning: { effort: claim.effort },
       max_output_tokens: claim.tokens,
       text: {
         format: {
           type: "json_schema",
-          name: input.intelligenceVersion === legacyVersion
-            ? "bsg03_v012"
-            : "bsg03_v013",
+          name:
+            input.intelligenceVersion === legacyVersion
+              ? "bsg03_v012"
+              : "bsg03_v014",
           strict: true,
           schema,
         },
       },
     };
+    // No dispatch beyond the reviewed short-text tariff envelope.
+    if (
+      claim.tariff !== "astra-standard-v1" ||
+      claim.model !== "gpt-6.3-astra" ||
+      claim.tokens !== 8192 ||
+      claim.timeout !== 120000 ||
+      claim.lifetime !== 135000 ||
+      new TextEncoder().encode(JSON.stringify(request)).length > 28672
+    )
+      throw Error("Unpriced request");
     const response = await Promise.race([
       provider(request, signal),
       new Promise((_, reject) =>
-        signal.addEventListener("abort", () => reject(Error()), { once: true })
+        signal.addEventListener("abort", () => reject(Error()), { once: true }),
       ),
     ]);
     meta.received = true;
@@ -148,8 +160,33 @@ async function generate(provider, prompt, input, claim, deadline) {
       const envelope = parseStrictJSON(raw);
       meta.returnedModel = identifier(envelope.model);
       meta.usage = usage(envelope.usage);
+      const d = envelope.usage?.input_tokens_details;
+      const writes = d?.cache_write_tokens_details;
       if (
-        envelope.status !== "completed" || envelope.error != null ||
+        meta.usage &&
+        envelope.status === "completed" &&
+        envelope.service_tier === "default" &&
+        envelope.model === claim.model &&
+        envelope.usage.total_tokens === meta.usage.input + meta.usage.output &&
+        [
+          d?.cached_tokens,
+          d?.cache_write_tokens,
+          writes?.ttl_30m_tokens,
+          writes?.ttl_12h_tokens,
+        ].every((x) => Number.isSafeInteger(x) && x >= 0) &&
+        writes.ttl_30m_tokens + writes.ttl_12h_tokens ===
+          d.cache_write_tokens &&
+        d.cached_tokens + d.cache_write_tokens <= meta.usage.input
+      ) {
+        meta.billing = {
+          cached: d.cached_tokens,
+          short: writes.ttl_30m_tokens,
+          long: writes.ttl_12h_tokens,
+        };
+      }
+      if (
+        envelope.status !== "completed" ||
+        envelope.error != null ||
         envelope.incomplete_details != null
       ) {
         return { ...meta, failure: "PROVIDER_ERROR" };
@@ -168,9 +205,9 @@ async function generate(provider, prompt, input, claim, deadline) {
       ...meta,
       failure: signal.aborted
         ? "PROVIDER_TIMEOUT"
-        : e instanceof Overflow || meta.received && e instanceof TypeError
-        ? "INVALID_OUTPUT"
-        : "PROVIDER_ERROR",
+        : e instanceof Overflow || (meta.received && e instanceof TypeError)
+          ? "INVALID_OUTPUT"
+          : "PROVIDER_ERROR",
     };
   } finally {
     clearTimeout(timeout);
@@ -195,18 +232,17 @@ async function pseudonym(identity, secret) {
   ).join("");
 }
 
-export function service(
-  {
-    rpc,
-    provider,
-    prompt: legacyPrompt,
-    prompt013 = "",
-    origins,
-    secret = undefined,
-    overallMs = 25000,
-    ingress = true,
-  },
-) {
+export function service({
+  rpc,
+  provider,
+  prompt: legacyPrompt,
+  prompt013 = "",
+  prompt014 = "",
+  origins,
+  secret = undefined,
+  overallMs = 25000,
+  ingress = true,
+}) {
   // Identity can only come from a separately verified transport, never request headers.
   return async (req, verifiedIdentity = undefined) => {
     let version = legacyVersion;
@@ -219,7 +255,7 @@ export function service(
     };
     const headers = new Headers({
       "Cache-Control": "no-store",
-      "Vary": "Origin",
+      Vary: "Origin",
     });
     const fail = (status, code) => {
       const error = { code };
@@ -227,21 +263,26 @@ export function service(
         headers.set("Retry-After", "60");
         error.retryAfterSeconds = 60;
       }
-      return Response.json({ contractVersion: version, error }, {
-        status,
-        headers,
-      });
+      return Response.json(
+        { contractVersion: version, error },
+        {
+          status,
+          headers,
+        },
+      );
     };
     const execute = async () => {
       if (ingress !== true) return fail(503, "SERVICE_UNAVAILABLE");
       const origin = req.headers.get("origin");
       if (origin !== null) {
         if (
-          !["https://buildsetgrow.com", "https://www.buildsetgrow.com"]
-            .includes(
-              origin,
-            ) || !origins?.includes(origin)
-        ) return fail(403, "ORIGIN_NOT_ALLOWED");
+          ![
+            "https://buildsetgrow.com",
+            "https://www.buildsetgrow.com",
+          ].includes(origin) ||
+          !origins?.includes(origin)
+        )
+          return fail(403, "ORIGIN_NOT_ALLOWED");
         headers.set("Access-Control-Allow-Origin", origin);
         headers.set("Access-Control-Expose-Headers", "Retry-After");
       }
@@ -258,7 +299,8 @@ export function service(
         !/^application\/json(?:\s*;\s*charset\s*=\s*"?utf-8"?)?$/i.test(
           req.headers.get("content-type") || "",
         )
-      ) return fail(415, "UNSUPPORTED_MEDIA_TYPE");
+      )
+        return fail(415, "UNSUPPORTED_MEDIA_TYPE");
       let prepared;
       try {
         const raw = parseStrictJSON(
@@ -268,7 +310,8 @@ export function service(
             AbortSignal.any([deadline, AbortSignal.timeout(5000)]),
           ),
         );
-        if (raw?.contractVersion === currentVersion) version = currentVersion;
+        if ([currentVersion, "0.1.3"].includes(raw?.contractVersion))
+          version = raw.contractVersion;
         prepared = await prepare(raw);
       } catch (e) {
         if (e instanceof Overflow) return fail(413, "BODY_TOO_LARGE");
@@ -286,25 +329,35 @@ export function service(
           snapshotDigest: snapshot,
         } = prepared;
         const { artifacts } = binding(version);
-        const prompt = version === legacyVersion ? legacyPrompt : prompt013;
-        const configured = !!provider &&
-          await verified(prompt, artifacts.promptBlob);
+        const prompt =
+          version === legacyVersion
+            ? legacyPrompt
+            : version === currentVersion
+              ? prompt014
+              : prompt013;
+        const configured =
+          version === currentVersion &&
+          !!provider &&
+          (await verified(prompt, artifacts.promptBlob));
         const input = intelligenceInput(prepared);
         const client = await pseudonym(verifiedIdentity, secret);
         check();
-        let row = await rpc({
-          op: request.intent,
-          key,
-          fingerprint,
-          snapshot,
-          answers: request.answers,
-          confirmed: request.highHoursConfirmed,
-          results,
-          configured,
-          version,
-          artifacts,
-          client,
-        }, deadline);
+        let row = await rpc(
+          {
+            op: request.intent,
+            key,
+            fingerprint,
+            snapshot,
+            answers: request.answers,
+            confirmed: request.highHoursConfirmed,
+            results,
+            configured,
+            version,
+            artifacts,
+            client,
+          },
+          deadline,
+        );
         check();
         if (row.error) {
           const status = {
@@ -319,13 +372,14 @@ export function service(
         const project = (row) => {
           const { id, status, failure, output } = row;
           const active = ["generating", "pending"].includes(status);
-          const intelligenceStatus = status !== "failed"
-            ? status
-            : failure === "AI_DISABLED"
-            ? "disabled"
-            : failure === "INVALID_OUTPUT"
-            ? "rejected"
-            : "unavailable";
+          const intelligenceStatus =
+            status !== "failed"
+              ? status
+              : failure === "AI_DISABLED"
+                ? "disabled"
+                : failure === "INVALID_OUTPUT"
+                  ? "rejected"
+                  : "unavailable";
           return validatedResponse(
             {
               contractVersion: version,
@@ -347,9 +401,11 @@ export function service(
         };
         if (row.claim) {
           if (
-            !configured || request.intent !== "submit" ||
+            !configured ||
+            request.intent !== "submit" ||
             project(row).generationStatus !== "generating"
-          ) throw Error();
+          )
+            throw Error();
           check();
           const outcome = await generate(
             provider,
@@ -368,15 +424,18 @@ export function service(
             }
           }
           check();
-          const saved = await rpc({
-            op: "finish",
-            version,
-            key,
-            id: row.id,
-            snapshot,
-            attempt: row.claim.attempt,
-            ...outcome,
-          }, deadline);
+          const saved = await rpc(
+            {
+              op: "finish",
+              version,
+              key,
+              id: row.id,
+              snapshot,
+              attempt: row.claim.attempt,
+              ...outcome,
+            },
+            deadline,
+          );
           check();
           if (saved.id !== row.id) throw Error();
           row = saved;

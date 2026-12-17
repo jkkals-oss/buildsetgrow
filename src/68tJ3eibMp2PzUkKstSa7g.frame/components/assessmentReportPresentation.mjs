@@ -1,44 +1,39 @@
+import { band } from "../../../shared/assessment/v1/ranges.mjs";
 // Presentation mapping only. Report data and materiality arithmetic are owned by Thread 1.
 import { reportProjection } from "../../../shared/assessment/v1/report.mjs";
 import { canonicalJSON } from "../../../shared/assessment/v1/contracts.mjs";
-const num = (v) =>
+const formatNumber = (v) =>
   new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(v);
-const usd = (v) =>
+const formatUsd = (v) =>
   new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
     maximumFractionDigits: 2,
   }).format(v);
-// Outward rounding, with open/inclusive semantics explicitly identified as approximations.
+const span = (v, format) =>
+  typeof v === "number"
+    ? format(v)
+    : v.lower === v.upper
+      ? format(v.lower)
+      : format(v.lower) + "–" + format(v.upper);
+export const num = (v) => span(v, formatNumber);
+export const usd = (v) => span(v, formatUsd);
+const consultation =
+  "Talk with BuildSetGrow about one practical next step at https://buildsetgrow.com/#contact";
 export function materialityText(m) {
-  const prefix =
-    "Modeled annual labor-cost equivalent relative to reported revenue (not savings or actual loss): ";
   if (!m?.bounds)
-    return prefix + "Unavailable — positive revenue interval not established.";
+    return "A revenue comparison needs a reported range with a positive minimum.";
   const b = m.bounds;
   const lo = Math.floor(b.lowerRatio * 10000) / 100,
     hi = Math.ceil(b.upperRatio * 10000) / 100;
-  if (b.lowerRatio === 0 && b.upperRatio === 0)
-    return (
-      prefix +
-      "0% for the reported positive revenue interval." +
-      (m.status === "conditional"
-        ? " Conditional on the reported band applying."
-        : "")
-    );
+  const range =
+    hi === 0 ? "0%" : "more than " + num(lo) + "% and up to " + num(hi) + "%";
   return (
-    prefix +
-    "approximately " +
-    num(lo) +
-    "% to " +
-    num(hi) +
-    "% (outward-rounded; underlying lower bound " +
-    (b.lowerInclusive ? "inclusive" : "exclusive") +
-    ", upper bound " +
-    (b.upperInclusive ? "inclusive" : "exclusive") +
-    ")." +
+    "The modeled labor value represents " +
+    range +
+    " of reported revenue (approximate). This does not measure savings or losses." +
     (m.status === "conditional"
-      ? " Conditional on the reported band applying to this pre-revenue / newly established business."
+      ? " This comparison applies only if the revenue range describes current sales."
       : "")
   );
 }
@@ -51,7 +46,10 @@ export function makeReportPresentation({
 }) {
   // Local diagnostic projection requires no capability or hash generation. Connected AI requires the exact prepared snapshot.
   const prepared = context?.prepared ?? {
-    request: { contractVersion: "0.1.3", answers },
+    request: {
+      contractVersion: results.weeklyHoursPerPerson ? "0.1.4" : "0.1.3",
+      answers,
+    },
     results,
   };
   if (
@@ -90,7 +88,11 @@ export function makeReportPresentation({
     };
   }
   add("Business context", [
-    r.business.industry + " | " + r.business.size + " | " + r.business.priority,
+    r.business.industry + " · " + r.business.size + " employees",
+    "Business objective — " +
+      (r.business.priority === "Both"
+        ? "Reduce operating costs and grow revenue"
+        : r.business.priority),
     "Reported revenue: " +
       (r.business.commercial.annualRevenueLabel ?? "Not answered"),
     "Revenue trajectory: " +
@@ -99,14 +101,20 @@ export function makeReportPresentation({
   ]);
   const x = r.diagnostics;
   add("Financial findings", [
-    "Weekly team hours: " + num(x.weeklyTeamHours),
+    (results.weeklyHoursPerPerson
+      ? "Weekly hours per person: " +
+        num(results.weeklyHoursPerPerson) +
+        "   ·   "
+      : "") +
+      "Weekly team hours: " +
+      num(x.weeklyTeamHours),
     "Annual repetitive operational hours: " + num(x.annualHours),
     "Modeled annual labor-cost equivalent: " + usd(x.annualLaborCostUsd),
     "Hypothetical 25% reduction: " +
       num(x.hypotheticalScenario.annualHoursAvailable) +
-      " hours; " +
+      " hours, worth " +
       usd(x.hypotheticalScenario.annualLaborValueUsd) +
-      " modeled value.",
+      " in modeled labor value.",
   ]);
   add(
     "Operational pressure",
@@ -121,8 +129,11 @@ export function makeReportPresentation({
   for (const s of r.recommendations) add(s.title, [s.detail, s.reason]);
   add("Implementation sequence", [x.implementationApproach]);
   add("Methodology", [r.methodology]);
+  add("Next steps with BuildSetGrow", [consultation]);
   return {
-    title: r.label,
+    title: results.weeklyHoursPerPerson
+      ? "Business growth assessment"
+      : r.label,
     stateLabel: r.state === "sample" ? "Fictional sample" : r.guidanceLabel,
     stateNotice:
       "Exported findings may contain commercially sensitive information. Review before sharing. " +
@@ -192,7 +203,9 @@ function personalized(
   add("Financial opportunity", [
     answers.people +
       " people × " +
-      answers.hours +
+      (answers.hours.startsWith("h") || answers.hours === "none"
+        ? num(band(answers.hours))
+        : answers.hours) +
       " hours per week × " +
       answers.weeks +
       " weeks = " +
@@ -262,6 +275,7 @@ function personalized(
     ]);
   }
   add("Next steps with BuildSetGrow", [
+    consultation,
     "Review the findings with your team and confirm any open questions. If you want help, bring one workflow to a BuildSetGrow consultation to discuss what to test and how to measure it before committing to an investment.",
   ]);
 }
