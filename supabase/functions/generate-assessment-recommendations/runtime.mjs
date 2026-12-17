@@ -1945,7 +1945,7 @@ var integration_default = {
   historicalBindingsOnly: "23c175008fe29fd6d7076b3350e0aef18c7d7c87",
   files: {
     "shared/assessment/v1/rc3.mjs": "2c0f31084c50e6c4fa38fe37726959f64bc16470",
-    "shared/assessment/v1/report.mjs": "0c8e0ca5ed8d7b69d201974da9e9bc0698994de9",
+    "shared/assessment/v1/report.mjs": "e24e70974b457e70cc6125149f7cf9cec5cccadd",
     "shared/assessment/v1/contracts.mjs": "ac0b0f608602d345289c28c7d46553aa913986c9",
     "shared/assessment/v1/intelligence.mjs": "07b77b58a42ae5d4afa9942a6f15202fc13a88a9",
     "shared/assessment/v1/deterministic.mjs": "2e4297305d2c4c8e8a19f437f365833761062761",
@@ -1961,7 +1961,8 @@ var integration_default = {
     "shared/intelligence/v0.1.4/output.schema.json": "6a02dc5d206a96b0baf26df99be99cb55e690aed",
     "shared/assessment/v1/ranges.mjs": "84b0cb88aafeeed5f1da28045abdb459d9399291",
     "shared/assessment/v1/authority.mjs": "dcb89df6031861bc626dc3d275b61a4088e90e83",
-    "docs/contracts/BSG-INTEGRATION-v0.1.4.md": "891c73aad5890d3784d1dbe5f2239984d260095e"
+    "docs/contracts/BSG-INTEGRATION-v0.1.4.md": "891c73aad5890d3784d1dbe5f2239984d260095e",
+    "shared/assessment/v1/commercial.mjs": "de7b49127332b3e52ce8885773ba76e43eb52d87"
   },
   runtime: {
     "0.1.2": {
