@@ -12,7 +12,7 @@ jobs:
   qualify:
     if: >-
       github.run_attempt == 1 &&
-      github.event.head_commit.message == 'BSG-05: execute final integrated commercial qualification'
+      github.event.head_commit.message == 'BSG-05: execute commercial qualification npm config correction'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -42,7 +42,12 @@ jobs:
           test "$(stat -c%s runner.zip)" = 16065
           echo '0c3c56210440fdfff5c3817c2f43c78a3a9b717b46c34394b097a30d9744d71a  runner.zip' | sha256sum -c -
           unzip -t runner.zip
-          unzip -q runner.zip
+          python3 "$GITHUB_WORKSPACE/qualification/bsg-05/continuation/bsg-07-rc3/commercial-final/correct-runner.py" runner.zip runner-cfg1.zip
+          test "$(stat -c%s runner-cfg1.zip)" = 33876
+          echo '65f27b14d18320afa4e63b1f0e9cdc678d17d1663a9f0615bac6fc2030f37d72  runner-cfg1.zip' | sha256sum -c -
+          unzip -t runner-cfg1.zip
+          unzip -q runner-cfg1.zip
+          bash -n rc3-commercial-qualification-kit/run.sh
       - name: Deno provisioning
         id: deno
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
@@ -101,7 +106,7 @@ jobs:
             sudo apt-get update && sudo apt-get install -y poppler-utils
           fi
           pdftotext -v
-      - name: Execute unchanged accepted qualification runner
+      - name: Execute configuration-corrected accepted qualification runner
         if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.pg.outcome == 'success' && steps.deno.outcome == 'success' && steps.browser.outcome == 'success' && steps.pdf.outcome == 'success' }}
         run: |
           bash "$RUNNER_TEMP/rc3-kit/rc3-commercial-qualification-kit/run.sh" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/rc3-commercial-results"
