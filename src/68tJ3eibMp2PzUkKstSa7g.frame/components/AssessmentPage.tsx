@@ -161,7 +161,7 @@ export function AssessmentPage({transport,mode}: {mode?:string,transport?: (requ
               {snapshot&&!isSample&&<p className="ba-note">{materialityText(materialityProjection({request:{contractVersion:version,answers:current},results}))}</p>}
               <h3>02 · Operational pressure</h3><p>{pressureSummary(scores)}</p><small>Scores reflect reported answers, not industry benchmarks.</small>
               <div className="ba-bars">{scores.map(d=><div key={d.id}><div className="ba-progressrow"><span>{d.title}</span><span>{d.score}/100</span></div><div className="ba-track" aria-hidden="true"><span style={{width:d.score+'%'}}/></div></div>)}</div>
-              <h3>03 · {observationHeading}</h3><p className="ba-note">{observationNotice}</p>
+              <h3>03 · {observationHeading}</h3><p className="ba-note">{observationNotice}</p><p>Reported revenue: {revenueBands.find(([code])=>code===current.annualRevenueUsdBand)?.[1]??'Not answered'} · Revenue trajectory: {trajectoryOptions.find(([code])=>code===current.revenueTrajectory12m)?.[1]??'Not answered'}</p>
               <ul>{commercialObservations(current,growthQuestions).map((text:string)=><li key={text}>{text}</li>)}</ul>
               <p className="ba-note">Reported growth barrier: {barrier}</p>
               <section className="ba-solutions" aria-label="Conditional areas to explore">
