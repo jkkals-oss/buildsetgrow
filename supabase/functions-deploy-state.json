@@ -2,8 +2,8 @@
   "projectId": "73071816",
   "functions": {
     "generate-assessment-recommendations": {
-      "hasChanged": false,
-      "hash": "fb487fc2517537bafba0ac4f13be716f16a4c1a98f2b3b96248a8524ca822965"
+      "hasChanged": true,
+      "hash": "pending-redeploy"
     }
   }
 }
