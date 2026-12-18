@@ -8,3 +8,15 @@
 .ba-solutions{margin-top:36px;padding-top:28px;border-top:1px solid #59636a}.ba-solutions h3{margin:12px 0}.ba-solution{display:flex;gap:16px;border-top:1px solid #37434b;padding:20px 0}.ba-solution-index{flex:none;color:#da8050;font-size:13px;padding-top:4px}.ba-solution p,.ba-engagements p{font-size:14px;color:#b7b1a9;margin-top:8px}.ba-solution small{margin-top:10px;color:#da8050}.ba-engagements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ba-consult{justify-content:flex-start;margin-top:24px}.ba-consult .ba-btn svg{flex:none}@media(max-width:1050px){.ba-engagements{grid-template-columns:1fr}}
 
 .ba-context{margin-top:20px}.bsg-assessment .ba-context textarea{display:block;width:100%;min-width:0;margin-top:7px;background:#101820;border:1px solid #59636a;color:#f4f0e9;border-radius:5px;padding:12px;font:inherit;resize:vertical}.ba-context-summary{margin:16px 0}.ba-context-summary p{white-space:pre-wrap;margin-top:8px}
+
+.ba-confirm,.ba-disclosure{margin-top:20px;padding:16px!important;border:1px solid #da8050!important;border-radius:8px}.ba-confirm .ba-choice{margin-top:12px}.ba-disclosure a,.ba-summary a{text-decoration:underline}.ba-summary textarea{width:100%;min-height:120px;resize:vertical;background:#101820;color:#f4f0e9;border:1px solid #59636a;padding:12px;font:inherit}.ba-summary{margin-top:20px}.ba-summary label{display:block}.ba-intelligence{min-width:0;overflow-wrap:anywhere}.ba-intelligence ul,.ba-intelligence ol{padding-left:20px}.ba-intelligence li{margin:7px 0}.ba-skip{position:absolute;left:-9999px}.ba-skip:focus{left:16px;top:16px;z-index:100;background:#f4f0e9;color:#101820;padding:12px}.ba-btn:disabled{opacity:.65;cursor:not-allowed}.ba-loading{border:1px solid #59636a;padding:16px;border-radius:8px}.ba-intelligence h4{margin:14px 0}.ba-intelligence .ba-rec{min-width:0}.ba-confirm input{flex:none}.ba-disclosure p{margin:8px 0}.ba-metric strong{overflow-wrap:anywhere}.ba-summary textarea{white-space:pre-wrap}@media(prefers-reduced-motion:reduce){.bsg-assessment *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.bsg-assessment .ba-personal,.bsg-assessment .ba-support{margin:20px 0;overflow-wrap:anywhere}
+.bsg-assessment .ba-personal p{font-size:16px;line-height:1.62;color:#e1ded8;max-width:72ch}
+.bsg-assessment .ba-personal p+p{margin-top:14px}
+.bsg-assessment .ba-personal h3{margin-top:0}
+.bsg-assessment .ba-support summary{cursor:pointer}
+
+.bsg-assessment .ba-ranges{grid-template-columns:1fr}
+.bsg-assessment .ba-metric strong{font-size:clamp(22px,3vw,36px);font-variant-numeric:tabular-nums}
+.bsg-assessment #ba-hours{width:100%}

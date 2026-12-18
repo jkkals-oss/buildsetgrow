@@ -1,0 +1,42 @@
+IQ-07B RC2 local engineering record · no managed or provider execution
+RC2 b81269d1db2b478e485da52dda8bd3120a71d5f8
+IQ-07B RC1 c44897225ca933c30959347c5ddee818f2324279
+Accepted RC1 ZIP SHA-256 fcce366ea2e025ebc161597944ba166dff016b8e06afccd7e20b1c7cb9311647
+
+Debian x86_64, PostgreSQL 17.12-1.pgdg13+1 and pg_cron 1.6.8-2.pgdg13+1.
+Local PGDG packages verified against both SHA-256 values in the RC1 evidence.
+Node 24.22.3, pg 8.23.1, Deno 2.9.9. Synthetic fixtures, fresh Unix-only
+clusters and mocks. No live endpoints, managed migrations or hosted tests.
+The local version matches the reported PostgreSQL version. Managed aarch64,
+privileges, gateway, packaging, scheduler availability and wall-clock daily
+operation remain unverified. Independent qualification remains separate.
+
+16/16 RC2 native and shared contract tests passed.
+16/16 Deno service tests passed with cached-only dependencies.
+RC2 Edge entry with intercepted Deno.serve and mocked environment passed
+24 routing probes with no network permission. Unset, false, TRUE, 1 and
+padded true all returned no-store 503. Only exact true allowed routing.
+No user, production or managed configuration was changed.
+
+The daily schedule, role, database and UTC clock were asserted in pg_cron.
+A duplicate and a non-UTC cluster were rejected. In the disposable cluster
+only, the registered command was accelerated to five seconds, then reset
+to 03:00 UTC daily and rechecked. A real worker removed one expired parent,
+its usage child and an expired counter. Recent rows survived. Four direct
+worker RPC/table attempts were denied. Synthetic contact data, ACL, policy
+and RLS were preserved. Local authority tests use temporary fixture flags.
+Final configuration was verified disabled. No managed extension installation.
+
+Local output (socket paths and startup/shutdown messages omitted)
+authority rollback verified
+authority commit verified
+disabled service smoke and scoped removal passed
+inspection, synthetic history, guard, disablement, monitoring and purge passed
+non-UTC scheduler denied before job creation
+rollback passed with contact data and ACL preserved
+commit passed with contact data and ACL preserved
+authority suite passed
+integrated handler and service-role RPC passed
+03:00 UTC daily job, duplicate rejection and monitoring passed
+scheduled worker passed { parents: '1', children: '1', events: '1', survivor: 'recent' }
+unschedule, role removal, disabled state and contact preservation passed

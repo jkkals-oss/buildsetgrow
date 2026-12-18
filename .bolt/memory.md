@@ -2,8 +2,9 @@
 
 ## Product intent & audience
 
-- Marketing site for **BuildSetGrow**, with a Business Growth Assessment feature (frontend, scoring engine, and rule-based recommendations already built — maintained via GitHub).
-- Visitor actions: submit contact/inquiry form; complete growth assessment.
+- Marketing site for **BuildSetGrow** with a Business Growth Assessment feature (frontend, scoring engine, rule-based recommendations) maintained via GitHub (`jkkals-oss/buildsetgrow`).
+- Visitor actions: submit contact/inquiry form; complete growth assessment; view AI-generated personalized recommendations and download a PDF report.
+- RC3 recovery hold. The first assignment was consumed and rejected. No retry, deployment, AI activation, migration or production change is authorized. See docs/rc3/recovery/README.md. The only staging artifact is closed to all submissions. Hosted state is reported by Bolt and requires separate verification.
 
 ## Brand personality & voice
 
@@ -13,29 +14,20 @@
 ## Visual design & UX direction
 
 - Contact form captures: name, email, company, website, role, message, selected service, plus timestamp; shows a thank-you message on success.
-- Assessment frontend is intentionally out of scope; do not modify or redesign it.
+- Assessment frontend (components: `AssessmentIntelligence`, `AssessmentReportDownload`, `assessmentReportPresentation.mjs`, `assessmentPdf.mjs`, `assessment.css`) is accepted and frozen — never redesign or rebuild it.
+- Assessment page mounted at `/assessment` in private preview; report view and PDF downloads must be repeatable without additional inference.
 
 ## Decisions, constraints & rationale
 
-- **Stack & hosting:** Vite + React; Supabase (native project). Live at `https://buildsetgrow.com` via Bolt hosting (Netlify config: build `npm run build`, publish `dist`).
-- **Identities (confirmed by read-only inspection):** DB project ref `mzbsvfmzlxouzrwgaleo` (matches `.env` `VITE_SUPABASE_URL`; an older `0ec90b57…` ref no longer applies). Bolt edge-function hosting project identifier `73071816` (in `supabase/functions-deploy-state.json`). PostgreSQL **17.12**.
-- `contact_submissions` table: visitors insert only (INSERT-only RLS policy for anon/authenticated); submissions viewed in Supabase dashboard. No email notifications currently.
-- **Assessment infrastructure (bounded scope):**
-  - Applied migrations: `20261120081124_create_contact_submissions.sql`, `20261215192317_create_assessment_infrastructure.sql`. Version `20261216000000` does **not** exist in the database.
-  - Tables: `assessment_responses` (uuid PK, timestamps, version, JSONB responses/results/recommendations, generation_status, is_sample, unique idempotency_key), `assessment_ai_usage` (FK, model, tokens, reserved/actual cost, request_status), `assessment_ai_config` (singleton, CHECK id=1: ai_enabled=false, gpt-4o-mini, $1/day and $10/month caps, 1024 max output tokens).
-  - All three: RLS enabled, **no policies**, all grants revoked for anon/authenticated; `service_role` only (responses: SELECT/INSERT/UPDATE; usage: SELECT/INSERT; config: SELECT/UPDATE). Access only via service-role edge function; verified live.
-  - Unused indexes (expected, no traffic yet): `idx_assessment_responses_idempotency`, `idx_assessment_ai_usage_assessment`.
-- **Edge function:** `generate-assessment-recommendations` — ACTIVE, function ID `23f9b656-4497-47d5-8011-3561a742166e`, `verify_jwt = false` (site has no auth); deployed source matches workspace (deploy-state hash, `hasChanged: false`). Connectivity-verification build only: returns fixed non-sensitive mock data, no OpenAI calls; checks `OPENAI_API_KEY` existence server-side only. Frontend invokes via fetch to Supabase functions endpoint with anon key Bearer.
-- **Secrets:** `OPENAI_API_KEY` present in edge-function secrets (value never displayed); Supabase-managed secrets also present.
-- **Scheduled jobs / backups:** `pg_cron` and `pg_net` available but not installed; no scheduled jobs. Standard Supabase platform backups apply; no custom PITR configured. Note free-tier auto-pause after a week of low activity.
-- **Deployment process (confirmed):** Bolt applies migrations itself; `supabase/migrations` files are a record only (replayed on project duplication), not CI. GitHub pushes do not auto-deploy edge functions — an explicit Bolt deploy step (all changed functions at once) is required. Supabase CLI is not a supported route. GitHub merges therefore still need a Bolt deploy to go live.
-- Infrastructure files exist only in workspace/deployed Supabase, not synced to GitHub (user pushes from their side). Existing files must not be regenerated, modified, redeployed, or reapplied; no OpenAI invocation.
-- Working style: strictly bounded scopes with explicit do-not lists; concise reports (deliverables, policies, endpoints, sync status, test results, blockers).
+- **Database provider:** Supabase (native project). Stack: **Vite + React**.
+- `contact_submissions` table: visitors insert only; no read/update/delete via site; viewed in Supabase dashboard. No email notifications currently.
+- **Applied migrations (state preserved, none reversed):** contact submissions; `20261215192317_create_assessment_infrastructure`; authority migrations `20261216212204_apply_assessment_authority` and `20261216212219_apply_assessment_v013` (applied without prior explicit authorization; accepted as-is, no further DB mutations allowed).
+- **RC3 frozen artifacts:** 12 frozen files under `shared/intelligence/v0.1.3/` and `shared/assessment/v1/` verified byte-for-byte; frozen canonical request `qualification/bsg-07/iq06-executable/first-request.json` verified (SHA-256 `015a360b…33e5`) — bytes preserved, never reserialized.
+- Edge function registered in `supabase/config.toml` with `verify_jwt = false` (site has no auth).
+- **Deployment constraints:** Bolt applies migrations itself (MCP tool); `supabase/migrations` files are a record only; edge functions require asking Bolt to deploy (GitHub push doesn't). Previously deployed mock production function remains ACTIVE and unchanged (safe; no AI).
+- Working style: strictly bounded scopes with explicit do-not lists; concise readiness reports (deliverables, policies, endpoints, sync status, test results, blockers). No new admin interfaces, workflows, credentials, migrations, or paid resources without approval; no public deployment, public ingress, production publication, or merge to main.
 
 ## Open questions & assumptions
 
-- Email notifications for new contact submissions are a likely future request.
-- Admin/CRM workflow for handling submissions is undefined.
-- Real AI recommendation logic (prompts, OpenAI integration, cost accounting against usage table, spending-limit enforcement) is deferred to separate GitHub engineering; `ai_enabled` must be flipped true before live calls.
-- Purpose of the referenced-but-nonexistent `20261216000000` migration is unclear — possibly a planned/expected migration that was never created.
-- Assumed the contact form is the only other data-entry surface needing DB access.
+- Email notifications for contact submissions likely future request; admin/CRM workflow for submissions undefined.
+- Assumed contact form is the only other data-entry surface needing DB access.

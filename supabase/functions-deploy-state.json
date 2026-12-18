@@ -3,7 +3,11 @@
   "functions": {
     "generate-assessment-recommendations": {
       "hasChanged": false,
-      "hash": "cab61c3903c6c6db302d29e19aa71dc26a4fe6980ba10cd19aceae3d3adf0d4d"
+      "hash": "d2b5df1d91ead3158223561cdf388a24d977d94575ad0ff27f568ea39d256251"
+    },
+    "bsg-rc3-evidence-read": {
+      "hasChanged": false,
+      "hash": "b47d99a088432828fcd5adf7d2f1ca8fdc54ded1fe13b0817f61404254357123"
     }
   }
 }

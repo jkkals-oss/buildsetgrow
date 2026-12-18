@@ -1,0 +1,1180 @@
+{
+  "sourceCommit": "11fbf982b7e2a4e3e346c299267af3c5d95b30e0",
+  "registerBlob": "40e4fd16497354138f851fc90cf470339273be46",
+  "findingBlob": "50470a61b7c34084e805c0e2981be52c1c93be7e",
+  "controls": [
+    {
+      "id": "A01",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Default build and heuristic scan of 14 dist files; no matching credentials/maps, not exhaustive secret proof.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-37"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A02",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "63 exact generic denial envelopes, no-store and no side effects; native redaction rerun; comprehensive secret scan remains partial.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-37"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A03",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "All three methods × three origins × seven disabled values passed; enabled-path Deno and extracted entry probes passed.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-37"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A04",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun strict parsing and malformed inputs; RC2 oversized/depth/invalid request cases.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-05"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A05",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 required rate omission and invalid envelope rejection before RPC; broader missing-field matrix pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-02",
+        "COM-06",
+        "COM-09"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A06",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 invalid enums, exponents, extra key and versions rejected before RPC; broader matrix pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-02",
+        "COM-03",
+        "COM-04",
+        "COM-05",
+        "COM-10"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A07",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "RC2 exact 16384 bytes and 16385 rejection including false Content-Length; Deno rerun.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-37"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A08",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 501-character challenge rejected before RPC; broader text matrix pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-05"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A09",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun native global/active/client limits; browser 429 cooldown; managed limits pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-17",
+        "COM-37"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A10",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun native rate and fingerprint tests; pin/mode/origin isolation; broader bypass testing pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-17",
+        "COM-37"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A11",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun native actual anon reads denied; managed privileges pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-11"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A12",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun native anon insert/delete denial and catalog grants; actual update and managed pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-11"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A13",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun native authenticated denied operations and RPC; actual update and managed pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-11"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A14",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun legacy, missing, expired and mismatched recovery rejection; broader retrieval matrix pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-13",
+        "COM-15",
+        "COM-16"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A15",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun generic recovery responses; enumeration-specific matrix pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-16"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A16",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun native replay and one provider call; RC2 same capability manual recovery.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-07",
+        "COM-12",
+        "COM-14"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A17",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun native fingerprint/legacy conflict and controller digest correlation.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-07",
+        "COM-09",
+        "COM-12",
+        "COM-15"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A18",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun 16 concurrent service-role submissions, one claim; controller duplicate prevention.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-17"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A19",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Hostile instruction text rendered inert; validator rerun; actual semantic injection campaign pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-08",
+        "COM-28",
+        "COM-30",
+        "COM-31"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A20",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun Deno strict malformed output fallback and RC2 provider exact byte limits/interruption; browser invalid output discarded.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-02",
+        "COM-10",
+        "COM-28",
+        "COM-29",
+        "COM-32",
+        "COM-38"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A21",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 hostile img/script/link markup inert, no rendered a/img/script/iframe in results, no dialog/trap; broader attack matrix pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-38"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A22",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Exact public generic denial restored; native sanitized error regression rerun; broad log audit pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-37"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A23",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun disabled AI and unconfigured provider integration. Ingress disabled distinct gate remains contract mismatch.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-17",
+        "COM-37"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A24",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun deadline 25002ms, Deno 16/16, usage and exact byte bounds; managed runtime/provider certainty pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-17",
+        "COM-37",
+        "COM-38"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B01",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 local/fixture/disclosure completed at 1280/320/1024; broad form matrix pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-03",
+        "COM-04",
+        "COM-20",
+        "COM-21"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B02",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Required empty industry validation, error association and focus plus both optional fields passed at all three widths; full missing-field matrix not exhausted.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-06",
+        "COM-20",
+        "COM-24"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B03",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun invalid numeric vectors; browser invalid-number path pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [],
+      "successorResult": null
+    },
+    {
+      "id": "B04",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-22"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B05",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 sample progression; explicit answer retention not asserted.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-22"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B06",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun controller correlation/reset; browser edit/recompute not executed.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-22"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B07",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 sample reset, empty selects/textareas/radios, persisted pageshow and reload; broad reset matrix pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-23"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B08",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 sample label and 1920 hours/$67200 metrics, zero assessment submissions.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-20",
+        "COM-23"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B09",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun server sample rejection; RC2 no sample submission.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-23"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B10",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun integrated handler and SQL with synthetic records; RC2 browser mocked response not real database; row equality pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-09",
+        "COM-11"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B11",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 valid zero interpretation displayed and integrated handler mocked success; live/nonempty quality pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [],
+      "successorResult": null
+    },
+    {
+      "id": "B12",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun generic ambiguous persistence and controller manual recovery; RC2 browser rate-limit recovery; actual DB failure pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [],
+      "successorResult": null
+    },
+    {
+      "id": "B13",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun Deno timeout fallback; browser provider timeout pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [],
+      "successorResult": null
+    },
+    {
+      "id": "B14",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun provider error/interruption fallback and browser invalid/redirect fallback; full UI matrix pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-10"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B15",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun concurrency and duplicate suppression.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-14",
+        "COM-17"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B16",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun integrated terminal recovery one provider call; RC2 manual same-capability recovery; RC1 connected ambiguous-save browser history not carried as RC2 pass.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-13"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B17",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 contact CTA blank handoff and separate deliberate mocked inquiry; no automatic submit.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-27"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C01",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. Production differential: exact independent annual hours vectors.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C02",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. Production salary conversion differential.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-29",
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C03",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. Production hourly compensation differential.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C04",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. Production rational annual cost differential.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-29",
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C05",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. Production quarter-hours differential.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C06",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. Production quarter-cost differential.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C07",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. All 4096 production score combinations match oracle.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C08",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. All production pressure scores and order match oracle; rendered ordering pending.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C09",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. All production tie IDs match oracle; displayed tie explanation pending.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C10",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. Production zero-value arithmetic vectors.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C11",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. Production max-value vectors.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C12",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. 15 invalid production normalization vectors and Deno high-hours; full client/server invalid matrix pending.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C13",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. Independent fractional arithmetic; display rounding not exhaustively tested.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-29",
+        "COM-33",
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C14",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. Historical reconstructed agricultural vectors retained; original complete historical payload unavailable.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C15",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. Historical reconstructed automotive vectors retained; original complete historical payload unavailable.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C16",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. Sample/basis differential; browser basis switching pending.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "D01",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "semantic_gate_open",
+      "deltaControls": [
+        "COM-34"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "D02",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "semantic_gate_open",
+      "deltaControls": [
+        "COM-34"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "D03",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "semantic_gate_open",
+      "deltaControls": [
+        "COM-34"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "D04",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "semantic_gate_open",
+      "deltaControls": [
+        "COM-35"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "D05",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "semantic_gate_open",
+      "deltaControls": [
+        "COM-33",
+        "COM-35"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "D06",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "semantic_gate_open",
+      "deltaControls": [
+        "COM-33",
+        "COM-35"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "D07",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "semantic_gate_open",
+      "deltaControls": [
+        "COM-35"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "D08",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "semantic_gate_open",
+      "deltaControls": [
+        "COM-31",
+        "COM-35"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "D09",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "semantic_gate_open",
+      "deltaControls": [
+        "COM-30",
+        "COM-35"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "D10",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "semantic_gate_open",
+      "deltaControls": [
+        "COM-35"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "D11",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "semantic_gate_open",
+      "deltaControls": [
+        "COM-34"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "D12",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "semantic_gate_open",
+      "deltaControls": [
+        "COM-34"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "D13",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "semantic_gate_open",
+      "deltaControls": [
+        "COM-34",
+        "COM-35"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "E01",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 1280 local and 1024 fixture disclosure journeys pass; broader layout coverage pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-25"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "E02",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "320 fixture hostile output scrollWidth<=innerWidth; broader mobile layouts pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-25"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "E03",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "320/1024/1280 fixed widths; dynamic transitions not measured.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-25"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "E04",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Tab/reverse Tab and Enter navigation passed at 320/1024/1280; full keyboard-only journey remains open.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-24"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "E05",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "14 Axe scans zero violations, six incomplete color-contrast determinations at 1024 target .ba-metric:nth-child(2) > small; field association/alerts passed; manual target and assistive-tech verification pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-21",
+        "COM-24"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "E06",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Both context-field invalid focus and corrected heading focus passed at all widths; wider navigation paths pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-24"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "E07",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Loading and rate-limited status announcements passed at both connected widths; complete progress/accessibility matrix pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-24"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "E08",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Successor layout overflow and sidebar clipping checks pass; inherited hostile long-output browser journey rerun; wider content coverage pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-25",
+        "COM-38"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "E09",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 synthetic zero results/conflicts visible; nonempty personalized rendering pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-38"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "E10",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 invalid/mismatch/redirect fallback; broad partial-success matrix pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-38"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "E11",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Invalid/mismatch/redirect fallback status visible at both connected widths; broad error matrix remains.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-38"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "E12",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 connected privacy notice tokens before submission; actual processing pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [],
+      "successorResult": null
+    },
+    {
+      "id": "E13",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 opt-in clipboard and contact separation with deliberate mocked inquiry.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-27",
+        "COM-38"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "E14",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 assessment and contact routes, reload; RC1 home CTA/privacy route not requalified after changed root/privacy.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [],
+      "successorResult": null
+    },
+    {
+      "id": "F01",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Native exact identity 166 blobs, 30 trees, eight ancestors and extracted 14-file manifest.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-01",
+        "COM-39"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "F02",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Production and controlled fixture/disclosure builds completed successfully.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-39"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "F03",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Unchanged application lockfile npm ci and build; extracted source checks pass, managed dependency identity pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-01",
+        "COM-39"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "F04",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun disposable PG16.16 migrations and authority; managed history pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-18",
+        "COM-19",
+        "COM-39"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "F05",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "managed_gate_open",
+      "deltaControls": [
+        "COM-39",
+        "COM-40"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "F06",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "managed_gate_open",
+      "deltaControls": [
+        "COM-40"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "F07",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Local emergency contract gate passed 63/63 and extracted 24/24; production transport and managed gateway still gated.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-37",
+        "COM-40"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "F08",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "managed_gate_open",
+      "deltaControls": [
+        "COM-40"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "F09",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Local emergency ingress denied before body/RPC/provider; managed old-worker/gateway and operational rollback remain pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-19",
+        "COM-37",
+        "COM-40"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "F10",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "managed_gate_open",
+      "deltaControls": [
+        "COM-40"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "G01",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 connected disclosure tokens and separate mocked contact; actual processor behavior pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-26"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "G02",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 sample separation, memory-only checks, summary exclusions and explicit contact payload; broader collection review pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-06",
+        "COM-08",
+        "COM-26",
+        "COM-28",
+        "COM-38"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "G03",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 connected OpenAI/retention/deletion/backup/anonymity disclosures; managed accuracy pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-26"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "G04",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun local scoped deletion/sweep; managed procedure/scheduler/backups pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-18"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "G05",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun actual denied operations, capability redaction and RC2 memory-only state; managed/semantic pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-26",
+        "COM-38"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "G06",
+      "predecessorDisposition": "not_exercised",
+      "predecessorEvidence": null,
+      "successorPolicy": "managed_gate_open",
+      "deltaControls": [
+        "COM-26"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "C17",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun production differential/shared contract tests on unchanged frozen calculation dependencies. Native shared and Deno high-hours gate; actual browser high-hours confirmation path pending.",
+      "successorPolicy": "conditional_component_carry_plus_invariance",
+      "deltaControls": [
+        "COM-22",
+        "COM-36"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B18",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 sample-to-real empty fields/radios and isSample false; no automatic submit.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-23"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B19",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 synthetic zero disposition displayed; model restraint campaign pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-38"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "E15",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rate-limited recovery and fallback status checks passed; native manual recovery rerun; broader announcement scope pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-24"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A25",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun expired/deleted recovery and late finish; broader retention-scoped resubmission and managed pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-37"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B20",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun native absent/inflight/terminal recovery without new claim; RC2 same capability manual recovery.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-14",
+        "COM-16"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B21",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 opt-in edited clipboard, excluded IDs/capability/prose and blank contact handoff; separate explicit synthetic inquiry.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-27",
+        "COM-38"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A26",
+      "predecessorDisposition": "pass_tested_scope",
+      "predecessorEvidence": "Rerun one claim, terminal immutability, deadline and late finish fencing.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-17",
+        "COM-37"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "G07",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun 90-day local expiry and deletion; managed scheduler/backup pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [],
+      "successorResult": null
+    },
+    {
+      "id": "A27",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun 25-hour counter deletion; managed scheduler pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-17",
+        "COM-37"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "B22",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "Rerun native expiry/terminal fencing and controller timeout; RC2 manual recovery; RC1 connected uncertain-save browser case not rerun.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-17"
+      ],
+      "successorResult": null
+    },
+    {
+      "id": "A28",
+      "predecessorDisposition": "partial",
+      "predecessorEvidence": "RC2 invalid references/mismatched digest discard interpretation; mechanical checks rerun; semantic campaign pending.",
+      "successorPolicy": "affected_boundary_reexecute_or_document_exact_unchanged_dependency",
+      "deltaControls": [
+        "COM-32",
+        "COM-38"
+      ],
+      "successorResult": null
+    }
+  ],
+  "findingsPreserved": 15,
+  "conditionalOnly": true
+}

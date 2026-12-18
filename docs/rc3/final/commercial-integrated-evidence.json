@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "4fe176465fcd2273dd70123f46f19d2d6792778f",
+  "method": "Retrieved exact source bodies executed in isolated V8 with import/export removal and namespace substitution. No native modules, browser, PDF, server or SQL execution. Coordinator sentinel dependencies throw on capability, prepare, timer or transport. Separate source assertions, not behavior.",
+  "isolatedPassed": 17,
+  "checks": [
+    "missing local",
+    "missing zero transport",
+    "empty local",
+    "empty zero transport",
+    "whitespace local",
+    "whitespace zero transport",
+    "challenge-only local",
+    "challenge-only zero transport",
+    "eligible description",
+    "capacity first",
+    "no unsupported commercial investment",
+    "financial bounds",
+    "snapshot results unmodified",
+    "four observations",
+    "conditional details preserved",
+    "raw narrative excluded from export",
+    "website narrative preserved"
+  ],
+  "sourceAssertions": {
+    "serviceGate": true,
+    "sqlGateBeforeReservation": true,
+    "exactPriorBody": true,
+    "sqlDisabledAndDrained": true
+  },
+  "historical": {
+    "thread1": 23,
+    "thread2": 6,
+    "thread3": 17
+  },
+  "native": {
+    "node": "not executed",
+    "postgres": "not executed",
+    "browser": "not executed",
+    "pdf": "not executed",
+    "bundles": "not regenerated"
+  }
+}

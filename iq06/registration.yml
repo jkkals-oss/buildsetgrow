@@ -1,0 +1,16 @@
+name: IQ-06 isolated first assignment
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Offline by default
+        type: choice
+        required: true
+        options: [offline, 'QF-01#1']
+        default: offline
+permissions: {}
+jobs:
+  registration:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "Registration only"

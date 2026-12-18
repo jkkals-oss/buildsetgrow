@@ -19,7 +19,7 @@ export function Founder() {
           <Reveal className="lg:col-span-6">
             <div className="grid gap-8 sm:grid-cols-[200px_1fr] sm:items-end lg:grid-cols-[220px_1fr]">
               <img
-                src="https://cdn.magicpatterns.com/uploads/6Y5FxcCoknEmPEXAYrYSE5/jas.png"
+                src="/jas.png"
                 alt="Jasleen Kals, founder of BuildSetGrow"
                 width={800}
                 height={800}

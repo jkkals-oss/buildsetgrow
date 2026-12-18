@@ -1,0 +1,9 @@
+IQ-07B-RC2.1.zip: OK
+waiting for server to start.... done
+server started
+authority suite passed
+legacy wrapper rejected missing, empty and five mismatched identities before claim; disabled path passed
+RC2.1 archived service after rollback: recovery, disabled, configured mock and replay passed
+pre-migration recovery, mock RC3, shared limits, rollback passed
+waiting for server to shut down.... done
+server stopped

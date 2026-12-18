@@ -1,0 +1,16 @@
+{
+  "contractCommit": null,
+  "contractBlob": "823a8eef1362b2dc06a96c582caae7a2679e51c7",
+  "commercialModuleBlob": "2c0f31084c50e6c4fa38fe37726959f64bc16470",
+  "historicalSchema": "79f6aeb40584c48d551a2d4af01c18be6e5cada8",
+  "historicalPrompt": "29752c21d96a513c3d3a13ac2babae79b8aac219",
+  "historicalValidator": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95",
+  "status": "Commercial revision 2 candidate, same-tree contract",
+  "runtime": {
+    "schemaVersion": "0.1.3",
+    "validatorVersion": "0.1.3",
+    "schemaBlob": "bff251acd86a5f29101cd51b93d13c5464b004e5",
+    "promptBlob": "b4399ded548a129cbe29f71918a42d94ebefc5d8",
+    "validatorBlob": "a858480143328d9f2f5b2e8294df5143bcfc7954"
+  }
+}

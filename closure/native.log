@@ -1,0 +1,46 @@
+Results in /tmp/tmp.FbYug8BSwV
+v24.22.3
+Python 3.12.14
+OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)
+116 /tmp/tmp.FbYug8BSwV/integrity.txt
+✔ historical assignments and normalized comparisons (62.939303ms)
+✔ reject extra (6.498221ms)
+✔ reject duplicate (2.770932ms)
+✔ reject nonsynthetic (1.363178ms)
+✔ reject absent (3.649653ms)
+✔ reject confound (26.244563ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 293.729126
+7/7 runner helper self-tests passed; no provider or pinned fixture execution.
+Pinned inputs verified; offline preparation complete. No provider calls.
+tests 67 passed
+preparation 12 passed
+comparisons 48 passed
+scoring 62 passed
+campaign 43b9b542d397157ba77486f683809d764d472f443fba7393b5b759e21d48ba7d
+first 015a360b692ceee8db1e70fafec64d04e2eb4d4a00e0f29938c4532a4c3e33e5
+Pinned inputs verified; offline preparation complete. No provider calls.
+test_deadlines (__main__.Checks.test_deadlines) ... ok
+test_denied (__main__.Checks.test_denied) ... ok
+test_first_cannot_qualify (__main__.Checks.test_first_cannot_qualify) ... ok
+test_first_only (__main__.Checks.test_first_only) ... ok
+test_guard (__main__.Checks.test_guard) ... ok
+test_holds (__main__.Checks.test_holds) ... ok
+test_integrity (__main__.Checks.test_integrity) ... ok
+test_release (__main__.Checks.test_release) ... ok
+test_scope (__main__.Checks.test_scope) ... ok
+test_sealed_receipt (__main__.Checks.test_sealed_receipt) ... ok
+test_timeout_consumes_reservation (__main__.Checks.test_timeout_consumes_reservation) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 5.280s
+
+OK
+Encrypted receipt SHA256 04e5070e2d2f706172cee8c081146ac104dd431a19435c386312eb9a70f6dc4b
+IQ06-RC3.zip: OK
