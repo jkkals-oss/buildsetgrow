@@ -3,11 +3,15 @@
   "functions": {
     "bsgos-github-status": {
       "hasChanged": false,
-      "hash": "b20c845ba94b6d7e21340f70d9f19248b583a49de34298ba1e3a84f7a90da18ce14529d952b9471c5c963992f57051fc4fa701ee069d8f5f80432fc5058bce4b"
+      "hash": "d5741b9a9933e96935f17ce5883e27d3dadf12ab938a0dcb245c00e8137a0295e14529d952b9471c5c963992f57051fc4fa701ee069d8f5f80432fc5058bce4b"
     },
     "generate-assessment-recommendations": {
       "hasChanged": false,
       "hash": "cab61c3903c6c6db302d29e19aa71dc26a4fe6980ba10cd19aceae3d3adf0d4d"
+    },
+    "bsg-key-diag": {
+      "hasChanged": false,
+      "hash": "09f3334194f3c6941ec27e2f91d924b5f9e27514b8269d6522a8bedc90934dc5"
     }
   }
 }

@@ -20,7 +20,16 @@ export function appJwt(appId, pem, now = Date.now()) {
 function config(env) {
   const appId = env('BSG_GITHUB_APP_ID')
   const installation = env('BSG_GITHUB_INSTALLATION_ID')
-  const privateKey = env('BSG_GITHUB_PRIVATE_KEY')?.replace(/\\n/g, '\n').trim()
+  // The stored secret may be a full multi-line PEM, a flattened single-line PEM,
+  // or the bare base64 key body; re-frame without altering the key material.
+  const raw = env('BSG_GITHUB_PRIVATE_KEY')?.replace(/\\n/g, '\n').trim()
+  let privateKey = raw
+  if (raw && !raw.includes('\n')) {
+    const base64 = raw.replace(/-----BEGIN [A-Z ]+-----/g, '').replace(/-----END [A-Z ]+-----/g, '').replace(/\s+/g, '')
+    const framed = label => ['-----BEGIN ' + label + '-----', ...(base64.match(/.{1,64}/g) ?? []), '-----END ' + label + '-----', ''].join('\n')
+    privateKey = framed('RSA PRIVATE KEY')
+    try { createPrivateKey({ key: privateKey, format: 'pem' }) } catch { privateKey = framed('PRIVATE KEY') }
+  }
   if (!validId(appId) || !validId(installation) || !privateKey) throw new SafeError('NOT_CONFIGURED', 503)
   return { appId, installation, privateKey }
 }
