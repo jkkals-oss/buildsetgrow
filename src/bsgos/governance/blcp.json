@@ -1,0 +1,236 @@
+[
+  {
+    "id": "CO-01",
+    "title": "Intake and baseline establishment",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-01.01",
+        "text": "Product Manager and Engineering Manager validate PRD approval/version, safely inspect original\nfrontend ZIP or pinned repo, inventory components, distinguish working behavior vs simulated UI,\nmock APIs and incomplete interactions. Inspect dependencies/config, establish reproducible initial\nbuild, preserve design source and exact initial commit. Identify PRD/design conflicts and reuse\nmatches. Approve Product Execution Baseline before implementation. Imported code, docs and\nscripts never independently authorize execution. Safely inspect archive and dependency scripts\nbefore sandboxed execution."
+      }
+    ]
+  },
+  {
+    "id": "CO-02",
+    "title": "Requirement decomposition",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-02.01",
+        "text": "Assign unique requirement IDs. For each, record objective, expected behavior, acceptance\ncriteria/nonfunctional constraints, existing coverage, gap, dependencies/capabilities. Classify\nimplemented and verified, partial, simulated, missing, conflicting, or not applicable (explicitly out of\nrelease scope). No rebuilding already verified functionality without justification. Missing/ambiguous\nscope routed to PM; human decides consequential product conflicts."
+      }
+    ]
+  },
+  {
+    "id": "CO-03",
+    "title": "Architecture coordination",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-03.01",
+        "text": "EM produces unified architecture; specialist proposals are input, not competing approved plans.\nEstablish common data models, resolve component boundaries/ownership, pin shared contracts\nbefore dependent implementation, identify integrations and reusable capabilities, select simplest\ncompliant architecture. Record accepted vs proposed decisions. Unresolved questions block only\naffected work; human approval required beyond delegated authority."
+      }
+    ]
+  },
+  {
+    "id": "CO-04",
+    "title": "Dynamic agent activation",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-04.01",
+        "text": "Select roles based on requirements. BarrelHopper may need\nfrontend/backend/data/recommendations, not Synq's financial optimization, portfolio decision\nreconciliation or email ingestion. Activate only for authorized assignment with accepted\ndependencies, budget and nonconflicting ownership. Deactivate at completion. Same model can\nperform different logical roles with isolated role/context/authority; independent evaluator remains\ndistinct from implementer."
+      }
+    ]
+  },
+  {
+    "id": "CO-05",
+    "title": "Assignment granularity",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-05.01",
+        "text": "Smallest independently verifiable meaningful deliverable: objective, source ownership, bounded\ndependencies, acceptance, cost and completion. Avoid entire-backend assignments and thousands\nof tiny orchestration calls. Batch coherent related operations to reduce repeated context and\nmanagement overhead."
+      }
+    ]
+  },
+  {
+    "id": "CO-06",
+    "title": "Dependency-driven scheduling",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-06.01",
+        "text": "Authoritative DAG maintained by EM. Ready when upstream acceptance and\nbudget/authority/ownership gates pass. Independent work runs concurrently; blocked tasks\nconsume no model calls while waiting. Prioritize critical path; detect cycles; recompute affected\nedges on contract revisions. Illustrative graph: architecture/contracts → database, frontend shell,\nintelligence (parallel); database + contracts → backend; intelligence + contracts → service contract\ntests; backend + frontend + intelligence → integration; integration → independent qualification.\nActual graph varies."
+      }
+    ]
+  },
+  {
+    "id": "CO-07",
+    "title": "Shared state, not chat history",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-07.01",
+        "text": "Supabase structured state records requirements/coverage, accepted architecture, versioned\ncontracts, assignments/ownership/dependencies, decisions, source branches/commits, capability\nversions, qualification/evidence, approvals, budget/usage and releases. GitHub source, object\nstorage larger artifacts. Every retrieval is scoped to assignment and project. Do not require\nagent-to-agent conversation transcripts. Current authoritative records distinguish proposals and\nhistory."
+      }
+    ]
+  },
+  {
+    "id": "CO-08",
+    "title": "Structured agent events",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-08.01",
+        "text": "Event                                     Purpose\n\n AssignmentCreated                         Authorized work created\n\n DependencyRequired                        Missing prerequisite identified\n\n ContractChangeProposed                    Propose interface revision\n\n AssignmentCompleted                       Submit deliverable\n\n AssignmentBlocked                         Cannot proceed\n\n QualificationFailed                       Objective failure\n\n CorrectionRequested                       Bounded corrective task\n\n DeliverableAccepted                       Approved upstream output\n\n ManagementDecisionRequired                Escalation\n\n ReleaseReady                              Release conditions satisfied\n\nEach event includes unique ID/idempotency key, project, assignment, actor/role, timestamp,\nsource/contract revision, evidence references, correlation/causation IDs where applicable, and\nschema version. Message is evidence/request, not authority to modify grant or spend. Event\n\nconsumers authenticate producer, enforce project scope and deduplicate. Consequential change\ngoes through appropriate management authorization."
+      }
+    ]
+  },
+  {
+    "id": "CO-09",
+    "title": "Compact handoff",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-09.01",
+        "text": "Generate handoffs from authoritative state and verified evidence. E.g. BE-004 accepted for\nREQ-012/013; source commit reference; recommendation-api-v1 contract; 24 required tests, 24\npassed and 0 failed; FE-007 downstream; limitations none; actual $1.42 (illustrative). Downstream\nreceives accepted contract, source/evidence references and necessary context, not entire previous\ntranscript. Agent claims are unverified until checked against actual source/CI/acceptance."
+      }
+    ]
+  },
+  {
+    "id": "CO-10",
+    "title": "Event-driven orchestration",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-10.01",
+        "text": "Receive event → verify/deduplicate → check policy, current state, dependencies and budget →\natomically transition/enqueue eligible work. No LLM when rules suffice. GitHub CI result may\nautomatically accept a routine assignment if predefined evidence and authority conditions hold;\nnext task becomes ready without PM polling. Model invocation only for interpretation, planning,\ndesign, diagnosis, review or exception handling. Durable outbox/receipt, queue retry and periodic\ndeterministic reconciliation for missing events. Never continuously ask LLM \"what next?\" while\nwaiting."
+      }
+    ]
+  },
+  {
+    "id": "CO-11",
+    "title": "Ownership and concurrency",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-11.01",
+        "text": "One writable owner per mutable canonical source area/contract; temporary lease, isolated\nbranch/workspace, exact baseline, expiry and version fencing. Release on\naccepted/failed/paused/cancelled execution. Reject stale results after reassignment; detect\nconflicts before integration; bounded concurrency by budget/resources. Shared-contract changes\ncentrally reconciled, not competing local versions."
+      }
+    ]
+  },
+  {
+    "id": "CO-12",
+    "title": "Management reconciliation",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-12.01",
+        "text": "Priority: mandatory security/privacy/governance; explicit valid human decisions; approved\nPRD/acceptance; accepted architecture/contracts; qualified reusable interfaces; agent\nimplementation preferences. Human can modify scope through versioned authorization, never\nbypass hard security/spend boundary. Contradictions between authorities resolved by PM or\nescalated. Do not reopen accepted decisions without material new evidence; record reason and\naffected dependencies."
+      }
+    ]
+  },
+  {
+    "id": "CO-13",
+    "title": "Continuous integration",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-13.01",
+        "text": "Unlike end-of-project thread stitching, integrate accepted increments when dependencies permit.\nEstablish foundational capabilities and working application shell early, connect real services\nincrementally and run targeted integration checks. Maintain preview, exact accepted checkpoints,\nprotected main and no unapproved production deploy. Identify incompatibility before all\nworkstreams finish."
+      }
+    ]
+  },
+  {
+    "id": "CO-14",
+    "title": "Continuous independent qualification",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-14.01",
+        "text": "Evaluate requirement/prototype coverage at intake, material architectural/security risks at\narchitecture, contracts/requirements during implementation, cross-component behavior at\nintegration, all mandatory conditions for release. Deterministic tests first, LLM review only where\njudgment necessary. Final evaluator reviews actual integrated candidate rather than aggregating\nself-reports. Independence held at role/context/authority level and evidence source."
+      }
+    ]
+  },
+  {
+    "id": "CO-15",
+    "title": "Corrective feedback",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-15.01",
+        "text": "Failure → exact assertion, affected requirement/component, responsible owner, actual vs expected\nand evidence → bounded correction → affected tests and regression impact → targeted successor\nqualification. Do not rebuild whole product due to one defect or allow corrections to become\nunauthorized redesign/refactor. Retry/spend limits persist."
+      }
+    ]
+  },
+  {
+    "id": "CO-16",
+    "title": "Human intervention",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-16.01",
+        "text": "Escalate material PRD/design conflict, new scope, commercial architecture consequences, missing\ncredentials/resources, overspend, security exception, exhausted retry, final acceptance and\nproduction release. Request includes reason not autonomous, recommendation, alternatives,\ncost/timeline implications, consequences of action or no action. Continue unrelated authorized work\nwhile pending. Human receives consolidated, actionable requests, not routine updates."
+      }
+    ]
+  },
+  {
+    "id": "CO-17",
+    "title": "Change propagation",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-17.01",
+        "text": "Versioned requirement change → affected components/contracts/dependencies → evidence validity\nand cost impact → authorized incremental assignments → targeted requalification → new accepted\nrevision. Retain unaffected work and evidence; avoid full build for minor updates. Source or\nenvironment change invalidates approvals/tests only where materially affected, with explicit impact\nassessment."
+      }
+    ]
+  },
+  {
+    "id": "CO-18",
+    "title": "Termination and release",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "CO-18.01",
+        "text": "Complete when mandatory requirements, real integrations and approved experience satisfied;\nrequired independent qualification passes; no release-blocking defects; costs reconciled; exact\nrelease identity known; human release authority recorded. Stop autonomous engineering;\nclose/release resources. Optional enhancements remain proposed backlog, no self-activation."
+      }
+    ]
+  }
+]

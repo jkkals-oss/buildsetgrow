@@ -1,0 +1,338 @@
+[
+  {
+    "id": "BEES-01",
+    "title": "PRD scope enforcement",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-01.01",
+        "text": "One authoritative versioned PRD, requirement IDs, and traceability from requirement to\n  assignment, implementation, qualification and release."
+      },
+      {
+        "id": "BEES-01.02",
+        "text": "Each assignment MUST trace to approved requirement, engineering dependency or mandatory\n  governance requirement."
+      },
+      {
+        "id": "BEES-01.03",
+        "text": "No speculative features, unnecessary future-proofing, additional integrations, multi-tenancy,\n  localization or administrative functionality unless justified."
+      },
+      {
+        "id": "BEES-01.04",
+        "text": "No unauthorized changes to product behavior, business rules or approved design. Resolve\n  ambiguities/conflicts before affected implementation; PM escalates consequential decisions."
+      },
+      {
+        "id": "BEES-01.05",
+        "text": "Permit bounded technical choices within accepted architecture. Stop expansion once approved\n  acceptance conditions and mandatory requirements are met. Record optional improvements as\n  unapproved backlog, not work."
+      }
+    ]
+  },
+  {
+    "id": "BEES-02",
+    "title": "Authority and approval",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-02.01",
+        "text": "Engineers make bounded implementation decisions, apply targeted fixes and execute required\n  tests. PM manages scope interpretation, dependencies and spend reallocation within limits. EM\n  owns architecture, technical acceptance/integration under delegated authority."
+      },
+      {
+        "id": "BEES-02.02",
+        "text": "Human controls meaningful scope, material architecture changes, design deviations, additional\n  spend, security exceptions (only those legally and operationally permissible), destructive\n  operations and production release."
+      },
+      {
+        "id": "BEES-02.03",
+        "text": "No self-expanded authority, approval of own independent qualification, or bypass of hard\n  security/spend controls. Bind approvals to action, scope, version, expiry; invalidate affected\n  approvals on material changes. Record recommendation, evidence, alternatives and\n  consequences; consolidate related asks."
+      }
+    ]
+  },
+  {
+    "id": "BEES-03",
+    "title": "Proportional architecture",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-03.01",
+        "text": "Simplest compliant architecture; modular monolith before distributed services. Introduce queues,\n  workers, asynchronous jobs only when workload/reliability requires them. Use platform features\n  before custom infrastructure."
+      },
+      {
+        "id": "BEES-03.02",
+        "text": "Avoid abstractions without justification, extra databases/languages/frameworks/environments, or\n  microservices solely to assign agents independently."
+      },
+      {
+        "id": "BEES-03.03",
+        "text": "Separate domain logic and infrastructure; deterministic software over LLM reasoning when rules\n  are reliably expressible. Establish architecture before dependent work. Justify consequential,\n  irreversible or expensive choices."
+      }
+    ]
+  },
+  {
+    "id": "BEES-04",
+    "title": "Reuse-first engineering",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-04.01",
+        "text": "Search registry before building. Order: reuse approved version unchanged; configure it; extend\n  through a compatible interface; create new only if existing capability cannot meet requirement."
+      },
+      {
+        "id": "BEES-04.02",
+        "text": "Stable identity, version, source revision, interface, dependencies, security, limitations,\n  configuration and independent qualification are mandatory for production reuse."
+      },
+      {
+        "id": "BEES-04.03",
+        "text": "Keep product-specific behavior outside reusable core. Do not copy into multiple repositories\n  without a versioned generation/distribution mechanism. Pin versions; no silent upgrades. Review\n  compatibility and regressions; promote only qualified successors."
+      },
+      {
+        "id": "BEES-04.04",
+        "text": "Do not generalize a product-specific function for hypothetical future use. Reuse is measured by\n  accepted capability consumption, not number of packages."
+      }
+    ]
+  },
+  {
+    "id": "BEES-05",
+    "title": "Modularity and file size",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-05.01",
+        "text": "Target under 300 source lines; review at 400-500 lines or 15 KB. Avoid expanding an oversized\n  module unnecessarily. Large legitimate schema, test, generated or single-purpose modules may\n  receive a documented exception; never split for the sake of the number."
+      },
+      {
+        "id": "BEES-05.02",
+        "text": "Single canonical implementation for scoring, validation and contracts. Shared pure code in\n  packages/shared or supabase/functions/_shared as runtime packaging permits. Any generated\n  deployment copies are reproducible and not independently edited."
+      },
+      {
+        "id": "BEES-05.03",
+        "text": "Thin route/Edge entrypoints: auth, runtime validation, service call, response. Separate UI\n  rendering, state, domain logic and persistence. Focused responsibilities; explicit dependency\n  direction; detect cycles and exact/near duplicates. Prefer composition."
+      },
+      {
+        "id": "BEES-05.04",
+        "text": "Use consistent module/tooling format (e.g. TS via tsx or ESM .mjs); avoid mixing incompatible\n  formats needlessly. Preserve compatibility where required."
+      }
+    ]
+  },
+  {
+    "id": "BEES-06",
+    "title": "Contract-first boundaries",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-06.01",
+        "text": "Before dependent implementation, define meaningful boundary contracts: typed inputs/outputs,\n  required/optional fields, validation, identities, authorized callers, state transitions, errors,\n  idempotency, compatibility, failure and security/privacy."
+      },
+      {
+        "id": "BEES-06.02",
+        "text": "Runtime data crossing trust boundaries requires executable validation, not just TS types.\n  Maintain one canonical contract; producers/consumers tested against same version. Prevent\n  independent redefinitions."
+      },
+      {
+        "id": "BEES-06.03",
+        "text": "Breaking contract changes require dependency reconciliation, versioning and targeted\n  requalification. Preserve backward compatibility where practical; generate docs from executable\n  contracts."
+      }
+    ]
+  },
+  {
+    "id": "BEES-07",
+    "title": "Repository baseline",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-07.01",
+        "text": "Standard template (create only applicable directories):\n AGENTS.md, ARCHITECTURE.md, package.json, package-lock.json\n .gitignore, .aiignore, .github/workflows/\n src/{components,features,pages,services,lib}/\n packages/{contracts,shared,capabilities}/\n supabase/{functions/_shared,migrations,schema,seed.sql}\n tests/{unit,integration,contract,security,fixtures,e2e}/\n scripts/, docs/\n\nOne authoritative configuration per tool. Keep reproducible lockfiles tracked. No empty scaffolding\nor placeholder architecture layers."
+      }
+    ]
+  },
+  {
+    "id": "BEES-08",
+    "title": "Hygiene and context exclusion",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-08.01",
+        "text": ".gitignore prevents inappropriate files in Git; context manifest (.aiignore or equivalent) is\n  enforced by retrieval, not merely an advisory file."
+      },
+      {
+        "id": "BEES-08.02",
+        "text": "Default exclusion: node_modules, lockfiles, .cache, tmp, dist, build, runtime caches, raw import\n  chunks, private/ datasets; large CSV/JSON catalogs (50 KB review trigger), raw live_outputs,\n  evaluation/*/results, binary images/videos, docs/ux-review media, CI history and archived\n  handoffs. Permit targeted authorized retrieval for dependency/visual/evidence checks, never\n  secrets or unauthorized private data."
+      },
+      {
+        "id": "BEES-08.03",
+        "text": "Never commit scratch/import artifacts (including elid_phase2_chunk* SQL and pools); keep\n  ephemeral CI artifacts/object storage. Large static media belongs in CDN/object storage with\n  manifest/reference, not tens of MB in Git; small required assets can remain."
+      },
+      {
+        "id": "BEES-08.04",
+        "text": "Raw benchmark/evaluation output and completed CI logs stay in controlled artifact storage.\n  Retain meaningful minimal golden fixtures in Git; do not remove required regression cases. Keep\n  exact hashes, version references, provenance and retention."
+      },
+      {
+        "id": "BEES-08.05",
+        "text": "Enforce .gitignore, pre-commit and CI scanning. Do not treat repository exclusion as access\n  control."
+      }
+    ]
+  },
+  {
+    "id": "BEES-09",
+    "title": "Data vs code",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-09.01",
+        "text": "Use DB/object storage for operational catalogs, content and bulk imports. Avoid packaging 1.3\n  MB editorial/catalog.json or 537 KB recipes-draft.json into src. Small immutable configuration\n  may stay if justified."
+      },
+      {
+        "id": "BEES-09.02",
+        "text": "Separate content updates from code deployments where appropriate. Imports validate,\n  deduplicate and resume where needed. No production private/customer datasets in Git.\n  Synthetic, approved anonymized or explicitly authorized fixtures; preserve evidence provenance\n  for consequential recommendations."
+      }
+    ]
+  },
+  {
+    "id": "BEES-10",
+    "title": "Living documentation and prompt prefix",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-10.01",
+        "text": "Root AGENTS.md target under 2 KB: rules, commands, directory map, restrictions.\n  ARCHITECTURE.md target under 5 KB: boundaries, data flow, contract/schema pointers. Detailed\n  necessary references may exist, indexed and retrieved selectively."
+      },
+      {
+        "id": "BEES-10.02",
+        "text": "Maintain authoritative current documents and decision register; proposed, superseded and\n  historical state visibly distinguished. Archive closed run/calibration logs, batch handoffs and raw\n  evidence outside routine retrieval. Preserve historical evidence, don't delete simply to save\n  tokens."
+      },
+      {
+        "id": "BEES-10.03",
+        "text": "Avoid conflicting legacy/modern configs (.eslintrc.cjs alongside eslint.config.js unless intentionally\n  necessary). Generate routine docs from code/contracts where possible. Update documents on\n  material implementation change."
+      },
+      {
+        "id": "BEES-10.04",
+        "text": "Stable applicable prefix for model instructions and contracts maximizes cache opportunity, not\n  guaranteed cache hits. Don't include the whole standard or every historical contract in every\n  request."
+      }
+    ]
+  },
+  {
+    "id": "BEES-11",
+    "title": "Database/migration discipline",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-11.01",
+        "text": "Unique chronological migration names; CI detects duplicate timestamp, accidental .sql.sql and\n  exact repeated migration. Never modify already applied history. Do not squash deployed history\n  in place; create canonical schema snapshot for agents, or separately qualify a coordinated\n  baseline for new environments."
+      },
+      {
+        "id": "BEES-11.02",
+        "text": "Single-purpose migrations; transactional where applicable; safely repeatable or protected by\n  reliable version tracking. IF NOT EXISTS must not hide incompatible state. Destructive changes\n  need authorization and recovery strategy."
+      },
+      {
+        "id": "BEES-11.03",
+        "text": "Separate DDL from huge INSERT datasets; tiny local seed.sql; bulk imports via idempotent scripts\n  reading external storage. Track import progress and identity."
+      },
+      {
+        "id": "BEES-11.04",
+        "text": "After accepted schema change, update schema snapshot and regenerate DB types (e.g.\n  database.types.ts), verify against intended environment. No guessing names/columns or routine\n  scanning of 80 historical migrations."
+      },
+      {
+        "id": "BEES-11.05",
+        "text": "Include RLS, indexes, integrity and compatibility as applicable. Test clean database and\n  predecessor migration path where relevant, not solely source inspection."
+      }
+    ]
+  },
+  {
+    "id": "BEES-12",
+    "title": "State and concurrency",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-12.01",
+        "text": "Canonical identities, explicit state transitions, DB constraints and authoritative state rather than\n  redundant stores. Separate current state from historical decision ledger."
+      },
+      {
+        "id": "BEES-12.02",
+        "text": "Idempotency for repeatable operations, transactional fencing for consequential concurrent\n  updates, durable receipts for external effects. Long jobs bounded, resumable and recoverable."
+      },
+      {
+        "id": "BEES-12.03",
+        "text": "Reconcile unknown transaction/side-effect outcomes before retry. Deduplicate delivered events.\n  Prevent stale lease results and repeated consequential effects."
+      }
+    ]
+  },
+  {
+    "id": "BEES-13",
+    "title": "Mandatory acceptance contract",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-13.01",
+        "text": "Each assignment requires identity, requirement IDs, objective, scope, non-goals, repository, exact\nbaseline commit, allowed paths, denied paths/environments, accepted dependency versions,\napplicable contracts/capabilities, acceptance criteria, verification commands, authorized\ncost/context/time limits, retry policy, authority and outputs. Return exact source identity, changed\nscope, test results, evidence, unmet criteria, actual cost and downstream eligibility. See Appendix B\nfor a template."
+      }
+    ]
+  },
+  {
+    "id": "BEES-14",
+    "title": "Parallel dependencies",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-14.01",
+        "text": "Maintain a DAG; no execution before prerequisites are accepted; run ready independent tasks\nconcurrently within resource caps. Assign shared file/contract owner; isolate branches/workspaces;\npin exact dependencies. Prioritize critical path, activate downstream automatically, prevent cycles,\navoid unrelated restarts. A changed upstream contract invalidates affected acceptance and triggers\ntargeted reconciliation. Integration validates independently passing components together."
+      }
+    ]
+  },
+  {
+    "id": "BEES-15",
+    "title": "Assignment lifecycle and termination",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-15.01",
+        "text": "Authorized → ready → executing → locally verified → under review → accepted. Alternative states:\nblocked, correction required, failed, paused, cancelled. Budgets reserved before execution; release\nunused reservations when settled. Accepted tasks stop. Retain evidence on failure. Retry only with\nidentified reason; pause at safe checkpoint; resume authoritative state; terminate at deadline/cap.\nNo acceptance without required evidence."
+      }
+    ]
+  },
+  {
+    "id": "BEES-16",
+    "title": "Context retrieval",
+    "version": "1.0",
+    "status": "registered",
+    "enforcement": "not-connected",
+    "clauses": [
+      {
+        "id": "BEES-16.01",
+        "text": "Assemble applicable governance, relevant PRD requirement, assignment, component boundaries,\n  approved decisions, direct contracts, source dependencies and tests. Do not load entire repo by\n  default."
+      },
+      {
+        "id": "BEES-16.02",
+        "text": "Use file map, symbols, import graph and targeted search; start target files + directly imported\n  contracts/types + tests; expand with justified reason for indirect dependencies, security or\n  debugging. Record source read sets. Never guess due to limited context."
+      },
+      {
+        "id": "BEES-16.03",
+        "text": "Exclude unrelated media, history, outputs and dumps. Reference exact source/artifact identities,\n  rather than embedding copies in handoffs. Preserve uncertainty and retrieve only necessary\n  additional evidence."
+      }
+    ]
+  }
+]

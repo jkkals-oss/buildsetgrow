@@ -6,6 +6,7 @@ import { LeafCluster } from './leaves/LeafCluster'
 /** Terms page is not published yet. */
 const LEGAL = [
   { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'bsgOS', href: '/bsgOS/' },
 ]
 
 export function Footer() {

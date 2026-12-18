@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Inter:wght@400;500;600;700&display=swap');
+@import 'tailwindcss' source(none);
+@source './';
+@theme {
+  --font-display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-canvas: #f4f0e9;
+  --color-surface: #fffdf9;
+  --color-subtle: #ebe5da;
+  --color-hover: #e8dfd1;
+  --color-line: #ded6c9;
+  --color-line-strong: #b7b1a9;
+  --color-ink: #101820;
+  --color-ink-2: #242b2d;
+  --color-ink-3: #5a5853;
+  --color-website-panel: #19232b;
+  --color-ivory: #f4f0e9;
+  --color-stone: #b7b1a9;
+  --color-terracotta: #da8050;
+  --color-accent: #a95332;
+  --color-accent-strong: #874021;
+  --color-accent-soft: #f5e4d9;
+  --color-ok: #2f7a4d;
+  --color-ok-soft: #e6f2ea;
+  --color-warn: #8a5a0e;
+  --color-warn-soft: #fbf1dd;
+  --color-err: #b93a2e;
+  --color-err-soft: #f9e5e2;
+  --color-run: #47689a;
+  --color-run-soft: #e6edf6;
+  --color-review: #6d5f9c;
+  --color-review-soft: #efecf7;
+  --color-idle: #5a5853;
+  --color-idle-soft: #ebe5da;
+  --text-2xs: .6875rem;
+  --text-2xs--line-height: 1rem;
+}
+html, body, #root { min-height: 100%; margin: 0; }
+body { font-family: var(--font-sans); background: var(--color-canvas); color: var(--color-ink); font-size: 13px; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-accent-soft); color: var(--color-ink); }
