@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { ArrowRight, Check } from 'lucide-react'
 
 import { useOperator } from '../OperatorContext'
-import { AppShell } from '../shared/bsg/ui/AppShell'
+import { SettingsLayout, DefaultPolicyNote } from '../shared/bsg/ui/SettingsLayout'
 import { Button, PageHeader, SimulatedTag } from '../shared/bsg/ui'
 import { navigate, type Route } from '../shared/bsg/router'
 import { useCost } from '../shared/bsg/cost'
@@ -31,10 +31,10 @@ export default function Settings(props: Props) {
   }
 
   return (
-    <AppShell>
+    <SettingsLayout section="settings">
       <PageHeader
-        title="Settings"
-        description="Organization defaults for BuildSetGrow. Projects inherit these unless their intake overrides them."
+        title="General"
+        description="Organization defaults for BuildSetGrow. Every new project inherits them; none needs configuring per build."
         actions={
           <>
             {saved && (
@@ -57,6 +57,20 @@ export default function Settings(props: Props) {
       />
 
       <div className="mx-auto flex max-w-[960px] flex-col px-4 py-2 sm:px-6">
+        <Section title="Operating mode" description="How much of each build runs without you.">
+          <DefaultPolicyNote>
+            Agents plan, build, test and qualify every project within the engineering standards and spending limits below. Work only stops for the decisions switched on under Approval defaults.
+          </DefaultPolicyNote>
+          <ul className="grid gap-x-6 gap-y-2 text-[13px] sm:grid-cols-2">
+            {AUTONOMOUS_ACTIVITIES.map((a) => (
+              <li key={a} className="flex items-start gap-2 text-ink-2">
+                <Check size={13} className="mt-0.5 shrink-0 text-ok" />
+                {a}
+              </li>
+            ))}
+          </ul>
+        </Section>
+
         <Section title="Operator" description="The human authority for approvals and releases.">
           <Field label="Name">
             <TextInput value={profile.name} onChange={(v) => (setProfile({ ...profile, name: v }), touch())} />
@@ -174,7 +188,7 @@ export default function Settings(props: Props) {
           </div>
         </Section>
       </div>
-    </AppShell>
+    </SettingsLayout>
   )
 }
 
@@ -187,6 +201,15 @@ export const argTypes = {
   operatorName: { control: 'text' },
   operatorEmail: { control: 'text' },
 }
+
+const AUTONOMOUS_ACTIVITIES = [
+  'Cross-referencing each PRD against the package registry',
+  'Splitting work into parallel workstreams',
+  'Routing each task to a model by policy',
+  'Retrying and correcting failed assignments',
+  'Running qualification suites before release',
+  'Packaging new reusable capabilities for qualification',
+]
 
 const APPROVAL_CATEGORIES = [
   { id: 'architecture', label: 'Architecture decisions', default: true },

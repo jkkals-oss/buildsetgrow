@@ -51,9 +51,9 @@ function AssignmentView({ projectId, id }: { projectId: string; id: string }) {
     <AppShell>
       <PageHeader
         crumbs={[
-          { label: 'Projects', to: { name: 'projects' } },
+          { label: 'Active', to: { name: 'portfolio' } },
           { label: project.name, to: { name: 'project', projectId: project.id } },
-          { label: 'Engineering', to: { name: 'project', projectId: project.id, tab: 'engineering' } },
+          { label: 'Workstreams', to: { name: 'project', projectId: project.id, tab: 'workstreams' } },
           { label: a.id },
         ]}
         title={

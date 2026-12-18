@@ -187,6 +187,20 @@ function suiteState(project: Project, key: string): { status: Assignment['status
   return { status: 'queued', passed: 0, total: 0 }
 }
 
+/** One line for the collapsed Qualification section. */
+export function suiteSummary(project: Project) {
+  const rows = SUITES.map((s) => ({ ...s, ...suiteState(project, s.key) }))
+  const failed = rows.filter((r) => r.status === 'failed').length
+  const passed = rows.filter((r) => r.status === 'accepted').length
+  const outstanding = rows.filter((r) => r.mandatory && r.status !== 'accepted').length
+  const text = failed
+    ? `${failed} suite failed · release blocked`
+    : outstanding
+      ? `${passed} of ${rows.length} suites passed · ${outstanding} mandatory outstanding`
+      : 'All mandatory suites passed'
+  return { failed, outstanding, text }
+}
+
 export function QualificationTab({ project }: { project: Project; assignments: Assignment[] }) {
   const rows = SUITES.map((s) => ({ ...s, ...suiteState(project, s.key) }))
   const blocking = rows.filter((r) => r.mandatory && r.status !== 'accepted').length
@@ -221,18 +235,29 @@ export function QualificationTab({ project }: { project: Project; assignments: A
 
 /* ── Releases ──────────────────────────────────────────────────────── */
 
-export function ReleasesTab({ project, assignments }: { project: Project; assignments: Assignment[] }) {
+function releaseConditions(project: Project, assignments: Assignment[]): [string, boolean][] {
   const open = assignments.filter((a) => a.status !== 'accepted').length
   const done = project.status === 'completed'
-  const conditions: [string, boolean][] = [
+  return [
     ['All assignments accepted', open === 0],
     ['Mandatory qualification suites passed', done || (project.phase === 'release')],
     ['Database migrations verified on staging', done || project.phase === 'release'],
     ['Security disposition recorded', done || project.phase === 'release'],
     ['Production release authorized by operator', done],
   ]
+}
+
+/** Count of release conditions met, for the collapsed Release section. */
+export function releaseSummary(project: Project, assignments: Assignment[]) {
+  const c = releaseConditions(project, assignments)
+  return { met: c.filter(([, ok]) => ok).length, total: c.length }
+}
+
+export function ReleasesTab({ project, assignments }: { project: Project; assignments: Assignment[] }) {
+  const done = project.status === 'completed'
+  const conditions = releaseConditions(project, assignments)
   return (
-    <div className="grid max-w-5xl gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="max-w-3xl">
       <section>
         <SectionHeading title="Release conditions" meta="Production stays locked until each is met" />
         <ul className="space-y-2">
@@ -246,25 +271,6 @@ export function ReleasesTab({ project, assignments }: { project: Project; assign
         <Button className="mt-4" variant={done ? 'secondary' : 'primary'} iconRight={ArrowRight} onClick={() => navigate({ name: 'release', projectId: project.id })}>
           {done ? 'View release record' : 'Open release preparation'}
         </Button>
-      </section>
-      <section>
-        <SectionHeading title="Environments" actions={<SimulatedTag />} />
-        <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
-          {[
-            ['Preview', project.previewUrl, true],
-            ['Staging', `staging-${project.id}.vercel.app`, project.phase === 'qualification' || project.phase === 'release'],
-            ['Production', `${project.id}.app`, done],
-          ].map(([env, url, live]) => (
-            <li key={env as string} className="flex items-center justify-between gap-3 px-4 py-2.5">
-              <div className="min-w-0">
-                <div className="text-[13px] font-medium">{env}</div>
-                <div className="truncate font-mono text-2xs text-ink-3">{url}</div>
-              </div>
-              <StatusBadge tone={live ? 'ok' : 'idle'} label={live ? 'Deployed' : 'Not deployed'} />
-            </li>
-          ))}
-        </ul>
-        <p className="mt-2 text-2xs text-ink-3">Spend to date {usd(project.spentUsd)}.</p>
       </section>
     </div>
   )

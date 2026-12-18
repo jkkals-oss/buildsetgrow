@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { AlertTriangle, Check, CornerUpLeft, FileText, Search, X } from 'lucide-react'
+import { AlertTriangle, Boxes, Check, CircleDollarSign, CornerUpLeft, FileText, Rocket, Search, ShieldCheck, X, type LucideIcon } from 'lucide-react'
 
 import { AppShell } from '../shared/bsg/ui/AppShell'
 import { Button, PageHeader, SimulatedTag, StatusBadge, Table, Tabs, type Column } from '../shared/bsg/ui'
@@ -30,14 +30,16 @@ export default function ApprovalInbox(props: Props) {
   const projects = useApp((s) => s.projects)
   const [projectId, setProjectId] = useState<string>(props.route?.projectId ?? 'all')
   const [category, setCategory] = useState<ApprovalCategory | 'all'>('all')
+  const [read, setRead] = useState<string[]>([])
+  const unread = NOTIFICATIONS.filter((n) => !read.includes(n.id)).length
 
   const nameOf = (id: string) => projects.find((p) => p.id === id)?.name ?? id
 
   return (
     <AppShell>
       <PageHeader
-        title="Approval Inbox"
-        description="Decisions that need human authorization, across every project. Agents decide routine matters within policy on their own."
+        title="Inbox"
+        description="Decisions that need you, and what happened while you were away. Everything else runs autonomously under default policy."
         actions={
           <select
             value={projectId}
@@ -57,9 +59,10 @@ export default function ApprovalInbox(props: Props) {
           value={tab}
           onChange={(t) => setTab(t as typeof tab)}
           items={[
-            { id: 'pending', label: 'Requires authorization', count: pending.length, tone: pending.length ? 'warn' : undefined },
-            { id: 'autonomous', label: 'Autonomous decisions', count: AUTONOMOUS.length },
-            { id: 'history', label: 'Approval history', count: history.length },
+            { id: 'pending', label: 'Needs your decision', count: pending.length, tone: pending.length ? 'warn' : undefined },
+            { id: 'notifications', label: 'Notifications', count: unread || undefined },
+            { id: 'autonomous', label: 'Decided autonomously', count: AUTONOMOUS.length },
+            { id: 'history', label: 'History', count: history.length },
           ]}
         />
       </PageHeader>
@@ -72,6 +75,15 @@ export default function ApprovalInbox(props: Props) {
           nameOf={nameOf}
         />
       )}
+      {tab === 'notifications' && (
+        <NotificationsView
+          rows={NOTIFICATIONS.filter((n) => projectId === 'all' || n.projectId === projectId)}
+          read={read}
+          onRead={(id) => setRead((r) => (r.includes(id) ? r : [...r, id]))}
+          onReadAll={() => setRead(NOTIFICATIONS.map((n) => n.id))}
+          nameOf={nameOf}
+        />
+      )}
       {tab === 'autonomous' && <AutonomousView rows={AUTONOMOUS.filter((a) => projectId === 'all' || a.projectId === projectId)} nameOf={nameOf} />}
       {tab === 'history' && <HistoryView rows={history.filter((a) => projectId === 'all' || a.projectId === projectId)} nameOf={nameOf} />}
     </AppShell>
@@ -79,11 +91,135 @@ export default function ApprovalInbox(props: Props) {
 }
 
 export const args = {
-  tab: 'pending' as 'pending' | 'autonomous' | 'history',
+  tab: 'pending' as 'pending' | 'notifications' | 'autonomous' | 'history',
 }
 
 export const argTypes = {
-  tab: { control: 'radio', options: ['pending', 'autonomous', 'history'] },
+  tab: { control: 'radio', options: ['pending', 'notifications', 'autonomous', 'history'] },
+}
+
+/* ───────────── Notifications ───────────── */
+
+type NoticeKind = 'package' | 'release' | 'spend' | 'qualification'
+
+type Notice = { id: string; kind: NoticeKind; projectId: string; title: string; detail: string; at: string; to: Route }
+
+const NOTICE_ICON: Record<NoticeKind, { icon: LucideIcon; className: string }> = {
+  package: { icon: Boxes, className: 'bg-accent-soft text-accent-strong' },
+  release: { icon: Rocket, className: 'bg-ok-soft text-ok' },
+  spend: { icon: CircleDollarSign, className: 'bg-warn-soft text-warn' },
+  qualification: { icon: ShieldCheck, className: 'bg-review-soft text-review' },
+}
+
+/** Simulated system notifications: informational, no action required. */
+const NOTIFICATIONS: Notice[] = [
+  {
+    id: 'N-311',
+    kind: 'package',
+    projectId: 'barrelhopper',
+    title: 'Two new reusable packages submitted for qualification',
+    detail: 'Inventory Forecaster and Distributor Order Sync were extracted from BarrelHopper, packaged with their tests and contracts, and queued as Candidates.',
+    at: '2025-06-12T10:52:00Z',
+    to: { name: 'capabilities' },
+  },
+  {
+    id: 'N-310',
+    kind: 'spend',
+    projectId: 'adaptihire',
+    title: 'AdaptiHire passed 85% of its budget',
+    detail: 'Warning threshold reached. The build continues; it hard-stops at 100% unless you approve an increase.',
+    at: '2025-06-12T09:40:00Z',
+    to: { name: 'project', projectId: 'adaptihire' },
+  },
+  {
+    id: 'N-309',
+    kind: 'qualification',
+    projectId: 'synq',
+    title: 'Synq passed 7 of 8 qualification suites',
+    detail: 'AI intelligence quality is re-running after a corrective assignment. No action needed unless it fails twice.',
+    at: '2025-06-12T08:15:00Z',
+    to: { name: 'qualification', projectId: 'synq' },
+  },
+  {
+    id: 'N-308',
+    kind: 'release',
+    projectId: 'barrelhopper',
+    title: 'BarrelHopper v1.0.0 released to production',
+    detail: 'Released under your authorization. Project moved to Closed with its qualification evidence.',
+    at: '2025-06-11T17:05:00Z',
+    to: { name: 'closed' },
+  },
+  {
+    id: 'N-307',
+    kind: 'package',
+    projectId: 'thepmnow',
+    title: 'Entity Resolution reused with an extension',
+    detail: 'ThePMNow’s plan pinned Entity Resolution 1.4.1 and added a contact-alias rule, avoiding about 6 hours of new engineering.',
+    at: '2025-06-11T14:20:00Z',
+    to: { name: 'capability', capabilityId: 'entity-res' },
+  },
+]
+
+function NotificationsView({
+  rows,
+  read,
+  onRead,
+  onReadAll,
+  nameOf,
+}: {
+  rows: Notice[]
+  read: string[]
+  onRead: (id: string) => void
+  onReadAll: () => void
+  nameOf: (id: string) => string
+}) {
+  return (
+    <div className="px-4 py-5 sm:px-6">
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <p className="text-xs text-ink-2">For awareness only. Nothing here is waiting on you.</p>
+        <SimulatedTag />
+        <button type="button" onClick={onReadAll} className="ml-auto text-xs text-ink-2 hover:text-ink">
+          Mark all as read
+        </button>
+      </div>
+      {rows.length === 0 ? (
+        <p className="rounded-lg border border-line bg-surface px-5 py-10 text-center text-ink-2">No notifications for this project.</p>
+      ) : (
+        <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
+          {rows.map((n) => {
+            const { icon: Icon, className } = NOTICE_ICON[n.kind]
+            const unread = !read.includes(n.id)
+            return (
+              <li key={n.id}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onRead(n.id)
+                    navigate(n.to)
+                  }}
+                  className="flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors duration-150 hover:bg-subtle/70"
+                >
+                  <span className={`mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md ${className}`}>
+                    <Icon size={14} strokeWidth={1.75} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex flex-wrap items-center gap-x-2 text-2xs text-ink-3">
+                      <span className="font-medium text-ink-2">{nameOf(n.projectId)}</span>
+                      <span>·</span>
+                      <span className="tabular-nums">{age(n.at)} ago</span>
+                    </span>
+                    <span className={`mt-0.5 block leading-snug ${unread ? 'font-medium text-ink' : 'text-ink-2'}`}>{n.title}</span>
+                    <span className="mt-0.5 block text-xs leading-relaxed text-ink-2">{n.detail}</span>
+                  </span>
+                  {unread && <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" aria-label="Unread" />}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </div>
+  )
 }
 
 /* ───────────── Pending ───────────── */

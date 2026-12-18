@@ -21,3 +21,9 @@ This is a static frontend prototype. Its UI is gated by verified Auth identity; 
 ## Verification
 
 Run npm ci, npm run build, and node --test tests/bsgos-auth-policy.test.mjs (Node 22+). Verify the public marketing page and footer, direct /bsgOS/ with missing configuration, the rejected unauthenticated session and wrong password, accepted credentials for each granted operator, rejection of an ungranted/non-allowlisted account, refresh/session expiry and real sign-out on the configured target. Browser verification of real provider accounts is required before publish. No deployment, database changes or paid service creation are performed by this repository change.
+
+## Simplified prototype revision
+
+The workspace now has three primary tabs (Active, Closed, Reusable Packages), global approval/new-project/settings controls, closed project records and change-request forms, a contextual command center, and a settings hub. The package registry shows simulated discovery, packaging and qualification states; new project intake visualizes a simulated PRD/prototype package cross-reference before the build plan. No actual package extraction, model execution, repository dispatch, database write, spending or release is activated by these controls. The existing Auth provider configuration, secure account provisioning, session verification and footer are unchanged.
+
+In addition to the existing authorization policy tests, run `node --test tests/bsgos-navigation.test.mjs` to render the authenticated prototype screens and verify the primary navigation and visible simulation identification. This does not replace live browser/login verification on Bolt.

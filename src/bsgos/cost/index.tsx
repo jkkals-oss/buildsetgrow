@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Download } from 'lucide-react'
 
-import { AppShell } from '../shared/bsg/ui/AppShell'
+import { SettingsLayout, DefaultPolicyNote } from '../shared/bsg/ui/SettingsLayout'
 import { Button, Metric, PageHeader, ProgressBar, SectionHeading, SimulatedTag, StatusBadge, Tabs } from '../shared/bsg/ui'
 import { navigate, type Route } from '../shared/bsg/router'
 import { useApp } from '../shared/bsg/store'
@@ -38,10 +38,10 @@ export default function CostEfficiency(props: Props) {
   }).length
 
   return (
-    <AppShell>
+    <SettingsLayout section="cost">
       <PageHeader
-        title="Cost & Efficiency"
-        description="What autonomous engineering costs across every build, where it goes, and how much of it produced accepted work."
+        title="Spending limits"
+        description="Limits every build runs within, what simulated engineering has cost, and how much of it produced accepted work."
         actions={
           <>
             <span className="inline-flex items-center gap-1.5 text-xs text-ink-3">
@@ -55,24 +55,25 @@ export default function CostEfficiency(props: Props) {
           value={tab}
           onChange={setTab}
           items={[
+            { id: 'limits', label: 'Limits', count: projectsOver || undefined, tone: 'warn' },
             { id: 'spend', label: 'Expenditure' },
             { id: 'efficiency', label: 'Engineering efficiency' },
-            { id: 'limits', label: 'Spending limits', count: projectsOver || undefined, tone: 'warn' },
           ]}
         />
       </PageHeader>
 
       <div className="mx-auto flex max-w-[1240px] flex-col gap-8 px-4 py-6 sm:px-6">
+        <DefaultPolicyNote>Builds warn and hard-stop at these limits by themselves; only increases beyond them come to your inbox. All figures here are simulated.</DefaultPolicyNote>
         {tab === 'spend' && <SpendView actual={actual} remaining={remaining} orgLimit={limits.org} orgState={orgState} projects={projects} onLimits={() => setTab('limits')} onEfficiency={() => setTab('efficiency')} />}
         {tab === 'efficiency' && <EfficiencyView />}
         {tab === 'limits' && <LimitsView actual={actual} remaining={remaining} />}
       </div>
-    </AppShell>
+    </SettingsLayout>
   )
 }
 
 export const args = {
-  tab: 'spend',
+  tab: 'limits',
 }
 
 export const argTypes = {

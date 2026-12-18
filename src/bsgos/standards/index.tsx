@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { FilePlus2 } from 'lucide-react'
 
-import { AppShell } from '../shared/bsg/ui/AppShell'
+import { SettingsLayout, DefaultPolicyNote } from '../shared/bsg/ui/SettingsLayout'
 import { PageHeader } from '../shared/bsg/ui/PageHeader'
 import { Tabs } from '../shared/bsg/ui/Tabs'
 import { Button } from '../shared/bsg/ui/Button'
@@ -36,10 +36,26 @@ export default function EngineeringStandards(props: Props) {
   const mandatory = policies.filter((p) => p.mandatory).length
   const overlayCount = Object.values(overlays).reduce((n, o) => n + Object.keys(o).length, 0)
 
+  // Model routing is its own Settings section, drawn from the routing tab.
+  if (props.route?.name === 'models' || tab === 'routing') {
+    return (
+      <SettingsLayout section="models">
+        <PageHeader
+          title="Model routing"
+          description="Which model handles each kind of engineering work, and what it costs. The dispatcher applies these routes to every assignment."
+        />
+        <div className="flex flex-col gap-5 px-4 py-6 sm:px-6">
+          <DefaultPolicyNote>Each assignment is routed by these defaults and escalated to a stronger model only after a failed attempt.</DefaultPolicyNote>
+          <RoutingTab />
+        </div>
+      </SettingsLayout>
+    )
+  }
+
   return (
-    <AppShell>
+    <SettingsLayout section="standards">
       <PageHeader
-        title="Engineering Standards"
+        title="Engineering governance"
         description="Policies enforced by software controls — scoped credentials, CI gates, the dispatcher and the budget ledger — not by instructions to agents. An agent cannot override a policy; only the named authority can grant a time-boxed exception."
         actions={
           <Button
@@ -75,6 +91,9 @@ export default function EngineeringStandards(props: Props) {
           </span>
           <SimulatedTag />
         </div>
+        <div className="mb-4">
+          <DefaultPolicyNote>Agents work inside these policies on every build. You are asked only when an exception is requested.</DefaultPolicyNote>
+        </div>
         <Tabs
           value={tab}
           onChange={setTab}
@@ -83,7 +102,6 @@ export default function EngineeringStandards(props: Props) {
             { id: 'registry', label: 'Policy registry', count: policies.length },
             { id: 'profiles', label: 'Profiles & overlays', count: overlayCount },
             { id: 'exceptions', label: 'Exceptions', count: pending, tone: pending ? 'warn' : undefined },
-            { id: 'routing', label: 'Model routing' },
           ]}
         />
       </PageHeader>
@@ -93,9 +111,8 @@ export default function EngineeringStandards(props: Props) {
         {tab === 'registry' && <RegistryTab key={linkedPolicy ?? 'none'} initialPolicy={linkedPolicy} />}
         {tab === 'profiles' && <OverlaysTab />}
         {tab === 'exceptions' && <ExceptionsTab requesting={requesting} onRequestDone={() => setRequesting(false)} />}
-        {tab === 'routing' && <RoutingTab />}
       </div>
-    </AppShell>
+    </SettingsLayout>
   )
 }
 

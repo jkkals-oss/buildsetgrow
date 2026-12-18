@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { AlertTriangle, ChevronDown, Lock, PlugZap, RefreshCw, Unplug } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 
-import { AppShell } from '../shared/bsg/ui/AppShell'
+import { SettingsLayout, DefaultPolicyNote } from '../shared/bsg/ui/SettingsLayout'
 import { Button, PageHeader, SimulatedTag, StatusBadge, type Tone } from '../shared/bsg/ui'
 import { type Route } from '../shared/bsg/router'
 import { createStore, useStore } from '../shared/bsg/store'
@@ -16,7 +16,7 @@ export default function Integrations(props: Props) {
   const attention = list.filter((i) => i.status !== 'connected').length
 
   return (
-    <AppShell>
+    <SettingsLayout section="integrations">
       <PageHeader
         title="Integrations"
         description="The external systems agents work through. Every connection, scope and error on this page is simulated in this prototype."
@@ -28,6 +28,7 @@ export default function Integrations(props: Props) {
       />
 
       <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-4 py-6 sm:px-6">
+        <DefaultPolicyNote>New projects get a repository, database and deploy target created from these connections automatically.</DefaultPolicyNote>
         <div className="flex flex-wrap items-center gap-2 rounded-md border border-dashed border-line-strong bg-surface px-3 py-2 text-xs text-ink-2">
           <SimulatedTag />
           No live credentials are stored. Connect, test and disconnect change local state only.
@@ -38,7 +39,7 @@ export default function Integrations(props: Props) {
           <IntegrationPanel key={i.id} item={i} open={open === i.id} onToggle={() => setOpen(open === i.id ? null : i.id)} />
         ))}
       </div>
-    </AppShell>
+    </SettingsLayout>
   )
 }
 

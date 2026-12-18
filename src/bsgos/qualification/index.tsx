@@ -42,7 +42,7 @@ export default function Qualification(props: Props) {
     <AppShell>
       <PageHeader
         crumbs={[
-          { label: 'Projects', to: { name: 'projects' } },
+          { label: 'Active', to: { name: 'portfolio' } },
           { label: name, to: { name: 'project', projectId: pid } },
           { label: 'Qualification' },
         ]}

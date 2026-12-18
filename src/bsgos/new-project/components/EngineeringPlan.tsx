@@ -3,20 +3,24 @@ import React from 'react'
 import { Metric, SimulatedTag, StatusDot } from '../../shared/bsg/ui'
 import { duration, usd } from '../../shared/bsg/format'
 
+import { MATCHES, packageFor, planEstimate } from './packageMatches'
+
 type Props = {
   name: string
   budget: number
   windowHours: number
-  selected: string[]
-  onToggle: (id: string) => void
+  /** Package matches accepted in the cross-reference step. */
+  used: string[]
+  onEditPackages: () => void
 }
 
-/** The Product Manager's proposed plan, shown before anything executes. */
-export function EngineeringPlan({ name, budget, windowHours, selected, onToggle }: Props) {
-  const est = planEstimate(selected)
-  const avoided = CAPABILITY_OPTIONS.filter((c) => selected.includes(c.id)).reduce((n, c) => n + c.hours, 0)
+/** The Product Manager's proposed plan, built from the package cross-reference. Nothing executes until it is approved. */
+export function EngineeringPlan({ name, budget, windowHours, used, onEditPackages }: Props) {
+  const est = planEstimate(used)
   const overBudget = est.cost > budget
-  const overWindow = est.hours > windowHours
+  const overWindow = est.elapsedHours > windowHours
+  const pinned = MATCHES.filter((m) => m.verdict !== 'new' && used.includes(m.id))
+  const fresh = MATCHES.filter((m) => m.verdict === 'new' || !used.includes(m.id))
 
   return (
     <div className="flex flex-col gap-8">
@@ -24,14 +28,14 @@ export function EngineeringPlan({ name, budget, windowHours, selected, onToggle 
         <h2 className="flex items-center gap-2 text-base font-semibold">
           Proposed engineering plan for {name} <SimulatedTag />
         </h2>
-        <p className="mt-0.5 text-xs text-ink-2">Drafted by the Product Manager from the approved PRD and prototype. Adjust reused capabilities and the estimates update.</p>
+        <p className="mt-0.5 text-xs text-ink-2">Drafted by the Product Manager from the approved PRD, the prototype and the package cross-reference. All estimates are simulated.</p>
       </header>
 
       <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-4 md:grid-cols-4">
-        <Metric label="Estimated duration" value={duration(est.hours * 60)} tone={overWindow ? 'warn' : undefined} hint={`Target ${windowHours} h`} />
+        <Metric label="Estimated duration" value={duration(est.elapsedHours * 60)} tone={overWindow ? 'warn' : undefined} hint={`Target ${windowHours} h · ${est.hours} agent-hours`} />
         <Metric label="Estimated spend" value={usd(est.cost, 0)} tone={overBudget ? 'warn' : undefined} hint={`Budget ${usd(budget, 0)}`} simulated />
         <Metric label="Workstreams" value={WORKSTREAMS.length} hint={`${WORKSTREAMS.reduce((n, w) => n + w.assignments, 0)} assignments`} />
-        <Metric label="Effort avoided by reuse" value={`${avoided} h`} tone={avoided ? 'ok' : undefined} hint={`${selected.length} capabilities`} />
+        <Metric label="Saved by reuse" value={`${est.savedHours} h`} tone={est.savedHours ? 'ok' : undefined} hint={`${usd(est.savedCost, 0)} · ${pinned.length} packages`} simulated />
       </div>
 
       <section>
@@ -47,25 +51,41 @@ export function EngineeringPlan({ name, budget, windowHours, selected, onToggle 
       </section>
 
       <section>
-        <PlanHeading title="Reusable capabilities identified" meta="Exact approved versions are pinned" />
-        <ul className="divide-y divide-line rounded-md border border-line bg-surface">
-          {CAPABILITY_OPTIONS.map((c) => {
-            const on = selected.includes(c.id)
-            return (
-              <li key={c.id}>
-                <label className="flex cursor-pointer items-center gap-3 px-3 py-2.5">
-                  <input type="checkbox" checked={on} onChange={() => onToggle(c.id)} className="size-3.5 accent-[var(--color-accent)]" />
-                  <span className="min-w-0 flex-1">
-                    <span className="text-[13px] font-medium text-ink">{c.name}</span>{' '}
-                    <span className="font-mono text-2xs text-ink-3">v{c.version}</span>
-                    <span className="block truncate text-xs text-ink-2">{c.use}</span>
-                  </span>
-                  <span className={`shrink-0 text-xs tabular-nums ${on ? 'text-ok' : 'text-ink-3'}`}>−{c.hours} h</span>
-                </label>
-              </li>
-            )
-          })}
-        </ul>
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <PlanHeading title="Packages and new engineering" meta="Exact package versions are pinned" />
+          <button type="button" onClick={onEditPackages} className="text-xs text-ink-2 hover:text-accent">
+            Change package choices
+          </button>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="rounded-md border border-line bg-surface">
+            <div className="border-b border-line px-3 py-2 text-xs font-medium text-ink-2">Reused or extended · {pinned.length}</div>
+            <ul className="divide-y divide-line">
+              {pinned.map((m) => {
+                const pkg = packageFor(m.packageId)
+                return (
+                  <li key={m.id} className="flex items-baseline justify-between gap-3 px-3 py-2">
+                    <span className="min-w-0 truncate text-[13px]">
+                      {pkg?.name ?? m.need} <span className="font-mono text-2xs text-ink-3">v{pkg?.version}</span>
+                    </span>
+                    <span className="shrink-0 text-2xs text-ink-3">{m.verdict === 'extend' ? 'Extend' : 'Reuse'}</span>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+          <div className="rounded-md border border-line bg-surface">
+            <div className="border-b border-line px-3 py-2 text-xs font-medium text-ink-2">New engineering · {fresh.length}</div>
+            <ul className="divide-y divide-line">
+              {fresh.map((m) => (
+                <li key={m.id} className="flex items-baseline justify-between gap-3 px-3 py-2">
+                  <span className="min-w-0 truncate text-[13px]">{m.need}</span>
+                  <span className="shrink-0 font-mono text-2xs text-ink-3">{m.ref}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section>
@@ -229,25 +249,6 @@ function DependencyDiagram() {
 }
 
 /* ───────────── Plan data ───────────── */
-
-export const CAPABILITY_OPTIONS = [
-  { id: 'auth', name: 'Authentication & Authorization', version: '3.2.0', use: 'Supabase auth, org roles, controller vs. clerk permissions', hours: 3, cost: 32 },
-  { id: 'email', name: 'Email Ingestion', version: '1.6.0', use: 'Receives the ap@ mailbox, stores attachments, de-duplicates threads', hours: 4, cost: 41 },
-  { id: 'extract', name: 'Structured Data Extraction', version: '2.1.0', use: 'Invoice line items, totals and tax from PDF attachments', hours: 4, cost: 46 },
-  { id: 'entity', name: 'Entity Resolution', version: '1.4.1', use: 'Matches vendor names on invoices to the vendor master', hours: 2, cost: 22 },
-  { id: 'approval', name: 'Human Approval Mechanisms', version: '1.2.0', use: 'Discrepancy approval queue with evidence', hours: 2, cost: 18 },
-  { id: 'audit', name: 'Audit Logging', version: '2.0.3', use: 'Immutable record of every approval (AC-03)', hours: 1, cost: 11 },
-]
-
-const BASE = { hours: 46, cost: 520 }
-
-export function planEstimate(selected: string[]) {
-  const used = CAPABILITY_OPTIONS.filter((c) => selected.includes(c.id))
-  return {
-    hours: BASE.hours - used.reduce((n, c) => n + c.hours, 0),
-    cost: BASE.cost - used.reduce((n, c) => n + c.cost, 0),
-  }
-}
 
 const ARCHITECTURE: [string, string][] = [
   ['Frontend', 'Next.js app on Vercel; review queue and reconciliation views from the approved prototype'],

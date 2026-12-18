@@ -18,3 +18,4 @@ export {
 export { StubPage } from './StubPage'
 export { Table, type Column } from './Table'
 export { Tabs, type TabItem } from './Tabs'
+export { SettingsLayout, DefaultPolicyNote } from './SettingsLayout'

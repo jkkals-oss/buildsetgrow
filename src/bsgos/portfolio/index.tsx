@@ -1,279 +1,217 @@
-import React from 'react'
-import { ArrowRight, ExternalLink, Pause, Play, Plus } from 'lucide-react'
+import React, { useMemo } from 'react'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
 import { AppShell } from '../shared/bsg/ui/AppShell'
-import { Button, Metric, PageHeader, ProgressBar, SectionHeading, SimulatedTag, StatusBadge, StatusDot, Table, budgetTone, type Column } from '../shared/bsg/ui'
+import { PageHeader, ProgressBar, SimulatedTag, StatusBadge, Table, budgetTone, type Column } from '../shared/bsg/ui'
 import { navigate, type Route } from '../shared/bsg/router'
-import { updateProject, useApp } from '../shared/bsg/store'
+import { useApp } from '../shared/bsg/store'
 import { useApprovals } from '../shared/bsg/approvals'
+import { useEng } from '../shared/bsg/engineering'
 import { ATTENTION, BUILD_STATS, NEW_BUILD } from '../shared/bsg/data/portfolio'
 import { PHASES, PHASE_LABEL, type Project } from '../shared/bsg/data/projects'
-import { duration, shortDateTime, usd } from '../shared/bsg/format'
+import { shortDateTime, usd } from '../shared/bsg/format'
 
 type Props = Partial<typeof args> & { route?: Route }
 
 export default function Portfolio(props: Props) {
-  const { showCompleted } = { ...args, ...props }
+  const { state } = { ...args, ...props }
   const projects = useApp((s) => s.projects)
   const pending = useApprovals((s) => s.pending)
+  const assignments = useEng((s) => s.assignments)
 
-  const approvalsFor = (id: string) => pending.filter((a) => a.projectId === id).length
-  const attention = ATTENTION.filter((a) => !a.approvalId || pending.some((p) => p.id === a.approvalId))
-  const extraApprovals = pending.length - attention.filter((a) => a.approvalId).length
+  const rows: Row[] = useMemo(() => {
+    const active = state === 'empty' ? [] : projects.filter((p) => p.status !== 'completed')
+    return active
+      .map((p) => {
+        const approvals = pending.filter((a) => a.projectId === p.id).length
+        const reviews = assignments.filter((a) => a.projectId === p.id && a.action).length
+        const blocker = ATTENTION.find((a) => a.projectId === p.id && (!a.approvalId || pending.some((x) => x.id === a.approvalId)))
+        return { project: p, decisions: approvals + reviews, approvals, blocker, stats: BUILD_STATS[p.id] ?? NEW_BUILD }
+      })
+      .sort((a, b) => rank(b) - rank(a))
+  }, [projects, pending, assignments, state])
 
-  const active = projects.filter((p) => p.status !== 'completed')
-  const intervention = projects.filter((p) => p.status === 'intervention' || p.status === 'blocked' || p.status === 'failed')
-  const completed = projects.filter((p) => p.status === 'completed')
-  const spendThisMonth = HISTORICAL_SPEND + projects.reduce((n, p) => n + p.spentUsd, 0)
-  const rows = showCompleted ? projects : active
+  const blocked = rows.filter((r) => r.blocker).length
+  const decisions = rows.reduce((n, r) => n + r.decisions, 0)
+  const spent = rows.reduce((n, r) => n + r.project.spentUsd, 0)
+  const budget = rows.reduce((n, r) => n + r.project.budgetUsd, 0)
 
-  const columns: Column<Project>[] = [
+  const columns: Column<Row>[] = [
     {
       key: 'name',
-      header: 'Product',
-      render: (p) => (
+      header: 'Project',
+      width: 'min-w-[200px]',
+      render: ({ project, stats }) => (
         <div className="min-w-0">
-          <div className="font-medium text-ink">{p.name}</div>
-          <div className="truncate text-2xs text-ink-3">{p.domain}</div>
+          <div className="font-medium text-ink">{project.name}</div>
+          <div className="max-w-[280px] truncate text-2xs text-ink-3">{stats.now}</div>
+        </div>
+      ),
+    },
+    { key: 'stage', header: 'Stage', render: ({ project }) => <StageCell project={project} /> },
+    {
+      key: 'progress',
+      header: 'Progress',
+      className: 'hidden md:table-cell',
+      render: ({ stats }) => (
+        <div className="flex items-center gap-2">
+          <ProgressBar value={stats.progress} tone="run" size="xs" className="w-14" />
+          <span className="tabular-nums text-ink-2">{Math.round(stats.progress * 100)}%</span>
         </div>
       ),
     },
     {
-      key: 'phase',
-      header: 'Phase',
-      render: (p) => <PhaseCell project={p} />,
+      key: 'blocker',
+      header: 'Blocker',
+      width: 'min-w-[200px]',
+      className: 'hidden lg:table-cell',
+      render: ({ blocker }) =>
+        blocker ? (
+          <span className={`line-clamp-2 max-w-[300px] text-xs leading-snug ${blocker.tone === 'err' ? 'text-err' : 'text-warn'}`}>{blocker.title}</span>
+        ) : (
+          <span className="text-xs text-ink-3">None</span>
+        ),
     },
     {
-      key: 'progress',
-      header: 'Progress',
-      width: 'w-32',
-      render: (p) => {
-        const s = stats(p.id)
-        return (
-          <div className="flex items-center gap-2">
-            <ProgressBar value={s.progress} tone={p.status === 'completed' ? 'ok' : 'run'} className="w-16" />
-            <span className="tabular-nums text-ink-2">{Math.round(s.progress * 100)}%</span>
-          </div>
-        )
-      },
-    },
-    {
-      key: 'agents',
-      header: 'Agents',
+      key: 'decisions',
+      header: 'Your decisions',
       align: 'right',
-      className: 'hidden xl:table-cell',
-      render: (p) => <span className="tabular-nums text-ink-2">{p.status === 'paused' ? 0 : stats(p.id).activeAgents}</span>,
-    },
-    {
-      key: 'deps',
-      header: 'Open deps',
-      align: 'right',
-      className: 'hidden xl:table-cell',
-      render: (p) => <span className="tabular-nums text-ink-2">{stats(p.id).outstandingDeps}</span>,
-    },
-    {
-      key: 'approvals',
-      header: 'Approvals',
-      align: 'right',
-      render: (p) => {
-        const n = approvalsFor(p.id)
-        return n ? (
+      render: ({ project, decisions, approvals }) =>
+        decisions ? (
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation()
-              navigate({ name: 'approvals', projectId: p.id })
+              navigate(approvals ? { name: 'approvals', projectId: project.id } : { name: 'project', projectId: project.id, tab: 'decisions' })
             }}
-            className="rounded px-1.5 py-0.5 font-medium tabular-nums text-warn hover:bg-warn-soft"
+            className="whitespace-nowrap rounded px-1.5 py-0.5 font-medium tabular-nums text-warn transition-colors duration-150 hover:bg-warn-soft"
           >
-            {n} waiting
+            {decisions} waiting
           </button>
         ) : (
           <span className="text-ink-3">—</span>
-        )
-      },
+        ),
     },
     {
       key: 'spend',
       header: 'Spend / budget',
-      width: 'w-40',
-      className: 'hidden lg:table-cell',
-      render: (p) => (
+      width: 'w-36',
+      className: 'hidden sm:table-cell',
+      render: ({ project }) => (
         <div className="flex flex-col gap-1">
-          <span className="tabular-nums">
-            {usd(p.spentUsd, 0)} <span className="text-ink-3">/ {usd(p.budgetUsd, 0)}</span>
+          <span className="whitespace-nowrap tabular-nums">
+            {usd(project.spentUsd, 0)} <span className="text-ink-3">/ {usd(project.budgetUsd, 0)}</span>
           </span>
-          <ProgressBar value={p.spentUsd / p.budgetUsd} tone={budgetTone(p.spentUsd, p.budgetUsd)} size="xs" className="w-24" />
+          <ProgressBar value={project.spentUsd / project.budgetUsd} tone={budgetTone(project.spentUsd, project.budgetUsd)} size="xs" className="w-24" />
         </div>
       ),
     },
     {
       key: 'eta',
       header: 'Est. completion',
-      className: 'hidden lg:table-cell',
-      render: (p) => <span className="whitespace-nowrap tabular-nums text-ink-2">{p.status === 'completed' ? 'Delivered' : shortDateTime(p.etaAt)}</span>,
+      className: 'hidden xl:table-cell',
+      render: ({ project }) => <span className="whitespace-nowrap tabular-nums text-ink-2">{shortDateTime(project.etaAt)}</span>,
     },
     {
-      key: 'status',
-      header: 'Status',
-      render: (p) => <StatusBadge build={p.status} />,
-    },
-    {
-      key: 'actions',
+      key: 'open',
       header: '',
       align: 'right',
-      width: 'w-20',
-      render: (p) => (
-        <div className="flex justify-end gap-1">
-          {p.status !== 'completed' && (
-            <button
-              type="button"
-              title={p.status === 'paused' ? 'Resume build' : 'Pause build'}
-              onClick={(e) => {
-                e.stopPropagation()
-                updateProject(p.id, { status: p.status === 'paused' ? 'executing' : 'paused' })
-              }}
-              className="flex size-7 items-center justify-center rounded-md text-ink-3 transition-colors duration-150 hover:bg-hover hover:text-ink"
-            >
-              {p.status === 'paused' ? <Play size={14} /> : <Pause size={14} />}
-            </button>
-          )}
-          <span className="flex size-7 items-center justify-center text-ink-3">
-            <ArrowRight size={14} />
-          </span>
-        </div>
-      ),
+      width: 'w-8',
+      render: () => <ArrowRight size={14} className="text-ink-3" />,
     },
   ]
 
   return (
     <AppShell>
       <PageHeader
-        title="Portfolio"
-        description={`${active.length} builds in flight across ${projects.length} products. Routine engineering runs on its own; only what needs you is surfaced here.`}
-        actions={
-          <Button variant="primary" icon={Plus} onClick={() => navigate({ name: 'new-project' })}>
-            New project
-          </Button>
-        }
+        title="Active projects"
+        description="What is being built now. Engineering runs on its own under the standing rules; this list shows where it is and what needs you."
       />
 
-      <div className="flex flex-col gap-8 px-4 py-6 sm:px-6">
-        {/* What needs the operator — the reason this page exists */}
-        <section>
-          <SectionHeading
-            title="Needs your attention"
-            meta={attention.length ? `${attention.length} exceptions` : undefined}
-            actions={
-              pending.length > 0 && (
-                <Button size="sm" variant="ghost" iconRight={ArrowRight} onClick={() => navigate({ name: 'approvals' })}>
-                  All {pending.length} approvals
-                </Button>
-              )
-            }
-          />
-          {attention.length === 0 ? (
-            <div className="rounded-lg border border-line bg-surface px-4 py-5 text-ink-2">
-              <span className="inline-flex items-center gap-2">
-                <StatusDot tone="ok" /> Nothing needs you right now. All builds are within budget and policy.
-              </span>
-            </div>
-          ) : (
-            <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
-              {attention.map((a) => {
-                const project = projects.find((p) => p.id === a.projectId)
-                return (
-                  <li key={a.id} className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center">
-                    <span className={`hidden w-0.5 self-stretch rounded-full sm:block ${a.tone === 'err' ? 'bg-err' : 'bg-warn'}`} />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-baseline gap-x-2">
-                        <span className="text-2xs font-medium text-ink-3">{project?.name}</span>
-                        <span className="font-medium text-ink">{a.title}</span>
-                      </div>
-                      <p className="mt-0.5 text-xs text-ink-2">{a.detail}</p>
-                    </div>
-                    <Button size="sm" variant={a.tone === 'err' ? 'primary' : 'secondary'} onClick={() => navigate(a.action.to)}>
-                      {a.action.label}
-                    </Button>
-                  </li>
-                )
-              })}
-              {extraApprovals > 0 && (
-                <li className="flex items-center justify-between gap-3 bg-canvas/60 px-4 py-2.5 text-xs text-ink-2">
-                  <span>
-                    {extraApprovals} further approval{extraApprovals > 1 ? 's' : ''} not blocking any build
-                  </span>
-                  <button type="button" onClick={() => navigate({ name: 'approvals' })} className="font-medium text-ink hover:text-accent">
-                    Review
-                  </button>
-                </li>
-              )}
-            </ul>
-          )}
-        </section>
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-4 px-4 py-5 sm:px-6">
+        {/* Headline: one line, not a metrics wall */}
+        <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] text-ink-2">
+          <span>
+            <span className="font-semibold tabular-nums text-ink">{rows.length}</span> in flight
+          </span>
+          <span className={blocked ? 'text-warn' : ''}>
+            <span className="font-semibold tabular-nums">{blocked}</span> blocked
+          </span>
+          <button
+            type="button"
+            onClick={() => navigate({ name: 'approvals' })}
+            className={`transition-colors duration-150 hover:text-ink ${decisions ? 'text-warn' : ''}`}
+          >
+            <span className="font-semibold tabular-nums">{decisions}</span> decisions waiting on you
+          </button>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="font-semibold tabular-nums text-ink">{usd(spent, 0)}</span> of {usd(budget, 0)} authorized spent
+            <SimulatedTag />
+          </span>
+        </p>
 
-        {/* Summary figures */}
-        <section className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-line py-5 sm:grid-cols-3 xl:grid-cols-6">
-          <Metric label="Active builds" value={active.length} hint={`${active.filter((p) => p.status === 'executing').length} executing`} />
-          <Metric
-            label="Need intervention"
-            value={intervention.length}
-            tone={intervention.length ? 'warn' : 'ok'}
-            hint={intervention.map((p) => p.name).join(', ') || 'None'}
-          />
-          <Metric label="Completed builds" value={completed.length + HISTORICAL_COMPLETED} hint="This quarter" />
-          <Metric label="AI spend this month" value={usd(spendThisMonth, 0)} hint="Of $4,000 org limit" simulated />
-          <Metric label="Avg. build duration" value={duration(AVG_BUILD_MINUTES)} hint="Intake to production" simulated />
-          <Metric label="Management hours saved" value="146 h" hint="Est. vs. manual coordination" simulated />
-        </section>
-
-        {/* Every build */}
-        <section>
-          <SectionHeading
-            title="Builds"
-            meta={<span className="inline-flex items-center gap-1.5">Live <SimulatedTag /></span>}
-          />
+        {rows.length === 0 ? (
+          <div className="flex flex-col items-start gap-3 rounded-lg border border-line bg-surface px-5 py-8">
+            <span className="inline-flex items-center gap-2 text-ink-2">
+              <CheckCircle2 size={16} className="text-ok" /> No projects are being built right now.
+            </span>
+            <button
+              type="button"
+              onClick={() => navigate({ name: 'new-project' })}
+              className="text-xs font-medium text-accent-strong transition-colors duration-150 hover:text-accent"
+            >
+              Start a project from an approved PRD
+            </button>
+          </div>
+        ) : (
           <Table
             columns={columns}
             rows={rows}
-            rowKey={(p) => p.id}
-            onRowClick={(p) => navigate({ name: 'project', projectId: p.id })}
-            rowTone={(p) => (p.status === 'failed' ? 'err' : undefined)}
+            rowKey={(r) => r.project.id}
+            onRowClick={(r) => navigate({ name: 'project', projectId: r.project.id })}
+            rowTone={(r) => (r.blocker?.tone === 'err' ? 'err' : undefined)}
           />
-          <p className="mt-2 flex items-center gap-1.5 text-2xs text-ink-3">
-            <ExternalLink size={11} /> Open a row for its command center. Pausing stops new assignments; work in flight finishes its current attempt.
-          </p>
-        </section>
+        )}
+
+        <p className="text-2xs text-ink-3">
+          Ordered by what needs you: blocked projects first, then those with decisions waiting. All projects, engineering activity and expenditure shown are simulated.
+        </p>
       </div>
     </AppShell>
   )
 }
 
 export const args = {
-  showCompleted: true,
+  state: 'default',
 }
 
 export const argTypes = {
-  showCompleted: { control: 'boolean' },
+  state: { control: 'radio', options: ['default', 'empty'] },
 }
 
-const HISTORICAL_SPEND = 1284.6
-const HISTORICAL_COMPLETED = 8
-const AVG_BUILD_MINUTES = 31 * 60 + 20
+type Row = {
+  project: Project
+  decisions: number
+  approvals: number
+  blocker?: (typeof ATTENTION)[number]
+  stats: (typeof BUILD_STATS)[string]
+}
 
-const stats = (id: string) => BUILD_STATS[id] ?? NEW_BUILD
+const rank = (r: Row) => (r.blocker?.tone === 'err' ? 100 : r.blocker ? 50 : 0) + r.decisions
 
-function PhaseCell({ project }: { project: Project }) {
+function StageCell({ project }: { project: Project }) {
   const idx = PHASES.indexOf(project.phase)
-  const done = project.status === 'completed'
   return (
     <div className="flex flex-col gap-1">
-      <span className="whitespace-nowrap text-ink">{PHASE_LABEL[project.phase]}</span>
+      <span className="flex items-center gap-2 whitespace-nowrap">
+        <span className="text-ink">{PHASE_LABEL[project.phase]}</span>
+        {project.status !== 'executing' && <StatusBadge build={project.status} />}
+      </span>
       <div className="flex gap-0.5" aria-hidden>
         {PHASES.map((ph, i) => (
           <span
             key={ph}
-            className={`h-1 w-3 rounded-full ${i < idx || done ? 'bg-ok' : i === idx ? (project.status === 'intervention' ? 'bg-warn' : 'bg-run') : 'bg-line'}`}
+            className={`h-1 w-3 rounded-full ${i < idx ? 'bg-ok' : i === idx ? (project.status === 'intervention' ? 'bg-warn' : 'bg-run') : 'bg-line'}`}
           />
         ))}
       </div>

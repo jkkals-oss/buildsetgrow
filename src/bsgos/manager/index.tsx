@@ -31,7 +31,7 @@ function ManagerView({ projectId, initialView }: { projectId: string; initialVie
     <AppShell>
       <PageHeader
         crumbs={[
-          { label: 'Projects', to: { name: 'projects' } },
+          { label: 'Active', to: { name: 'portfolio' } },
           { label: project.name, to: { name: 'project', projectId: project.id } },
           { label: 'Product Manager' },
         ]}

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Plus, ShieldAlert, X } from 'lucide-react'
 
-import { AppShell } from '../shared/bsg/ui/AppShell'
+import { SettingsLayout, DefaultPolicyNote } from '../shared/bsg/ui/SettingsLayout'
 import { PageHeader, SectionHeading } from '../shared/bsg/ui/PageHeader'
 import { Tabs } from '../shared/bsg/ui/Tabs'
 import { Metric } from '../shared/bsg/ui/Metric'
@@ -39,11 +39,14 @@ export default function AgentManagement(props: Props) {
   const needsAttention = agents.filter((a) => a.active.some((x) => x.status === 'failed' || x.status === 'blocked')).length
 
   return (
-    <AppShell>
+    <SettingsLayout section="agents">
       <PageHeader
-        title="Agent Management"
+        title="Agent configuration"
         description="Specialised agents, what each is allowed to do, and how well it does it. Authority and escalation changes apply to the next assignment each agent starts."
       >
+        <div className="mb-4">
+          <DefaultPolicyNote>The Product Manager assigns, retries and escalates work across these agents on its own. Edit an agent only to change its standing authority.</DefaultPolicyNote>
+        </div>
         <div className="grid grid-cols-2 gap-x-8 gap-y-4 pb-5 md:grid-cols-4">
           <Metric size="lg" label="Accepted assignments · 30 days" value={accepted} hint={`${usd(spend / accepted)} average per accepted`} simulated />
           <Metric label="Open assignments" value={active} hint={`Across ${agents.length} agents`} />
@@ -83,7 +86,7 @@ export default function AgentManagement(props: Props) {
           </div>
         </section>
       </div>
-    </AppShell>
+    </SettingsLayout>
   )
 }
 

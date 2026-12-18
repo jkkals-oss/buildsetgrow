@@ -1,6 +1,26 @@
 import { createStore, useStore } from '../store'
+import { PROJECTS } from './projects'
+import type { Route } from '../router'
 
-/** Reusable capability catalogue. Simulated: repositories, commits and usage are demonstration data. */
+/**
+ * Reusable package registry (formerly the Capability Library).
+ * SIMULATED: repositories, commits, qualification runs, usage, effort and spend avoided are demonstration data.
+ */
+
+export type Lifecycle = 'candidate' | 'under-qualification' | 'qualified' | 'deprecated'
+export type PipelineStage = 'detected' | 'packaged' | 'under-qualification' | 'qualified'
+
+export type Evidence = { run: string; suite: string; passed: number; total: number; date: string; version: string }
+
+/** How the system found and packaged a capability after a project closed. */
+export type Detection = {
+  stage: PipelineStage
+  detectedAt: string
+  /** Why the detector proposed it. */
+  signal: string
+  /** Source and supporting artifacts it packaged. */
+  artifacts: string[]
+}
 
 export type CapabilityStatus = 'approved' | 'candidate' | 'deprecated'
 export type Qualification = 'qualified' | 'conditional' | 'pending' | 'failed'
@@ -48,29 +68,36 @@ export type Capability = {
   agentRefs: AgentReference[]
   owner: string
   successorId?: string
+  // ── Package registry fields ──
+  lifecycle: Lifecycle
+  /** Project the package was extracted from. */
+  origin: string
+  useCases: string[]
+  evidence: Evidence[]
+  /** Estimated agent spend a consuming project avoids (USD). */
+  spendAvoidedUsd: number
+  detection?: Detection
 }
 
+type RawCapability = Omit<Capability, 'lifecycle' | 'origin' | 'useCases' | 'evidence' | 'spendAvoidedUsd' | 'detection'>
+
 export const CATEGORIES = [
-  'Authentication and authorization',
-  'Email ingestion',
-  'Document ingestion',
-  'Structured data extraction',
-  'Entity resolution',
-  'Semantic search',
-  'Recommendation intelligence',
-  'Predictive optimization',
-  'Workflow orchestration',
-  'Human approval mechanisms',
+  'Specialized AI agents',
+  'Agent networks',
+  'Intelligence engines',
+  'Predictive and optimization systems',
+  'Recommendation systems',
+  'Data ingestion and extraction',
+  'Operational workflows',
   'Decision and evidence management',
-  'AI expenditure controls',
-  'Evaluation and regression frameworks',
-  'Notifications',
-  'Reporting',
-  'Database persistence',
-  'Audit logging',
+  'Security and governance',
+  'Evaluation and qualification frameworks',
+  'Frontend and backend foundations',
 ] as const
 
-export const CAPABILITIES: Capability[] = [
+export type Category = (typeof CATEGORIES)[number]
+
+const BASE: RawCapability[] = [
   {
     id: 'auth-rbac',
     name: 'Supabase Auth + Role Policies',
@@ -714,6 +741,252 @@ await audit({ actor, action: 'role.change', resource, diff })`,
   },
 ]
 
+// ── Packages added since the registry replaced the library ──────────────────
+
+const ADDED: RawCapability[] = [
+  pkg({
+    id: 'agent-support',
+    name: 'Support Triage Agent',
+    description: 'Reads inbound support requests, classifies urgency and intent, drafts a reply with cited sources and routes anything uncertain to a person.',
+    version: '1.3.0',
+    commit: '8a1c4e0b72',
+    publicInterface: ['triage(ticket: Ticket): Promise<Triage>', 'draftReply(ticket, sources: Chunk[]): Promise<Draft>', 'Triage { intent; urgency; confidence; route: "auto" | "human" }'],
+    requires: ['semantic-search', 'ai-spend', 'approvals'],
+    integrations: ['OpenAI', 'Postmark'],
+    owner: 'AI Intelligence Engineer',
+    effortAvoidedHours: 44,
+    projects: ['thepmnow'],
+    status: 'approved',
+    qualification: 'qualified',
+    security: 'Confidential',
+    limitations: ['English only.', 'Drafts are never sent without human approval in regulated domains.'],
+  }),
+  pkg({
+    id: 'agent-net-research',
+    name: 'Research & Critique Network',
+    description: 'Planner, researcher and critic agents that produce a sourced brief, with the critic blocking claims that lack evidence.',
+    version: '0.9.4',
+    commit: 'c3f7a92e15',
+    publicInterface: ['brief(question: string, scope: Scope): Promise<Brief>', 'Brief { claims: Claim[]; sources: Source[]; rejected: Claim[] }'],
+    requires: ['semantic-search', 'decisions', 'ai-spend'],
+    integrations: ['OpenAI'],
+    owner: 'Solution Architect',
+    effortAvoidedHours: 58,
+    projects: ['adaptihire'],
+    status: 'candidate',
+    qualification: 'pending',
+    limitations: ['Runs cost ~$0.40 each at standard tier.', 'Critic calibration only qualified on business topics.'],
+  }),
+  pkg({
+    id: 'ui-console',
+    name: 'Operator Console Kit',
+    description: 'App shell, dense tables, drawers, status language and empty states for internal operator tools, on the BuildSetGrow tokens.',
+    version: '2.4.0',
+    commit: '1e9b5d3c48',
+    publicInterface: ['<AppShell nav={…} />', '<Table columns rows renderExpanded />', '<Drawer open title footer />', '<StatusBadge tone label />'],
+    requires: ['auth-rbac'],
+    integrations: ['Vercel'],
+    owner: 'Frontend Engineer',
+    effortAvoidedHours: 32,
+    projects: ['synq', 'thepmnow', 'adaptihire', 'barrelhopper'],
+    status: 'approved',
+    qualification: 'qualified',
+    packages: ['react ^18', 'tailwindcss ^4'],
+    limitations: ['Desktop-first; consumer mobile apps need their own shell.'],
+  }),
+  pkg({
+    id: 'age-gate',
+    name: 'Age Verification Gate',
+    description: 'Date-of-birth and jurisdiction check before age-restricted content, with an auditable consent record.',
+    version: '1.0.0',
+    commit: '5b2e8d1f90',
+    publicInterface: ['verifyAge(dob: string, region: Region): AgeResult', '<AgeGate region onPass />'],
+    requires: ['audit-log'],
+    integrations: ['Supabase'],
+    owner: 'Security Engineer',
+    effortAvoidedHours: 12,
+    projects: [],
+    status: 'approved',
+    qualification: 'qualified',
+    security: 'Confidential',
+    limitations: ['Self-declared age only; no document verification.'],
+  }),
+  pkg({
+    id: 'taste-profile',
+    name: 'Taste Profile Engine',
+    description: 'Builds a preference vector from ratings and free-text notes, and explains which traits drive each match.',
+    version: '0.5.0',
+    commit: 'e47c0a9b31',
+    publicInterface: ['profile(userId): Promise<TasteProfile>', 'learn(userId, signal: Rating | Note): Promise<void>', 'explain(profile, item): Trait[]'],
+    requires: ['semantic-search', 'db-persistence'],
+    integrations: ['Supabase', 'OpenAI'],
+    owner: 'AI Intelligence Engineer',
+    effortAvoidedHours: 30,
+    projects: [],
+    status: 'candidate',
+    qualification: 'pending',
+    limitations: ['Needs ~10 ratings before profiles stabilise.'],
+  }),
+  pkg({
+    id: 'menu-ingest',
+    name: 'Menu & Catalogue Importer',
+    description: 'Imports product catalogues from CSV, PDF menus and supplier feeds into a normalised item schema with variant handling.',
+    version: '0.2.0',
+    commit: '9d0f6b2a84',
+    publicInterface: ['importCatalogue(source: Source): Promise<ImportResult>', 'ImportResult { items: Item[]; rejected: Row[] }'],
+    requires: ['doc-ingest', 'extract'],
+    integrations: ['Supabase Storage'],
+    owner: 'Integration Engineer',
+    effortAvoidedHours: 20,
+    projects: [],
+    status: 'candidate',
+    qualification: 'pending',
+    limitations: ['Supplier feed mapping is per-supplier config.'],
+  }),
+  pkg({
+    id: 'agent-pairing',
+    name: 'Pairing Advisor Agent',
+    description: 'Conversational agent that recommends pairings from a catalogue, grounded in the taste profile and stock levels.',
+    version: '0.1.0',
+    commit: '2a6c9e1d07',
+    publicInterface: ['advise(userId, prompt: string): Promise<Advice>'],
+    requires: ['recs', 'taste-profile', 'ai-spend'],
+    integrations: ['OpenAI'],
+    owner: 'AI Intelligence Engineer',
+    effortAvoidedHours: 26,
+    projects: [],
+    status: 'candidate',
+    qualification: 'pending',
+    limitations: ['Domain prompts are food-and-beverage specific; generalising needs a config layer.'],
+  }),
+]
+
+const META: Record<string, { category: Category; origin: string; useCases: string[]; detection?: Detection }> = {
+  'auth-rbac': { category: 'Security and governance', origin: 'tallyroom', useCases: ['Multi-tenant SaaS sign-in', 'Role-gated approvals', 'Row-level data isolation'] },
+  'email-ingest': { category: 'Data ingestion and extraction', origin: 'harborline', useCases: ['Receipt and invoice forwarding', 'Shared inbox automation'] },
+  'doc-ingest': { category: 'Data ingestion and extraction', origin: 'harborline', useCases: ['Contract and résumé intake', 'Knowledge-base indexing'] },
+  extract: { category: 'Data ingestion and extraction', origin: 'harborline', useCases: ['Receipt fields', 'Status report parsing', 'Form digitisation'] },
+  'entity-res': { category: 'Intelligence engines', origin: 'synq', useCases: ['Merchant deduplication', 'Supplier master data'] },
+  'semantic-search': { category: 'Intelligence engines', origin: 'harborline', useCases: ['In-app search', 'Retrieval for agents', 'Similar-item lookup'] },
+  recs: { category: 'Recommendation systems', origin: 'harborline', useCases: ['Product recommendations', 'Next-best action', 'Content discovery'] },
+  optimizer: { category: 'Predictive and optimization systems', origin: 'synq', useCases: ['Fare and price optimisation', 'Budget allocation'] },
+  workflow: { category: 'Operational workflows', origin: 'harborline', useCases: ['Onboarding pipelines', 'Scheduled digests', 'Approval-paused jobs'] },
+  approvals: { category: 'Decision and evidence management', origin: 'harborline', useCases: ['Spend approvals', 'Offer approvals', 'Release sign-off'] },
+  decisions: { category: 'Decision and evidence management', origin: 'tallyroom', useCases: ['Architecture decision log', 'Audit-ready rationale'] },
+  'ai-spend': { category: 'Security and governance', origin: 'tallyroom', useCases: ['Per-tenant AI budgets', 'Model call caching'] },
+  evals: { category: 'Evaluation and qualification frameworks', origin: 'harborline', useCases: ['AI feature golden sets', 'Per-commit regression gates'] },
+  notify: { category: 'Frontend and backend foundations', origin: 'tallyroom', useCases: ['Transactional email', 'In-app alerts', 'Slack digests'] },
+  reporting: { category: 'Frontend and backend foundations', origin: 'thepmnow', useCases: ['Weekly operations reports', 'PDF exports'] },
+  'db-persistence': { category: 'Frontend and backend foundations', origin: 'tallyroom', useCases: ['Any Supabase-backed product'] },
+  'audit-log': { category: 'Security and governance', origin: 'tallyroom', useCases: ['Compliance trails', 'Permission change history'] },
+  'auth-legacy': { category: 'Security and governance', origin: 'tallyroom', useCases: ['None — use Supabase Auth + Role Policies'] },
+  'agent-support': { category: 'Specialized AI agents', origin: 'harborline', useCases: ['Customer support triage', 'Internal helpdesk'] },
+  'agent-net-research': { category: 'Agent networks', origin: 'harborline', useCases: ['Market and candidate research', 'Due-diligence briefs'] },
+  'ui-console': { category: 'Frontend and backend foundations', origin: 'tallyroom', useCases: ['Internal operator tools', 'Admin consoles'] },
+  'age-gate': {
+    category: 'Security and governance',
+    origin: 'barrelhopper',
+    useCases: ['Alcohol, gaming and age-restricted retail'],
+    detection: { stage: 'qualified', detectedAt: 'Jun 09', signal: 'Self-contained module with no BarrelHopper-specific imports; clean public interface.', artifacts: ['src/compliance/age-gate/**', 'tests/age-gate.spec.ts', 'docs/age-gate.md'] },
+  },
+  'taste-profile': {
+    category: 'Recommendation systems',
+    origin: 'barrelhopper',
+    useCases: ['Food and drink', 'Fragrance and fashion', 'Media preferences'],
+    detection: { stage: 'under-qualification', detectedAt: 'Jun 09', signal: 'Preference model reused by 3 workstreams inside BarrelHopper; no overlap with Recommendation Engine.', artifacts: ['src/intelligence/taste/**', 'evals/taste-golden.jsonl', 'contracts/taste-profile.ts'] },
+  },
+  'menu-ingest': {
+    category: 'Data ingestion and extraction',
+    origin: 'barrelhopper',
+    useCases: ['Restaurant menus', 'Retail catalogues', 'Supplier price lists'],
+    detection: { stage: 'packaged', detectedAt: 'Jun 10', signal: 'Generic import pipeline; only 2 of 14 files reference BarrelHopper types.', artifacts: ['src/ingest/catalogue/**', 'fixtures/menus/*.pdf', 'contracts/item.ts'] },
+  },
+  'agent-pairing': {
+    category: 'Specialized AI agents',
+    origin: 'barrelhopper',
+    useCases: ['Guided product selection', 'Conversational shopping'],
+    detection: { stage: 'detected', detectedAt: 'Jun 11', signal: 'Agent prompt and tools stable for 6 releases; domain wording still embedded.', artifacts: ['src/agents/pairing/**', 'prompts/pairing.md'] },
+  },
+}
+
+/** Estimated agent spend avoided per engineering hour not rebuilt. Simulated. */
+export const SPEND_PER_HOUR_USD = 0.9
+
+function lifecycleOf(c: RawCapability, d?: Detection): Lifecycle {
+  if (d) return d.stage === 'qualified' ? 'qualified' : d.stage === 'under-qualification' ? 'under-qualification' : 'candidate'
+  if (c.status === 'deprecated') return 'deprecated'
+  if (c.qualification === 'failed') return 'candidate'
+  if (c.status === 'candidate') return 'under-qualification'
+  return 'qualified'
+}
+
+const SUITES = ['Contract tests', 'Security boundary', 'Regression suite', 'AI quality']
+
+function evidenceOf(c: RawCapability): Evidence[] {
+  return c.versions
+    .filter((v) => v.qualification !== 'pending')
+    .map((v, i) => {
+      const h = [...(c.id + v.version)].reduce((n, ch) => n + ch.charCodeAt(0), 0)
+      const total = 40 + (h % 110)
+      const passed = v.qualification === 'qualified' ? total : v.qualification === 'conditional' ? total - 2 : total - 7
+      return { run: `Q-${150 + (h % 90)}`, suite: SUITES[(h + i) % SUITES.length], passed, total, date: v.date, version: v.version }
+    })
+}
+
+export const CAPABILITIES: Capability[] = [...BASE, ...ADDED].map((c) => {
+  const m = META[c.id]
+  return {
+    ...c,
+    category: m?.category ?? 'Frontend and backend foundations',
+    origin: m?.origin ?? 'tallyroom',
+    useCases: m?.useCases ?? [],
+    detection: m?.detection,
+    lifecycle: lifecycleOf(c, m?.detection),
+    evidence: evidenceOf(c),
+    spendAvoidedUsd: Math.round(c.effortAvoidedHours * SPEND_PER_HOUR_USD),
+  }
+})
+
+function pkg(p: Pick<RawCapability, 'id' | 'name' | 'description' | 'version' | 'commit' | 'publicInterface' | 'requires' | 'integrations' | 'owner' | 'effortAvoidedHours' | 'projects' | 'status' | 'qualification'> & Partial<RawCapability>): RawCapability {
+  return {
+    category: '',
+    repo: `buildsetgrow/pkg-${p.id}`,
+    packages: [],
+    config: [],
+    security: 'Internal',
+    limitations: [],
+    architecture: [],
+    usage: `import { ${p.publicInterface[0].split('(')[0].replace(/[<>/{}…\s]/g, '') || 'use'} } from '@bsg/pkg-${p.id}@${p.version}'`,
+    versions: [{ version: p.version, commit: p.commit, date: '2025-06-10', note: 'Packaged release.', qualification: p.qualification }],
+    agentRefs: [],
+    ...p,
+  }
+}
+
+// ── Lifecycle and pipeline language ───────────────────────────────────────────
+
+export const LIFECYCLES: Lifecycle[] = ['candidate', 'under-qualification', 'qualified', 'deprecated']
+
+export const LIFECYCLE_META: Record<Lifecycle, { label: string; tone: 'ok' | 'idle' | 'review' | 'accent' }> = {
+  candidate: { label: 'Candidate', tone: 'accent' },
+  'under-qualification': { label: 'Under qualification', tone: 'review' },
+  qualified: { label: 'Qualified', tone: 'ok' },
+  deprecated: { label: 'Deprecated', tone: 'idle' },
+}
+
+export const PIPELINE: { stage: PipelineStage; label: string }[] = [
+  { stage: 'detected', label: 'Detected' },
+  { stage: 'packaged', label: 'Packaged' },
+  { stage: 'under-qualification', label: 'Under qualification' },
+  { stage: 'qualified', label: 'Qualified' },
+]
+
+/** Where a project link goes: active projects open their command center, finished ones their archive record. */
+export function projectRoute(id: string): Route {
+  const p = PROJECTS.find((x) => x.id === id)
+  return p && p.status !== 'completed' ? { name: 'project', projectId: id } : { name: 'closed-project', projectId: id }
+}
+
 // ── Local state for operator actions ──────────────────────────────────────────
 
 type CapState = {
@@ -753,4 +1026,6 @@ export const PROJECT_NAME: Record<string, string> = {
   thepmnow: 'ThePMNow',
   adaptihire: 'AdaptiHire',
   barrelhopper: 'BarrelHopper',
+  harborline: 'Harborline',
+  tallyroom: 'TallyRoom',
 }
