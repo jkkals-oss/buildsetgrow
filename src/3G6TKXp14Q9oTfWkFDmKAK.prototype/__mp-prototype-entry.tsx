@@ -209,6 +209,9 @@ function useLocalLinks(): number {
       // Assessment entry and exit use real document navigation, including browser Back.
       const isAssessment = (path: string) => path === '/assessment' || path.startsWith('/assessment/')
       if (isAssessment(url.pathname) || isAssessment(here.pathname)) return
+      // bsgOS is an isolated entrypoint, not a public marketing-page frame.
+      const isBsgOS = (path: string) => /^\/bsgos(?:\/|$)/i.test(path)
+      if (isBsgOS(url.pathname) || isBsgOS(here.pathname)) return
       if (url.hash && url.pathname === here.pathname && url.search === here.search) return
       event.preventDefault()
       window.history.pushState(null, '', url.pathname + url.search + url.hash)
