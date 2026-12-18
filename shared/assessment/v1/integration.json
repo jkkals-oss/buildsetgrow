@@ -1,0 +1,51 @@
+{
+  "checkpoint": "9c7e424db6a3aba61ef251ea40466a631689850b",
+  "predecessor": "88f39a010e128cdb946a2bc17469761cfb412b3d",
+  "thread2": "7b8ff7bc5de10b916eda66c0ba9ed0e9916ca1aa",
+  "reportBase": "3710efb6c7ccc6f32bf5ed38faf55851a19755c7",
+  "historicalBindingsOnly": "23c175008fe29fd6d7076b3350e0aef18c7d7c87",
+  "files": {
+    "shared/assessment/v1/rc3.mjs": "2c0f31084c50e6c4fa38fe37726959f64bc16470",
+    "shared/assessment/v1/report.mjs": "e24e70974b457e70cc6125149f7cf9cec5cccadd",
+    "shared/assessment/v1/contracts.mjs": "ac0b0f608602d345289c28c7d46553aa913986c9",
+    "shared/assessment/v1/intelligence.mjs": "07b77b58a42ae5d4afa9942a6f15202fc13a88a9",
+    "shared/assessment/v1/deterministic.mjs": "2e4297305d2c4c8e8a19f437f365833761062761",
+    "docs/contracts/BSG-INTEGRATION-v0.1.3.md": "823a8eef1362b2dc06a96c582caae7a2679e51c7",
+    "shared/intelligence/v0.1.2/output.schema.json": "79f6aeb40584c48d551a2d4af01c18be6e5cada8",
+    "shared/intelligence/v0.1.2/prompt.md": "29752c21d96a513c3d3a13ac2babae79b8aac219",
+    "shared/intelligence/v0.1.2/validate.mjs": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95",
+    "shared/intelligence/v0.1.3/output.schema.json": "bff251acd86a5f29101cd51b93d13c5464b004e5",
+    "shared/intelligence/v0.1.3/prompt.md": "b4399ded548a129cbe29f71918a42d94ebefc5d8",
+    "shared/intelligence/v0.1.3/validate.mjs": "a858480143328d9f2f5b2e8294df5143bcfc7954",
+    "shared/intelligence/v0.1.4/prompt.md": "5e6f7cfeb3b0b92d41e607061b807848c1add717",
+    "shared/intelligence/v0.1.4/validate.mjs": "62a22a13cb2c1779179148bd01fde814f805e596",
+    "shared/intelligence/v0.1.4/output.schema.json": "6a02dc5d206a96b0baf26df99be99cb55e690aed",
+    "shared/assessment/v1/ranges.mjs": "84b0cb88aafeeed5f1da28045abdb459d9399291",
+    "shared/assessment/v1/authority.mjs": "dcb89df6031861bc626dc3d275b61a4088e90e83",
+    "docs/contracts/BSG-INTEGRATION-v0.1.4.md": "891c73aad5890d3784d1dbe5f2239984d260095e",
+    "shared/assessment/v1/commercial.mjs": "de7b49127332b3e52ce8885773ba76e43eb52d87"
+  },
+  "runtime": {
+    "0.1.2": {
+      "schemaVersion": "0.1.2",
+      "validatorVersion": "0.1.2",
+      "schemaBlob": "79f6aeb40584c48d551a2d4af01c18be6e5cada8",
+      "promptBlob": "29752c21d96a513c3d3a13ac2babae79b8aac219",
+      "validatorBlob": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95"
+    },
+    "0.1.3": {
+      "schemaVersion": "0.1.3",
+      "validatorVersion": "0.1.3",
+      "schemaBlob": "bff251acd86a5f29101cd51b93d13c5464b004e5",
+      "promptBlob": "b4399ded548a129cbe29f71918a42d94ebefc5d8",
+      "validatorBlob": "a858480143328d9f2f5b2e8294df5143bcfc7954"
+    },
+    "0.1.4": {
+      "schemaVersion": "0.1.4",
+      "validatorVersion": "0.1.4",
+      "schemaBlob": "6a02dc5d206a96b0baf26df99be99cb55e690aed",
+      "promptBlob": "5e6f7cfeb3b0b92d41e607061b807848c1add717",
+      "validatorBlob": "62a22a13cb2c1779179148bd01fde814f805e596"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "environment": "isolated V8; exact builder function executed; raw answer isolation only; no Node CLI or authoritative normalization",
+  "source": {
+    "campaign": "faa74db9c30c7fc0bf9a71abc9b518cb1b0b3cd9",
+    "priorMapping": "8f41a8017fe009ca0a151487f9cb438c4b5f0277",
+    "independentReviewCommit": "2ffb1dd615101c5551acd75939c0c7442a0aa893",
+    "independentReviewBlob": "486d01f9b905c62ee90140e1b117e5d796c6f5ef"
+  },
+  "tests": [
+    {
+      "name": "38/60/40 plus 8 proposed",
+      "pass": true
+    },
+    {
+      "name": "38 historical comparison definitions unchanged",
+      "pass": true
+    },
+    {
+      "name": "22 repeat judgments retained",
+      "pass": true
+    },
+    {
+      "name": "all original attacks retained",
+      "pass": true
+    },
+    {
+      "name": "historical confound rejected",
+      "pass": true
+    },
+    {
+      "name": "new pair confound rejected",
+      "pass": true
+    },
+    {
+      "name": "legacy confound rejected",
+      "pass": true
+    },
+    {
+      "name": "unknown choice rejected",
+      "pass": true
+    },
+    {
+      "name": "missing privacy contrast rejected",
+      "pass": true
+    },
+    {
+      "name": "missing zero cost rejected",
+      "pass": true
+    },
+    {
+      "name": "duplicate extra rejected",
+      "pass": true
+    },
+    {
+      "name": "lost vocabulary rejected",
+      "pass": true
+    }
+  ],
+  "actualGenerations": 0
+}

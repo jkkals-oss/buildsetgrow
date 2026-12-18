@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "3d4f43d40a9a2d7cdf17a97f3b663609c8dd39d5",
+  "scope": "Actual isolated JavaScript execution of retrieved exact helper and coordinator function bodies, import/export stripping; sentinel dependency stubs reject capability, prepare, timer, transport; source inspection for shared helper usage. No native build, browser, report projection or PDF-byte execution.",
+  "passed": 17,
+  "checks": [
+    "exact question",
+    "exact placeholder",
+    "optional and privacy guidance",
+    "empty",
+    "whitespace",
+    "challenge only",
+    "description only",
+    "sample",
+    "local choice",
+    "no transport",
+    "coordinator no submit or recover empty",
+    "coordinator no submit or recover whitespace",
+    "coordinator no submit or recover challenge only",
+    "raw observation not inferred",
+    "legacy reason suppressed",
+    "conditional copy",
+    "website and PDF shared helpers"
+  ],
+  "native": "not executed; no mounted dependency-complete checkout; no repeat clone/install"
+}

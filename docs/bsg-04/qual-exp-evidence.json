@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "8ba5bf988003b7677eda331830520bd6e33efce5",
+  "originalFailingCandidate": "8395b7db24493301bb51290fb09df1a7e5403c16",
+  "execution": "Exact retrieved function bodies in isolated JS; imports/exports stripped; SHA-256 runtime shim verified against abc known vector; native Node/browser not executed; synthetic transport and timers",
+  "tests": [
+    "equal deterministic results",
+    "distinct snapshot digests",
+    "initial cross-context response rejected",
+    "matching zero recommendation accepted",
+    "sample isolation",
+    "duplicate prevention",
+    "verified persistence pending",
+    "cross-context recovery rejected with prior storage preserved",
+    "same capability recovery",
+    "stale response suppressed"
+  ],
+  "digests": [
+    "5d1ae00b41ecd75e8c875fecd9f2052ef109e32cc414ca6f1f5151bd200d48a6",
+    "bc422838ed8fd1e90921b29a660cd09138cad00def0d76eaee0c03fea5dc351b"
+  ]
+}

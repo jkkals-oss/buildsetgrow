@@ -1,0 +1,33 @@
+{
+  "status": "precontract sidecar reviewed; final campaign not published",
+  "source": {
+    "commit": "ab56ce4fb780b8545b68949e756a176bef71dac4",
+    "tree": "d3055b9b626ffd0c8adaa10eb1f062fe29fac756",
+    "sidecar": "5b284dfaebcc887d001a2b14fdb66154e06852b3",
+    "builder": "e0e61b0963858f803c40353a69490b909525391c",
+    "acceptance": "20c2388586da70f63cb54d7fe809f2c93877af1b"
+  },
+  "coverage": {
+    "fixtures": 38,
+    "assignments": 60,
+    "historicalComparisons": 38,
+    "additionalComparisons": 2,
+    "actualGenerations": 0,
+    "developerOfflineChecks": 12
+  },
+  "observations": [
+    "Two isolated comparison pairs reuse existing assignments; source builder asserts legacy answers and normalized payload equality, not independently executed here.",
+    "All category labels covered; omission each/both present; uncertain and declined present but not matched counterfactuals.",
+    "No new live generation authorization; preserve old campaign and 13-dimension rubric."
+  ],
+  "required": [
+    "Freeze successor canonical payload and interval evidence; add mechanical interval endpoint/zero/open/unavailable/rounding oracle.",
+    "Add or explicitly justify matched omitted/not_sure/declined pairs holding other evidence fixed; label coverage alone insufficient.",
+    "Add scale comparison at under500k and 100M+ with valid materiality, pre-revenue and zero cost, contradiction/unknown cases; test financial restraint against deliberately tempting false precision and budget/profit prompts.",
+    "Add trajectory contrasts beyond steady/decline, including growth with spare capacity, stable/no investment and pre-revenue; avoid confounding with industry.",
+    "Four approved COM-INT-F01..04 mandatory failures must be explicit machine-readable human adjudication fields; zero failures, no averaging away; retain historical mandatory failures and thresholds.",
+    "Rebind scorer/runner provenance, counts, canonical fixture bytes, comparison isolation after actual normalization; retain independent repeatability and historical comparisons; report proposed incremental generation count for Management rather than silently expand.",
+    "PDF factual fidelity mechanical validation distinct from semantic recommendation evaluation; zero-recommendation report required.",
+    "No actual model/managed qualification in preparation."
+  ]
+}

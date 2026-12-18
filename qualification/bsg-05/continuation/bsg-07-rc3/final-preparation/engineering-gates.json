@@ -1,0 +1,22 @@
+{
+  "finding": "COM-ENG-01",
+  "state": "open_pending_independent_native_reproduction",
+  "correctedCommit": "920dc53dc83f66557952b4aac8365419adb544e4",
+  "correctedTree": "7fa2a4109d5b52621bd7f97f7517a8ded19c10b0",
+  "correctedBlob": "2c0f31084c50e6c4fa38fe37726959f64bc16470",
+  "parent": "a913e449be97e42eabc21b1586a2eca67e33e975",
+  "independentSourceInspection": "one line in one file changes double escaped control-character regex to actual hex escapes; no execution",
+  "owner": "Thread 1",
+  "gates": [
+    "native compile/import exact module",
+    "valid enum and forbidden control character regression",
+    "omission/unknown/declined and historical/successor digest regression",
+    "authoritative materiality and canonical payload generation"
+  ],
+  "testSuiteGap": {
+    "state": "open",
+    "owner": "Thread 2",
+    "required": "source-inclusive executable reproduction of 51 inherited and 16 commercial mechanical controls, plus applicable construction and normalized comparison regressions",
+    "reason": "published native entry point contains 51 tests; 16 commercial records are reported isolated V8 evidence, not an executable native suite at reviewed checkpoint"
+  }
+}

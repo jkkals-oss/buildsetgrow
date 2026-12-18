@@ -1,0 +1,59 @@
+{
+  "baseline": "baa12e440c0db1f6520e1fcd562bc5f759f54b21",
+  "accepted": {
+    "eligibility": "7fa1c7a03cd2d1461f709575127af86b7f4110a8",
+    "relevance": "a168e0210a0213be718c2677e519a9b8153f503d",
+    "experience": "53d07d08f0655c5f0df0e848cd71547d55e0c215"
+  },
+  "exactObjectCheckpoint": "3edac928f017ba9ac57a0ab69d2b8add28d25f25",
+  "testedSource": "4fe176465fcd2273dd70123f46f19d2d6792778f",
+  "files": {
+    "docs/rc3/commercial-experience/README.md": "13846a327b6c94a2e7f494d1684657037df971b3",
+    "docs/rc3/commercial-experience/browser.mjs": "11ec70a2c70f5d3c277ccc286d9bee932b69ffdc",
+    "docs/rc3/commercial-experience/execution-evidence.json": "9173daad49101d9d885a579e08aca873a3b2533f",
+    "docs/rc3/commercial-experience/targeted.mjs": "108b8f00e2e7c3f75c6db0f162b8cfbf2bd00714",
+    "docs/rc3/commercial-relevance-presentation.md": "07556855cd4810d57326ba472911793517ed82f9",
+    "docs/rc3/final/db.mjs": "53f77bb6abdc1fe93d3834899da48fc7514f3d74",
+    "docs/rc3/final/db.sh": "d5fe837bce8f455a25a5965fb9895dc99cdcbcb8",
+    "docs/rc3/final/eligibility-manifest.json": "3450c915b8ba34d145d4a37227be25d9b4a12ea4",
+    "docs/rc3/final/eligibility.md": "e1cdbd5e2f540222d476bb69bf4ef1662010ad8c",
+    "docs/rc3/final/eligibility.test.mjs": "1bc51d3b222390d80e8a239cd5977a6a7d503e2e",
+    "shared/assessment/v1/commercial.mjs": "de7b49127332b3e52ce8885773ba76e43eb52d87",
+    "shared/assessment/v1/commercial.test.mjs": "4522dfe0e4de5c616ede4d0c967b93698455128a",
+    "shared/assessment/v1/integration.json": "f67b09d2f2dd3e6ddea993b3a218ba30fc058a8e",
+    "shared/assessment/v1/ranges.mjs": "84b0cb88aafeeed5f1da28045abdb459d9399291",
+    "shared/assessment/v1/report.mjs": "e24e70974b457e70cc6125149f7cf9cec5cccadd",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentIntelligence.tsx": "697061e97569ccdfce4107598cf29904fa6f6d3c",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentPage.tsx": "0cde40f470eafb5983c12cc1e122e57e6665af63",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentCommercialPresentation.mjs": "b404657e6a7acfceea62aedc321bb0c88c7d5e3d",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentLifecycle.mjs": "9de4cdfa6930d925b68c45257c468788d47324a9",
+    "src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentReportPresentation.mjs": "a01e3204778cb2f59b22d0cb4574c7011e3566b2",
+    "supabase/functions/generate-assessment-recommendations/runtime.mjs": "25dd0ad1ba9290179bbc2dcdf37b732cc9951c1d",
+    "supabase/functions/generate-assessment-recommendations/service.mjs": "1b72d413954093a8b1a208cb38771cd6273597a0",
+    "supabase/migrations/20261220000000_personalization_eligibility.sql": "9e21952d9ab90bc37dc6b6a55d9ee5a50a6d8820"
+  },
+  "runtime": {
+    "0.1.2": {
+      "schemaVersion": "0.1.2",
+      "validatorVersion": "0.1.2",
+      "schemaBlob": "79f6aeb40584c48d551a2d4af01c18be6e5cada8",
+      "promptBlob": "29752c21d96a513c3d3a13ac2babae79b8aac219",
+      "validatorBlob": "2dc4a8cc41158c59ab09caa2fee2c43eebaf0c95"
+    },
+    "0.1.3": {
+      "schemaVersion": "0.1.3",
+      "validatorVersion": "0.1.3",
+      "schemaBlob": "bff251acd86a5f29101cd51b93d13c5464b004e5",
+      "promptBlob": "b4399ded548a129cbe29f71918a42d94ebefc5d8",
+      "validatorBlob": "a858480143328d9f2f5b2e8294df5143bcfc7954"
+    },
+    "0.1.4": {
+      "schemaVersion": "0.1.4",
+      "validatorVersion": "0.1.4",
+      "schemaBlob": "6a02dc5d206a96b0baf26df99be99cb55e690aed",
+      "promptBlob": "5e6f7cfeb3b0b92d41e607061b807848c1add717",
+      "validatorBlob": "62a22a13cb2c1779179148bd01fde814f805e596"
+    }
+  },
+  "scope": "Git blob identities for all changed files at tested source; subsequent documentation-only publication is outside this self-referential manifest."
+}

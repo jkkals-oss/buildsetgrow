@@ -1,0 +1,8 @@
+{
+  "assignment": "QF-01#1",
+  "archive_sha256": "ddba7aac2f5e5cd85781b994297285a9ecf2213523c1804df3fe63ac80516649",
+  "request_sha256": "015a360b692ceee8db1e70fafec64d04e2eb4d4a00e0f29938c4532a4c3e33e5",
+  "model": "gpt-6.3-astra",
+  "observed_usd": "0",
+  "checkpoint_usd": "25"
+}

@@ -216,6 +216,7 @@ export function Contact({
                   )}
 
                   <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <p>Formspree processes your inquiry. Only include details you want to share.</p>
                     <button
                       type="submit"
                       disabled={status.kind === 'sending'}

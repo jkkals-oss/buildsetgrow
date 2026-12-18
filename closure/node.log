@@ -1,0 +1,25 @@
+✔ integration blobs match checkout (30.301595ms)
+✔ closed commercial fields and prohibited C0, DEL and C1 (3.133195ms)
+✔ legacy identity and all commercial combinations (53.733915ms)
+✔ independent denominator endpoints and zero (0.516455ms)
+✔ report authority 0.1.2 (15.879298ms)
+✔ report authority 0.1.3 (11.435964ms)
+✔ annualRevenueUsdBand (43.140166ms)
+✔ revenueTrajectory12m (2.386394ms)
+✔ 0.1.2 missing required answer (0.903286ms)
+✔ 0.1.2 high hours (1.674905ms)
+✔ 0.1.2 incomplete request (1.558491ms)
+✔ 0.1.3 missing required answer (1.251219ms)
+✔ 0.1.3 high hours (1.057217ms)
+✔ 0.1.3 incomplete request (0.977488ms)
+✔ unsupported (1.231409ms)
+✔ malformed (0.997999ms)
+✔ closed ingress (0.505679ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 329.243572

@@ -1,0 +1,15 @@
+{
+  "parent": "baa12e440c0db1f6520e1fcd562bc5f759f54b21",
+  "preparedTree": "0614175996e17bcb206bbc5852853a0dfdc27546",
+  "files": {
+    "shared/assessment/v1/ranges.mjs": "84b0cb88aafeeed5f1da28045abdb459d9399291",
+    "shared/assessment/v1/integration.json": "3c3a8c6b2757ed318d39f4606bc991cb47ae096f",
+    "supabase/functions/generate-assessment-recommendations/service.mjs": "1b72d413954093a8b1a208cb38771cd6273597a0",
+    "supabase/functions/generate-assessment-recommendations/runtime.mjs": "25dd0ad1ba9290179bbc2dcdf37b732cc9951c1d",
+    "supabase/migrations/20261220000000_personalization_eligibility.sql": "9e21952d9ab90bc37dc6b6a55d9ee5a50a6d8820",
+    "docs/rc3/final/db.mjs": "53f77bb6abdc1fe93d3834899da48fc7514f3d74",
+    "docs/rc3/final/db.sh": "d5fe837bce8f455a25a5965fb9895dc99cdcbcb8",
+    "docs/rc3/final/eligibility.test.mjs": "1bc51d3b222390d80e8a239cd5977a6a7d503e2e",
+    "docs/rc3/final/eligibility.md": "e1cdbd5e2f540222d476bb69bf4ef1662010ad8c"
+  }
+}

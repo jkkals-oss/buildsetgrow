@@ -21,6 +21,7 @@ export async function submitContact(payload: ContactPayload): Promise<SubmitResu
   try {
     const response = await fetch(FORM_ENDPOINT, {
       method: 'POST',
+      redirect: 'error', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',

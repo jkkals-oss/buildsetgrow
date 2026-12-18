@@ -1,0 +1,16 @@
+A	docs/rc2/README.md
+A	docs/rc2/SHA256SUMS
+A	docs/rc2/browser.mjs
+A	docs/rc2/build.mjs
+A	docs/rc2/inventory.txt
+A	docs/rc2/native.test.mjs
+A	docs/rc2/scan.mjs
+M	src/3G6TKXp14Q9oTfWkFDmKAK.prototype/index.tsx
+M	src/68tJ3eibMp2PzUkKstSa7g.frame/components/AssessmentPage.tsx
+M	src/68tJ3eibMp2PzUkKstSa7g.frame/components/Contact.tsx
+M	src/68tJ3eibMp2PzUkKstSa7g.frame/components/PrivacyPage.tsx
+M	src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentLifecycle.mjs
+A	src/68tJ3eibMp2PzUkKstSa7g.frame/components/assessmentTransport.mjs
+M	src/68tJ3eibMp2PzUkKstSa7g.frame/components/submitContact.ts
+M	supabase/functions/generate-assessment-recommendations/index.ts
+M	supabase/functions/generate-assessment-recommendations/service.mjs

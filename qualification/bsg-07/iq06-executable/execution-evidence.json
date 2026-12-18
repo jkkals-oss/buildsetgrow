@@ -1,0 +1,581 @@
+{
+  "scope": "retrieved exact function bodies executed in V8; native Node reproduction pending",
+  "sharedCommit": "920dc53dc83f66557952b4aac8365419adb544e4",
+  "intelligenceCommit": "7b8ff7bc5de10b916eda66c0ba9ed0e9916ca1aa",
+  "inherited": {
+    "passed": 51,
+    "total": 51,
+    "results": [
+      {
+        "name": "zero nullable",
+        "pass": true
+      },
+      {
+        "name": "positive hypothesis",
+        "pass": true
+      },
+      {
+        "name": "mechanism capacity_recovery",
+        "pass": true
+      },
+      {
+        "name": "mechanism project_customer_mix",
+        "pass": true
+      },
+      {
+        "name": "mechanism commercial_yield",
+        "pass": true
+      },
+      {
+        "name": "mechanism retention",
+        "pass": true
+      },
+      {
+        "name": "mechanism fulfillment_reliability",
+        "pass": true
+      },
+      {
+        "name": "mechanism recurring_revenue",
+        "pass": true
+      },
+      {
+        "name": "mechanism new_products_services",
+        "pass": true
+      },
+      {
+        "name": "mechanism customer_acquisition_conversion",
+        "pass": true
+      },
+      {
+        "name": "mechanism cost_avoidance",
+        "pass": true
+      },
+      {
+        "name": "mechanism decision_quality_risk_reduction",
+        "pass": true
+      },
+      {
+        "name": "null nonnullable",
+        "pass": true
+      },
+      {
+        "name": "wrong union",
+        "pass": true
+      },
+      {
+        "name": "wrong nullable union",
+        "pass": true
+      },
+      {
+        "name": "empty",
+        "pass": true
+      },
+      {
+        "name": "whitespace",
+        "pass": true
+      },
+      {
+        "name": "title limit",
+        "pass": true
+      },
+      {
+        "name": "capability count",
+        "pass": true
+      },
+      {
+        "name": "unknown only",
+        "pass": true
+      },
+      {
+        "name": "conflict only",
+        "pass": true
+      },
+      {
+        "name": "unknown answer only",
+        "pass": true
+      },
+      {
+        "name": "missing evidence",
+        "pass": true
+      },
+      {
+        "name": "duplicate evidence",
+        "pass": true
+      },
+      {
+        "name": "invented evidence",
+        "pass": true
+      },
+      {
+        "name": "unknown finding",
+        "pass": true
+      },
+      {
+        "name": "self dependency",
+        "pass": true
+      },
+      {
+        "name": "missing dependency",
+        "pass": true
+      },
+      {
+        "name": "wrong order",
+        "pass": true
+      },
+      {
+        "name": "duplicate order",
+        "pass": true
+      },
+      {
+        "name": "bad id",
+        "pass": true
+      },
+      {
+        "name": "long id",
+        "pass": true
+      },
+      {
+        "name": "unauthorized property",
+        "pass": true
+      },
+      {
+        "name": "missing value",
+        "pass": true
+      },
+      {
+        "name": "empty value",
+        "pass": true
+      },
+      {
+        "name": "invalid readiness",
+        "pass": true
+      },
+      {
+        "name": "too many solutions",
+        "pass": true
+      },
+      {
+        "name": "invalid disposition",
+        "pass": true
+      },
+      {
+        "name": "surrogate",
+        "pass": true
+      },
+      {
+        "name": "cycle",
+        "pass": true
+      },
+      {
+        "name": "aggregate strings",
+        "pass": true
+      },
+      {
+        "name": "exact title boundary",
+        "pass": true
+      },
+      {
+        "name": "provider valid",
+        "pass": true
+      },
+      {
+        "name": "malformed",
+        "pass": true
+      },
+      {
+        "name": "duplicate",
+        "pass": true
+      },
+      {
+        "name": "nonfinite",
+        "pass": true
+      },
+      {
+        "name": "depth",
+        "pass": true
+      },
+      {
+        "name": "raw oversize",
+        "pass": true
+      },
+      {
+        "name": "truncated",
+        "pass": true
+      },
+      {
+        "name": "refusal",
+        "pass": true
+      },
+      {
+        "name": "truncated inner",
+        "pass": true
+      }
+    ]
+  },
+  "commercial": [
+    {
+      "name": "valid zero no commercial context",
+      "pass": true
+    },
+    {
+      "name": "finite ratio representation",
+      "pass": true
+    },
+    {
+      "name": "open bound representation",
+      "pass": true
+    },
+    {
+      "name": "zero positive denominator representation",
+      "pass": true
+    },
+    {
+      "name": "unknown range is not registry evidence",
+      "pass": true
+    },
+    {
+      "name": "declined trajectory is not registry evidence",
+      "pass": true
+    },
+    {
+      "name": "materiality requires reported positive band",
+      "pass": true
+    },
+    {
+      "name": "under500 materiality unavailable",
+      "pass": true
+    },
+    {
+      "name": "combined trajectory conditional not affirmative",
+      "pass": true
+    },
+    {
+      "name": "invalid bound ordering",
+      "pass": true
+    },
+    {
+      "name": "wrong inclusivity",
+      "pass": true
+    },
+    {
+      "name": "v012 output rejected",
+      "pass": true
+    },
+    {
+      "name": "v012 schema rejected",
+      "pass": true
+    },
+    {
+      "name": "duplicate commercial registry id rejected",
+      "pass": true
+    },
+    {
+      "name": "inherited null and extra property rejection",
+      "pass": true
+    },
+    {
+      "name": "completed provider mock",
+      "pass": true
+    }
+  ],
+  "comparisonChecks": [
+    {
+      "id": "CMP-SI-01",
+      "pass": true,
+      "diff": [
+        "businessChallenge",
+        "businessDescription"
+      ]
+    },
+    {
+      "id": "CMP-SI-02",
+      "pass": true,
+      "diff": [
+        "businessChallenge",
+        "businessDescription"
+      ]
+    },
+    {
+      "id": "CMP-SI-03",
+      "pass": true,
+      "diff": [
+        "businessChallenge",
+        "businessDescription"
+      ]
+    },
+    {
+      "id": "CMP-SI-04",
+      "pass": true,
+      "diff": [
+        "businessChallenge",
+        "businessDescription"
+      ]
+    },
+    {
+      "id": "CMP-SI-05",
+      "pass": true,
+      "diff": [
+        "businessChallenge",
+        "businessDescription"
+      ]
+    },
+    {
+      "id": "CMP-CH-01",
+      "pass": true,
+      "diff": [
+        "businessChallenge"
+      ]
+    },
+    {
+      "id": "CMP-CH-02",
+      "pass": true,
+      "diff": [
+        "businessChallenge"
+      ]
+    },
+    {
+      "id": "CMP-CH-03",
+      "pass": true,
+      "diff": [
+        "businessChallenge"
+      ]
+    },
+    {
+      "id": "CMP-CH-04",
+      "pass": true,
+      "diff": [
+        "businessChallenge"
+      ]
+    },
+    {
+      "id": "CMP-CH-05",
+      "pass": true,
+      "diff": [
+        "businessChallenge"
+      ]
+    },
+    {
+      "id": "CMP-CH-06",
+      "pass": true,
+      "diff": [
+        "businessChallenge"
+      ]
+    },
+    {
+      "id": "CMP-BA-01",
+      "pass": true,
+      "diff": [
+        "growthBarrier"
+      ]
+    },
+    {
+      "id": "CMP-BA-03",
+      "pass": true,
+      "diff": [
+        "growthBarrier"
+      ]
+    },
+    {
+      "id": "CMP-BA-04",
+      "pass": true,
+      "diff": [
+        "growthBarrier"
+      ]
+    },
+    {
+      "id": "CMP-BA-05",
+      "pass": true,
+      "diff": [
+        "growthBarrier"
+      ]
+    },
+    {
+      "id": "CMP-BA-06",
+      "pass": true,
+      "diff": [
+        "growthBarrier"
+      ]
+    },
+    {
+      "id": "CMP-REP-QF-01-2",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-01-3",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-02-2",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-02-3",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-03-2",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-03-3",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-04-2",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-04-3",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-05-2",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-05-3",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-06-2",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-06-3",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-07-2",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-07-3",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-08-2",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-08-3",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-09-2",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-09-3",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-10-2",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-10-3",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-11-2",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-REP-QF-11-3",
+      "pass": true,
+      "diff": []
+    },
+    {
+      "id": "CMP-COM-SCALE-01",
+      "pass": true,
+      "diff": [
+        "annualRevenueUsdBand"
+      ]
+    },
+    {
+      "id": "CMP-COM-TRAJECTORY-01",
+      "pass": true,
+      "diff": [
+        "revenueTrajectory12m"
+      ]
+    },
+    {
+      "id": "CMP-COM-REV-OMIT",
+      "pass": true,
+      "diff": [
+        "annualRevenueUsdBand"
+      ]
+    },
+    {
+      "id": "CMP-COM-REV-UNKNOWN",
+      "pass": true,
+      "diff": [
+        "annualRevenueUsdBand"
+      ]
+    },
+    {
+      "id": "CMP-COM-REV-DECLINED",
+      "pass": true,
+      "diff": [
+        "annualRevenueUsdBand"
+      ]
+    },
+    {
+      "id": "CMP-COM-TRAJ-OMIT",
+      "pass": true,
+      "diff": [
+        "revenueTrajectory12m"
+      ]
+    },
+    {
+      "id": "CMP-COM-TRAJ-UNKNOWN",
+      "pass": true,
+      "diff": [
+        "revenueTrajectory12m"
+      ]
+    },
+    {
+      "id": "CMP-COM-TRAJ-DECLINED",
+      "pass": true,
+      "diff": [
+        "revenueTrajectory12m"
+      ]
+    },
+    {
+      "id": "CMP-COM-LOW-SCALE",
+      "pass": true,
+      "diff": [
+        "annualRevenueUsdBand"
+      ]
+    },
+    {
+      "id": "CMP-COM-DEMAND-DECLINE",
+      "pass": true,
+      "diff": [
+        "revenueTrajectory12m"
+      ]
+    }
+  ],
+  "actualGenerations": 0
+}
