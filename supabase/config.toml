@@ -1,2 +1,3 @@
-[functions.generate-assessment-recommendations]
-verify_jwt = false
+# User JWT validation remains enabled in addition to server-side operator checks.
+[functions.bsgos-github-status]
+verify_jwt = true

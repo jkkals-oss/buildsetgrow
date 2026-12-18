@@ -5,6 +5,7 @@ import { PageHeader, StatusBadge, Metric, Button } from '../shared/bsg/ui'
 import { navigate, type Route } from '../shared/bsg/router'
 import { POLICY_MANIFEST } from '../governance/registry'
 import { Document } from '../governance'
+import GitHubConnection from '../integrations/github/GitHubConnection'
 
 const roles = [
   ['Product Manager', 'Scope interpretation, coordination, delegated acceptance and escalation'],
@@ -29,7 +30,7 @@ export default function InitialSettings({ route }: {route?: Route}) {
     settings: ['General', 'Workspace identity and governance baseline.'],
     agents: ['Agent configuration', 'Logical roles defined by the coordination protocol. No agents are activated.'],
     models: ['Model routing', 'BEES-18 routing tiers. Provider and model assignments are not configured.'],
-    integrations: ['Integrations', 'Engineering service connections. No connection health has been verified.'],
+    integrations: ['Integrations', 'Engineering service connections. Verify each connection before using it.'],
     cost: ['Spending limits', 'No budget authorization or metered engineering activity has been recorded.'],
   }
   const [title, description] = headings[section] ?? headings.settings
@@ -45,10 +46,10 @@ export default function InitialSettings({ route }: {route?: Route}) {
         <Document title="Proposed authority matrix" note={POLICY_MANIFEST.authorityStatus} text={POLICY_MANIFEST.authority} />
       </>}
       {section === 'models' && <Panel title="Routing policy">{tiers.map(([id,name,detail]) => <Record key={id} name={`Tier ${id} · ${name}`} detail={detail} status={id === '0' || id === '4' ? 'Policy only' : 'No model configured'} />)}</Panel>}
-      {section === 'integrations' && <Panel title="Engineering connections">
-        {['GitHub','Supabase (engineering data)', 'Vercel', 'OpenAI / model provider', 'Frontend source import'].map(name => <Record key={name} name={name} detail="No engineering connector verified in bsgOS." status="Not configured" />)}
+      {section === 'integrations' && <><GitHubConnection /><Panel title="Other engineering connections">
+        {['Supabase (engineering data)', 'Vercel', 'OpenAI / model provider', 'Frontend source import'].map(name => <Record key={name} name={name} detail="No engineering connector verified in bsgOS." status="Not configured" />)}
         <p className="mt-3 text-xs text-ink-3">Operator authentication is separate from these engineering connections.</p>
-      </Panel>}
+      </Panel></>}
       {section === 'cost' && <>
         <Panel title="Spend ledger"><div className="grid grid-cols-2 gap-4 sm:grid-cols-3"><Metric label="Recorded spend" value="$0" hint="No receipts" /><Metric label="Reservations" value="$0" /><Metric label="Authorized budget" value="Not set" /></div></Panel>
         <Panel title="Budget controls"><p className="text-ink-2">BEES-19 requires a reservation before dispatch and human approval for cap increases. No dispatcher or metering is connected.</p><Button className="mt-3" onClick={() => navigate({name:'standards'})}>Review governance</Button></Panel>
