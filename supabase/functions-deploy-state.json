@@ -1,6 +1,10 @@
 {
   "projectId": "73071816",
   "functions": {
+    "bsgos-github-status": {
+      "hasChanged": false,
+      "hash": "b20c845ba94b6d7e21340f70d9f19248b583a49de34298ba1e3a84f7a90da18ce14529d952b9471c5c963992f57051fc4fa701ee069d8f5f80432fc5058bce4b"
+    },
     "generate-assessment-recommendations": {
       "hasChanged": false,
       "hash": "cab61c3903c6c6db302d29e19aa71dc26a4fe6980ba10cd19aceae3d3adf0d4d"
