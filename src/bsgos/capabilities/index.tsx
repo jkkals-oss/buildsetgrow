@@ -115,7 +115,7 @@ export default function ReusablePackages(props: Props) {
     <AppShell>
       <PageHeader
         title="Reusable Packages"
-        description="Versioned software and AI capabilities extracted from past builds. Every new project's PRD and prototype is matched against this registry before its engineering plan is drawn up."
+        description="Versioned software and AI capabilities. Only independently qualified versions will be eligible for production reuse."
         actions={
           <Button icon={ArrowUpRight} onClick={() => navigate({ name: 'standards' })}>
             Reuse policy
@@ -127,7 +127,7 @@ export default function ReusablePackages(props: Props) {
         <section className="flex flex-col gap-5 border-b border-line pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-xs text-ink-2">
-              What we have accumulated <SimulatedTag />
+              Recorded reuse
             </div>
             <div className="mt-1.5 text-[32px] font-semibold leading-9 tracking-tight tabular-nums">
               {hoursAvoided.toLocaleString()} engineering hours not rebuilt
@@ -137,7 +137,7 @@ export default function ReusablePackages(props: Props) {
             </p>
           </div>
           <div className="grid shrink-0 grid-cols-2 gap-x-10 gap-y-4 sm:grid-cols-3">
-            <Metric label="Agent spend avoided" value={`$${spendAvoided.toLocaleString()}`} hint="Estimate, all consuming builds" simulated />
+            <Metric label="Agent spend avoided" value={`$${spendAvoided.toLocaleString()}`} hint="No recorded consuming builds" />
             <Metric label="Qualified packages" value={qualified.length} hint={`of ${caps.length} registered`} onClick={() => setLifecycle('qualified')} />
             <Metric
               label="In the pipeline"
@@ -209,7 +209,7 @@ export default function ReusablePackages(props: Props) {
               empty="No package matches. A new project needing this would build it, and the system would propose it here once that project closes."
             />
             <p className="mt-3 flex items-center gap-1.5 text-2xs text-ink-3">
-              <SimulatedTag /> Packages, repositories, qualification runs, reuse counts and savings are demonstration data.
+              No package records or measured savings have been imported.
             </p>
           </div>
         </div>
@@ -237,11 +237,12 @@ function AutoDetected({ items }: { items: Capability[] }) {
         title="Auto-detected from completed projects"
         meta={
           <span className="inline-flex items-center gap-1.5">
-            Found, packaged and submitted for qualification without operator action <SimulatedTag />
+            Package detection and qualification are not connected.
           </span>
         }
       />
       <ol className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
+        {!items.length && <li className="p-4 text-xs text-ink-3">No detected packages.</li>}
         {items.map((c) => {
           const at = PIPELINE.findIndex((p) => p.stage === c.detection!.stage)
           return (

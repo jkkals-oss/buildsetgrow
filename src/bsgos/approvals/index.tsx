@@ -39,7 +39,7 @@ export default function ApprovalInbox(props: Props) {
     <AppShell>
       <PageHeader
         title="Inbox"
-        description="Decisions that need you, and what happened while you were away. Everything else runs autonomously under default policy."
+        description="Operator approvals, notifications and recorded decisions. Execution is not connected."
         actions={
           <select
             value={projectId}
@@ -112,53 +112,7 @@ const NOTICE_ICON: Record<NoticeKind, { icon: LucideIcon; className: string }> =
 }
 
 /** Simulated system notifications: informational, no action required. */
-const NOTIFICATIONS: Notice[] = [
-  {
-    id: 'N-311',
-    kind: 'package',
-    projectId: 'barrelhopper',
-    title: 'Two new reusable packages submitted for qualification',
-    detail: 'Inventory Forecaster and Distributor Order Sync were extracted from BarrelHopper, packaged with their tests and contracts, and queued as Candidates.',
-    at: '2025-06-12T10:52:00Z',
-    to: { name: 'capabilities' },
-  },
-  {
-    id: 'N-310',
-    kind: 'spend',
-    projectId: 'adaptihire',
-    title: 'AdaptiHire passed 85% of its budget',
-    detail: 'Warning threshold reached. The build continues; it hard-stops at 100% unless you approve an increase.',
-    at: '2025-06-12T09:40:00Z',
-    to: { name: 'project', projectId: 'adaptihire' },
-  },
-  {
-    id: 'N-309',
-    kind: 'qualification',
-    projectId: 'synq',
-    title: 'Synq passed 7 of 8 qualification suites',
-    detail: 'AI intelligence quality is re-running after a corrective assignment. No action needed unless it fails twice.',
-    at: '2025-06-12T08:15:00Z',
-    to: { name: 'qualification', projectId: 'synq' },
-  },
-  {
-    id: 'N-308',
-    kind: 'release',
-    projectId: 'barrelhopper',
-    title: 'BarrelHopper v1.0.0 released to production',
-    detail: 'Released under your authorization. Project moved to Closed with its qualification evidence.',
-    at: '2025-06-11T17:05:00Z',
-    to: { name: 'closed' },
-  },
-  {
-    id: 'N-307',
-    kind: 'package',
-    projectId: 'thepmnow',
-    title: 'Entity Resolution reused with an extension',
-    detail: 'ThePMNow’s plan pinned Entity Resolution 1.4.1 and added a contact-alias rule, avoiding about 6 hours of new engineering.',
-    at: '2025-06-11T14:20:00Z',
-    to: { name: 'capability', capabilityId: 'entity-res' },
-  },
-]
+const NOTIFICATIONS: Notice[] = []
 
 function NotificationsView({
   rows,
@@ -177,8 +131,7 @@ function NotificationsView({
     <div className="px-4 py-5 sm:px-6">
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <p className="text-xs text-ink-2">For awareness only. Nothing here is waiting on you.</p>
-        <SimulatedTag />
-        <button type="button" onClick={onReadAll} className="ml-auto text-xs text-ink-2 hover:text-ink">
+        <button type="button" disabled={!rows.length} onClick={onReadAll} className="ml-auto text-xs text-ink-2 hover:text-ink">
           Mark all as read
         </button>
       </div>
@@ -272,7 +225,7 @@ function PendingView({
       {list.length === 0 ? (
         <div className="rounded-lg border border-line bg-surface px-5 py-10 text-center">
           <p className="font-medium">Nothing waiting for you here.</p>
-          <p className="mt-1 text-xs text-ink-2">Agents continue autonomously. New decisions will appear as they arise.</p>
+          <p className="mt-1 text-xs text-ink-2">No approval requests have been recorded.</p>
         </div>
       ) : (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">

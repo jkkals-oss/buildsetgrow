@@ -87,11 +87,7 @@ export default function Closed(props: Props) {
       <PageHeader
         title="Closed projects"
         description="Everything shipped, with its release evidence and the packages it left behind for the next build."
-        actions={
-          <span className="inline-flex items-center gap-1.5 text-xs text-ink-3">
-            <SimulatedTag /> Simulated records
-          </span>
-        }
+        
       />
 
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6">

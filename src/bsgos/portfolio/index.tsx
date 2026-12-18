@@ -125,7 +125,7 @@ export default function Portfolio(props: Props) {
     <AppShell>
       <PageHeader
         title="Active projects"
-        description="What is being built now. Engineering runs on its own under the standing rules; this list shows where it is and what needs you."
+        description="Projects and engineering activity will appear here once project persistence and execution are connected."
       />
 
       <div className="mx-auto flex max-w-[1400px] flex-col gap-4 px-4 py-5 sm:px-6">
@@ -146,7 +146,7 @@ export default function Portfolio(props: Props) {
           </button>
           <span className="inline-flex items-center gap-1.5">
             <span className="font-semibold tabular-nums text-ink">{usd(spent, 0)}</span> of {usd(budget, 0)} authorized spent
-            <SimulatedTag />
+            
           </span>
         </p>
 
@@ -174,7 +174,7 @@ export default function Portfolio(props: Props) {
         )}
 
         <p className="text-2xs text-ink-3">
-          Ordered by what needs you: blocked projects first, then those with decisions waiting. All projects, engineering activity and expenditure shown are simulated.
+          No historical data has been imported. Execution and usage metering are not connected.
         </p>
       </div>
     </AppShell>

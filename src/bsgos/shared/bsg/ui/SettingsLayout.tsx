@@ -59,10 +59,10 @@ function AutonomyNote() {
     <div className="mx-3 mb-4 mt-3 hidden rounded-md border border-line bg-surface px-3 py-3 md:block">
       <div className="flex items-center gap-1.5 text-xs font-medium text-ok">
         <ShieldCheck size={13} strokeWidth={2} />
-        Autonomous under default policy
+        Policy registered
       </div>
       <p className="mt-1 text-2xs leading-4 text-ink-2">
-        Every build runs on these defaults without per-activity setup. Only the decisions marked for a human reach your inbox. Change a default only to change how every new project runs.
+        BEES and BLCP define future execution controls. No engineering dispatcher or policy enforcement service is connected.
       </p>
     </div>
   )
@@ -74,7 +74,7 @@ export function DefaultPolicyNote({ children }: { children: React.ReactNode }) {
     <div className="flex items-start gap-2 rounded-md border border-ok/20 bg-ok-soft px-3 py-2 text-xs text-ink-2">
       <ShieldCheck size={14} strokeWidth={2} className="mt-px shrink-0 text-ok" />
       <span>
-        <span className="font-medium text-ok">Autonomous under default policy.</span> {children}
+        <span className="font-medium text-ok">Policy registered.</span> {children}
       </span>
     </div>
   )

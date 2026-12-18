@@ -103,11 +103,11 @@ function PrimaryTabs({ className = '' }: { className?: string }) {
 function SimulatedPill() {
   return (
     <div
-      title="All projects, engineering execution, expenditure and integrations in this prototype are simulated. Nothing shown is actual activity."
+      title="No engineering execution is connected. Registered policies are not yet enforced by an orchestration engine."
       className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-dashed border-line-strong px-2 py-1 text-2xs font-medium text-ink-2"
     >
       <span className="size-1.5 rounded-full bg-accent" />
-      Simulated data
+      Execution not connected
     </div>
   )
 }
